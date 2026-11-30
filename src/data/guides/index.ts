@@ -33,6 +33,8 @@ import { ravintolanKirjanpito } from './ravintolan-kirjanpito';
 import { toiminimenLopettaminen } from './toiminimen-lopettaminen';
 import { tyokalutOsamaksullaOmissaNimissa } from './tyokalut-osamaksulla-omissa-nimissa';
 import { matkalaskuJaKuitit } from './matkalasku-ja-kuitit';
+import { stripeMaksutKirjanpidossa } from './stripe-maksut-kirjanpidossa';
+import { vuokrasopimusTositteena } from './vuokrasopimus-tositteena';
 
 export * from './types';
 
@@ -72,6 +74,8 @@ export const guides: Guide[] = [
   toiminimenLopettaminen,
   tyokalutOsamaksullaOmissaNimissa,
   matkalaskuJaKuitit,
+  stripeMaksutKirjanpidossa,
+  vuokrasopimusTositteena,
 ];
 
 export const guideSlugs: string[] = guides.map((g) => g.slug);
@@ -144,6 +148,12 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   }
   if (slug === matkalaskuJaKuitit.slug) {
     return [kilometrikorvausPaivaraha2026, ajopaivakirja, palkkailmoitusTulorekisteriin].slice(0, limit);
+  }
+  if (slug === stripeMaksutKirjanpidossa.slug) {
+    return [alvOpas, alvLaskeminenVerollisestaHinnasta, rakennusalanKaannettyArvonlisavero].slice(0, limit);
+  }
+  if (slug === vuokrasopimusTositteena.slug) {
+    return [palkkaItselleTosite, alvLaskeminenVerollisestaHinnasta, laskunKorjaaminenHyvityslasku].slice(0, limit);
   }
   const i = guides.findIndex((g) => g.slug === slug);
   if (i === -1) return guides.slice(0, limit);
