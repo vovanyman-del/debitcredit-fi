@@ -35,6 +35,8 @@ import { tyokalutOsamaksullaOmissaNimissa } from './tyokalut-osamaksulla-omissa-
 import { matkalaskuJaKuitit } from './matkalasku-ja-kuitit';
 import { stripeMaksutKirjanpidossa } from './stripe-maksut-kirjanpidossa';
 import { vuokrasopimusTositteena } from './vuokrasopimus-tositteena';
+import { yrityksenVuosijuhlaOsakeyhtiossa } from './yrityksen-vuosijuhla-osakeyhtiossa';
+import { vanhatOstolaskutMaksettuMyohemmin } from './vanhat-ostolaskut-maksettu-myohemmin';
 
 export * from './types';
 
@@ -76,6 +78,8 @@ export const guides: Guide[] = [
   matkalaskuJaKuitit,
   stripeMaksutKirjanpidossa,
   vuokrasopimusTositteena,
+  yrityksenVuosijuhlaOsakeyhtiossa,
+  vanhatOstolaskutMaksettuMyohemmin,
 ];
 
 export const guideSlugs: string[] = guides.map((g) => g.slug);
@@ -154,6 +158,12 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   }
   if (slug === vuokrasopimusTositteena.slug) {
     return [palkkaItselleTosite, alvLaskeminenVerollisestaHinnasta, laskunKorjaaminenHyvityslasku].slice(0, limit);
+  }
+  if (slug === yrityksenVuosijuhlaOsakeyhtiossa.slug) {
+    return [pikkujoulutJaJoululahjat, lounasYrityksenKortilla, osinkoVaiPalkka].slice(0, limit);
+  }
+  if (slug === vanhatOstolaskutMaksettuMyohemmin.slug) {
+    return [tilinpaatosPienyritykselle, alvOpas, toiminimenVerotus].slice(0, limit);
   }
   const i = guides.findIndex((g) => g.slug === slug);
   if (i === -1) return guides.slice(0, limit);
