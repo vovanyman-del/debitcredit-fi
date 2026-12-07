@@ -59,8 +59,8 @@ const SRC = {
 
 export const vuokrasopimusTositteena: Guide = {
   slug: 'vuokrasopimus-tositteena',
-  datePublished: '2026-12-03',
-  dateModified: '2026-12-03',
+  datePublished: '2026-12-07',
+  dateModified: '2026-12-07',
   content: {
     ru: {
       title: 'Аренда по договору на год: нужен ли счёт каждый месяц или хватит договора?',

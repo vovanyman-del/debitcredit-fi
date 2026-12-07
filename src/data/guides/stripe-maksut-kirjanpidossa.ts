@@ -70,8 +70,8 @@ const SRC = {
 
 export const stripeMaksutKirjanpidossa: Guide = {
   slug: 'stripe-maksut-kirjanpidossa',
-  datePublished: '2026-12-03',
-  dateModified: '2026-12-03',
+  datePublished: '2026-12-07',
+  dateModified: '2026-12-07',
   content: {
     ru: {
       title: 'Клиент оплатил счёт через Stripe: на счёт пришло меньше, чем в счёте. Как это провести?',
