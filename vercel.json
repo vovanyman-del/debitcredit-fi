@@ -3,6 +3,8 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "redirects": [
+    { "source": "/fi", "destination": "/", "permanent": true },
+    { "source": "/fi/:path*", "destination": "/:path*", "permanent": true },
     { "source": "/tilitoimistoille", "destination": "/nain-toimimme", "permanent": true },
     { "source": "/en/tilitoimistoille", "destination": "/en/nain-toimimme", "permanent": true },
     { "source": "/ru/tilitoimistoille", "destination": "/ru/nain-toimimme", "permanent": true },
