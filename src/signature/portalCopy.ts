@@ -14,7 +14,7 @@ export const portalCopy: Record<Locale, PortalWords> = {
     pause: 'Keskeytä video',
     month: 'Kuukausi',
     home: 'Etusivu',
-    languageHint: 'Kokeile kieltä esimerkissä.',
+    languageHint: 'Vaihda esimerkin kieltä.',
   },
   ru: {
     tour: 'Попробуйте клиентский портал',

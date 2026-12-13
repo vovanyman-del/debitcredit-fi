@@ -83,7 +83,7 @@ export const productCopy: Record<Locale, ProductCopy> = {
       },
       {
         tab: 'Meie tiim', title: 'Kuidas makseid kontrollime',
-        text: 'Võrdleme Vaavos dokumente pangatehingutega. Kui tšekk on puudu, saab meie raamatupidaja seda sinult otse rakenduses küsida.',
+        text: 'Võrdleme Vaavos dokumente pangatehingutega. Kui kviitung on puudu, saab meie raamatupidaja seda sinult otse rakenduses küsida.',
         link: 'Kuidas peame sinu raamatupidamist',
       },
       {

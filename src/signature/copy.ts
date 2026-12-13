@@ -61,14 +61,14 @@ export const copy: Record<Locale, Story> = {
     lines: [['Accounting', 'in Finland'], ['Starting', 'a business'], ['Switching', 'to Debit Credit']],
     leads: [
       'A dedicated accountant for your Toiminimi or Oy. Get advice in Finnish or Russian and see invoices, payments and reports in Vaavo, our own client portal.',
-      'We help you decide between a sole proprietorship and a limited company, register your business and send your first invoice.',
+      'We help you decide between being a sole trader (toiminimi) and setting up a limited company, register your business and send your first invoice.',
       'We agree on a handover date and request your records from your previous firm. You know who will file your next return.',
     ],
     actions: ['Estimate your fee', 'How to start', 'How to switch'],
     pause: 'Pause motion', play: 'Resume motion', drag: 'Rotate', down: 'Explore services',
     services: 'What your accountant handles', firm: 'Your accounting team', contacts: 'How can we help?',
     publications: 'For business owners', all: 'All guides', products: 'How we work',
-    content: 'We built Vaavo for our team and clients. You and your accountant can see the same records, from a receipt photo to an invoice payment. Every plan includes the portal.',
+    content: 'We built Vaavo for our team and clients. You and your accountant can see the same records, from a receipt photo to an invoice payment. Every package includes the portal.',
     videos: 'See Vaavo in action',
   },
   uk: {
