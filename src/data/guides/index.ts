@@ -14,11 +14,35 @@ import { tilitoimistonVaihto } from './tilitoimiston-vaihto';
 import { yhdistyksenKirjanpito } from './yhdistyksen-kirjanpito';
 import { virolainenOuSuomessa } from './virolainen-ou-suomessa';
 import { rakennusalanKaannettyArvonlisavero } from './rakennusalan-kaannetty-arvonlisavero';
+import { kilometrikorvausPaivaraha2026 } from './kilometrikorvaus-paivaraha-2026';
+import { ajopaivakirja } from './ajopaivakirja';
+import { ensimmainenTyontekija } from './ensimmainen-tyontekija';
+import { verotili } from './verotili';
+import { yelVakuutus } from './yel-vakuutus';
+import { tilinpaatosPienyritykselle } from './tilinpaatos-pienyritykselle';
+import { ulkomaalainenYrittajaSuomessa } from './ulkomaalainen-yrittaja-suomessa';
+import { pikkujoulutJaJoululahjat } from './pikkujoulut-ja-joululahjat';
+import { venajankielinenTilitoimisto } from './venajankielinen-tilitoimisto';
+import { palkkailmoitusTulorekisteriin } from './palkkailmoitus-tulorekisteriin';
+import { lounasYrityksenKortilla } from './lounas-yrityksen-kortilla';
+import { laskunKorjaaminenHyvityslasku } from './laskun-korjaaminen-hyvityslasku';
+import { alvLaskeminenVerollisestaHinnasta } from './alv-laskeminen-verollisesta-hinnasta';
+import { palkkaItselleTosite } from './palkka-itselle-tosite';
+import { taksiyrittajanKirjanpito } from './taksiyrittajan-kirjanpito';
+import { ravintolanKirjanpito } from './ravintolan-kirjanpito';
+import { toiminimenLopettaminen } from './toiminimen-lopettaminen';
+import { tyokalutOsamaksullaOmissaNimissa } from './tyokalut-osamaksulla-omissa-nimissa';
+import { matkalaskuJaKuitit } from './matkalasku-ja-kuitit';
+import { stripeMaksutKirjanpidossa } from './stripe-maksut-kirjanpidossa';
+import { vuokrasopimusTositteena } from './vuokrasopimus-tositteena';
+import { yrityksenVuosijuhlaOsakeyhtiossa } from './yrityksen-vuosijuhla-osakeyhtiossa';
+import { vanhatOstolaskutMaksettuMyohemmin } from './vanhat-ostolaskut-maksettu-myohemmin';
 
 export * from './types';
 
 // Order shown on the hub; drives routing, prerender and the sitemap.
 export const guides: Guide[] = [
+  venajankielinenTilitoimisto,
   toiminimiVaiOy,
   osakeyhtionPerustaminen,
   kevytyrittajyysVaiToiminimi,
@@ -34,6 +58,28 @@ export const guides: Guide[] = [
   yhdistyksenKirjanpito,
   virolainenOuSuomessa,
   rakennusalanKaannettyArvonlisavero,
+  kilometrikorvausPaivaraha2026,
+  ajopaivakirja,
+  ensimmainenTyontekija,
+  verotili,
+  yelVakuutus,
+  tilinpaatosPienyritykselle,
+  ulkomaalainenYrittajaSuomessa,
+  pikkujoulutJaJoululahjat,
+  palkkailmoitusTulorekisteriin,
+  lounasYrityksenKortilla,
+  laskunKorjaaminenHyvityslasku,
+  alvLaskeminenVerollisestaHinnasta,
+  palkkaItselleTosite,
+  taksiyrittajanKirjanpito,
+  ravintolanKirjanpito,
+  toiminimenLopettaminen,
+  tyokalutOsamaksullaOmissaNimissa,
+  matkalaskuJaKuitit,
+  stripeMaksutKirjanpidossa,
+  vuokrasopimusTositteena,
+  yrityksenVuosijuhlaOsakeyhtiossa,
+  vanhatOstolaskutMaksettuMyohemmin,
 ];
 
 export const guideSlugs: string[] = guides.map((g) => g.slug);
@@ -52,6 +98,72 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   }
   if (slug === rakennusalanKaannettyArvonlisavero.slug) {
     return [alvOpas, virolainenOuSuomessa, kirjanpidonHinta].slice(0, limit);
+  }
+  if (slug === kilometrikorvausPaivaraha2026.slug) {
+    return [palkanlaskenta, yrittajanVahennykset, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === ajopaivakirja.slug) {
+    return [kilometrikorvausPaivaraha2026, yrittajanVahennykset, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === ensimmainenTyontekija.slug) {
+    return [palkanlaskenta, kilometrikorvausPaivaraha2026, osinkoVaiPalkka].slice(0, limit);
+  }
+  if (slug === verotili.slug) {
+    return [alvOpas, ennakkovero, ensimmainenTyontekija].slice(0, limit);
+  }
+  if (slug === yelVakuutus.slug) {
+    return [toiminimenVerotus, starttiraha, toiminimiVaiOy].slice(0, limit);
+  }
+  if (slug === tilinpaatosPienyritykselle.slug) {
+    return [kirjanpidonHinta, osinkoVaiPalkka, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === ulkomaalainenYrittajaSuomessa.slug) {
+    return [toiminimiVaiOy, virolainenOuSuomessa, yelVakuutus].slice(0, limit);
+  }
+  if (slug === pikkujoulutJaJoululahjat.slug) {
+    return [yrittajanVahennykset, alvOpas, palkanlaskenta].slice(0, limit);
+  }
+  if (slug === palkkailmoitusTulorekisteriin.slug) {
+    return [palkanlaskenta, ensimmainenTyontekija, verotili].slice(0, limit);
+  }
+  if (slug === lounasYrityksenKortilla.slug) {
+    return [pikkujoulutJaJoululahjat, kilometrikorvausPaivaraha2026, yrittajanVahennykset].slice(0, limit);
+  }
+  if (slug === laskunKorjaaminenHyvityslasku.slug) {
+    return [alvOpas, alvLaskeminenVerollisestaHinnasta, verotili].slice(0, limit);
+  }
+  if (slug === alvLaskeminenVerollisestaHinnasta.slug) {
+    return [alvOpas, laskunKorjaaminenHyvityslasku, rakennusalanKaannettyArvonlisavero].slice(0, limit);
+  }
+  if (slug === palkkaItselleTosite.slug) {
+    return [osinkoVaiPalkka, palkkailmoitusTulorekisteriin, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === taksiyrittajanKirjanpito.slug) {
+    return [alvOpas, ajopaivakirja, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === ravintolanKirjanpito.slug) {
+    return [alvOpas, alvLaskeminenVerollisestaHinnasta, ensimmainenTyontekija].slice(0, limit);
+  }
+  if (slug === toiminimenLopettaminen.slug) {
+    return [toiminimenVerotus, yelVakuutus, tilinpaatosPienyritykselle].slice(0, limit);
+  }
+  if (slug === tyokalutOsamaksullaOmissaNimissa.slug) {
+    return [yrittajanVahennykset, palkkaItselleTosite, toiminimenVerotus].slice(0, limit);
+  }
+  if (slug === matkalaskuJaKuitit.slug) {
+    return [kilometrikorvausPaivaraha2026, ajopaivakirja, palkkailmoitusTulorekisteriin].slice(0, limit);
+  }
+  if (slug === stripeMaksutKirjanpidossa.slug) {
+    return [alvOpas, alvLaskeminenVerollisestaHinnasta, rakennusalanKaannettyArvonlisavero].slice(0, limit);
+  }
+  if (slug === vuokrasopimusTositteena.slug) {
+    return [palkkaItselleTosite, alvLaskeminenVerollisestaHinnasta, laskunKorjaaminenHyvityslasku].slice(0, limit);
+  }
+  if (slug === yrityksenVuosijuhlaOsakeyhtiossa.slug) {
+    return [pikkujoulutJaJoululahjat, lounasYrityksenKortilla, osinkoVaiPalkka].slice(0, limit);
+  }
+  if (slug === vanhatOstolaskutMaksettuMyohemmin.slug) {
+    return [tilinpaatosPienyritykselle, alvOpas, toiminimenVerotus].slice(0, limit);
   }
   const i = guides.findIndex((g) => g.slug === slug);
   if (i === -1) return guides.slice(0, limit);

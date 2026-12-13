@@ -1,17 +1,45 @@
+import { useSyncExternalStore } from 'react';
+import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
+import Wordmark from './Wordmark';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { company } from '../data/pricing';
 
+// Hydrate with the year printed in the static page, then follow Helsinki time.
+// A site built in December must still hydrate cleanly after New Year.
+const yearFormat = new Intl.DateTimeFormat('fi-FI', {year:'numeric', timeZone:'Europe/Helsinki'});
+const currentYear = () => yearFormat.format(new Date());
+function renderedYear() {
+  if (typeof document === 'undefined') return currentYear();
+  return document.querySelector<HTMLElement>('footer[data-year]')?.dataset.year ?? currentYear();
+}
+function watchYear(update:()=>void) {
+  let timer:number;
+  function refresh() {
+    window.clearTimeout(timer);
+    update();
+    const next = Date.parse((Number(currentYear())+1)+'-01-01T00:00:00+02:00');
+    timer = window.setTimeout(refresh,Math.min(86400000,next-Date.now()+100));
+  }
+  refresh();
+  document.addEventListener('visibilitychange',refresh);
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener('visibilitychange',refresh);
+  };
+}
+
 export default function Footer() {
-  const { t, localePath } = useI18n();
+  const year = useSyncExternalStore(watchYear,currentYear,renderedYear);
+  const { t, localePath, locale } = useI18n();
 
   return (
-    <footer className="bg-ink-900 text-warm-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <footer data-year={year} className="bg-ink-900 text-warm-300">
+      <div className="wrap py-14 lg:py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="text-xl font-bold text-white mb-2">Debit Credit</div>
+            <div className="mb-5"><Wordmark /></div>
             <p className="text-sm text-warm-400 mb-4">{company.name}</p>
             <p className="text-sm text-warm-400">Y-tunnus {company.ytunnus}</p>
             <p className="text-sm text-warm-400 mt-3">{t.common.vaavoLangs}</p>
@@ -19,19 +47,20 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">{t.nav.services}</h3>
+            <h3 className="text-lg tracking-tight font-semibold text-white mb-5">{t.nav.services}</h3>
             <ul className="space-y-2.5">
               <li><Link to={localePath('/palvelut')} className="text-sm hover:text-white transition-colors">{t.nav.services}</Link></li>
               <li><Link to={localePath('/hinnasto')} className="text-sm hover:text-white transition-colors">{t.nav.pricing}</Link></li>
               <li><Link to={localePath('/vaavo')} className="text-sm hover:text-white transition-colors">{t.nav.vaavo}</Link></li>
-              <li><Link to={localePath('/tilitoimistoille')} className="text-sm hover:text-white transition-colors">{t.nav.forAccountants}</Link></li>
+              <li><Link to={localePath('/nain-toimimme')} className="text-sm hover:text-white transition-colors">{t.nav.howWeWork}</Link></li>
             </ul>
           </div>
 
           {/* Resources */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">{t.common.learnMore}</h3>
+            <h3 className="text-lg tracking-tight font-semibold text-white mb-5">{t.common.learnMore}</h3>
             <ul className="space-y-2.5">
+              <li><Link to={localePath(bookkeepingCheckPath)} className="text-sm hover:text-white transition-colors">{checkLink[locale].short}</Link></li>
               <li><Link to={localePath('/opas')} className="text-sm hover:text-white transition-colors">{t.nav.guides}</Link></li>
               <li><Link to={localePath('/yrittajaksi')} className="text-sm hover:text-white transition-colors">{t.nav.guide}</Link></li>
               <li><Link to={localePath('/vaihda-tilitoimistoa')} className="text-sm hover:text-white transition-colors">{t.nav.switchAccountant}</Link></li>
@@ -41,7 +70,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">{t.nav.contact}</h3>
+            <h3 className="text-lg tracking-tight font-semibold text-white mb-5">{t.nav.contact}</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href={`tel:${company.phone}`} className="hover:text-white transition-colors">{company.phone}</a>
@@ -63,7 +92,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-warm-400">&copy; {new Date().getFullYear()} {company.name}. {t.common.allRightsReserved}</p>
+          <p className="text-xs text-warm-400">&copy; {year} {company.name}. {t.common.allRightsReserved}</p>
           <div className="flex gap-6">
             <Link to={localePath('/tietosuoja')} className="text-xs text-warm-400 hover:text-warm-300 transition-colors">{t.nav.privacy}</Link>
             <Link to={localePath('/kayttoehdot')} className="text-xs text-warm-400 hover:text-warm-300 transition-colors">{t.nav.terms}</Link>

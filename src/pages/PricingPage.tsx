@@ -1,33 +1,70 @@
-import { useState } from 'react';
+import { useContext, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
-import { packages, additionalServices } from '../data/pricing';
+import type { additionalServices } from '../data/pricing';
+import {
+  EXTRA_DOC_TIERS, TOIMINIMI_EXTRA_DOC_CENTS, PAYROLL_CENTS, START_PAYROLL_CENTS,
+  E_INVOICE_CENTS, ANNUAL_HOURLY_CENTS, TMI_ANNUAL_FLAT_CENTS, TMI_ANNUAL_TURNOVER_LIMIT_EUR,
+} from '../data/pricingV3';
+import { SIGNUP_OPEN } from '../data/signup';
+import { pricingLabels } from '../i18n/world/pricing';
+import { fill } from '../i18n/format';
+import { keepAmountsTogether } from '../data/guides/types';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
-
-const eur = (n: number) => n.toFixed(2).replace('.', ',');
+import { EstimateContext } from '../signature/estimate';
+import { revealFold } from '../signature/revealFold';
+import PlanComparison from '../signature/planComparison';
+import { priceCopy } from '../signature/priceCopy';
+import { planCopy } from '../signature/planCopy';
+import { calculateEstimate, contactPath } from '../signature/planMath';
+import { Arrow } from './InsideDetails';
 
 function AccordionSection({ title, children }: { title: string; children: React.ReactNode }) {
+  const id = useId();
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-ink-900/10 rounded-2xl overflow-hidden bg-white">
+    <div className="border-t border-ink-900/15">
       <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 hover:bg-ink-900/[0.02] transition-colors text-left"
+        type="button"
+        aria-controls={id}
+        aria-expanded={open}
+        onClick={event => {
+          if (!open) revealFold(event.currentTarget);
+          setOpen(!open);
+        }}
+        className="w-full flex items-center gap-4 justify-between py-6 hover:text-brand-600 transition-colors text-left font-semibold sm:text-xl tracking-tight"
       >
-        <span className="font-semibold text-ink-900">{title}</span>
-        <svg className={`w-5 h-5 text-ink-700/75 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        {title}
+        <svg aria-hidden className="w-6 h-6 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeWidth={2} d={open ? 'M4 12h16' : 'M4 12h16M12 4v16'} />
         </svg>
       </button>
-      {open && <div className="px-6 py-4 border-t border-ink-900/8">{children}</div>}
+      <div id={id} className="pc-fold" aria-hidden={!open}>
+        <div><div className="pb-6">{children}</div></div>
+      </div>
     </div>
   );
 }
 
 export default function PricingPage() {
-  const { t, localePath } = useI18n();
+  const { t, locale, localePath } = useI18n();
   const hp = t.home.packages;
+  const labels = planCopy[locale];
+  const { estimate } = useContext(EstimateContext);
+  const { selection } = calculateEstimate(estimate);
+  const v3 = t.pricing.v3;
+  const { services, money, text, euros } = pricingLabels(locale, t.pricing, 'site');
+  const ex = v3.extras;
+  const rates = [
+    { title: ex.payrollTitle, price: money(PAYROLL_CENTS), unit: ex.perPiece,
+      copy: fill(ex.payrollText, { price: money(PAYROLL_CENTS), startPrice: money(START_PAYROLL_CENTS) }) },
+    { title: ex.eInvoiceTitle, price: money(E_INVOICE_CENTS), unit: ex.perPiece, copy: ex.eInvoiceText },
+    { title: ex.annualTitle, price: money(ANNUAL_HOURLY_CENTS), unit: ex.perHour,
+      copy: text(fill(ex.annualText, { limit: euros(TMI_ANNUAL_TURNOVER_LIMIT_EUR),
+        flat: money(TMI_ANNUAL_FLAT_CENTS), rate: money(ANNUAL_HOURLY_CENTS) })) },
+  ];
+  const signal = .72 * Math.min(estimate.payments / 250, 1) + .28 * Math.min(estimate.payroll / 20, 1);
 
   const sectionData: { key: keyof typeof additionalServices; label: string }[] = [
     { key: 'accounting', label: t.pricing.sections.accounting },
@@ -37,118 +74,98 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="bg-canvas text-ink-900">
-      <PageHeader eyebrow={hp.eyebrow} title={t.pricing.title} subtitle={t.pricing.subtitle} />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <div className="mb-10 rounded-2xl border border-brand-100 bg-brand-50 p-6">
-          <p className="text-ink-700 leading-relaxed">{t.pricing.portalIncluded}</p>
-          <Link to={localePath('/vaavo')} className="mt-3 inline-flex font-semibold text-brand-700 hover:underline">{t.home.hero.ctaSecondary} →</Link>
-        </div>
-        <section className="mb-10 max-w-3xl">
-          <h2 className="text-xl font-bold text-ink-900">{t.pricing.consultationTitle}</h2>
-          <p className="mt-3 text-ink-700 leading-relaxed">{t.pricing.consultationIncluded}</p>
-        </section>
-        {/* All packages */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {packages.map((pkg) => {
-            const popular = pkg.id === 'basic';
-            const isCustom = pkg.id === 'custom';
-            const name = t.pricing.packageNames[pkg.id as keyof typeof t.pricing.packageNames];
-            const target = t.pricing.packageTargets[pkg.id as keyof typeof t.pricing.packageTargets];
-            const features = t.pricing.packageFeatures[pkg.id as keyof typeof t.pricing.packageFeatures] || [];
-            return (
-              <div
-                key={pkg.id}
-                className={`relative rounded-2xl p-6 flex flex-col ${popular ? 'bg-ink-900 text-white shadow-xl' : 'bg-white text-ink-900 border border-ink-900/10'}`}
-              >
-                {popular && (
-                  <div className="absolute -top-3 left-6 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    {hp.popular}
-                  </div>
-                )}
-                <h3 className={`text-lg font-bold ${popular ? 'text-white' : 'text-ink-900'}`}>{name}</h3>
-                {!isCustom ? (
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold font-mono tracking-tight">{eur(pkg.price)}&nbsp;€</span>
-                    <span className={`text-sm ${popular ? 'text-white/70' : 'text-ink-700/75'}`}>{t.pricing.perMonth}</span>
-                  </div>
-                ) : (
-                  <div className="mt-3 text-lg font-semibold text-brand-600">{t.pricing.customTitle}</div>
-                )}
-                <p className={`mt-2 text-xs ${popular ? 'text-white/70' : 'text-ink-700/75'}`}>{target}</p>
-                {pkg.vouchers && (
-                  <p className={`mt-1 text-xs font-mono ${popular ? 'text-brand-400' : 'text-brand-600'}`}>{pkg.vouchers} {t.pricing.vouchers}</p>
-                )}
-                {pkg.extraVoucherPrice && (
-                  <p className={`mt-1 text-xs ${popular ? 'text-white/70' : 'text-ink-700/75'}`}>{t.pricing.extraVoucher}: {eur(pkg.extraVoucherPrice)} €</p>
-                )}
-                <ul className="mt-4 space-y-2 flex-1">
-                  {features.map((feat, j) => (
-                    <li key={j} className={`flex items-start gap-2 text-sm ${popular ? 'text-white/80' : 'text-ink-700/80'}`}>
-                      <svg className="w-4 h-4 text-brand-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={localePath('/yhteystiedot')}
-                  className={`mt-5 block text-center py-2.5 rounded-lg text-sm font-semibold transition-colors ${popular ? 'bg-brand-600 text-white hover:bg-brand-700' : 'bg-ink-900/5 text-ink-900 hover:bg-ink-900/10'}`}
-                >
-                  {t.pricing.requestQuote}
-                </Link>
-              </div>
-            );
-          })}
+    <div className="inside">
+      <PageHeader eyebrow={v3.hero.eyebrow} title={t.pricing.title} subtitle={t.pricing.subtitle} signal={signal}>
+        <Link className="inside-link" to={localePath('/hinnasto#compare')}>{labels.compare} <Arrow /></Link>
+      </PageHeader>
+      <PlanComparison />
+      <div className="wrap inside-content">
+        <div className="grid gap-8 lg:gap-16 md:grid-cols-2">
+          <section>
+            <h2 className="text-2xl">{hp.vaavoIncluded}</h2>
+            <p className="mt-3">{t.pricing.portalIncluded}</p>
+            <Link to={localePath('/vaavo')} className="inside-link mt-5">{t.home.hero.ctaSecondary} <Arrow /></Link>
+          </section>
+          <section>
+            <h2 className="text-2xl">{t.pricing.consultationTitle}</h2>
+            <p className="mt-3">{t.pricing.consultationIncluded}</p>
+          </section>
         </div>
 
-        <p className="mt-6 text-sm text-ink-700/75">{t.pricing.note}</p>
-
-        {/* Referral offer */}
-        <section id="suosittele" className="mt-10 rounded-2xl border border-brand-100 bg-brand-50 p-6">
-          <h2 className="text-xl font-bold text-ink-900">{t.pricing.referralTitle}</h2>
-          <p className="mt-3 text-ink-700 leading-relaxed">{t.pricing.referralText}</p>
-          <Link to={localePath('/yhteystiedot')} className="mt-3 inline-flex font-semibold text-brand-700 hover:underline">{t.pricing.referralCta} →</Link>
+        <section id="lisat" className="mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <h2>{ex.title}</h2>
+          <div className="pc-rates">
+            <h3>{ex.docTitle}</h3>
+            <p>{ex.docText}</p>
+            <dl>
+              <div><dt>{ex.toiminimiDoc}</dt><dd>{money(TOIMINIMI_EXTRA_DOC_CENTS)}</dd></div>
+              {EXTRA_DOC_TIERS.map(tier =>
+                <div key={tier.from}>
+                  <dt>{priceCopy[locale].oy} · {fill(ex.tierRange, { from: tier.from, to: tier.to })}</dt>
+                  <dd>{money(tier.cents)}</dd>
+                </div>)}
+              <div><dt>{text(ex.over200Title)}</dt><dd>{ex.over200Text}</dd></div>
+            </dl>
+            {rates.map(row => (
+              <div key={row.title}>
+                <h3>{row.title}</h3>
+                <span>{row.price} {row.unit}</span>
+                <p>{keepAmountsTogether(row.copy)}</p>
+              </div>))}
+          </div>
         </section>
 
-        {/* Additional services */}
-        <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mt-16 mb-6">{t.pricing.additional}</h2>
-        <div className="space-y-3">
-          {sectionData.map(({ key, label }) => (
-            <AccordionSection key={key} title={label}>
-              <div className="divide-y divide-ink-900/8">
-                {additionalServices[key].map((svc, i) => {
-                  const name = t.pricing.serviceNames[svc.name as keyof typeof t.pricing.serviceNames] || svc.name;
-                  const unit = t.pricing.serviceUnits[svc.unit as keyof typeof t.pricing.serviceUnits] || svc.unit;
-                  const note = svc.note ? (t.pricing.serviceNotes[svc.note as keyof typeof t.pricing.serviceNotes] || svc.note) : null;
-                  return (
-                    <div key={i} className="flex items-start justify-between py-3 gap-4">
-                      <div className="flex-1 min-w-0">
-                        <div className="text-sm font-medium text-ink-900">{name}</div>
-                        {note && <div className="text-xs text-ink-700/75 mt-0.5">{note}</div>}
-                      </div>
-                      <div className="text-sm font-semibold text-ink-900 whitespace-nowrap font-mono">
-                        {eur(svc.price)} € <span className="text-ink-700/75 font-sans">{unit}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </AccordionSection>
-          ))}
-        </div>
+        <section id="suosittele" className="inside-mist mt-12">
+          <h2 className="text-2xl">{t.pricing.referralTitle}</h2>
+          <p className="mt-3 max-w-3xl">{t.pricing.referralText}</p>
+          <Link to={localePath('/yhteystiedot?source=hinnasto#message')} className="inside-link mt-5">{t.pricing.referralCta} <Arrow /></Link>
+        </section>
 
-        {/* Soft CTA */}
-        <div className="mt-10 rounded-2xl border border-brand-100 bg-brand-50/60 p-6 text-center">
-          <p className="text-ink-900 font-medium">{hp.note}</p>
-          <Link to={localePath('/yhteystiedot')} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-600">
-            {t.pricing.requestQuote} <span aria-hidden>→</span>
-          </Link>
+        <section className="mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <h2>{t.pricing.additional}</h2>
+          <div className="border-b border-ink-900/15">
+            {sectionData.map(({ key, label }) => (
+              <AccordionSection key={key} title={label}>
+                <div className="divide-y divide-ink-900/8">
+                  {services(key).map((svc, i) => {
+                    const name = t.pricing.serviceNames[svc.name as keyof typeof t.pricing.serviceNames] || svc.name;
+                    const unit = t.pricing.serviceUnits[svc.unit as keyof typeof t.pricing.serviceUnits] || svc.unit;
+                    const note = svc.note ? (t.pricing.serviceNotes[svc.note as keyof typeof t.pricing.serviceNotes] || svc.note) : null;
+                    return (
+                      <div key={i} className="flex flex-col sm:flex-row sm:items-start justify-between py-4 gap-1 sm:gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="font-medium">{name}</div>
+                          {note && <div className="text-sm text-ink-700 mt-0.5">{note}</div>}
+                        </div>
+                        <div className="font-semibold tabular-nums">
+                          {svc.price} <span className="text-ink-700 text-sm">{unit}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </AccordionSection>
+            ))}
+          </div>
+        </section>
+        <section id="faq" className="mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]">
+          <h2>{v3.faq.title}</h2>
+          <div className="border-b border-ink-900/15">
+            {v3.faq.items.map(item => (
+              <AccordionSection key={item.q} title={item.q}>
+                <p>{keepAmountsTogether(text(SIGNUP_OPEN && item.aB ? item.aB : item.a))}</p>
+              </AccordionSection>
+            ))}
+          </div>
+        </section>
+        <div className="mt-10 text-center">
+          <p className="font-medium">{ex.cheapest}</p>
+          <div className="flex flex-wrap justify-center mt-4 gap-x-8 gap-y-4">
+            <Link to={contactPath(selection, locale, localePath)} className="inside-link">{t.pricing.requestQuote} <Arrow /></Link>
+            <Link to={localePath('/#price')} className="inside-link">{labels.home} <Arrow /></Link>
+          </div>
         </div>
       </div>
-
       <CtaBand />
     </div>
   );

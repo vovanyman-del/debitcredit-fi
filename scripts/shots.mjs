@@ -13,7 +13,7 @@ const pages = [
   ['vaavo', '/vaavo'],
   ['meista', '/meista'],
   ['yhteystiedot', '/yhteystiedot'],
-  ['tilitoimistoille', '/tilitoimistoille'],
+  ['nain-toimimme', '/nain-toimimme'],
   ['yrittajaksi', '/yrittajaksi'],
   ['vaihda-tilitoimistoa', '/vaihda-tilitoimistoa'],
   ['tietosuoja', '/tietosuoja'],

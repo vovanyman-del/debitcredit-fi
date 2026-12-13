@@ -1,6 +1,6 @@
-import { keepAmountsTogether, type Block } from '../data/guides';
+import { keepAmountsTogether, type Block } from '../data/guides/types';
 
-/** Renders a guide's body blocks in design A (prose-style, accessible headings). */
+/** Heading IDs also serve as entries in the localized table of contents. */
 export default function GuideBlocks({ body }: { body: Block[] }) {
   return (
     <>
@@ -8,7 +8,12 @@ export default function GuideBlocks({ body }: { body: Block[] }) {
         switch (b.t) {
           case 'h2':
             return (
-              <h2 key={i} className="mt-10 text-2xl sm:text-3xl font-bold tracking-tight text-ink-900">
+              <h2
+                key={i}
+                id={'part-' + i}
+                tabIndex={-1}
+                className="mt-10 text-2xl sm:text-3xl font-bold tracking-tight text-ink-900"
+              >
                 {keepAmountsTogether(b.x)}
               </h2>
             );
@@ -40,7 +45,10 @@ export default function GuideBlocks({ body }: { body: Block[] }) {
               <ol key={i} className="mt-4 space-y-2.5">
                 {b.items.map((it, j) => (
                   <li key={j} className="flex gap-3 text-ink-700 leading-relaxed">
-                    <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700"
+                    >
                       {j + 1}
                     </span>
                     <span className="pt-0.5">{keepAmountsTogether(it)}</span>
@@ -50,7 +58,7 @@ export default function GuideBlocks({ body }: { body: Block[] }) {
             );
           case 'note':
             return (
-              <p key={i} className="mt-6 rounded-xl border-l-4 border-brand-400 bg-brand-50/60 px-4 py-3 text-sm text-ink-700">
+              <p key={i} className="reader-note">
                 {keepAmountsTogether(b.x)}
               </p>
             );

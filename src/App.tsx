@@ -1,34 +1,81 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { bookkeepingCheckPath } from './i18n/checkLink';
+import { Navigate, Routes, Route, useLocation, useNavigationType, useParams } from 'react-router-dom';
+import { EstimateContext, initialEstimate } from './signature/estimate';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { I18nProvider, useI18n } from './i18n/context';
-import { pageMeta } from './seo';
+import { pageMeta } from './pageMeta';
+import { guides } from './data/guideCards';
+import type { Guide } from './data/guides/types';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
-// Statically imported so the active route renders inline during SSR/prerender —
-// no Suspense boundary, so the prerendered <main> holds the real content (not a
-// JS-revealed hidden template). This keeps the pre-rendered HTML readable
-// without JS and avoids the hydration layout shift. For an 11-page brochure the
-// merged main chunk is small, and in-app navigation becomes instant.
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import PricingPage from './pages/PricingPage';
 import VaavoPage from './pages/VaavoPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
-import ForAccountantsPage from './pages/ForAccountantsPage';
+import HowWeWorkPage from './pages/HowWeWorkPage';
 import EntrepreneurGuidePage from './pages/EntrepreneurGuidePage';
 import SwitchAccountantPage from './pages/SwitchAccountantPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
-import GuideHubPage from './pages/GuideHubPage';
-import GuidePage from './pages/GuidePage';
 import ToiminimiCalculatorPage from './pages/ToiminimiCalculatorPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+// The prerenderer pipes onAllReady, keeping complete article HTML without JS.
+// Each guide module is named after its slug and exports a single Guide.
+const CheckPage = lazy(() => import('./pages/CheckPage'));
+const GuideHubPage = lazy(() => import('./pages/GuideHubPage'));
+
+async function loadGuide(slug: string) {
+  if (import.meta.env.SSR) {
+    // The SEO generator already loads the complete registry when prerendering.
+    const { getGuide } = await import('./data/guides');
+    return getGuide(slug);
+  }
+  const articleFiles = import.meta.glob<Record<string, Guide>>([
+    './data/guides/*.ts',
+    '!./data/guides/index.ts',
+    '!./data/guides/types.ts',
+  ]);
+  const data = await articleFiles['./data/guides/' + slug + '.ts']();
+  return Object.values(data).find((item) => item.slug === slug);
+}
+
+function loadArticle(slug: string) {
+  const Article = lazy(async () => {
+    const [{ default: GuidePage }, guide] = await Promise.all([import('./pages/GuidePage'), loadGuide(slug)]);
+    if (!guide) throw new Error('Missing guide: ' + slug);
+    return { default: () => <GuidePage guide={guide} /> };
+  });
+  return <Article />;
+}
+
+const articles = new Map(guides.map(({ slug }) => [slug, loadArticle(slug)]));
+
+function GuideRoute() {
+  const { slug = '' } = useParams();
+  return articles.get(slug) ?? <NotFoundPage />;
+}
+
+const loading = (
+  <div className="min-h-screen grid justify-center pt-20" aria-busy="true">
+    <div className="h-10 w-10 rounded-full border-4 border-warm-200 border-t-brand-600 motion-safe:animate-spin" />
+  </div>
+);
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash, key, state } = useLocation();
+  // Only a live example swap stays in place. Opening its URL still follows the chapter.
+  const keepPosition = useNavigationType() === 'REPLACE' && state?.preserveExampleScroll === true;
+  const draft = pathname.endsWith('/yhteystiedot') && (state?.serviceDraft || state?.enquiryPlan);
+  useEffect(() => {
+    if (keepPosition) return;
+    const target = document.getElementById(hash ? hash.slice(1) : draft ? 'message' : '');
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash, key, draft, keepPosition]);
   return null;
 }
 
@@ -48,22 +95,45 @@ function DocumentHead() {
   return null;
 }
 
+// Also support bookmarks in the portable HashRouter preview.
+function LegacyPageRedirect() {
+  const { localePath } = useI18n();
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: localePath('/nain-toimimme'), search, hash }} />;
+}
+
 function AppRoutes() {
   return (
     <>
       <Route index element={<HomePage />} />
       <Route path="palvelut" element={<ServicesPage />} />
+      <Route path={bookkeepingCheckPath.slice(1)} element={<Suspense fallback={loading}><CheckPage /></Suspense>} />
       <Route path="hinnasto" element={<PricingPage />} />
       <Route path="vaavo" element={<VaavoPage />} />
       <Route path="meista" element={<AboutPage />} />
       <Route path="yhteystiedot" element={<ContactPage />} />
-      <Route path="tilitoimistoille" element={<ForAccountantsPage />} />
+      <Route path="nain-toimimme" element={<HowWeWorkPage />} />
+      <Route path="tilitoimistoille" element={<LegacyPageRedirect />} />
       <Route path="yrittajaksi" element={<EntrepreneurGuidePage />} />
       <Route path="vaihda-tilitoimistoa" element={<SwitchAccountantPage />} />
       <Route path="tietosuoja" element={<PrivacyPage />} />
       <Route path="kayttoehdot" element={<TermsPage />} />
-      <Route path="opas" element={<GuideHubPage />} />
-      <Route path="opas/:slug" element={<GuidePage />} />
+      <Route
+        path="opas"
+        element={
+          <Suspense fallback={loading}>
+            <GuideHubPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="opas/:slug"
+        element={
+          <Suspense fallback={loading}>
+            <GuideRoute />
+          </Suspense>
+        }
+      />
       <Route path="toiminimen-verolaskuri" element={<ToiminimiCalculatorPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </>
@@ -79,9 +149,7 @@ function Layout() {
           <ScrollToTop />
           <DocumentHead />
           <Routes>
-            <Route path="/*">
-              {AppRoutes()}
-            </Route>
+            <Route path="/*">{AppRoutes()}</Route>
           </Routes>
         </main>
         <Footer />
@@ -91,7 +159,9 @@ function Layout() {
 }
 
 export default function App() {
+  const [estimate,change] = useState(initialEstimate);
   return (
+    <EstimateContext.Provider value={{estimate,change}}>
     <Routes>
       <Route path="/en/*" element={<Layout />} />
       <Route path="/ru/*" element={<Layout />} />
@@ -99,5 +169,6 @@ export default function App() {
       <Route path="/uk/*" element={<Layout />} />
       <Route path="/*" element={<Layout />} />
     </Routes>
+    </EstimateContext.Provider>
   );
 }

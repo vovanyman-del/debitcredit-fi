@@ -1,0 +1,133 @@
+/* Indexed services and quote request. The index and its progress marks stay
+   attached to the list, so no sticky controls follow the user into the CTA. */
+.service-book, .casebook {
+  --paper: #f7f5ef;
+  --copper: #974929;
+  --quiet: #57574f;
+  --binding: calc(var(--bar) + clamp(1.75rem,4vw,4.5rem));
+  --turn: cubic-bezier(.2,.72,.24,1);
+}
+.service-book {
+  display:grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+  --index-gap:clamp(3rem,9vw,10rem);
+  column-gap:var(--index-gap);
+  align-items:start;
+}
+.service-lead { grid-column:1/-1; display:grid; grid-template-columns:inherit; column-gap:inherit; align-items:center; margin-bottom:clamp(2rem,4vw,4.75rem); }
+.service-lead h2 { font-size:clamp(2.4rem,4.2vw,5.25rem); color:var(--deep); text-wrap:balance; margin-inline-end:calc(var(--index-gap) * -.5); }
+.service-lead p { max-width:32em; font-size:clamp(.97rem,1.3vw,1.27rem); letter-spacing:-.02em; text-wrap:pretty; }
+.service-index { position:sticky; top:var(--binding); }
+.service-index nav { display:grid; }
+.service-index nav a {
+  position:relative; border-top:1px solid var(--line); display:flex; gap:1.35rem;
+  align-items:baseline; color:var(--quiet); font-size:clamp(.9rem,1.13vw,1.15rem);
+  padding-block:clamp(.72rem,1.76vh,1.27rem);
+  line-height:1.4; letter-spacing:-.02em; transition:color .25s, padding-left .45s var(--turn);
+}
+.service-index nav a::before {
+  content:""; position:absolute; inset:-1px 0 auto; height:1px; background:var(--copper);
+  transform:scaleX(0); transform-origin:left; transition:transform .65s var(--turn);
+}
+.service-index nav a span { font-size:.72em; font-variant-numeric:tabular-nums; letter-spacing:.045em; }
+.service-index nav small { margin-left:auto; color:var(--copper); font-variant-numeric:tabular-nums; }
+.service-index nav :is(a:hover,[aria-current]) { color:var(--copper); padding-left:.55rem; }
+.service-index nav a:hover::before { transform:scaleX(.25); }
+.service-index nav a[aria-current]::before { transform:none; }
+.service-index nav a[aria-current] { color:var(--copper); font-weight:600; }
+.service-notes { border-top:1px solid var(--line); margin-top:.4rem; }
+.service-count { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:4.7rem; font-size:.88rem; }
+.service-count output { display:inline-flex; align-items:baseline; gap:.68rem; }
+.service-count b { font:400 italic 1.5rem/1 var(--display); color:var(--copper); }
+.service-count button { text-decoration:underline; text-underline-offset:.25em; color:var(--quiet); padding:.84rem 0; }
+.service-count button:hover { color:var(--copper); }
+.service-enquire { max-width:100%; text-align:center; }
+.service-enquire>span:nth-child(2), .service-select { display:none; }
+.service-book .service-list [data-chapter] { scroll-margin-block-start:var(--binding); }
+.service-list section+section { margin-top:clamp(3rem,5vw,5rem); }
+.service-list h2 { display:flex; gap:1.1rem; align-items:baseline; font-size:clamp(2.3rem,3.8vw,4.4rem); margin-bottom:1.9rem; }
+.service-list h2 span {
+  flex:none; white-space:nowrap; font:italic 370 .56em/1 var(--display); letter-spacing:-.05em; color:var(--quiet);
+  transition:color .3s;
+}
+.service-list [data-active="true"] h2 span { color:var(--copper); }
+.service-list li { border-top:1px solid var(--line); }
+.service-list li:last-child { border-bottom:1px solid var(--line); }
+.service-list li button {
+  position:relative; width:100%; min-height:3.72rem; display:flex; align-items:center;
+  text-align:left; justify-content:space-between; gap:1.3rem; padding:.7rem 0; isolation:isolate;
+  font-size:clamp(.99rem,1.18vw,1.24rem); font-weight:430; line-height:1.47; letter-spacing:-.015em;
+  color:var(--deep); scroll-margin-top:calc(var(--bar) + 1rem);
+  transition:padding .4s var(--turn),color .25s;
+}
+.service-list li button::before {
+  content:""; background:var(--paper); position:absolute; inset:0; transform:scaleX(0);
+  transform-origin:left; z-index:-1; transition:transform .45s var(--turn);
+}
+.service-list li button i {
+  display:grid; width:1.8rem; height:1.8rem; border-radius:50%; flex:none; place-items:center;
+  border:1px solid #25211d4f; color:var(--copper);
+  transition:background .3s,border-color .3s,transform .55s var(--turn);
+}
+.service-list li button i::before, .service-list li button i::after {
+  content:""; grid-area:1/1; height:1.5px; width:11px; background:currentColor;
+  transition:width .25s, transform .38s var(--turn);
+}
+.service-list li button i::after { transform:rotate(90deg); }
+.service-list li [aria-pressed=true] { padding-inline:.9rem; color:#783b26; }
+.service-list li [aria-pressed=true]::before { transform:none; }
+.service-list li [aria-pressed=true] i { border-color:var(--copper); color:white; background:var(--copper); }
+.service-list li [aria-pressed=true] i::before { transform:translate(-3px,1px) rotate(45deg); width:6px; }
+.service-list li [aria-pressed=true] i::after { transform:translate(1.8px,-.45px) rotate(131deg); }
+@media (hover:hover) {
+  .service-list li button:hover { color:var(--copper); padding-left:.9rem; }
+  .service-list li [aria-pressed=false]:hover i { border-color:var(--copper); transform:rotate(90deg); }
+}
+.service-partner { background:#191a18; color:var(--paper,#f7f5ef); }
+.service-partner .wrap { display:grid; grid-template-columns:1.06fr 1fr; gap:9%; align-items:center; }
+.service-partner .wrap>div { padding-block:var(--section); }
+.service-partner .kicker { color:#e7bc9a; }
+.service-partner h2 { font:390 clamp(2.3rem,4.7vw,5rem)/1.05 var(--display); letter-spacing:-.05em; }
+.service-partner h2+p { margin:1.5rem 0 2rem; color:#e1ded6; line-height:1.65; font-size:clamp(1rem,1.2vw,1.22rem); max-width:34em; }
+.service-partner .pill { max-width:100%; }
+.service-partner figure { position:relative; overflow:hidden; align-self:stretch; }
+.service-partner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes service-count-in { from { opacity:.4; transform:translateY(.32em); } }
+  .service-notes b, .service-index nav small { display:inline-block; animation:service-count-in .36s var(--turn); }
+  @supports (animation-timeline:view()) {
+    @keyframes service-into-view { from { opacity:.3; transform:translateY(.4em); } }
+    @keyframes service-shift { from { transform:scale(1.11) translateY(-4%); } to { transform:scale(1.11) translateY(4%); } }
+    .service-list h2 { animation:service-into-view linear both; animation-timeline:view(); animation-range:entry 0% cover 25%; }
+    .service-partner img { animation:service-shift linear both; animation-timeline:view(); }
+  }
+}
+
+@media (max-width:890px), (max-height:640px) {
+  .service-book { grid-template-columns:minmax(0,1fr); --binding:calc(var(--bar) + 5.85rem); }
+  .service-lead { display:block; margin-bottom:1.3rem; }
+  .service-lead h2 { font-size:clamp(2.15rem,6.65vw,3.25rem); margin-inline-end:0; }
+  .service-lead p { margin-top:.75rem; }
+  .service-index { top:var(--bar); background:white; padding:.65rem 0; margin-bottom:2.2rem; z-index:4;
+    display:flex; gap:.68rem; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+  .service-index nav { display:none; }
+  .service-index .service-select {
+    display:block; flex:1; width:50%; border:0; background:white; font-size:.97rem;
+    color:var(--deep); font-weight:540; padding:.65rem 0; letter-spacing:-.03em;
+  }
+  .service-notes { border:0; margin:0; flex:none; max-width:54%; display:flex; align-items:center; gap:1rem; }
+  .service-count { min-height:0; }
+  .service-index .service-enquire { min-height:2.8rem; padding:.53rem 1rem; font-size:.856rem; gap:.56rem; }
+  .service-enquire>span:first-child { display:none; }
+  .service-enquire>span:nth-child(2) { display:inline; }
+  .service-enquire svg { width:.95rem; }
+  .service-list li button { scroll-margin-top:var(--binding); }
+}
+@media (max-width:760px) {
+  .service-count { display:none; }
+  .service-list h2 { font-size:clamp(1.99rem,6.4vw,3rem); margin-bottom:1.25rem; gap:.7rem; }
+  .service-partner .wrap { display:flex; flex-direction:column; }
+  .service-partner figure { height:clamp(16rem,70vw,26rem); }
+  .service-partner .wrap>div { padding-block:3.2rem; }
+  .service-partner .pill { padding-inline:1.16rem; font-size:.9rem; }
+}

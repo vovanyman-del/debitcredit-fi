@@ -1,3 +1,4 @@
+import { bookkeepingCheckPath, checkLink } from './i18n/checkLink';
 // Per-route, per-locale SEO metadata — single source of truth for the
 // pre-rendered <head> and for sitemap.xml. Pure module (no React / no DOM),
 // consumed at build time by prerender.mjs via the SSR bundle (entry-server).
@@ -10,16 +11,20 @@ import { en } from './i18n/en';
 import { ru } from './i18n/ru';
 import { et } from './i18n/et';
 import { uk } from './i18n/uk';
-import { company, packages } from './data/pricing';
-import { guideSlugs, getGuide } from './data/guides';
+import { PLANS } from './data/pricingV3';
+import { company, decimalAmount } from './data/pricing';
 import { vaavoVideo } from './data/vaavoVideos';
+
+import type { Locale } from './i18n/locale';
+import { BRAND, SHORT_BRAND, pageMeta } from './pageMeta';
+
+const { guideSlugs, getGuide } = await import('./data/guides');
 
 type Translations = typeof fi;
 
-export type Locale = 'fi' | 'en' | 'ru' | 'et' | 'uk';
+export type { Locale } from './i18n/locale';
 
 export const SITE = 'https://debitcredit.fi';
-const BRAND = 'Tilitoimisto Debit Credit';
 
 export const LOCALES: Locale[] = ['fi', 'en', 'ru', 'et', 'uk'];
 
@@ -51,11 +56,12 @@ export const BASE_PATHS = [
   '/vaavo',
   '/meista',
   '/yhteystiedot',
-  '/tilitoimistoille',
+  '/nain-toimimme',
   '/yrittajaksi',
   '/vaihda-tilitoimistoa',
   '/tietosuoja',
   '/kayttoehdot',
+  bookkeepingCheckPath,
   '/toiminimen-verolaskuri',
 ] as const;
 
@@ -68,6 +74,7 @@ export const ALL_PATHS: string[] = [...BASE_PATHS, ...GUIDE_PATHS];
 const SITEMAP_HINTS: Record<string, { priority: string; changefreq: string }> = {
   '/opas': { priority: '0.7', changefreq: 'weekly' },
   '/': { priority: '1.0', changefreq: 'weekly' },
+  [bookkeepingCheckPath]: { priority: '0.8', changefreq: 'monthly' },
   '/hinnasto': { priority: '0.9', changefreq: 'monthly' },
   '/toiminimen-verolaskuri': { priority: '0.8', changefreq: 'monthly' },
   '/palvelut': { priority: '0.8', changefreq: 'monthly' },
@@ -76,7 +83,7 @@ const SITEMAP_HINTS: Record<string, { priority: string; changefreq: string }> = 
   '/yrittajaksi': { priority: '0.7', changefreq: 'monthly' },
   '/meista': { priority: '0.6', changefreq: 'monthly' },
   '/vaihda-tilitoimistoa': { priority: '0.6', changefreq: 'monthly' },
-  '/tilitoimistoille': { priority: '0.5', changefreq: 'monthly' },
+  '/nain-toimimme': { priority: '0.5', changefreq: 'monthly' },
   '/tietosuoja': { priority: '0.3', changefreq: 'yearly' },
   '/kayttoehdot': { priority: '0.3', changefreq: 'yearly' },
 };
@@ -87,100 +94,6 @@ function esc(s: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-const SHORT_BRAND = 'Debit Credit';
-// Keep titles from truncating in SERPs (~60 chars): use the full brand when it
-// fits, otherwise the short brand. Avoids over-long localized (RU/UK) titles.
-const withBrand = (title: string) => {
-  const full = `${title} | ${BRAND}`;
-  return full.length <= 60 ? full : `${title} | ${SHORT_BRAND}`;
-};
-
-// Dedicated, SEO-length (~120-160 char) meta descriptions for pages whose
-// visible subtitle is too short or duplicated. Overrides the subtitle-derived
-// description in pageMeta() for these routes only.
-const SEO_DESC: Record<Locale, Partial<Record<string, string>>> = {
-  fi: {
-    '/yhteystiedot': 'Ota yhteyttä Debit Credittiin. Kirjanpitäjämme palvelevat suomeksi ja venäjäksi, Vaavo-portaali viidellä kielellä. Puhelin, sähköposti ja WhatsApp.',
-    '/yrittajaksi': 'Yrittäjäksi Suomessa: kattava opas yritysmuodon valintaan, rekisteröintiin, verotukseen ja kirjanpitoon. Käytännön askeleet ja yleisimmät virheet.',
-    '/vaihda-tilitoimistoa': 'Tilitoimiston vaihtaminen on helppoa: hoidamme irtisanomisen ja aineiston siirron edelliseltä kirjanpitäjältä. Kirjanpitosi jatkuu keskeytyksettä.',
-    '/tietosuoja': 'Tietosuojaseloste: miten tilitoimisto Debit Credit kerää, käyttää ja suojaa henkilötietojasi GDPR:n mukaisesti. Oikeutesi ja yhteystiedot.',
-    '/kayttoehdot': 'Käyttöehdot: tilitoimisto Debit Creditin palveluiden ja Vaavo-alustan käytön ehdot, vastuut ja sopimusehdot selkeästi esitettyinä.',
-  },
-  ru: {
-    '/yhteystiedot': 'Свяжитесь с Debit Credit: бухгалтеры общаются на русском и финском, портал Vaavo работает на пяти языках. Телефон, электронная почта и WhatsApp.',
-    '/yrittajaksi': 'Стать предпринимателем в Финляндии: подробный гид по выбору формы бизнеса, регистрации, налогам и бухгалтерии. Практические шаги и частые ошибки.',
-    '/vaihda-tilitoimistoa': 'Сменить бухгалтерию легко: сами оформим расторжение и перенос данных от прежнего бухгалтера. Ваш учёт продолжится без перерывов.',
-    '/tietosuoja': 'Политика конфиденциальности: как бухгалтерия Debit Credit собирает, использует и защищает ваши персональные данные согласно GDPR. Ваши права и контакты.',
-    '/kayttoehdot': 'Условия использования: правила пользования услугами бухгалтерии Debit Credit и платформой Vaavo, ответственность и договорные условия.',
-  },
-  en: {
-    '/yhteystiedot': 'Contact Debit Credit. Our accountants speak Finnish and Russian; the Vaavo portal supports five languages. Get in touch by phone, email or WhatsApp.',
-    '/yrittajaksi': 'Becoming an entrepreneur in Finland: a complete guide to choosing a company form, registration, taxation and bookkeeping. Practical steps and common mistakes.',
-    '/vaihda-tilitoimistoa': 'Switching accounting firms is easy: we handle the termination and data transfer from your previous accountant. Your bookkeeping continues without interruption.',
-    '/tietosuoja': 'Privacy policy: how accounting firm Debit Credit collects, uses and protects your personal data under the GDPR. Your rights and contact details.',
-    '/kayttoehdot': 'Terms of service: the conditions for using accounting firm Debit Credit’s services and the Vaavo platform, responsibilities and contractual terms.',
-  },
-  et: {
-    '/yhteystiedot': 'Võta ühendust Debit Creditiga. Raamatupidajad suhtlevad soome ja vene keeles, Vaavo portaal töötab viies keeles. Telefon, e-post ja WhatsApp.',
-    '/yrittajaksi': 'Ettevõtjaks Soomes: põhjalik juhend ettevõtlusvormi valimisest, registreerimisest, maksudest ja raamatupidamisest. Praktilised sammud ja levinud vead.',
-    '/vaihda-tilitoimistoa': 'Raamatupidaja vahetamine on lihtne: korraldame lepingu lõpetamise ja andmete ülekande eelmiselt raamatupidajalt. Raamatupidamine jätkub katkestusteta.',
-    '/tietosuoja': 'Privaatsuspoliitika: kuidas raamatupidamisbüroo Debit Credit kogub, kasutab ja kaitseb sinu isikuandmeid vastavalt GDPR-ile. Sinu õigused ja kontaktid.',
-    '/kayttoehdot': 'Kasutustingimused: Debit Crediti teenuste ja Vaavo platvormi kasutamise tingimused, vastutus ja lepingutingimused selgelt esitatuna.',
-  },
-  uk: {
-    '/yhteystiedot': 'Зв’яжіться з Debit Credit: бухгалтери спілкуються фінською та російською, портал Vaavo працює п’ятьма мовами. Телефон, електронна пошта та WhatsApp.',
-    '/yrittajaksi': 'Стати підприємцем у Фінляндії: повний гід з вибору форми бізнесу, реєстрації, податків і бухгалтерії. Практичні кроки та типові помилки.',
-    '/vaihda-tilitoimistoa': 'Змінити бухгалтерію легко: самі оформимо розірвання та перенесення даних від попереднього бухгалтера. Ваш облік триватиме без перерв.',
-    '/tietosuoja': 'Політика конфіденційності: як бухгалтерія Debit Credit збирає, використовує та захищає ваші персональні дані згідно з GDPR. Ваші права та контакти.',
-    '/kayttoehdot': 'Умови використання: правила користування послугами бухгалтерії Debit Credit і платформою Vaavo, відповідальність і договірні умови.',
-  },
-};
-
-/** Page-specific title + description, derived from localized i18n copy. */
-export function pageMeta(t: Translations, basePath: string, locale: Locale): { title: string; description: string } {
-  // Guides hub + articles (dynamic slug — handled before the static switch).
-  if (basePath === '/opas') {
-    return { title: withBrand(t.guides.hubTitle), description: t.guides.hubSubtitle };
-  }
-  if (basePath.startsWith('/opas/')) {
-    const guide = getGuide(basePath.slice('/opas/'.length));
-    if (guide) {
-      const c = guide.content[locale];
-      return { title: withBrand(c.title), description: c.description };
-    }
-  }
-  // Dedicated SEO description wins over the (sometimes short/duplicate) subtitle.
-  const desc = (fallback: string) => SEO_DESC[locale][basePath] ?? fallback;
-  switch (basePath) {
-    case '/':
-      return { title: t.meta.title, description: t.meta.description };
-    case '/palvelut':
-      return { title: withBrand(t.services.title), description: desc(t.services.subtitle) };
-    case '/hinnasto':
-      return { title: withBrand(t.pricing.title), description: desc(t.pricing.subtitle) };
-    case '/vaavo':
-      return { title: withBrand(t.vaavo.title), description: desc(t.vaavo.subtitle) };
-    case '/meista':
-      return { title: withBrand(t.about.title), description: desc(t.about.subtitle) };
-    case '/yhteystiedot':
-      return { title: withBrand(t.contact.title), description: desc(t.contact.subtitle) };
-    case '/tilitoimistoille':
-      return { title: withBrand(t.forAccountants.title), description: desc(t.forAccountants.subtitle) };
-    case '/yrittajaksi':
-      return { title: withBrand(t.guide.title), description: desc(t.guide.subtitle) };
-    case '/vaihda-tilitoimistoa':
-      return { title: withBrand(t.switchAccountant.title), description: desc(t.switchAccountant.subtitle) };
-    case '/tietosuoja':
-      return { title: withBrand(t.privacy.title), description: desc(t.meta.description) };
-    case '/kayttoehdot':
-      return { title: withBrand(t.terms.title), description: desc(t.meta.description) };
-    case '/toiminimen-verolaskuri':
-      return { title: withBrand(t.calc.title), description: t.calc.metaDescription };
-    default:
-      return { title: t.meta.title, description: t.meta.description };
-  }
 }
 
 /** Locale-prefixed path for a base path (fi has no prefix). */
@@ -216,7 +129,7 @@ function postalAddress() {
 }
 
 /** Clean (un-branded) localized page title, used for JSON-LD names + breadcrumbs. */
-function shortTitle(t: Translations, basePath: string): string {
+function shortTitle(t: Translations, basePath: string, locale:Locale): string {
   switch (basePath) {
     case '/palvelut':
       return t.services.title;
@@ -226,8 +139,8 @@ function shortTitle(t: Translations, basePath: string): string {
       return t.vaavo.title;
     case '/meista':
       return t.about.title;
-    case '/tilitoimistoille':
-      return t.forAccountants.title;
+    case '/nain-toimimme':
+      return t.howWeWork.title;
     case '/yrittajaksi':
       return t.guide.title;
     case '/vaihda-tilitoimistoa':
@@ -238,6 +151,8 @@ function shortTitle(t: Translations, basePath: string): string {
       return t.terms.title;
     case '/opas':
       return t.guides.hubTitle;
+    case bookkeepingCheckPath:
+      return checkLink[locale].pageTitle;
     case '/toiminimen-verolaskuri':
       return t.calc.title;
     default:
@@ -320,31 +235,26 @@ function typeNode(t: Translations, locale: Locale, basePath: string, pageUrl: st
         },
       };
     }
-    case '/tilitoimistoille':
+    case '/nain-toimimme':
       return {
         '@type': 'Service',
         '@id': `${pageUrl}#service`,
-        serviceType: 'Accounting software platform',
-        name: t.forAccountants.title,
-        description: t.forAccountants.subtitle,
+        serviceType: t.services.bookkeeping.title,
+        name: t.howWeWork.title,
+        description: t.howWeWork.subtitle,
         provider,
         areaServed,
-        audience: { '@type': 'BusinessAudience', name: t.nav.forAccountants },
       };
     case '/hinnasto': {
-      const names = t.pricing.packageNames as Record<string, string>;
-      const targets = t.pricing.packageTargets as Record<string, string>;
-      const offers = packages
-        .filter((p) => p.price > 0)
-        .map((p) => ({
+      const offers = PLANS.map((p) => ({
           '@type': 'Offer',
-          name: names[p.id] ?? p.id,
-          description: targets[p.id] ?? p.target,
-          price: p.price.toFixed(2),
+          name: t.pricing.v3.plans[p.id].name,
+          description: t.pricing.v3.plans[p.id].forWhom,
+          price: decimalAmount(p.priceCents),
           priceCurrency: 'EUR',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: p.price.toFixed(2),
+            price: decimalAmount(p.priceCents),
             priceCurrency: 'EUR',
             unitCode: 'MON', // per month (UN/CEFACT)
             valueAddedTaxIncluded: false,
@@ -369,18 +279,11 @@ function typeNode(t: Translations, locale: Locale, basePath: string, pageUrl: st
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Web, iOS, Android',
         installUrl: ['https://apps.apple.com/fi/app/vaavo/id6761450083', 'https://play.google.com/store/apps/details?id=fi.vaavo.app'],
-        description: t.vaavo.subtitle,
+        description: t.vaavo.subtitle, // client access is included in our bookkeeping service
         featureList: Object.values(t.vaavo.features).map((feature) => `${feature.title}: ${feature.desc}`),
-        url: company.vaavo.web,
+        url: pageUrl,
         inLanguage: locale,
         publisher: { '@id': `${SITE}/#organization` },
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'EUR',
-          description: t.vaavo.faq[0].a, // included with paid accounting service
-          url: urlFor(locale, '/hinnasto'),
-        },
       };
     default:
       return null;
@@ -456,7 +359,7 @@ function jsonLd(locale: Locale, basePath: string): string {
   }
 
   const pageUrl = urlFor(locale, basePath);
-  const name = shortTitle(t, basePath);
+  const name = shortTitle(t, basePath, locale);
   const { description } = pageMeta(t, basePath, locale);
 
   // /meista is an AboutPage; everything else is a generic WebPage.
@@ -498,7 +401,7 @@ function vaavoVideoNode(t: Translations, locale: Locale, pageUrl: string) {
     description: t.vaavo.video.intro,
     thumbnailUrl: `${SITE}${film.poster}`,
     contentUrl: `${SITE}${film.src}`,
-    uploadDate: '2026-10-06',
+    uploadDate: '2026-10-06T15:26:00+03:00',
     duration: `PT${Math.floor(film.seconds / 60)}M${film.seconds % 60}S`,
     inLanguage: locale,
     publisher: { '@id': `${SITE}/#organization` },

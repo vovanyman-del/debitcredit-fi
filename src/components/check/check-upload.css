@@ -1,0 +1,57 @@
+.check-upload { overflow-wrap:anywhere; }
+.check-selected-files {color:var(--color-warm-300);font-size:.865rem;overflow-wrap:anywhere;}
+.check-upload-progress {
+  display:grid;gap:.56rem;margin-top:1rem;padding:1rem 1.3rem;
+  font-size:.915rem;line-height:1.5;background:#fff1;
+}
+.check-upload-progress-heading,.check-upload-progress li {
+  display:flex;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;
+}
+.check-upload-progress-heading {align-items:baseline;font-weight:600;}
+.check-upload-progress ul {display:grid;gap:.3rem;max-height:7.5rem;overflow:auto;}
+.check-upload-progress li {border-top:1px solid #fff3;padding-top:.45rem;}
+.check-upload-progress li > span {color:var(--color-warm-300);}
+.check-upload-progress li > span[data-done] {color:#ebc89f;}
+.check-upload-progress button,.check-result-link {
+  justify-self:start;color:#f1c79f;font-weight:520;text-decoration:underline;text-underline-offset:.25em;
+  min-height:2.75rem;display:inline-flex;align-items:center;
+}
+.check-upload-progress progress {
+  appearance:none;width:100%;height:.375rem;border:0;border-radius:999px;
+  overflow:hidden;background:#fff3;
+}
+.check-upload-progress progress::-webkit-progress-bar {background:#fff3;}
+.check-upload-progress progress::-webkit-progress-value {background:#e3bd96;}
+.check-upload-progress progress::-moz-progress-bar {background:#e3bd96;}
+.check-upload-eta {font-size:1rem;font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:no-preference) {
+  .check-upload-progress progress::-webkit-progress-value {transition:width .15s ease-out;}
+ }
+.check-file-note,.check-file-details {margin-top:1.65rem;line-height:1.56;}
+.check-file-note {background:var(--color-canvas);padding:var(--gutter);}
+.check-file-note h3,.check-file-details h3 {font-weight:600;font-size:1.1rem;}
+.check-file-note p {margin-top:.45rem;}
+.check-file-details summary {color:var(--red);cursor:pointer;font-weight:530;}
+.check-file-details > section {margin-top:1.35rem;padding-top:1.35rem;border-top:1px solid var(--line);}
+.check-file-details .check-format {
+  margin-top:.3rem;color:var(--color-ink-700);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;
+}
+.check-upload-columns {
+  display:flex;flex-wrap:wrap;gap:1rem;line-height:1.55;margin-block:1rem;
+}
+.check-upload-columns dt::first-letter {text-transform:uppercase;}
+.check-upload-columns label {display:block;max-width:100%;}
+.check-upload-columns dt {font-size:.84rem;color:var(--color-ink-700);}
+.check-upload select {
+  display:block;min-width:8rem;max-width:100%;margin:.5rem 0;padding:.6rem;
+  border:1px solid var(--line);border-radius:var(--curve);background:#fff;font:inherit;
+}
+.check-upload-results button:disabled {opacity:.5;cursor:default;}
+.check-upload-table {
+  overflow:auto;max-height:20rem;margin-block:1rem;line-height:1.52;
+  font-variant-numeric:tabular-nums;font-size:.925rem;
+}
+.check-upload-table table {width:100%;border-collapse:collapse;overflow-wrap:normal;}
+.check-upload-table caption {text-align:left;color:var(--color-ink-700);padding-bottom:.5rem;}
+.check-upload-table :is(td,th) {padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line);}
+.check-upload-table th {font-weight:550;}
