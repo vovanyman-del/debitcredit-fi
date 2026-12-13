@@ -3,6 +3,11 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "redirects": [
+    { "source": "/tilitoimistoille", "destination": "/nain-toimimme", "permanent": true },
+    { "source": "/en/tilitoimistoille", "destination": "/en/nain-toimimme", "permanent": true },
+    { "source": "/ru/tilitoimistoille", "destination": "/ru/nain-toimimme", "permanent": true },
+    { "source": "/et/tilitoimistoille", "destination": "/et/nain-toimimme", "permanent": true },
+    { "source": "/uk/tilitoimistoille", "destination": "/uk/nain-toimimme", "permanent": true },
     { "source": "/etusivu", "destination": "/", "permanent": true },
     { "source": "/vaihto", "destination": "/vaihda-tilitoimistoa", "permanent": true },
     { "source": "/pakettiratkaisuja", "destination": "/hinnasto", "permanent": true },

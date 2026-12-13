@@ -13,7 +13,16 @@ const { render, getHead, get404Head, buildSitemap, ALL_PATHS } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
-const template = readFileSync('dist/index.html', 'utf-8');
+// Let Safari discover the main stylesheet before it spends the first
+// connection slots on scripts. Keep the order of CSS files intact.
+const shell = readFileSync('dist/index.html', 'utf-8');
+const styleLink = /<link rel="stylesheet" [^>]+>/g;
+const styles = shell.match(styleLink);
+const template = styles && shell.includes('<script type="module"')
+  ? shell.replace(styleLink, '').replace('<script type="module"', () =>
+      styles.map(tag => tag.replace('rel="stylesheet"', 'rel="stylesheet" fetchpriority="high"'))
+        .join('\n    ') + '\n    <script type="module"')
+  : shell;
 const ROOT_MARKER = '<div id="root"></div>';
 const SEO_MARKER = '<!--seo-head-->';
 for (const marker of [ROOT_MARKER, SEO_MARKER, '<html lang="fi">']) {

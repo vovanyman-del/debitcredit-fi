@@ -1,47 +1,95 @@
+import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+import { JourneyChoice, JourneyDescription } from '../signature/JourneyChoice';
+import { journeyCopy } from '../signature/journeyCopy';
+import { printFace } from '../signature/stationery';
+import { Arrow } from './InsideDetails';
+
+const leaves = 16;
+
+// Fan folded sheets around one spine. Move a group across for each handover
+// stage, staggering only the leaves between the old and new positions.
+function Ledger({ step, total }: { step: number; total: number }) {
+  const ledger = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host=ledger.current;
+    if(!host)return;
+    const plate=document.createElement('canvas');
+    for(const kind of [1,2]){
+      printFace(plate,kind,0,.5);
+      host.style.setProperty(kind===1?'--printed-invoice':'--printed-bank','url("'+plate.toDataURL('image/webp',.94)+'")');
+    }
+  }, []);
+  const opened = Math.round(step * leaves / (total - 1));
+  return (
+    <div className="journey-ledger" ref={ledger} aria-hidden="true">
+      <div>
+        {Array.from({ length: leaves }, (_, i) => {
+          const left = i < opened;
+          const angle = -59 + 3.3 * i - (left ? 112 : 0);
+          return (
+            <span key={i} style={{
+              transform: 'rotateY(' + angle + 'deg)',
+              transitionDelay: (left ? i : leaves - i - 1) * 13 + 'ms',
+            }} />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function SwitchAccountantPage() {
-  const { t } = useI18n();
+  const { t, locale, localePath } = useI18n();
+  const c = journeyCopy[locale];
+  const s = t.switchAccountant;
+  const steps = s.steps.items;
+  const [step, setStep] = useState(0);
+  const question = c.questions[step];
 
   return (
-    <div className="bg-canvas text-ink-900">
-      <PageHeader eyebrow={t.nav.switchAccountant} title={t.switchAccountant.title} subtitle={t.switchAccountant.subtitle} />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <p className="text-lg text-ink-700/80 mb-12 leading-relaxed">{t.switchAccountant.intro}</p>
-
-        {/* Steps */}
-        <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-8">{t.switchAccountant.steps.title}</h2>
-        <div className="space-y-5 mb-16">
-          {t.switchAccountant.steps.items.map((step, i) => (
-            <div key={i} className="flex gap-4 rounded-2xl border border-ink-900/10 bg-white p-5">
-              <div className="shrink-0 w-10 h-10 rounded-xl bg-brand-50 text-brand-600 font-bold font-mono flex items-center justify-center">
-                {i + 1}
-              </div>
-              <div>
-                <h3 className="font-bold text-ink-900 mb-1">{step.title}</h3>
-                <p className="text-sm text-ink-700/75 leading-relaxed">{step.desc}</p>
+    <div className="inside">
+      <PageHeader eyebrow={t.nav.switchAccountant} title={s.title} subtitle={s.subtitle}
+        signal={step / (steps.length - 1)}>
+        <Link className="inside-link" to={localePath('/vaihda-tilitoimistoa#handover')}>{s.steps.title} <Arrow /></Link>
+      </PageHeader>
+      <div className="journey wrap">
+        <p className="journey-lead">{s.intro}</p>
+        <section id="handover" className="journey-select journey-handover">
+          <div>
+            <h2>{s.steps.title}</h2>
+            <JourneyChoice items={steps} selected={step} onSelect={setStep} name="handover-stage" title={s.steps.title} />
+          </div>
+          <div className="journey-paper">
+            <div className="journey-art">
+              <span aria-hidden="true" className="journey-counter">
+                <span key={step}>{String(step + 1).padStart(2, '0')}</span>
+                <span> / {String(steps.length).padStart(2, '0')}</span>
+              </span>
+              <Ledger step={step} total={steps.length} />
+              <div className="journey-browse">
+                <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}
+                  aria-label={c.previous}><Arrow /></button>
+                <button type="button" disabled={step === steps.length - 1} onClick={() => setStep(step + 1)}
+                  aria-label={c.next}><Arrow /></button>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Benefits */}
-        <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-6">{t.switchAccountant.benefits.title}</h2>
-        <ul className="space-y-3">
-          {t.switchAccountant.benefits.items.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-ink-700/80">
-              <svg className="w-5 h-5 text-brand-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              <span className="text-sm">{item}</span>
-            </li>
-          ))}
-        </ul>
+            <JourneyDescription items={steps} selected={step} name="handover-stage" />
+            <p key={step} className="journey-question">{question}</p>
+            <Link className="inside-link" state={{ serviceDraft: c.handover + '\n' + question }}
+              to={localePath('/yhteystiedot')}>{c.ask} <Arrow /></Link>
+          </div>
+        </section>
+        <section className="journey-topics">
+          <h2>{s.benefits.title}</h2>
+          <ul>{s.benefits.items.map((item, index) => <li key={index}>{item}</li>)}</ul>
+          <Link className="inside-link" to={localePath(bookkeepingCheckPath)}>{checkLink[locale].title} <Arrow outward /></Link>
+        </section>
       </div>
-
       <CtaBand />
     </div>
   );

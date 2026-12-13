@@ -1,0 +1,22 @@
+Kirjanpitoraportin tyyppi;Pääkirja
+Tositepvm;1.1.2025 - 31.12.2025
+Tositenro;Tositepvm;Tositelaji;Tili;Tilin nimi;Kp-arvo;ALV%;Vientiselite
+1;1.1.2025;Tilinavaustosite;1910;Pankkitili;11072,28;;Alkusaldot
+1;1.1.2025;Tilinavaustosite;1702;Myyntisaamiset;500,00;;Alkusaldot
+1;1.1.2025;Tilinavaustosite;2251;Edellisten tilikausien voitto;-11572,28;;Alkusaldot
+2;2.6.2025;Myyntilasku;1702;Myyntisaamiset;5000,00;;Myyntilasku 41
+2;2.6.2025;Myyntilasku;3000;Myynti;-5000,00;;Myyntilasku 41
+3;10.6.2025;Ostolasku;4000;Ostot;100,00;24;Ostolasku 42 / Malli Oy
+3;10.6.2025;Ostolasku;1763;Arvonlisäverosaamiset;24,00;;Ostolasku 42 / Malli Oy
+3;10.6.2025;Ostolasku;2871;Ostovelat;-124,00;;Ostolasku 42 / Malli Oy
+4;10.6.2025;Ostolasku;4000;Ostot;100,00;24;Ostolasku 42 / Malli Oy
+4;10.6.2025;Ostolasku;1763;Arvonlisäverosaamiset;24,00;;Ostolasku 42 / Malli Oy
+4;10.6.2025;Ostolasku;2871;Ostovelat;-124,00;;Ostolasku 42 / Malli Oy
+5;15.6.2025;Ostolasku;4000;Ostot;10000,00;;Ostolasku 43 / Malli Oy
+5;15.6.2025;Ostolasku;2871;Ostovelat;-10000,00;;Ostolasku 43 / Malli Oy
+6;18.6.2025;Tiliote;1910;Pankkitili;4141,50;;Suoritus
+6;18.6.2025;Tiliote;1777;Selvittelytili;-4141,50;;Suoritus
+7;30.6.2025;Muistio;5000;Työntekijäpalkat;9800,00;;Palkat 06/2025
+7;30.6.2025;Muistio;6130;TyEL-maksut;1900,00;;Palkat 06/2025
+7;30.6.2025;Muistio;6300;Sairausvakuutusmaksut;199,21;;Palkat 06/2025
+7;30.6.2025;Muistio;1910;Pankkitili;-11899,21;;Palkat 06/2025

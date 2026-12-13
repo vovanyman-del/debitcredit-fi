@@ -11,7 +11,8 @@ import { ru } from './ru';
 import { et } from './et';
 import { uk } from './uk';
 
-export type Locale = 'fi' | 'en' | 'ru' | 'et' | 'uk';
+import type { Locale } from './locale';
+export type { Locale } from './locale';
 export type Translations = typeof fi;
 
 const translations: Record<Locale, Translations> = { fi, en, ru, et, uk };
@@ -63,11 +64,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLocale = (newLocale: Locale) => {
     const currentPath = location.pathname;
     const stripped = currentPath.replace(/^\/(en|ru|et|uk)/, '') || '/';
-    if (newLocale === 'fi') {
-      navigate(stripped);
-    } else {
-      navigate(`/${newLocale}${stripped}`);
-    }
+    const pathname = newLocale === 'fi' ? stripped : `/${newLocale}${stripped}`;
+    navigate({pathname, search: location.search, hash: location.hash});
   };
 
   return (

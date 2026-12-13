@@ -35,6 +35,9 @@ export function render(url: string): Promise<string> {
         </StaticRouter>
       </StrictMode>,
       {
+        // Prerender to a file, so even long Suspense sections must be inline.
+        // React otherwise moves large sections into JS-revealed templates.
+        progressiveChunkSize: Number.MAX_SAFE_INTEGER,
         onAllReady() {
           pipe(sink);
         },

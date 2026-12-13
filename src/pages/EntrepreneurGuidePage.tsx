@@ -1,99 +1,149 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+import { JourneyChoice, JourneyDescription } from '../signature/JourneyChoice';
+import { journeyCopy } from '../signature/journeyCopy';
+import { Arrow } from './InsideDetails';
 
 export default function EntrepreneurGuidePage() {
-  const { t } = useI18n();
+  const { t, locale, localePath } = useI18n();
+  const c = journeyCopy[locale];
   const s = t.guide.sections;
+  const forms = s.forms.items;
+  const steps = s.registration.items;
+  const [preview, setPreview] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [done, setDone] = useState<boolean[]>(() => steps.map(() => false));
+  const count = done.filter(Boolean).length;
+  const chosen = choice === null ? '' : forms[choice].title;
+  const draft = [c.setup, chosen && c.chosen + ' — ' + chosen].filter(Boolean).join('\n');
+  const checklist = [
+    c.plan,
+    chosen,
+    '',
+    ...steps.map((step, index) => (done[index] ? '[x] ' : '[ ] ') + step),
+  ].join('\r\n');
+
+  function selectForm() {
+    setChoice(preview);
+    setDone((current) => current.map((value, i) => i === 0 || value));
+  }
+
+  function toggle(index: number) {
+    if (index === 0 && done[0]) setChoice(null);
+    setDone((current) => current.map((value, i) => i === index ? !value : value));
+  }
+
+  function clear() {
+    setChoice(null);
+    setDone(steps.map(() => false));
+  }
 
   return (
-    <div className="bg-canvas text-ink-900">
-      <PageHeader eyebrow={t.nav.guide} title={t.guide.title} subtitle={t.guide.subtitle} />
+    <div className="inside">
+      <PageHeader eyebrow={t.nav.guide} title={t.guide.title} subtitle={t.guide.subtitle}
+        signal={(count + preview / (forms.length - 1)) / (steps.length + 1)}>
+        <Link className="inside-link" to={localePath('/yrittajaksi#registration')}>{c.plan} <Arrow /></Link>
+      </PageHeader>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <p className="text-lg text-ink-700/80 mb-12 leading-relaxed">{t.guide.intro}</p>
+      <div className="journey wrap">
+        <p className="journey-lead">{t.guide.intro}</p>
 
-        {/* Business forms */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-3">{s.forms.title}</h2>
-          <p className="text-ink-700/75 mb-6">{s.forms.intro}</p>
-          <div className="space-y-3">
-            {s.forms.items.map((item, i) => (
-              <div key={i} className="rounded-2xl border border-ink-900/10 bg-white p-5">
-                <h3 className="font-bold text-ink-900 mb-1">{item.title}</h3>
-                <p className="text-sm text-ink-700/75 leading-relaxed">{item.desc}</p>
+        <section id="business-forms" className="journey-select">
+          <div>
+            <h2>{s.forms.title}</h2>
+            <p>{s.forms.intro}</p>
+            <JourneyChoice items={forms} selected={preview} name="business-form"
+              title={s.forms.title} onSelect={setPreview} />
+          </div>
+          <div className="journey-paper">
+            <JourneyDescription items={forms} selected={preview} name="business-form" />
+            <Link to={localePath('/yrittajaksi#registration')} className="journey-action"
+              onClick={selectForm}>{choice === preview ? c.plan : c.add} <Arrow /></Link>
+          </div>
+        </section>
+
+        <section className="journey-registration" id="registration">
+          <div className="journey-progress">
+            <h2>{s.registration.title}</h2>
+            <p>{c.progress}</p>
+            <div className="journey-counter" role="status" aria-atomic="true">
+              <span className="sr-only">{c.plan}</span>
+              <span key={count}>{String(count).padStart(2, '0')}</span>
+              <span> / {String(steps.length).padStart(2, '0')}</span>
+            </div>
+            <div className="journey-bars" aria-hidden="true">
+              {steps.map((_, index) => <span key={index} data-done={index < count} />)}
+            </div>
+            <div className="journey-save">
+              <a className="inside-link" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(checklist)}
+                download={'debitcredit-' + locale + '.txt'}>{c.save} <Arrow /></a>
+              <button type="button" disabled={!count} onClick={clear}>{c.reset}</button>
+            </div>
+          </div>
+          <div>
+            <p className="journey-intro">{s.registration.intro}</p>
+            <ol>
+              {steps.map((step, index) => (
+                <li key={index}>
+                  <label>
+                    <input type="checkbox" checked={done[index]} onChange={() => toggle(index)} />
+                    <span className="journey-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <span>{step}{index === 0 && chosen && <strong>{chosen}</strong>}</span>
+                    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                      <path stroke="currentColor" strokeWidth="1.7" d="M5 12l5 5L19 7" />
+                    </svg>
+                  </label>
+                  {index === 0 && (
+                    <Link className="journey-change" to={localePath('/yrittajaksi#business-forms')}>
+                      {chosen ? c.change : s.forms.title} <Arrow />
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <aside className="journey-contact">
+          <h2>{t.guide.cta}</h2>
+          <Link className="journey-action" state={{ serviceDraft: draft }} to={localePath('/yhteystiedot')}>
+            {t.nav.contact} <Arrow />
+          </Link>
+        </aside>
+
+        <section className="journey-topics">
+          <div>
+            <h2>{s.taxes.title}</h2>
+            <p>{s.taxes.intro}</p>
+          </div>
+          <dl>
+            {s.taxes.items.map((item, index) => (
+              <div key={index}>
+                <dt>{item.title}</dt>
+                <dd>{item.desc}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        {/* Registration */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-3">{s.registration.title}</h2>
-          <p className="text-ink-700/75 mb-6">{s.registration.intro}</p>
-          <ol className="space-y-3">
-            {s.registration.items.map((item, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-50 text-brand-600 text-xs font-bold font-mono shrink-0 mt-0.5">{i + 1}</span>
-                <span className="text-ink-700/80 text-sm">{item}</span>
-              </li>
-            ))}
-          </ol>
+        <section className="journey-topics">
+          <h2>{s.accountant.title}</h2>
+          <ul>{s.accountant.items.map((item, index) => <li key={index}>{item}</li>)}</ul>
         </section>
 
-        {/* Taxes */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-3">{s.taxes.title}</h2>
-          <p className="text-ink-700/75 mb-6">{s.taxes.intro}</p>
-          <div className="space-y-3">
-            {s.taxes.items.map((item, i) => (
-              <div key={i} className="rounded-2xl border border-ink-900/10 bg-white p-5">
-                <h3 className="font-bold text-ink-900 mb-1">{item.title}</h3>
-                <p className="text-sm text-ink-700/75 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+        <section className="journey-topics">
+          <h2>{s.starttiraha.title}</h2>
+          <p>{s.starttiraha.desc}</p>
         </section>
 
-        {/* Accountant */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-4">{s.accountant.title}</h2>
-          <ul className="space-y-3">
-            {s.accountant.items.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-ink-700/80">
-                <svg className="w-5 h-5 text-brand-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span className="text-sm">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Starttiraha */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-4">{s.starttiraha.title}</h2>
-          <div className="rounded-2xl border border-brand-100 bg-brand-50/60 p-6">
-            <p className="text-ink-700/80 leading-relaxed">{s.starttiraha.desc}</p>
-          </div>
-        </section>
-
-        {/* Common mistakes */}
-        <section className="mb-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-4">{s.mistakes.title}</h2>
-          <ul className="space-y-3">
-            {s.mistakes.items.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-ink-700/80">
-                <svg className="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                </svg>
-                <span className="text-sm">{item}</span>
-              </li>
-            ))}
-          </ul>
+        <section className="journey-topics">
+          <h2>{s.mistakes.title}</h2>
+          <ul>{s.mistakes.items.map((item, index) => <li key={index}>{item}</li>)}</ul>
         </section>
       </div>
-
       <CtaBand />
     </div>
   );

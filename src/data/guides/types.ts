@@ -1,4 +1,4 @@
-import type { Locale } from '../../i18n/context';
+import type { Locale } from '../../i18n/locale';
 
 // A content block — the article body is an array of these, rendered by
 // GuideBlocks and used to derive plain text for SEO/structured data.

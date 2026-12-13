@@ -1,11 +1,16 @@
 import type { Guide } from './types';
+import { guidePricing } from './pricing-copy';
 
-// Price examples checked against src/data/pricing.ts on 2026-09-17.
-// Recheck the package prices and scope whenever this article is updated.
+const fi = guidePricing('fi');
+const ru = guidePricing('ru');
+const en = guidePricing('en');
+const et = guidePricing('et');
+const uk = guidePricing('uk');
+
 export const kirjanpidonHinta: Guide = {
   slug: "kirjanpidon-hinta",
   datePublished: "2026-06-21",
-  dateModified: "2026-09-17",
+  dateModified: "2026-12-11",
   content: {
     fi: {
       title: "Paljonko kirjanpitäjä maksaa? Tilitoimiston hinnat Suomessa",
@@ -16,7 +21,7 @@ export const kirjanpidonHinta: Guide = {
         {"t":"p","x":"Tilitoimisto hinnoittelee työn yleensä tositteiden määrän ja palveluiden laajuuden mukaan. Tosite on yksittäinen kirjanpidon dokumentti (lasku, kuitti), ja yksi pankin maksutapahtuma vastaa yleensä yhtä tositetta. Mitä enemmän tapahtumia ja mitä monimutkaisempi yritys, sitä korkeampi hinta."},
         {"t":"ul","items":["Yhtiömuoto: toiminimi on kevyempi kuin osakeyhtiö.","Tositteiden määrä: osto- ja myyntilaskut, kuitit, pankkitapahtumat.","Palkanlaskenta: työntekijöiden määrä ja palkkajaksot.","ALV-ilmoitusten tiheys (kuukausi/neljännes/vuosi).","Tilinpäätös ja veroilmoitus (usein erillinen vuosihinta).","Neuvonta ja konsultointi."]},
         {"t":"h2","x":"Esimerkkejä Debit Creditin paketeista"},
-        {"t":"p","x":"Micro 34,90 €/kk: toiminimen yksinkertainen kirjanpito, 1–10 maksutapahtumaa kuukaudessa. Mini 55,00 €/kk: toiminimen tai pienen Oy:n kahdenkertainen kirjanpito, 1–10 maksutapahtumaa. Basic 93,50 €/kk: 10–20 maksutapahtumaa ja yksi palkanlaskenta."},
+        {"t":"p","x":`${fi.effective}. ${fi.soleTrader.name} ${fi.soleTrader.price}/kk: toiminimelle, pakettiin sisältyy ${fi.soleTrader.includedDocs} tositetta. ${fi.start.name} ${fi.start.price}/kk: osakeyhtiölle ilman säännöllistä palkanmaksua, pakettiin sisältyy ${fi.start.includedDocs} tositetta. ${fi.basic.name} ${fi.basic.price}/kk: osakeyhtiölle, pakettiin sisältyy ${fi.basic.includedDocs} tositetta ja ${fi.basic.includedPayroll} palkkalaskelma.`},
         {"t":"note","x":"Esimerkit ovat oman hinnastomme hintoja ilman arvonlisäveroa. Vuosittaiset työt ja muut lisäpalvelut hinnoitellaan erikseen; tarkista koko sisältö hinnastosta."},
         {"t":"h2","x":"Kiinteä kuukausihinta vai tuntihinta?"},
         {"t":"p","x":"Kiinteä kuukausihinta tai paketti tekee kustannuksista ennustettavia — tiedät etukäteen, mitä maksat. Tuntiveloitus voi tulla edullisemmaksi hyvin pienessä toiminnassa, mutta lasku voi myös yllättää. Useimmille yrittäjille selkeä pakettihinta on turvallisin valinta."},
@@ -25,10 +30,10 @@ export const kirjanpidonHinta: Guide = {
         {"t":"h2","x":"Kannattaako kirjanpito tehdä itse?"},
         {"t":"p","x":"Toiminimellä yksinkertaisen kirjanpidon voi periaatteessa tehdä itse, mutta virheet ALV:ssä tai menetetyt vähennykset maksavat usein enemmän kuin kirjanpitäjän palkkio. Osakeyhtiössä kahdenkertainen kirjanpito ja tilinpäätös kannattaa lähes aina antaa ammattilaiselle."},
         {"t":"h2","x":"Selkeä hinnoittelu ilman yllätyksiä"},
-        {"t":"p","x":"Vaavo-asiakasportaali kuuluu kaikkiin paketteihin Microsta alkaen. Laskujen laatiminen portaalissa, asiakirjat, pankki, sähköinen ajopäiväkirja ja Apuri eivät edellytä erillistä Vaavo-tilausta. Kirjanpitäjän tekemät lisätyöt veloitetaan hinnaston mukaan."},
+        {"t":"p","x":"Vaavo-asiakasportaali kuuluu kaikkiin paketteihin. Laskujen laatiminen portaalissa, asiakirjat, pankki, sähköinen ajopäiväkirja ja Apuri eivät edellytä erillistä Vaavo-tilausta. Kirjanpitäjän tekemät lisätyöt veloitetaan hinnaston mukaan."},
       ],
       faq: [
-        {"q":"Paljonko kirjanpito maksaa toiminimelle?","a":"Debit Creditissä Micro maksaa 34,90 €/kk ja kattaa toiminimen yksinkertaisen kirjanpidon 1–10 maksutapahtumalle. Kahdenkertaiseen kirjanpitoon Mini maksaa 55,00 €/kk samalla tapahtumamäärällä. Hintoihin lisätään arvonlisävero; vuosittaiset työt veloitetaan erikseen."},
+        {"q":"Paljonko kirjanpito maksaa toiminimelle?","a":`${fi.effective}. Debit Creditin ${fi.soleTrader.name}-paketti maksaa ${fi.soleTrader.price}/kk ja sisältää ${fi.soleTrader.includedDocs} tositetta kuukaudessa. Lisätositteet ja palkkalaskelmat veloitetaan erikseen. Hintaan lisätään arvonlisävero. Vuosittaiset työt veloitetaan erikseen.`},
         {"q":"Mitä kuukausihintaan sisältyy?","a":"Yleensä juokseva kirjanpito, ALV-ilmoitukset ja kuukausiraportti. Tilinpäätös ja palkanlaskenta voivat olla erillisiä — meidän paketeissamme sisältö kerrotaan selkeästi."},
         {"q":"Voinko tehdä kirjanpidon itse?","a":"Toiminimellä se on mahdollista, mutta virheet ja menetetyt vähennykset maksavat usein enemmän kuin kirjanpitäjä. Osakeyhtiössä ammattilainen on käytännössä välttämätön."},
         {"q":"Säästääkö kirjanpitäjä rahaa?","a":"Hyvä kirjanpitäjä löytää vähennykset ja optimoi verotuksen laillisesti, jolloin palkkio maksaa usein itsensä takaisin — ja säästät aikaa."},
@@ -41,22 +46,22 @@ export const kirjanpidonHinta: Guide = {
       body: [
         {"t":"h2","x":"Из чего складывается цена?"},
         {"t":"p","x":"Бухгалтерская фирма обычно считает стоимость по количеству первичных документов (tosite) и объёму услуг. Tosite — это отдельный первичный документ (счёт, чек); одна банковская операция (maksutapahtuma), как правило, даёт один документ. Чем больше операций и сложнее бизнес, тем выше цена."},
-        {"t":"ul","items":["Форма компании: toiminimi проще, чем osakeyhtiö.","Количество первичных документов: счета-фактуры (входящие/исходящие), чеки, банковские операции (maksutapahtuma).","Расчёт зарплат: число работников и периоды выплат.","Частота деклараций НДС (ALV) — месяц/квартал/год.","Финансовая отчётность и налоговая декларация (часто отдельная годовая цена).","Консультации."]},
+        {"t":"ul","items":["Форма компании: toiminimi проще, чем osakeyhtiö.","Количество первичных документов: счета-фактуры (входящие/исходящие), чеки, банковские операции (maksutapahtuma).","Расчёт зарплат: число работников и периоды выплат.","Частота деклараций НДС — месяц/квартал/год.","Финансовая отчётность и налоговая декларация (часто отдельная годовая цена).","Консультации."]},
         {"t":"h2","x":"Примеры пакетов Debit Credit"},
-        {"t":"p","x":"Micro — 34,90 €/мес: упрощённый учёт Toiminimi, 1–10 платёжных операций в месяц. Mini — 55,00 €/мес: двойной учёт Toiminimi или небольшого Oy, 1–10 операций. Basic — 93,50 €/мес: 10–20 операций и один расчёт зарплаты."},
+        {"t":"p","x":`${ru.effective}. ${ru.soleTrader.name} за ${ru.soleTrader.price}/мес для ИП включает ${ru.soleTrader.includedDocs} документов. ${ru.start.name} за ${ru.start.price}/мес для Oy без регулярных выплат зарплаты включает ${ru.start.includedDocs} документов. ${ru.basic.name} за ${ru.basic.price}/мес для Oy включает ${ru.basic.includedDocs} документов и ${ru.basic.includedPayroll} расчёт зарплаты.`},
         {"t":"note","x":"Примеры взяты из нашего прайса. Цены указаны без НДС. Годовые работы и дополнительные услуги оплачиваются отдельно; полный состав каждого пакета опубликован на странице цен."},
         {"t":"h2","x":"Фиксированная цена в месяц или почасовая?"},
         {"t":"p","x":"Фиксированная месячная цена или пакет делают расходы предсказуемыми — вы знаете заранее, сколько платите. Почасовая оплата может быть выгоднее в очень маленьком бизнесе, но счёт способен удивить. Большинству предпринимателей понятная пакетная цена — самый надёжный выбор."},
         {"t":"h2","x":"Остерегайтесь скрытых расходов"},
         {"t":"ul","items":["Доплаты за первичные документы сверх лимита пакета.","Отдельная, порой неожиданно большая годовая цена за отчётность.","Поминутная оплата или плата за звонки-консультации.","Платы за подключение или старт."]},
         {"t":"h2","x":"Стоит ли вести учёт самому?"},
-        {"t":"p","x":"У toiminimi простой учёт в принципе можно вести самому, но ошибки в ALV или упущенные вычеты часто обходятся дороже, чем гонорар бухгалтера. В osakeyhtiö двойной учёт и отчётность почти всегда стоит доверить профессионалу."},
+        {"t":"p","x":"У toiminimi простой учёт в принципе можно вести самому, но ошибки в НДС или упущенные вычеты часто обходятся дороже, чем гонорар бухгалтера. В osakeyhtiö двойной учёт и отчётность почти всегда стоит доверить профессионалу."},
         {"t":"h2","x":"Понятные цены без сюрпризов"},
-        {"t":"p","x":"Vaavo входит во все пакеты, начиная с Micro. Для выставления счетов в портале, работы с документами, банком, электронным журналом поездок и Apuri отдельная подписка на Vaavo не нужна. Дополнительные работы, которые выполняет бухгалтер, оплачиваются по прайсу."},
+        {"t":"p","x":"Vaavo входит во все пакеты. Для выставления счетов в портале, работы с документами, банком, электронным журналом поездок и Apuri отдельная подписка на Vaavo не нужна. Дополнительные работы, которые выполняет бухгалтер, оплачиваются по прайсу."},
       ],
       faq: [
-        {"q":"Сколько стоит бухгалтерия для toiminimi?","a":"В Debit Credit пакет Micro стоит 34,90 €/мес: упрощённый учёт Toiminimi и 1–10 платёжных операций. Для двойного учёта Mini стоит 55,00 €/мес при таком же объёме операций. К ценам добавляется НДС; годовые работы оплачиваются отдельно."},
-        {"q":"Что входит в месячную цену?","a":"Обычно текущий учёт, декларации ALV и месячный отчёт. Отчётность и расчёт зарплат могут быть отдельными — в наших пакетах состав указан прозрачно."},
+        {"q":"Сколько стоит бухгалтерия для toiminimi?","a":`${ru.effective}. В Debit Credit пакет ${ru.soleTrader.name} стоит ${ru.soleTrader.price}/мес и включает ${ru.soleTrader.includedDocs} документов в месяц. Сверх этого объёма документы оплачиваются отдельно, как и расчёты зарплаты. К цене добавляется НДС. Годовые работы оплачиваются отдельно.`},
+        {"q":"Что входит в месячную цену?","a":"Обычно текущий учёт, декларации НДС и месячный отчёт. Отчётность и расчёт зарплат могут быть отдельными — в наших пакетах состав указан прозрачно."},
         {"q":"Можно ли вести учёт самому?","a":"У toiminimi это возможно, но ошибки и упущенные вычеты часто дороже бухгалтера. В osakeyhtiö профессионал практически необходим."},
         {"q":"Экономит ли бухгалтер деньги?","a":"Хороший бухгалтер находит вычеты и законно оптимизирует налоги, поэтому гонорар часто окупается — и вы экономите время."},
       ],
@@ -70,7 +75,7 @@ export const kirjanpidonHinta: Guide = {
         {"t":"p","x":"An accounting firm usually prices the work by the number of source documents (tosite) and the scope of services. A source document is a single accounting item (an invoice, a receipt), and one bank transaction (maksutapahtuma) generally produces one source document. The more transactions and the more complex the business, the higher the price."},
         {"t":"ul","items":["Company form: a toiminimi is lighter than a limited company.","Number of source documents: purchase and sales invoices, receipts, bank transactions.","Payroll: the number of employees and pay periods.","VAT return frequency (monthly/quarterly/annually).","Financial statements and tax return (often a separate annual fee).","Advice and consulting."]},
         {"t":"h2","x":"Examples of Debit Credit packages"},
-        {"t":"p","x":"Micro — €34.90/month: simplified bookkeeping for a sole trader, 1–10 payment transactions a month. Mini — €55.00/month: double-entry bookkeeping for a sole trader or small Oy, 1–10 transactions. Basic — €93.50/month: 10–20 transactions and one salary calculation."},
+        {"t":"p","x":`${en.effective}. ${en.soleTrader.name} at ${en.soleTrader.price}/month covers ${en.soleTrader.includedDocs} documents for a sole trader. ${en.start.name} at ${en.start.price}/month covers ${en.start.includedDocs} documents for an Oy without regular payroll. ${en.basic.name} at ${en.basic.price}/month covers ${en.basic.includedDocs} documents and ${en.basic.includedPayroll} payslip for an Oy.`},
         {"t":"note","x":"These examples are from our own price list and exclude VAT. Annual work and additional services are charged separately; see the pricing page for the full package scope."},
         {"t":"h2","x":"Fixed monthly price or hourly?"},
         {"t":"p","x":"A fixed monthly price or package makes costs predictable — you know in advance what you pay. Hourly billing can be cheaper for a very small operation, but the invoice can surprise you. For most entrepreneurs a clear package price is the safest choice."},
@@ -79,10 +84,10 @@ export const kirjanpidonHinta: Guide = {
         {"t":"h2","x":"Should you do the bookkeeping yourself?"},
         {"t":"p","x":"For a toiminimi you can in principle do simple bookkeeping yourself, but mistakes in VAT or missed deductions often cost more than an accountant’s fee. For a limited company, double-entry bookkeeping and financial statements should almost always go to a professional."},
         {"t":"h2","x":"Clear pricing without surprises"},
-        {"t":"p","x":"The Vaavo client portal is included in every package, starting with Micro. Invoicing in the portal, documents, banking, the electronic mileage log and Apuri require no separate Vaavo subscription. Additional work performed by your accountant is charged according to the price list."},
+        {"t":"p","x":"The Vaavo client portal is included in every package. Invoicing in the portal, documents, banking, the electronic mileage log and Apuri require no separate Vaavo subscription. Additional work performed by your accountant is charged according to the price list."},
       ],
       faq: [
-        {"q":"How much does bookkeeping cost for a toiminimi?","a":"At Debit Credit, Micro costs €34.90/month for simplified sole-trader bookkeeping with 1–10 payment transactions. Mini provides double-entry bookkeeping at €55.00/month for the same transaction volume. VAT is added, and annual work is charged separately."},
+        {"q":"How much does bookkeeping cost for a toiminimi?","a":`${en.effective}. At Debit Credit, ${en.soleTrader.name} costs ${en.soleTrader.price}/month and includes ${en.soleTrader.includedDocs} documents a month. Extra documents and payslips are billed separately. VAT is added, and annual work is charged separately.`},
         {"q":"What is included in the monthly price?","a":"Usually ongoing bookkeeping, VAT returns and a monthly report. Financial statements and payroll may be separate — in our packages the contents are stated clearly."},
         {"q":"Can I do the bookkeeping myself?","a":"For a toiminimi it is possible, but mistakes and missed deductions often cost more than an accountant. For a limited company a professional is practically essential."},
         {"q":"Does an accountant save money?","a":"A good accountant finds deductions and optimises taxes legally, so the fee often pays for itself — and you save time."},
@@ -97,7 +102,7 @@ export const kirjanpidonHinta: Guide = {
         {"t":"p","x":"Raamatupidamisbüroo hinnastab töö tavaliselt algdokumentide (tosite) arvu ja teenuste mahu järgi. Tosite on üksik algdokument (arve, tšekk) ja üks pangatehing (maksutapahtuma) annab tavaliselt ühe dokumendi. Mida rohkem tehinguid ja keerulisem ettevõte, seda kõrgem hind."},
         {"t":"ul","items":["Ettevõtlusvorm: toiminimi on kergem kui osaühing.","Algdokumentide arv: ostu- ja müügiarved, tšekid, pangatehingud.","Palgaarvestus: töötajate arv ja palgaperioodid.","Käibemaksu (ALV) deklaratsioonide sagedus (kuu/kvartal/aasta).","Aruandlus ja maksudeklaratsioon (sageli eraldi aastahind).","Nõustamine."]},
         {"t":"h2","x":"Debit Crediti pakettide näited"},
-        {"t":"p","x":"Micro — 34,90 €/kuus: toiminimi lihtsustatud raamatupidamine, 1–10 maksetehingut kuus. Mini — 55,00 €/kuus: toiminimi või väikese Oy kahekordne raamatupidamine, 1–10 tehingut. Basic — 93,50 €/kuus: 10–20 tehingut ja üks palgaarvestus."},
+        {"t":"p","x":`${et.effective}. ${et.soleTrader.name} hinnaga ${et.soleTrader.price}/kuus sisaldab FIE-le ${et.soleTrader.includedDocs} dokumenti. ${et.start.name} hinnaga ${et.start.price}/kuus sisaldab regulaarse palgaarvestuseta OÜ-le ${et.start.includedDocs} dokumenti. ${et.basic.name} hinnaga ${et.basic.price}/kuus sisaldab OÜ-le ${et.basic.includedDocs} dokumenti ja ${et.basic.includedPayroll} palgalehte.`},
         {"t":"note","x":"Näited on meie hinnakirjast ja käibemaksuta. Aastaaruandluse ning lisateenuste eest tasutakse eraldi; pakettide täielik sisu on hinnakirjas."},
         {"t":"h2","x":"Fikseeritud kuuhind või tunnihind?"},
         {"t":"p","x":"Fikseeritud kuuhind või pakett teeb kulud prognoositavaks — tead ette, mida maksad. Tunnitasu võib olla soodsam väga väikese tegevuse puhul, kuid arve võib üllatada. Enamikule ettevõtjatest on selge paketihind kõige turvalisem valik."},
@@ -106,10 +111,10 @@ export const kirjanpidonHinta: Guide = {
         {"t":"h2","x":"Kas teha raamatupidamist ise?"},
         {"t":"p","x":"Toiminimi’l saab lihtsat raamatupidamist põhimõtteliselt ise teha, kuid vead ALV-s või kaotatud mahaarvamised maksavad sageli rohkem kui raamatupidaja tasu. Osaühingus tasub kahekordne raamatupidamine ja aruandlus peaaegu alati anda professionaalile."},
         {"t":"h2","x":"Selge hinnastamine ilma üllatusteta"},
-        {"t":"p","x":"Vaavo kliendiportaal kuulub igasse paketti alates Microst. Arvete koostamine portaalis, dokumendid, pank, elektrooniline sõidupäevik ja Apuri ei vaja eraldi Vaavo tellimust. Raamatupidaja lisatööde eest tasutakse hinnakirja järgi."},
+        {"t":"p","x":"Vaavo kliendiportaal kuulub igasse paketti. Arvete koostamine portaalis, dokumendid, pank, elektrooniline sõidupäevik ja Apuri ei vaja eraldi Vaavo tellimust. Raamatupidaja lisatööde eest tasutakse hinnakirja järgi."},
       ],
       faq: [
-        {"q":"Kui palju maksab raamatupidamine toiminimi’le?","a":"Debit Crediti Micro maksab 34,90 €/kuus: toiminimi lihtsustatud raamatupidamine ja 1–10 maksetehingut. Kahekordse raamatupidamise Mini maksab sama tehingumahu korral 55,00 €/kuus. Hindadele lisandub käibemaks; aastaaruandluse eest tasutakse eraldi."},
+        {"q":"Kui palju maksab raamatupidamine toiminimi’le?","a":`${et.effective}. Debit Crediti pakett ${et.soleTrader.name} maksab ${et.soleTrader.price}/kuus ja sisaldab ${et.soleTrader.includedDocs} dokumenti kuus. Lisadokumendid ja palgalehed arveldatakse eraldi. Hinnale lisandub käibemaks. Aastaaruande eest tasutakse eraldi.`},
         {"q":"Mis sisaldub kuuhinnas?","a":"Tavaliselt jooksev raamatupidamine, ALV-deklaratsioonid ja kuuaruanne. Aruandlus ja palgaarvestus võivad olla eraldi — meie pakettides on sisu selgelt kirjas."},
         {"q":"Kas saan ise raamatupidamist teha?","a":"Toiminimi’l on see võimalik, kuid vead ja kaotatud mahaarvamised maksavad sageli rohkem kui raamatupidaja. Osaühingus on professionaal praktiliselt vajalik."},
         {"q":"Kas raamatupidaja säästab raha?","a":"Hea raamatupidaja leiab mahaarvamised ja optimeerib makse seaduslikult, nii et tasu tasub end sageli ära — ja säästad aega."},
@@ -124,7 +129,7 @@ export const kirjanpidonHinta: Guide = {
         {"t":"p","x":"Бухгалтерська фірма зазвичай рахує вартість за кількістю первинних документів (tosite) та обсягом послуг. Tosite — це окремий первинний документ (рахунок, чек); одна банківська операція (maksutapahtuma), як правило, дає один документ. Що більше операцій і складніший бізнес, то вища ціна."},
         {"t":"ul","items":["Форма компанії: toiminimi простіша за osakeyhtiö.","Кількість первинних документів: рахунки (вхідні/вихідні), чеки, банківські операції (maksutapahtuma).","Розрахунок зарплат: кількість працівників і періоди виплат.","Частота декларацій ПДВ (ALV) — місяць/квартал/рік.","Звітність і податкова декларація (часто окрема річна ціна).","Консультації."]},
         {"t":"h2","x":"Приклади пакетів Debit Credit"},
-        {"t":"p","x":"Micro — 34,90 €/міс: спрощений облік Toiminimi, 1–10 платіжних операцій на місяць. Mini — 55,00 €/міс: подвійний облік Toiminimi або невеликого Oy, 1–10 операцій. Basic — 93,50 €/міс: 10–20 операцій і один розрахунок зарплати."},
+        {"t":"p","x":`${uk.effective}. ${uk.soleTrader.name} за ${uk.soleTrader.price}/міс для toiminimi включає ${uk.soleTrader.includedDocs} документів. ${uk.start.name} за ${uk.start.price}/міс для Oy без регулярної зарплати включає ${uk.start.includedDocs} документів. ${uk.basic.name} за ${uk.basic.price}/міс для Oy включає ${uk.basic.includedDocs} документів і ${uk.basic.includedPayroll} розрахунок зарплати.`},
         {"t":"note","x":"Приклади взято з нашого прайса. Ціни вказано без ПДВ. Річні роботи та додаткові послуги оплачуються окремо; повний склад кожного пакета наведено на сторінці цін."},
         {"t":"h2","x":"Фіксована ціна на місяць чи почасова?"},
         {"t":"p","x":"Фіксована місячна ціна або пакет роблять витрати передбачуваними — ви знаєте заздалегідь, скільки платите. Почасова оплата може бути вигіднішою у дуже малому бізнесі, але рахунок здатний здивувати. Для більшості підприємців зрозуміла пакетна ціна — найнадійніший вибір."},
@@ -133,10 +138,10 @@ export const kirjanpidonHinta: Guide = {
         {"t":"h2","x":"Чи варто вести облік самому?"},
         {"t":"p","x":"У toiminimi простий облік у принципі можна вести самому, але помилки в ALV чи втрачені вирахування часто коштують дорожче, ніж гонорар бухгалтера. В osakeyhtiö подвійний облік і звітність майже завжди варто довірити професіоналу."},
         {"t":"h2","x":"Зрозумілі ціни без сюрпризів"},
-        {"t":"p","x":"Vaavo включено в усі пакети, починаючи з Micro. Для виставлення рахунків у порталі, роботи з документами, банком, електронним журналом поїздок і Apuri окрема передплата на Vaavo не потрібна. Додаткові роботи, які виконує бухгалтер, оплачуються за прайсом."},
+        {"t":"p","x":"Vaavo включено в усі пакети. Для виставлення рахунків у порталі, роботи з документами, банком, електронним журналом поїздок і Apuri окрема передплата на Vaavo не потрібна. Додаткові роботи, які виконує бухгалтер, оплачуються за прайсом."},
       ],
       faq: [
-        {"q":"Скільки коштує бухгалтерія для toiminimi?","a":"У Debit Credit пакет Micro коштує 34,90 €/міс: спрощений облік Toiminimi та 1–10 платіжних операцій. Для подвійного обліку Mini коштує 55,00 €/міс за такого самого обсягу операцій. До цін додається ПДВ; річні роботи оплачуються окремо."},
+        {"q":"Скільки коштує бухгалтерія для toiminimi?","a":`${uk.effective}. У Debit Credit пакет ${uk.soleTrader.name} коштує ${uk.soleTrader.price}/міс і включає ${uk.soleTrader.includedDocs} документів на місяць. Додаткові документи та розрахунки зарплати оплачуються окремо. До ціни додається ПДВ. Річні роботи оплачуються окремо.`},
         {"q":"Що входить у місячну ціну?","a":"Зазвичай поточний облік, декларації ALV і місячний звіт. Звітність і розрахунок зарплат можуть бути окремими — у наших пакетах склад указано прозоро."},
         {"q":"Чи можна вести облік самому?","a":"У toiminimi це можливо, але помилки й втрачені вирахування часто дорожчі за бухгалтера. В osakeyhtiö професіонал практично необхідний."},
         {"q":"Чи економить бухгалтер гроші?","a":"Хороший бухгалтер знаходить вирахування і законно оптимізує податки, тож гонорар часто окупається — і ви економите час."},

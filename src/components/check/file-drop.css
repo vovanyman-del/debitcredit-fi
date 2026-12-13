@@ -1,0 +1,16 @@
+.file-drop-overlay {
+  position:fixed;inset:0;z-index:90;display:grid;place-items:stretch;padding:clamp(.9rem,2vw,1.6rem);
+  background:#141311d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;
+}
+.file-drop-frame {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;
+  border:1.5px dashed #ceb88b;border-radius:1.1rem;color:#efd3b2;text-align:center;padding:2rem;
+}
+.file-drop-frame p {margin:0;font:400 clamp(1.7rem,3.4vw,2.9rem)/1.15 var(--font-accent);letter-spacing:-.02em;max-width:18em;}
+.rv-drop-line {margin-top:.9rem;font-size:.92rem;line-height:1.5;color:#bfbab2;}
+.home-check .rv-drop-line {color:#635c54;}
+@media (pointer:coarse) {.rv-drop-line {display:none;}}
+@media (prefers-reduced-motion:no-preference) {
+  .file-drop-overlay {animation:file-drop-in .18s ease-out;}
+  @keyframes file-drop-in {from {opacity:0;}}
+}

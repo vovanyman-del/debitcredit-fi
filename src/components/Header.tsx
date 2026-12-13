@@ -1,113 +1,103 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import LanguageSwitcher from './LanguageSwitcher';
+import Wordmark from './Wordmark';
+import { Arrow } from '../pages/InsideDetails';
 
 export default function Header() {
   const { t, localePath } = useI18n();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const navLinks = [
-    { to: '/', label: t.nav.home },
-    { to: '/palvelut', label: t.nav.services },
-    { to: '/hinnasto', label: t.nav.pricing },
-    { to: '/vaavo', label: t.nav.vaavo },
-    { to: '/opas', label: t.nav.guides },
-    { to: '/meista', label: t.nav.about },
-    { to: '/yhteystiedot', label: t.nav.contact },
+  const { pathname } = useLocation();
+  const [menu, setMenu] = useState('');
+  const [raised, setRaised] = useState(false);
+  const open = menu === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const update = () => {
+      setRaised(window.scrollY > 14);
+      const distance = document.documentElement.scrollHeight-window.innerHeight;
+      header.current?.style.setProperty('--reading',String(Math.max(0,Math.min(1,window.scrollY/Math.max(1,distance)))));
+    };
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && open) {
+        setMenu('');
+        toggle.current?.focus();
+      }
+    }
+    const dismiss = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMenu('');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize',update);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', dismiss);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize',update);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', dismiss);
+    };
+  }, [open,pathname]);
+  const links = [
+    ['/palvelut', t.nav.services],
+    ['/hinnasto', t.nav.pricing],
+    ['/vaavo', t.nav.vaavo],
+    ['/opas', t.nav.guides],
+    ['/meista', t.nav.about],
   ];
-
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-warm-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to={localePath('/')} className="flex items-center gap-2 font-semibold text-lg text-brand-600 hover:text-brand-700 transition-colors">
-            <span className="text-2xl font-bold tracking-tight">DC</span>
-            <span className="hidden sm:inline text-warm-800">Debit Credit</span>
+    <header
+      ref={header}
+      className={`masthead ${raised || open ? 'raised' : ''} ${open ? 'opened' : ''}`}
+      onClick={(e) => {
+        if ((e.target as Element).closest('a,[role=menuitemradio]')) setMenu('');
+      }}
+    >
+      <div className="wrap mast-row">
+        <Wordmark />
+        <nav className="site-nav">
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={localePath(to)}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="mast-actions">
+          <LanguageSwitcher />
+          <Link className="pill dark contact-nav" to={localePath('/yhteystiedot')}>
+            {t.nav.contact} <Arrow outward />
           </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map(link => (
-              <Link
-                key={link.to}
-                to={localePath(link.to)}
-                className="px-3 py-2 text-sm font-medium text-warm-600 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-            <Link
-              to={localePath('/yhteystiedot')}
-              className="hidden sm:inline-flex items-center px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors"
-            >
-              {t.home.hero.cta}
-            </Link>
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={t.nav.menu}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              className="lg:hidden p-2 text-warm-700 hover:text-warm-900 rounded-lg hover:bg-warm-100"
-            >
-              {menuOpen ? (
-                <svg aria-hidden="true" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg aria-hidden="true" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
-          </div>
+          <button
+            ref={toggle}
+            className="hamburger"
+            onClick={() => setMenu(open ? '' : pathname)}
+            aria-label={t.nav.menu}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            <span />
+            <span />
+          </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="lg:hidden border-t border-warm-100 bg-white">
-          <nav id="mobile-nav" className="max-w-7xl mx-auto px-4 py-3 space-y-1">
-            {navLinks.map(link => (
-              <Link
-                key={link.to}
-                to={localePath(link.to)}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 text-sm font-medium text-warm-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-2 border-t border-warm-100">
-              <Link
-                to={localePath('/yrittajaksi')}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 text-sm text-warm-500 hover:text-brand-600"
-              >
-                {t.nav.guide}
-              </Link>
-              <Link
-                to={localePath('/vaihda-tilitoimistoa')}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 text-sm text-warm-500 hover:text-brand-600"
-              >
-                {t.nav.switchAccountant}
-              </Link>
-              <Link
-                to={localePath('/tilitoimistoille')}
-                onClick={() => setMenuOpen(false)}
-                className="block px-3 py-2.5 text-sm text-warm-500 hover:text-brand-600"
-              >
-                {t.nav.forAccountants}
-              </Link>
-            </div>
-          </nav>
-        </div>
+      {open && (
+        <nav id="mobile-nav" className="wrap mobile-nav">
+          {[
+            ['/', t.nav.home],
+            ...links,
+            ['/yhteystiedot', t.nav.contact],
+            ['/yrittajaksi', t.nav.guide],
+            ['/vaihda-tilitoimistoa', t.nav.switchAccountant],
+            ['/nain-toimimme', t.nav.howWeWork],
+          ].map(([to, label]) => (
+            <NavLink end key={to} to={localePath(to)}>
+              {label}
+              <Arrow outward />
+            </NavLink>
+          ))}
+        </nav>
       )}
     </header>
   );

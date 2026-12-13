@@ -1,0 +1,61 @@
+.office-contact { display:grid; grid-template-columns:1.13fr 1fr; gap:clamp(2rem,7vw,7.5rem); align-items:start; }
+.office-contact>* { min-width:0; }
+.office-compose h2 { font-size:clamp(2.4rem,3.8vw,4.2rem); margin-bottom:2.6rem; }
+.office-contact .contact-info { border-radius:0; background:radial-gradient(ellipse at 100% -30%,#5f4939,#282822 42%,#191a18); }
+.office-clock { display:flex; align-items:center; gap:clamp(1.25rem,2.1vw,2.6rem); min-height:6.25rem;
+  padding-bottom:clamp(1.25rem,2.3vw,2.5rem); border-bottom:1px solid #fff3; margin-bottom:1.15rem; }
+.office-clock svg { display:block; width:clamp(5rem,8vw,9rem); flex:none; color:#ffecdc; }
+.office-clock div { flex:1; display:flex; align-items:baseline; gap:.3rem 1rem; flex-wrap:wrap; }
+.office-clock span,.office-clock time { font:400 clamp(1.65rem,2.6vw,2.92rem)/1.07 var(--display); letter-spacing:-.04em; }
+.office-clock time { color:#f7ccab; font-style:italic; font-variant-numeric:tabular-nums; }
+.office-clock small { width:100%; min-height:1.5em; color:#e4d7cb; font-size:.94rem; line-height:1.5; }
+.office-contact .contact-info dl > div + div { margin-top:1.18rem; padding-top:1.18rem; }
+.office-contact .office-detail dt { display:flex; align-items:center; flex-wrap:wrap; gap:.32rem .75rem; justify-content:space-between; }
+.office-detail button { padding:.76rem 0; margin:-.76rem 0; font-size:.83rem;
+  text-transform:none; letter-spacing:0; color:white; text-decoration:underline; text-decoration-color:#fff6; text-underline-offset:.22em; }
+.office-detail button:hover { color:#ffd2ae; }
+.office-detail dd { user-select:text; }
+.office-detail .office-manual { display:block; margin-top:.6rem; color:#fbd5b9; }
+.office-contact .contact-info :focus-visible { outline-color:#ffd2ae; }
+.office-contact .contact-info dd > a:is([href^='tel:'],[href^='mailto:']) {
+  font:400 clamp(1.6rem,2.46vw,2.8rem)/1.18 var(--display); letter-spacing:-.025em; text-underline-offset:.19em;
+}
+.office-contact .contact-form :is(input:not([type=checkbox]),textarea,select) {
+  border-radius:0; border:0; border-bottom:1px solid #9a958e;
+  padding:.65rem .5rem; transition:background .3s;
+  background:linear-gradient(#92462a,#92462a) left bottom / 0 2px no-repeat,#faf9f5;
+}
+.office-contact .contact-form :is(input:not([type=checkbox]),textarea,select):focus {
+  outline-color:#92462a; background-size:100% 2px; background-color:#f6f1e8;
+}
+.office-contact .contact-form textarea { min-height:9.75rem; }
+.office-contact .contact-form select { padding-right:.8rem; }
+.office-contact .contact-form label { transition:color .22s; }
+.office-contact .contact-form div:focus-within label { color:#8d3f25; }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes office-in { from { opacity:.45; transform:translateY(.72rem); } }
+  .office-referral,.office-clock time { animation:office-in .42s ease-out; }
+  @supports (animation-timeline:view()) {
+    .office-contact .contact-info dl>div { animation:office-in both linear; animation-timeline:view(); animation-range:entry 0% cover 18%; }
+  }
+}
+@media (prefers-reduced-motion:reduce) { .office-second { display:none; } }
+@media (max-width:980px) {
+  .office-contact { grid-template-columns:minmax(0,1fr); gap:3rem; }
+  .office-contact .contact-info { grid-row:1; padding:clamp(1.25rem,4vw,2.5rem); }
+  .office-compose h2 { margin-bottom:1.7rem; }
+  .office-clock { min-height:0; margin-bottom:1rem; }
+  .office-clock svg { width:4.7rem; }
+  .office-contact .contact-info dl>div+div { margin-top:1rem; padding-top:1rem; }
+}
+@media (min-width:620px) and (max-width:980px) {
+  .office-contact .contact-info dl { display:grid; grid-template-columns:1fr 1.15fr; gap:1.75rem; }
+  .office-contact .contact-info dl>div+div { margin:0; padding:0; border:0; }
+}
+@media (max-width:420px) {
+  .office-contact .contact-info { margin-inline:-20px; }
+  .office-contact .contact-info dd>a:is([href^='tel:'],[href^='mailto:']) { font-size:clamp(1.48rem,6.8vw,1.8rem); }
+  .office-clock small { font-size:.85rem; }
+  .office-clock div { column-gap:.6rem; }
+  .office-clock span,.office-clock time { font-size:1.48rem; }
+}

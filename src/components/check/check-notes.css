@@ -1,0 +1,98 @@
+.check-report .check-notes {
+  container-type: inline-size;
+  margin-top: clamp(2.6rem, 5vw, 5.5rem);
+}
+.check-report .check-notes > :is(h2,h3) {
+  font: 400 clamp(2rem,4cqi,3.8rem)/1.08 var(--display);
+  letter-spacing: -.05em;
+  margin: 0 0 .62em;
+}
+.check-notes-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.check-notes-list li {
+  display: grid;
+  grid-template-columns: minmax(3rem, 8%) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.4rem;
+  padding-block: clamp(1.7rem, 3cqi, 3.3rem);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.check-note-number {
+  font: 400 clamp(1.35rem, 2.2cqi, 2rem)/1 var(--display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.04em;
+  color: var(--red);
+}
+.check-note-source {
+  display: block;
+  color: var(--red);
+  font-size: .82rem;
+  line-height: 1.45;
+  letter-spacing: .018em;
+  font-weight: 560;
+}
+.check-notes-list li :is(h3, h4) {
+  margin: .52rem 0 .65rem;
+  font: 400 clamp(1.6rem, 2.85cqi, 2.85rem)/1.12 var(--display);
+  letter-spacing: -.035em;
+}
+.check-notes-list p {
+  margin: 0;
+  color: var(--color-ink-700, #444740);
+  max-width: 39em;
+  font: inherit;
+  font-size: clamp(1rem, 1.45cqi, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.check-note-amount {
+  align-self: center;
+  font: italic 400 clamp(2rem, 4.1cqi, 4.125rem)/1.1 var(--display);
+  max-width: 39cqi;
+  text-align: right;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.045em;
+  padding-inline-end: .06em;
+}
+.check-report .check-notes-end {
+  margin-top: 1.25rem;
+  color: var(--color-ink-700, #444740);
+  font: inherit;
+  font-size: .94rem;
+  line-height: 1.6;
+  padding: 0;
+  border: none;
+}
+@container (max-width: 42rem) {
+  .check-notes-list li {
+    grid-template-columns: minmax(1.65rem,max-content) minmax(0,1fr);
+    gap: .9rem .75rem;
+  }
+  .check-note-amount {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+    font-size: clamp(1.7rem,8cqi,2.4rem);
+    text-align: left;
+  }
+}
+@media print {
+  .check-report .check-notes {margin-top: 1.25rem;}
+  .check-report .check-notes > :is(h2,h3) {font-size: 1.35rem;break-after: avoid;}
+  .check-notes-list li {
+    grid-template-columns: 2rem minmax(0,1fr) auto;
+    gap: .8rem;
+    padding-block: .72rem;
+    break-inside: avoid;
+  }
+  .check-note-number {font-size: 1rem;}
+  .check-note-source {font-size: .68rem;}
+  .check-notes-list li :is(h3,h4) {font-size: 1.13rem;margin-block: .18rem .3rem;}
+  .check-notes-list p, .check-report .check-notes-end {font-size: .8rem;line-height: 1.4;}
+  .check-note-amount {font-size: 1.45rem;grid-column: auto;max-width: 13rem;}
+}

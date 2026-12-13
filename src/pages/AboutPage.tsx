@@ -1,31 +1,60 @@
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { company } from '../data/pricing';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+import { Arrow } from './InsideDetails';
+import { officeCopy } from '../signature/servicesExtrasCopy';
+import { useReadingPosition } from '../signature/servicesScroll';
+import '../signature/servicesAbout.css';
 
-const stroke = (d: string) => (
-  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
-    <path strokeLinecap="round" strokeLinejoin="round" d={d} />
-  </svg>
-);
+// The final number stays in the server HTML and the accessibility tree.
+function Fact({ value, position }: { value: string; position: number }) {
+  const visual = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const node = visual.current!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !('IntersectionObserver' in window)) return;
+    let frame = 0;
+    const goal = parseInt(value, 10);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now() + position * 90;
+      const count = (time: number) => {
+        const p = motion.matches ? 1 : Math.max(0, Math.min(1, (time - start) / 1100));
+        node.textContent = value.replace(/^\d+/, String(Math.round(goal * (1 - (1 - p) ** 3))));
+        if (p < 1) frame = requestAnimationFrame(count);
+      };
+      frame = requestAnimationFrame(count);
+    }, { threshold: .35 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      node.textContent = value;
+    };
+  }, [value, position]);
+  return <dd><span className="sr-only">{value}</span><span aria-hidden="true" ref={visual}>{value}</span></dd>;
+}
 
 export default function AboutPage() {
-  const { t } = useI18n();
+  const { t, locale, localePath } = useI18n();
   const a = t.about;
-
+  const copy = officeCopy[locale];
+  const { chapters, active } = useReadingPosition();
   const values = [
-    { ...a.values.transparency, icon: stroke('M2.5 12S5.5 5.5 12 5.5 21.5 12 21.5 12 18.5 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 100-6 3 3 0 000 6z') },
-    { ...a.values.expertise, icon: stroke('M4 5a2 2 0 012-2h11a1 1 0 011 1v14a1 1 0 01-1 1H6a2 2 0 00-2 2V5zM8 7h7M8 11h7') },
-    { ...a.values.technology, icon: stroke('M13 2L4.5 13H11l-1 9 8.5-11H12z') },
-    { ...a.values.multilingual, icon: stroke('M3 12a9 9 0 1018 0 9 9 0 00-18 0zm9-9c2.5 2.5 2.5 15.5 0 18M3.5 9h17M3.5 15h17') },
+    { ...a.values.transparency, to: '/hinnasto' },
+    { ...a.values.expertise, to: '/palvelut#tax' },
+    { ...a.values.technology, to: '/vaavo' },
+    { ...a.values.multilingual, to: '/yhteystiedot' },
   ];
-
   const facts = [
     { v: a.facts.years, l: a.facts.yearsLabel },
     { v: a.facts.served, l: a.facts.servedLabel },
     { v: a.facts.current, l: a.facts.currentLabel },
   ];
-
   const partners = [
     { name: 'Fennia', desc: a.partners.fennia },
     { name: 'If', desc: a.partners.if },
@@ -34,73 +63,80 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-canvas text-ink-900">
-      <PageHeader eyebrow={t.nav.about} title={a.title} subtitle={a.subtitle} />
+    <div className="inside">
+      <PageHeader eyebrow={t.nav.about} title={a.title} subtitle={a.subtitle} signal={active}>
+        <Link className="inside-link" to={localePath('/meista#story')}>{a.story.title} <Arrow /></Link>
+      </PageHeader>
+      <div className="inside-content wrap company-story">
+        <dl className="about-numbers">
+          {facts.map(({ l, v }, i) => <div key={l}><dt>{l}</dt><Fact value={v} position={i} /></div>)}
+        </dl>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        {/* Facts */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {facts.map((f, i) => (
-            <div key={i} className="rounded-2xl border border-ink-900/10 bg-white p-7">
-              <div className="text-4xl font-extrabold font-mono text-brand-600">{f.v}</div>
-              <div className="mt-2 text-sm text-ink-700/75">{f.l}</div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2 text-ink-700/80">
-          <p className="text-base">{a.lifecycle}</p>
-        </div>
-        <p className="mt-2 text-sm font-mono text-brand-600">{a.languages}</p>
-
-        {/* Story */}
-        <div className="mt-16 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-6">{a.story.title}</h2>
-          <div className="space-y-4 text-ink-700/80 leading-relaxed text-[1.05rem]">
-            <p>{a.story.p1}</p>
-            <p>{a.story.p2}</p>
-            <p>{a.story.p3}</p>
+        <div className="company-biography" ref={chapters}>
+          <div className="company-building" data-chapter-index={active}>
+            <img src="/images/light.webp" alt="" loading="lazy" />
+            <nav aria-label={t.nav.about}>
+              <Link to={localePath('/meista#story')} aria-current={active === 0 ? 'location' : undefined}>
+                {a.story.title}
+              </Link>
+              <Link to={localePath('/meista#founder')} aria-current={active === 1 ? 'location' : undefined}>
+                {a.founder.title}
+              </Link>
+            </nav>
+          </div>
+          <div className="company-people">
+            <section id="story" data-chapter="" data-current={active === 0}>
+              <h2>{a.story.title}</h2>
+              <p>{a.story.p1}</p>
+              <p>{a.story.p2}</p>
+              <p>{a.story.p3}</p>
+              <Link className="inside-link" to={localePath('/vaavo')}>{t.nav.vaavo} <Arrow /></Link>
+            </section>
+            <section id="founder" data-chapter="" data-current={active === 1}>
+              <p className="kicker">{a.founder.title}</p>
+              <h2>{a.founder.name}</h2>
+              <p>{a.founder.desc}</p>
+              <p>{a.founder.education}</p>
+              <small>{company.name} · {company.address} · Y-tunnus {company.ytunnus}</small>
+              <Link className="inside-link" to={localePath('/yhteystiedot')}>{t.nav.contact} <Arrow /></Link>
+            </section>
           </div>
         </div>
 
-        {/* Values */}
-        <div className="mt-16">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-8">{a.values.title}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {values.map((val, i) => (
-              <div key={i} className="rounded-2xl border border-ink-900/10 bg-white p-6">
-                <div className="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">{val.icon}</div>
-                <h3 className="mt-5 text-base font-bold text-ink-900">{val.title}</h3>
-                <p className="mt-2 text-sm text-ink-700/75 leading-relaxed">{val.desc}</p>
-              </div>
+        <section className="company-principles">
+          <h2>{a.values.title}</h2>
+          <div>
+            {values.map(({ title, desc, to }, i) => (
+              <Link to={localePath(to)} key={title}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')} <Arrow outward /></span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </Link>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Founder */}
-        <div className="mt-16 rounded-2xl bg-ink-900 text-white p-8 sm:p-10 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-400">{a.founder.title}</p>
-          <p className="mt-3 text-2xl font-bold">{a.founder.name}</p>
-          <p className="mt-3 text-white/70 leading-relaxed">{a.founder.desc}</p>
-          <p className="mt-4 text-white/85 leading-relaxed">{a.founder.education}</p>
-          <div className="mt-5 pt-5 border-t border-white/10 text-sm text-white/70">
-            {company.name} · {company.address} · Y-tunnus {company.ytunnus}
-          </div>
-        </div>
+        <section className="company-support">
+          <p>{a.lifecycle}</p>
+          <p>{a.languages}</p>
+        </section>
 
-        {/* Partners */}
-        <div className="mt-16">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-8">{a.partners.title}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {partners.map((p) => (
-              <div key={p.name} className="rounded-2xl border border-ink-900/10 bg-white p-6 hover:border-brand-400/60 hover:shadow-sm transition-all">
-                <h3 className="text-lg font-bold mb-2 text-ink-900">{p.name}</h3>
-                <p className="text-sm text-ink-700/75 leading-relaxed">{p.desc}</p>
-              </div>
+        <section className="company-partners">
+          <h2>{a.partners.title}</h2>
+          <div>
+            {partners.map(({ name, desc }, i) => (
+              <details key={name} name="partners" open={i === 0}>
+                <summary>{name}<i aria-hidden="true" /></summary>
+                <div>
+                  <p>{desc}</p>
+                  <Link to={localePath('/yhteystiedot#message')} state={{ serviceDraft: copy.partner(name) }}
+                    className="inside-link">{copy.ask} <Arrow /></Link>
+                </div>
+              </details>
             ))}
           </div>
-        </div>
+        </section>
       </div>
-
       <CtaBand />
     </div>
   );
