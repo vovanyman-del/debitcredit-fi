@@ -65,7 +65,7 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     enquiry: 'Hello, could you send me a quote for bookkeeping?',
     title: 'Bookkeeping fees',
     priceList: 'Full price list',
-    plan: 'Plan',
+    plan: 'Package',
     included: 'Included',
     decrease: 'Decrease',
     increase: 'Increase',

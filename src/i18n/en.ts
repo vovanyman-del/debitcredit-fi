@@ -2,7 +2,7 @@ import { pricing } from './prices/en';
 
 export const en = {
   meta: {
-    title: 'Accounting Firm Debit Credit — Bookkeeping in Helsinki',
+    title: 'Debit Credit Accounting Firm — Bookkeeping in Helsinki',
     description: 'Bookkeeping, taxation, payroll and company formation in Helsinki. Our accountants speak Finnish and Russian; the Vaavo workspace and support cover five languages.',
   },
   nav: {
@@ -25,7 +25,7 @@ export const en = {
       price: 'Toiminimi from {tmi}, Oy from {oy} per month + VAT',
       eyebrow: 'Accounting in Helsinki · accountants speak Finnish and Russian',
       title: 'You always see where you stand.',
-      subtitle: 'Bookkeeping, taxes and reporting under control. In the Vaavo client portal you see your bank, taxes and reports online — always up to date, no more «hand over the papers and wait».',
+      subtitle: 'Bookkeeping, taxes and reporting under control. In the Vaavo client portal you see your bank, taxes and reports online — always up to date, no more “hand over the papers and wait”.',
       cta: 'Free consultation',
       ctaSecondary: 'See Vaavo',
     },
@@ -41,8 +41,8 @@ export const en = {
     },
     numbers: {
       eyebrow: 'By the numbers',
-      title: 'Ten years of track record',
-      subtitle: 'An indication of what we have done for our clients over ten years.',
+      title: 'A ten-year track record',
+      subtitle: 'A snapshot of what we have done for our clients over ten years.',
       reports: '700+',
       reportsLabel: 'annual reports',
     },
@@ -59,10 +59,10 @@ export const en = {
     },
     personas: {
       eyebrow: 'Why people come to us',
-      title: 'Three reasons — and you will recognise yourself in each',
-      opening: { title: 'I am starting a business', desc: 'From scratch we pick the company form, register it and explain every step — without the accounting jargon.', cta: 'Start with a chat' },
+      title: 'Three reasons — you may recognise yourself in one of them',
+      opening: { title: 'I am starting a business', desc: 'Starting from scratch, we help you choose the company form, register it and explain every step — without the accounting jargon.', cta: 'Start with a chat' },
       switching: { title: 'I want to switch accountant', desc: 'Switching is easy: we collect everything from your previous accountant with no downtime.', cta: 'Switch with ease' },
-      blackbox: { title: 'Tired of the black box', desc: 'You want transparency. In Vaavo you see every month where the money goes.', cta: 'See everything' },
+      blackbox: { title: 'Tired of the black box', desc: 'You want transparency. In Vaavo you see where the money goes, every month.', cta: 'See everything' },
     },
     invisible: {
       eyebrow: 'What you get',
@@ -81,7 +81,7 @@ export const en = {
       },
       tax: {
         title: 'Taxation',
-        desc: 'Tax returns, tax planning, withholding taxes and authority reporting.',
+        desc: 'Tax returns, tax planning, withholding taxes and reporting to the authorities.',
       },
       formation: {
         title: 'Company Formation',
@@ -89,7 +89,7 @@ export const en = {
       },
       payroll: {
         title: 'Payroll',
-        desc: 'Payroll calculation, employment contracts, Tulorekisteri reports and pension fund reports.',
+        desc: 'Payroll calculation, employment contracts, Incomes Register (Tulorekisteri) reports and pension fund reports.',
       },
     },
     howItWorks: {
@@ -104,7 +104,7 @@ export const en = {
       eyebrow: 'Pricing',
       title: 'Transparent. Vaavo in every package',
       subtitle: 'A guide by business size. We calculate the exact price during a consultation.',
-      perMonth: ' / mo + ALV',
+      perMonth: ' / mo + VAT',
       popular: 'Popular',
       vaavoIncluded: 'Vaavo included',
       choose: 'Choose',
@@ -127,10 +127,10 @@ export const en = {
     },
     finalCta: {
       title: 'Not sure what you need? Just talk to us.',
-      subtitle: '15 minutes in Finnish or Russian, no obligations.',
+      subtitle: '15 minutes in Finnish or Russian, no obligation.',
       cta: 'Free consultation',
       whatsapp: 'WhatsApp',
-      whatsappNote: "A question about your company or taxes? Message us on WhatsApp – on weekdays we reply the same day, and the first answer is free.",
+      whatsappNote: "A question about your company or taxes? Message us on WhatsApp — on weekdays we reply the same day, and the first answer is free.",
     },
   },
   services: {
@@ -160,9 +160,9 @@ export const en = {
       items: [
         'Monthly VAT returns',
         'Tax returns (monthly/quarterly/annual)',
-        'Withholding taxes and advance tax planning',
+        'Withholding taxes and prepayment tax planning',
         'Salary and dividend tax optimisation',
-        'Authority reporting',
+        'Reporting to the authorities',
         'Tax consulting',
       ],
     },
@@ -171,7 +171,7 @@ export const en = {
       items: [
         'Monthly, hourly and piecework payroll',
         'Employment contracts (basic and complex)',
-        'Tulorekisteri reports',
+        'Incomes Register (Tulorekisteri) reports',
         'Pension and employer reports',
         'Salary and employment certificates',
         'Travel expense reports',
@@ -185,7 +185,7 @@ export const en = {
         'Sole trader (Toiminimi) registration',
         'Limited company (Oy) formation — full package',
         'Cooperative, limited partnership and association formation',
-        'PRH registration and tax authority registers',
+        'PRH registration and Tax Administration registers',
         'Bank documents and initial setup',
       ],
     },
@@ -215,16 +215,16 @@ export const en = {
       sales: { title: "Sales invoices", desc: "Create and send invoices and track outstanding and paid invoices directly in the client portal." },
       incoming: { title: "Supplier invoices", desc: "Receive and upload incoming invoices, view documents and send them to your accountant in one place." },
       ai: { title: "Smart document processing", desc: "AI reads receipts and invoices and suggests a category and matching bank transaction. Your accountant reviews and confirms the result." },
-      bank: { title: 'Bank Connection', desc: 'Your bank data syncs automatically a few times a day. See income, expenses and balances at a glance.' },
-      files: { title: 'Document Management', desc: 'Receipts, contracts and reports securely in one place. Organised archive by month.' },
+      bank: { title: 'Bank connection', desc: 'Your bank data syncs automatically a few times a day. See income, expenses and balances at a glance.' },
+      files: { title: 'Document management', desc: 'Receipts, contracts and reports securely in one place. An archive organised by month.' },
       messages: { title: 'Messaging', desc: 'Direct messages with your accountant inside the app. No more searching through emails.' },
       analytics: { title: "Reports on your business", desc: "View income, expenses, your income statement and balance sheet. Accounting reports reflect the data processed by your accountant." },
       aiHelper: { title: "Apuri helps with finances and Vaavo", desc: "Ask about taxes, bookkeeping or how to use Vaavo. Apuri explains where to find a feature and what to do next in Finnish, Russian, English, Estonian or Ukrainian." },
       mileage: { title: "Electronic mileage log", desc: "Keep a record of business trips in Vaavo and save the details for your accounting." },
     },
     demo: {
-      step1: { title: 'Log in securely', desc: 'Personal credentials — only your company data' },
-      step2: { title: 'See everything at a glance', desc: 'Bank balance, VAT status, accountant messages' },
+      step1: { title: 'Log in securely', desc: 'Personal credentials — only your company’s data' },
+      step2: { title: 'See everything at a glance', desc: 'Bank balance, VAT status, messages from your accountant' },
       step3: { title: 'Snap a receipt — sent for processing', desc: 'The receipt goes straight to your accountant' },
       step4: { title: 'Track bank transactions', desc: 'PSD2 bank connection — transactions update automatically' },
       step5: { title: 'Ask your accountant', desc: 'Message directly — no need to call or email' },
@@ -233,7 +233,7 @@ export const en = {
     faq: [
       {
         "q": "Do Debit Credit clients pay separately for Vaavo?",
-        "a": "No. The Vaavo client portal is included in every Debit Credit bookkeeping package, without a separate Vaavo subscription. The bookkeeping service is paid. Annual work and additional services are charged according to the price list."
+        "a": "No. The Vaavo client portal is included in every Debit Credit bookkeeping package, without a separate Vaavo subscription. You pay for the bookkeeping service itself. Annual work and additional services are charged according to the price list."
       },
       {
         "q": "Can I create invoices with any package?",
@@ -245,7 +245,7 @@ export const en = {
       },
       {
         "q": "Do bank transactions and completed accounting reports update at the same time?",
-        "a": "Bank transactions and accounting reports are different data. Reports such as the profit and loss statement and balance sheet reflect information processed by the accountant. A new bank transaction does not by itself mean that the corresponding accounting entry has been checked."
+        "a": "Bank transactions and accounting reports are different data. Reports such as the income statement and balance sheet reflect information processed by the accountant. A new bank transaction does not by itself mean that the corresponding accounting entry has been checked."
       }
     ],
     video: {
@@ -306,7 +306,7 @@ export const en = {
     story: {
       title: 'Our Story',
       p1: 'Debit Credit was founded in Helsinki to provide modern, transparent bookkeeping — especially for small and medium-sized businesses.',
-      p2: 'Over ten years we have founded more than 100 companies, run over 15,000 payrolls and prepared hundreds of financial statements. Our clients value clear pricing, fast communication and technology that makes bookkeeping easy.',
+      p2: 'Over ten years we have set up more than 100 companies for our clients, run over 15,000 payrolls and prepared hundreds of financial statements. Our clients value clear pricing, fast communication and technology that makes bookkeeping easy.',
       p3: 'We developed the Vaavo platform because we wanted to give our clients an always-up-to-date view of their finances — not just monthly reports, but a continuous connection to their bookkeeping.',
     },
     values: {
@@ -337,7 +337,7 @@ export const en = {
       sourceLabel: "How did you hear about us? (optional)",
       sourceHint: "Your answer helps us understand where enquiries come from.",
       referrerLabel: "Who recommended us? (optional)",
-      referrerHint: "The person who recommended us gets €100 off once the new client has paid its first invoice.",
+      referrerHint: "The person who recommended us gets €100 off once the new client has paid their first invoice.",
       sourceEmpty: "Prefer not to say",
       sources: {"search":"Google or another search engine","ai":"AI, such as Gemini or ChatGPT","referral":"Recommendation","publication":"Article or advertisement","direct_email":"An email from you","other":"Other"},
       name: 'Name',
@@ -356,7 +356,7 @@ export const en = {
       address: 'Address',
       hours: 'Office Hours',
       hoursValue: 'Mon–Fri 9:00–17:00',
-      social: 'Social Networks',
+      social: 'Social Media',
     },
   },
   howWeWork: {
@@ -381,10 +381,10 @@ export const en = {
         title: 'Business Forms',
         intro: 'The most common business forms in Finland are:',
         items: [
-          { title: 'Sole Trader (Toiminimi / Tmi)', desc: 'The simplest form. Suitable for freelancers and small entrepreneurs. No separate legal entity — the entrepreneur is personally liable.' },
+          { title: 'Sole Trader (Toiminimi / Tmi)', desc: 'The simplest form. Suitable for freelancers and small-scale entrepreneurs. No separate legal entity — the entrepreneur is personally liable.' },
           { title: 'Limited Company (Oy)', desc: 'The most popular business form. Separate legal entity with limited liability. No minimum share capital (requirement abolished in 2019). Suitable for growth.' },
           { title: 'Limited Partnership (Ky)', desc: 'A partnership with one silent partner and one general (active) partner. Suitable for small family businesses.' },
-          { title: 'Cooperative (Osuuskunta)', desc: 'A democracy-based form. Suitable for community entrepreneurship and cooperative activities.' },
+          { title: 'Cooperative (Osuuskunta)', desc: 'A democratically governed form. Suitable for community entrepreneurship and cooperative activities.' },
         ],
       },
       registration: {
@@ -421,7 +421,7 @@ export const en = {
       },
       starttiraha: {
         title: 'Starttiraha (Start-up Grant)',
-        desc: 'Starttiraha is a support from TE Services for new entrepreneurs. It is approximately €37.21/day and can be received for up to 12 months. Apply for starttiraha before starting your business. You need a business plan and a profitability calculation.',
+        desc: 'Starttiraha is a grant from TE Services for new entrepreneurs. It is approximately €37.21/day and can be received for up to 12 months. Apply for starttiraha before starting your business. You need a business plan and a profitability calculation.',
       },
       mistakes: {
         title: 'Common Mistakes',
@@ -445,7 +445,7 @@ export const en = {
       items: [
         { title: 'Contact us', desc: 'Tell us about your current situation. We\'ll assess your needs and provide a quote.' },
         { title: 'We terminate the old contract', desc: 'We handle the cancellation and data transfer from the previous accounting firm.' },
-        { title: 'Data migration', desc: 'We transfer bookkeeping materials, receipts and historical data to our system.' },
+        { title: 'Data migration', desc: 'We transfer bookkeeping materials, receipts and historical data into our system.' },
         { title: 'Done!', desc: 'Your bookkeeping continues seamlessly at the new accounting firm.' },
       ],
     },
@@ -455,7 +455,7 @@ export const en = {
         'Clear and predictable monthly prices',
         'Vaavo client portal — your finances online, always up to date',
         'Fast communication — we respond the same day',
-        'Accountants in Finnish & Russian · Vaavo workspace in five languages',
+        'Accountants who speak Finnish and Russian · Vaavo workspace in five languages',
         'Modern tools and AI-assisted bookkeeping',
       ],
     },

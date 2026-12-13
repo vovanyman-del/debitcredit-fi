@@ -18,7 +18,7 @@ export const journalCopy: Record<Locale, Story> = {
   ru: {
     pull:'Вытянуть чек', pullInvoice:'Вытянуть счёт', close:'Закрыть пример', caption:'Путь документа',
     receipt:['Вы купили канцтовары и сфотографировали чек в Vaavo. Бухгалтер проверяет, что вы купили, и отражает покупку в учёте.',
-      'Вы расплатились картой в день покупки. Бухгалтер находит платёж в выписке и связывает его с чеком. Расход остаётся один.'],
+      'Вы расплатились картой в день покупки. Бухгалтер находит платёж в выписке и связывает его с чеком. Расход учтён один раз.'],
     invoice:['Вы загрузили в Vaavo счёт типографии. Бухгалтер проверяет документ и отражает покупку. Счёт ещё предстоит оплатить.',
       'Вы оплатили печать через две недели. Бухгалтер сверяет платёж со счётом и отмечает его оплаченным.'],
     report:'В октябрьском отчёте вы видите, на что потратили деньги. Из записи о покупке можно вернуться к документу и посмотреть дату оплаты.',
@@ -43,9 +43,9 @@ export const journalCopy: Record<Locale, Story> = {
     next:['Match the payment','View in Vaavo','See the whole process'], earlier:'Previous step', matched:'Payment matched', total:'Purchase total',
   },
   et: {
-    pull:'Tõmba tšekk välja', pullInvoice:'Tõmba arve välja', close:'Sulge näide', caption:'Dokumendi teekond',
-    receipt:['Ostsid kontoritarbeid ja pildistasid tšekki Vaavos. Raamatupidaja kontrollib andmeid ja kirjendab ostu.',
-      'Maksid kaardiga samal päeval. Raamatupidaja seob pangaväljavõttel oleva makse tšekiga. Kulu kirjendatakse üks kord.'],
+    pull:'Tõmba kviitung välja', pullInvoice:'Tõmba arve välja', close:'Sulge näide', caption:'Dokumendi teekond',
+    receipt:['Ostsid kontoritarbeid ja pildistasid kviitungi Vaavos. Raamatupidaja kontrollib andmeid ja kirjendab ostu.',
+      'Maksid kaardiga samal päeval. Raamatupidaja seob pangaväljavõttel oleva makse kviitungiga. Kulu kirjendatakse üks kord.'],
     invoice:['Laadisid trükikoja arve Vaavosse. Raamatupidaja kontrollib arvet ja kirjendab ostu. Arve ootab veel tasumist.',
       'Maksid trükitöö eest kaks nädalat hiljem. Raamatupidaja seob makse arvega ja märgib selle tasutuks.'],
     report:'Oktoobri aruandest näed, millele raha kulus. Ostu juurest saad avada algdokumendi ja kontrollida maksekuupäeva.',

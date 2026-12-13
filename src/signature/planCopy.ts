@@ -28,11 +28,11 @@ export const planCopy: Record<Locale, PlanCopy> = {
   },
   en: {
     compare: 'Estimate your monthly fee',
-    hint: 'Expand a row to see what the plan includes.',
+    hint: 'Expand a row to see what the package includes.',
     base: 'Base fee',
     estimate: 'Your estimate',
     home: 'Open the homepage calculator',
-    contents: 'Included in the plan',
+    contents: 'Included in the package',
   },
   et: {
     compare: 'Arvuta kuutasu',
