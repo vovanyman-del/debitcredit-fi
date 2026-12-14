@@ -42,7 +42,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
     ru: {
       title: 'Когда подавать сведения о зарплате в налоговую: сроки Tulorekisteri',
       description: 'Отчёт о зарплате в Tulorekisteri — в течение 5 дней после выплаты, отчёт работодателя — до 5-го числа, налоги — до 12-го. Что будет при опоздании.',
-      lead: 'Сведения о каждой выплаченной зарплате подают в доходный регистр Tulorekisteri в течение 5 календарных дней после дня выплаты. Отчёт работодателя (työnantajan erillisilmoitus) подают до 5-го числа следующего месяца, а удержанный налог и взносы оплачивают в OmaVero до 12-го числа следующего месяца.',
+      lead: 'Сведения о каждой выплаченной зарплате подают в реестр доходов Tulorekisteri в течение 5 календарных дней после дня выплаты. Отчёт работодателя (työnantajan erillisilmoitus) подают до 5-го числа следующего месяца, а удержанный налог и взносы оплачивают в OmaVero до 12-го числа следующего месяца.',
       body: [
         { t: 'h2', x: 'Три срока каждого месяца' },
         { t: 'ul', items: [
@@ -55,7 +55,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
         { t: 'h2', x: 'Что будет, если опоздать' },
         { t: 'p', x: 'Штраф за опоздание (myöhästymismaksu) назначают, если сведения о выплатах пришли позже 8-го числа месяца, следующего за месяцем выплаты. Штраф — 3 € за каждый день после этого срока, но не больше чем за 45 дней, то есть до 135 €. При опоздании больше чем на 45 дней к 135 € добавляется 1 % от суммы зарплаты, поданной с опозданием. Все отчёты одного месяца считаются одним целым. Пример из инструкции налоговой: опоздание на 30 дней — 30 × 3 € = 90 €.' },
         { t: 'p', x: 'Если отчётов нет совсем, налоговая присылает письмо, а затем сама оценивает зарплаты и назначает налоги с надбавкой (veronkorotus). Когда недостающие отчёты поданы, оценку и надбавку снимают.' },
-        { t: 'note', x: 'Если фирма записана в регистр работодателей, отчёт работодателя подают каждый месяц, даже когда зарплату не платили: с отметкой «Ei palkanmaksua». Как считать саму зарплату и взносы, мы разбираем в гидах о расчёте зарплаты и о первом работнике.' },
+        { t: 'note', x: 'Если фирма записана в реестр работодателей, отчёт работодателя подают каждый месяц, даже когда зарплату не платили: с отметкой «Ei palkanmaksua». Как считать саму зарплату и взносы, мы разбираем в гидах о расчёте зарплаты и о первом работнике.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
           { label: 'Tulorekisteri: Tulotietojen ilmoittaminen – seuraamusmaksut (2026)', href: SRC.penaltyFi },
@@ -67,7 +67,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       faq: [
         { q: 'Выходные входят в 5 дней?', a: 'Да, срок считают в календарных днях. Но если последний день срока выпадает на субботу, воскресенье или праздник, отчёт можно подать в следующий рабочий день.' },
         { q: 'Штраф начисляется уже с 6-го дня?', a: 'Нет. Штраф назначают, если сведения пришли позже 8-го числа месяца, следующего за месяцем выплаты: 3 € в день, максимум 135 € за дневную часть. Сам срок подачи при этом остаётся 5 дней.' },
-        { q: 'Нужно ли что-то подавать, если зарплату в этом месяце не платили?', a: 'Если фирма в регистре работодателей — да: отчёт работодателя с отметкой «Ei palkanmaksua» до 5-го числа следующего месяца. Случайному работодателю за месяц без выплат подавать его не нужно.' },
+        { q: 'Нужно ли что-то подавать, если зарплату в этом месяце не платили?', a: 'Если фирма в реестре работодателей — да: отчёт работодателя с отметкой «Ei palkanmaksua» до 5-го числа следующего месяца. Нерегулярному работодателю за месяц без выплат подавать его не нужно.' },
       ],
     },
     fi: {
@@ -128,7 +128,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
     et: {
       title: 'Millal teatada palgad Soome tuluregistrisse (Tulorekisteri)',
       description: 'Palgateade 5 päeva jooksul pärast väljamakset, tööandja eraldi teade järgmise kuu 5. kuupäevaks ja maksed 12. kuupäevaks. Hilinemistasu.',
-      lead: 'Iga makstud palk teatatakse Tulorekisterisse 5 kalendripäeva jooksul maksepäevast. Tööandja eraldi teade (työnantajan erillisilmoitus) esitatakse väljamakse kuule järgneva kuu 5. kuupäevaks ning kinnipeetud maks ja tööandja ravikindlustusmakse tasutakse OmaVeros sama kuu 12. kuupäevaks.',
+      lead: 'Iga makstud palk teatatakse Tulorekisterisse 5 kalendripäeva jooksul maksepäevast. Tööandja eraldi teade (työnantajan erillisilmoitus) esitatakse väljamaksekuule järgneva kuu 5. kuupäevaks ning kinnipeetud maks ja tööandja ravikindlustusmakse tasutakse OmaVeros sama kuu 12. kuupäevaks.',
       body: [
         { t: 'p', x: 'Näide: palk makstakse reedel 30.1.2026. Palgateade kolmapäevaks 4.2., eraldi teade neljapäevaks 5.2. ja maksed neljapäevaks 12.2.' },
         { t: 'p', x: 'Hilinemistasu määratakse, kui andmed esitatakse pärast maksepäevale järgneva kuu 8. kuupäeva: 3 € päevas kuni 45 päeva (kuni 135 €). Üle 45 päeva hilinemisel lisandub 1 % hilinenult teatatud summast.' },

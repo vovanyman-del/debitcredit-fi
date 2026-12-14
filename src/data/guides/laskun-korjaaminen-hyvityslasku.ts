@@ -60,7 +60,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
         { t: 'p', x: 'Если сумма верна, а ошибка, например, в адресе или описании работ, продавец выставляет исправленный счёт со ссылкой на исходный; вторая продажа при этом не проводится. Опечатка в названии продавца или неполный адрес сами по себе не лишают покупателя вычета ALV: продавца определяет Y-tunnus. Если неверна цена за единицу, но итог правильный, новый счёт покупателю тоже не нужен.' },
         { t: 'h2', x: 'Примеры' },
         { t: 'p', x: 'Счёт № 105 на 1 255,00 € (1 000,00 € + ALV 25,5 % 255,00 €) ушёл не той фирме. Выставляем кредит-ноту № 112 «Hyvitys laskusta 105»: −1 000,00 €, ALV −255,00 €, итого −1 255,00 €. Затем — новый счёт № 113 правильному покупателю. Если первая фирма уже заплатила, возвращаем ей 1 255,00 € переводом.' },
-        { t: 'p', x: 'Пример налоговой: работа стоила 376,50 € (300 € + ALV 76,50 €), после жалобы клиенту вернули 100 €. В этих 100 € ALV 20,32 €, база 79,68 €. Новая база — 220,32 €, ALV с продажи — 56,18 € вместо 76,50 €.' },
+        { t: 'p', x: 'Пример из инструкции налоговой: работа стоила 376,50 € (300 € + ALV 76,50 €), после жалобы клиенту вернули 100 €. В этих 100 € ALV 20,32 €, база 79,68 €. Новая база — 220,32 €, ALV с продажи — 56,18 € вместо 76,50 €.' },
         { t: 'links', items: [
           { label: 'Vero: Laskutusvaatimukset arvonlisäverotuksessa', href: SRC.invoicing },
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026), 9.2', href: SRC.vatGuide },
@@ -118,7 +118,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
       body: [
         { t: 'ul', items: [
           'Invoices carry a sequential number; the same number may not be used twice in one financial year.',
-          'Credit note: date, own number, reference to the original invoice, names and addresses, seller’s business ID, what is credited, tax base per rate, VAT rate and amount.',
+          'Credit note: date, own number, reference to the original invoice, names and addresses, seller’s Business ID, what is credited, tax base per rate, VAT rate and amount.',
           'For intra-EU and cross-border reverse-charge sales the correcting invoice must contain all invoice details; a reference alone is not enough.',
           'A credit note does not move money: refund the buyer separately or offset it against the next invoice. A VAT-registered buyer reduces its VAT deduction accordingly.',
         ] },
@@ -156,7 +156,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
       lead: 'Надісланий рахунок не видаляють і не змінюють заднім числом: виставляють кредит-ноту (hyvityslasku), яка посилається на початковий рахунок, і за потреби новий правильний рахунок. Кожен документ, що змінює рахунок, має однозначно посилатися на початковий — зазвичай за його номером.',
       body: [
         { t: 'ul', items: [
-          'У кредит-ноті: дата, власний номер, посилання на початковий рахунок, назви й адреси сторін, Y-tunnus продавця, що повертається, сума без ALV, ставка та сума ALV.',
+          'У кредит-ноті: дата, власний номер, посилання на початковий рахунок, назви й адреси сторін, Y-tunnus продавця, що саме кредитується, сума без ALV, ставка та сума ALV.',
           'Кредит-нота не повертає гроші: їх переказують окремо або за домовленістю зараховують у наступний рахунок.',
         ] },
         { t: 'links', items: [

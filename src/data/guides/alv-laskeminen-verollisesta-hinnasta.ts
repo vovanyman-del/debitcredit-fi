@@ -56,7 +56,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
         { t: 'p', x: 'Частая ошибка — отнять 13,5 % от цены: 100 € − 13,5 % = 86,50 €, а правильно 88,11 €. Налог начисляется на сумму без налога, поэтому его доля в цене меньше ставки.' },
         { t: 'h2', x: 'Откуда лишний цент' },
         { t: 'p', x: 'Налог указывают с точностью до цента по обычному правилу: 5 и больше округляют вверх. Вот как появляется лишний цент. Цена 24,00 € с ALV 13,5 %: 24,00 ÷ 1,135 = 21,145… → 21,15 €. Если программа затем прибавит налог к 21,15 €, получится 21,15 × 1,135 = 24,005… → 24,01 €, на цент больше договорённого.' },
-        { t: 'p', x: 'Если цена договорена с налогом, считайте налог от неё: 24,00 × 13,5 ÷ 113,5 = 2,854… → 2,85 €, без налога 24,00 − 2,85 = 21,15 €, итог остаётся 24,00 €. В счетах до 400 € и в рознице можно указывать цены с налогом и сумму налога, без суммы без налога.' },
+        { t: 'p', x: 'Если цена договорена с налогом, считайте налог от неё: 24,00 × 13,5 ÷ 113,5 = 2,854… → 2,85 €, без налога 24,00 − 2,85 = 21,15 €, итог остаётся 24,00 €. В счетах до 400 € и в рознице можно указывать цены с налогом и сумму налога, не указывая сумму без налога.' },
         { t: 'p', x: 'Второй источник расхождений — округление по строкам. По инструкции Vero налог округляют от итоговой суммы счёта, а не в каждой строке. Три строки по 1,00 € без налога при 13,5 %: если округлить налог в каждой строке, выйдет 3 × 0,14 = 0,42 €, а от итога 3,00 € — 0,41 €.' },
         { t: 'links', items: [
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026), luku 5 – verokannat', href: SRC.vatGuide },
@@ -75,7 +75,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
     fi: {
       title: 'Hinta sisältää ALV 13,5 %: mikä on veroton hinta?',
       description: 'Veroton hinta verollisesta: jaa luvulla 1,135, 1,255 tai 1,10. Vuoden 2026 verokannat, mistä ylimääräinen sentti tulee ja miten vero pyöristetään Verohallinnon ohjeen mukaan.',
-      lead: 'Veroton hinta saadaan jakamalla verollinen hinta luvulla 1,135, kun verokanta on 13,5 %, luvulla 1,255, kun kanta on 25,5 %, ja luvulla 1,10, kun kanta on 10 %. Esimerkiksi 100,00 € sisältäen ALV 13,5 % on 88,11 € veroton hinta ja 11,89 € arvonlisäveroa.',
+      lead: 'Veroton hinta saadaan jakamalla verollinen hinta luvulla 1,135, kun verokanta on 13,5 %, luvulla 1,255, kun kanta on 25,5 %, ja luvulla 1,10, kun kanta on 10 %. Esimerkiksi kun 100,00 € sisältää ALV:n 13,5 %, veroton hinta on 88,11 € ja arvonlisävero 11,89 €.',
       body: [
         { t: 'h2', x: 'Verokannat vuonna 2026' },
         { t: 'ul', items: [
@@ -95,7 +95,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
         { t: 'h2', x: 'Mistä ylimääräinen sentti tulee' },
         { t: 'p', x: 'Veron määrä ilmoitetaan sentin tarkkuudella matemaattisen pyöristyksen mukaan: 5 tai enemmän pyöristetään ylöspäin. Hinta 24,00 € sisältäen ALV 13,5 %: 24,00 ÷ 1,135 = 21,145… → 21,15 €. Jos ohjelma lisää veron 21,15 euroon, tulos on 21,15 × 1,135 = 24,005… → 24,01 €, sentin sovittua enemmän.' },
         { t: 'p', x: 'Kun hinta on sovittu verollisena, laske vero siitä: 24,00 × 13,5 ÷ 113,5 = 2,854… → 2,85 €, veroton 24,00 − 2,85 = 21,15 €, ja loppusumma pysyy 24,00 eurona. Enintään 400 euron laskuissa ja vähittäiskaupassa hinnat voi ilmoittaa verollisina, kun veron määrä on merkitty laskuun.' },
-        { t: 'p', x: 'Toinen eron syy on rivikohtainen pyöristys. Verohallinnon ohjeen mukaan pyöristys tehdään laskun loppusummasta. Kolme 1,00 euron veroton riviä 13,5 %:lla: riveittäin pyöristettynä vero on 3 × 0,14 = 0,42 €, loppusummasta 3,00 € laskettuna 0,41 €.' },
+        { t: 'p', x: 'Toinen eron syy on rivikohtainen pyöristys. Verohallinnon ohjeen mukaan pyöristys tehdään laskun loppusummasta. Kolme 1,00 euron verotonta riviä 13,5 %:lla: riveittäin pyöristettynä vero on 3 × 0,14 = 0,42 €, loppusummasta 3,00 € laskettuna 0,41 €.' },
         { t: 'links', items: [
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026), luku 5 – verokannat', href: SRC.vatGuide },
           { label: 'Vero: Laskutusvaatimukset arvonlisäverotuksessa (pyöristys)', href: SRC.invoicing },
@@ -152,11 +152,11 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
     uk: {
       title: 'Ціна з ALV 13,5 %: яку суму без податку написати',
       description: 'Як порахувати суму без ALV із ціни з податком у Фінляндії: ділимо на 1,135, 1,255 або 1,10. Ставки 2026 року та округлення.',
-      lead: 'Щоб отримати суму без ALV, поділіть ціну з податком на 1,135 за ставки 13,5 %, на 1,255 за 25,5 % або на 1,10 за 10 %. Наприклад, 100,00 € з ALV 13,5 % — це 88,11 € без податку та 11,89 € податку.',
+      lead: 'Щоб отримати суму без ALV, поділіть ціну з податком на 1,135 за ставкою 13,5 %, на 1,255 за 25,5 % або на 1,10 за 10 %. Наприклад, 100,00 € з ALV 13,5 % — це 88,11 € без податку та 11,89 € податку.',
       body: [
         { t: 'ul', items: [
           '2026: 25,5 % — загальна ставка; 13,5 % — продукти, ресторани, перевезення пасажирів, проживання, ліки, книги тощо (з 1.1.2026 замінила 14 %); 10 % — лише газети й журнали.',
-          'Податок указують до цента й округлюють від підсумку рахунку, а не в кожному рядку.',
+          'Податок зазначають з точністю до цента й рахують від підсумку рахунку, а не в кожному рядку.',
         ] },
         { t: 'links', items: [
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026)', href: SRC.vatGuide },
@@ -164,7 +164,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
         { t: 'p', x: 'Клієнтам Debit Credit бухгалтер відповідає на такі питання без доплати, фінською або російською.' },
       ],
       faq: [
-        { q: 'Скільки податку в 100 € за ставки 13,5 %?', a: '11,89 € (100 × 13,5 ÷ 113,5); без податку — 88,11 €.' },
+        { q: 'Скільки податку в 100 € за ставкою 13,5 %?', a: '11,89 € (100 × 13,5 ÷ 113,5); без податку — 88,11 €.' },
       ],
     },
   },

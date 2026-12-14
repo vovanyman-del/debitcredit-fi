@@ -78,7 +78,7 @@ export const alvOpas: Guide = {
           'EU- ja ulkomaankaupan väärä käsittely (käännetty verovelvollisuus, OSS).',
         ] },
         { t: 'h2', x: 'Apua ALV-asioihin' },
-        { t: 'p', x: 'Hoidamme ALV-ilmoitukset puolestasi ja neuvomme suomeksi tai venäjäksi oikeissa verokannoissa ja rekisteröinnissä. Näin vähennät virheiden ja myöhästymismaksujen riskiä.' },
+        { t: 'p', x: 'Hoidamme ALV-ilmoitukset puolestasi ja neuvomme suomeksi tai venäjäksi verokantoihin ja rekisteröintiin liittyvissä kysymyksissä. Näin vähennät virheiden ja myöhästymismaksujen riskiä.' },
         { t: 'h2', x: 'Viranomaislähteet' },
         { t: 'links', items: [
           { label: 'Verohallinto: arvonlisäveroprosentit', href: SRC.ratesFi },
@@ -139,7 +139,7 @@ export const alvOpas: Guide = {
       ],
       faq: [
         { q: 'Нужно ли мне регистрироваться плательщиком ALV?', a: 'Да, если оборот превышает 20 000 € в текущем или в предыдущем календарном году. Если порог превышен в течение года, обязанность платить ALV возникает с даты превышения. Если в обоих годах оборот не выше 20 000 €, регистрация добровольная.' },
-        { q: 'Какая ставка ALV меня касается?', a: 'Большинство услуг и товаров — 25,5 %. Сниженные ставки применяются, напр., к продуктам питания, услугам ресторанов, книгам и проживанию (13,5 %) и к газетам и журналам (10 %).' },
+        { q: 'Какая ставка ALV меня касается?', a: 'Большинство услуг и товаров — 25,5 %. Пониженные ставки применяются, напр., к продуктам питания, услугам ресторанов, книгам и проживанию (13,5 %) и к газетам и журналам (10 %).' },
         { q: 'Как часто подаётся декларация по ALV?', a: 'Обычно ежемесячно, не позднее 12-го числа второго месяца после окончания периода. Квартальный период можно запросить при обороте меньше 100 000 €, годовой — при обороте меньше 30 000 €.' },
         { q: 'Могу ли я вычесть ALV покупок?', a: 'Да, если вы в реестре ALV и покупки связаны с облагаемой деятельностью. Храните чеки и счета.' },
       ],
@@ -161,7 +161,7 @@ export const alvOpas: Guide = {
         ] },
         { t: 'h2', x: 'When is VAT registration mandatory?' },
         { t: 'p', x: 'You do not need to register for VAT if your turnover is no more than €20,000 in both the current and the previous calendar year (the threshold rose from €15,000 on 1 Jan 2025). If you exceed it during the year, you are liable for VAT from the date you exceed it, so it is worth registering in good time. Below the threshold you can register voluntarily if your activity is a business rather than occasional or hobby sales.' },
-        { t: 'p', x: 'You can leave the register because of low turnover only once your turnover is no more than €20,000 in two consecutive calendar years (for the current year, based on an estimate) — so not in the same year your turnover drops. For example, if your turnover was €22,000 in 2024 and €18,000 in 2025 and you estimate that 2026 will also stay within €20,000, you can leave at the earliest on 31 Dec 2025. Removal from the register is never retroactive.' },
+        { t: 'p', x: 'You can leave the register because of low turnover only once your turnover is no more than €20,000 in two consecutive calendar years (for the current year, based on an estimate) — so not in the same year your turnover drops. For example, if your turnover was €22,000 in 2024 and €18,000 in 2025 and you estimate that 2026 will also stay at or below €20,000, you can leave at the earliest on 31 Dec 2025. Removal from the register is never retroactive.' },
         { t: 'note', x: 'The small-business relief (alarajahuojennus) ended on 1 Jan 2025: it is not available for accounting periods starting on or after that date. For earlier periods it can still be claimed retroactively within three years of the end of the period — for 1 Jan–31 Dec 2024, by 31 Dec 2027. For an accounting period spanning the 2024/2025 year-end, only the 2024 months qualify. Figures checked against vero.fi on 21 Sep 2026; confirm your own situation with an accountant.' },
         { t: 'h2', x: 'Is voluntary registration worth it?' },
         { t: 'p', x: 'If your clients are businesses or you make large purchases early on, voluntary registration is often worthwhile: you can deduct the VAT on your purchases. If you sell directly to consumers, VAT raises your prices — weigh the benefits case by case.' },
@@ -239,7 +239,7 @@ export const alvOpas: Guide = {
         { q: 'Kas pean registreeruma ALV-kohustuslaseks?', a: 'Jah, kui käive ületab 20 000 € jooksval või eelmisel kalendriaastal. Kui piir ületatakse aasta jooksul, tekib ALV-kohustus alates ületamise kuupäevast. Kui käive on mõlemal aastal kuni 20 000 €, on registreerimine vabatahtlik.' },
         { q: 'Milline ALV-määr mind puudutab?', a: 'Enamikule kaupadele ja teenustele kehtib 25,5%. Vähendatud määrasid kohaldatakse nt toidule, restoraniteenustele, raamatutele ja majutusele (13,5%) ning ajalehtedele ja ajakirjadele (10%).' },
         { q: 'Kui sageli ALV deklareeritakse?', a: 'Tavaliselt igakuiselt, perioodi lõpule järgneva teise kuu 12. kuupäevaks. Kvartaliperioodi saab taotleda, kui käive on alla 100 000 €, ja aastaperioodi, kui see on alla 30 000 €.' },
-        { q: 'Kas saan ostude ALV maha arvata?', a: 'Jah, kui oled ALV-registris ja ostud on seotud maksustatava äriga. Säilita tšekid ja arved.' },
+        { q: 'Kas saan ostude ALV maha arvata?', a: 'Jah, kui oled ALV-registris ja ostud on seotud maksustatava äritegevusega. Säilita kviitungid ja arved.' },
       ],
     },
     uk: {

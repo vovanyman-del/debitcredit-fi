@@ -175,7 +175,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'Toiminimiyrittäjä (liikkeen- tai ammatinharjoittaja) on kirjanpitovelvollinen, mutta tilinpäätös on pakollinen vain, jos sekä päättyneellä että sitä edeltäneellä tilikaudella vähintään kaksi mikroyrityksen rajaa ylittyy. Tavallisen toiminimen ei siis tarvitse laatia tilinpäätöstä. Kirjanpito on silti pidettävä niin, että myyntisaamiset, ostovelat ja verotuksessa tarvittavat tiedot saadaan selville.' },
         { t: 'ul', items: [
           'Yhdenkertainen kirjanpito riittää, jos sekä päättyneellä että edellisellä tilikaudella enintään yksi näistä ylittyy: taseen loppusumma 100 000 euroa, liikevaihto 200 000 euroa, keskimäärin kolme työntekijää.',
-          'Toiminimen tilikausi on aina kalenterivuosi. Jos pidät kahdenkertaista kirjanpitoa, tilikausi voi poiketa kalenterivuodesta.',
+          'Jos toiminimi pitää yhdenkertaista kirjanpitoa, tilikausi on aina kalenterivuosi. Kahdenkertaisessa kirjanpidossa tilikausi voi poiketa kalenterivuodesta.',
           'Elinkeinotoiminnan veroilmoitus (lomake 5) annetaan joka vuosi, myös vuodelta, jona toimintaa ei ollut. Verovuoden 2025 ilmoituksen määräpäivä oli 1.4.2026. Tarkista vuoden 2026 ilmoituksen määräpäivä OmaVerosta.',
           'Toiminimi ilmoittaa tilinpäätöksen kaupparekisteriin vain, jos se on pienyritystä suurempi.',
         ] },
@@ -282,7 +282,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'Индивидуальный предприниматель (toiminimi, liikkeen- tai ammatinharjoittaja) обязан вести бухгалтерию, но tilinpäätös обязателен, только если и в завершившемся, и в предыдущем году превышены как минимум два порога микрокомпании. Обычному toiminimi составлять отчётность не нужно. Учёт всё равно ведут так, чтобы были видны дебиторская и кредиторская задолженность и данные для налогообложения.' },
         { t: 'ul', items: [
           'Простой (одинарный) учёт допускается, если и в завершившемся, и в предыдущем году превышено не более одного из порогов: итог баланса 100 000 €, оборот 200 000 €, в среднем три работника.',
-          'Финансовый год toiminimi — всегда календарный. При двойной бухгалтерии он может отличаться от календарного.',
+          'Если toiminimi ведёт простую (одинарную) бухгалтерию, финансовый год всегда календарный. При двойной бухгалтерии он может отличаться от календарного.',
           'Налоговую декларацию о предпринимательской деятельности (форма 5) подают каждый год, даже если деятельности не было. Декларацию за 2025 год нужно было подать до 1.4.2026. Срок для декларации за 2026 год проверьте в OmaVero.',
           'В торговый реестр toiminimi подаёт отчётность, только если он крупнее малой компании.',
         ] },
@@ -337,7 +337,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         ] },
         { t: 'note', x: 'Пороги действуют для финансовых годов, начавшихся 1.1.2025 или позже: микрокомпания 450 000 / 900 000 € / 10 человек, малая компания 7 500 000 / 15 000 000 € / 50 человек. Сборы за опоздание (150, 300 и 600 €) касаются Oy и кооперативов с финансовым годом, закончившимся 1.12.2024 или позже. Точные сроки деклараций 2027 года публикуются в OmaVero. Источники: kirjanpitolaki (1336/1997), PMA (1753/2015), закон об акционерных обществах (624/2006), закон об аудите (1141/2015), закон о налогообложении предпринимательской деятельности (360/1968), PRH и Verohallinto.' },
         { t: 'h2', x: 'Поможем с годовой отчётностью' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit составит tilinpäätös и налоговую декларацию вашей компании, разберёт с вами амортизацию, склад и начисления, подготовит документы для общего собрания Oy и предложение о распределении прибыли. Утверждённую отчётность мы подаём в торговый реестр от вашего имени. Наши клиенты могут передавать чеки и выписки через приложение Vaavo. Работаем на русском и финском. Свяжитесь с нами заранее, до конца года, — тогда сроки не застанут врасплох.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit составит tilinpäätös и налоговую декларацию вашей компании, разберёт с вами амортизацию, склад и начисления, подготовит документы для общего собрания Oy и предложение о распределении прибыли. Утверждённую отчётность мы подаём в торговый реестр от вашего имени. Наши клиенты могут передавать чеки и выписки через приложение Vaavo. Работаем на русском и финском. Свяжитесь с нами заранее, до конца года, — тогда сроки не застанут вас врасплох.' },
         { t: 'h2', x: 'Официальные источники' },
         { t: 'links', items: [
           { label: 'PRH: подача отчётности Oy и кооперативов (на английском)', href: SRC.prhOyEn },
@@ -366,7 +366,7 @@ export const tilinpaatosPienyritykselle: Guide = {
       title: 'Financial statements for small businesses 2026: contents, deadlines and year-end tasks',
       description:
         'Finnish financial statements 2026: what small and micro companies must include, whether a toiminimi needs one, PRH and tax deadlines and a January–August plan.',
-      lead: 'Most Finnish companies close their financial year on 31 December, and that is when financial statements (tilinpäätös) season begins. Here is what a small limited company (osakeyhtiö), general or limited partnership and sole trader (toiminimi) must do, which deadlines are set by law and what to check already in December. At the end you will find a month-by-month plan from January to August.',
+      lead: 'Most Finnish companies close their financial year on 31 December, and that is when financial statements (tilinpäätös) season begins. Here is what a small limited company (osakeyhtiö), general or limited partnership and sole trader (toiminimi) must do, which deadlines are set by law and what to check as early as December. At the end you will find a month-by-month plan from January to August.',
       body: [
         { t: 'h2', x: 'What are financial statements?' },
         { t: 'p', x: 'Under the Accounting Act (kirjanpitolaki 1336/1997), the financial statements summarise the result of the financial year and the company’s financial position on its last day. They are prepared from the accounts, in Finnish or Swedish, in euros. Financial statements are not the same as a tax return: the statements are a document under accounting law, while the tax return goes to the Tax Administration through MyTax (OmaVero). For a limited company, the figures in the statements are also the basis of the tax return.' },
@@ -389,7 +389,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'A sole trader (liikkeen- tai ammatinharjoittaja) must keep accounts, but financial statements are required only if at least two of the micro-company limits are exceeded in both the year just ended and the year before. An ordinary toiminimi therefore does not need to prepare them. The books must still show trade receivables, trade payables and the information needed for taxation.' },
         { t: 'ul', items: [
           'Single-entry bookkeeping is enough if no more than one of these is exceeded in both the year just ended and the year before: balance sheet total €100,000, turnover €200,000, an average of three employees.',
-          'A sole trader’s financial year is always the calendar year. With double-entry bookkeeping, it may differ from the calendar year.',
+          'With single-entry bookkeeping, a sole trader’s financial year is always the calendar year. With double-entry bookkeeping, it may differ from the calendar year.',
           'The business tax return (Form 5) is filed every year, even for a year with no activity. The deadline for tax year 2025 was 1 April 2026. Check the deadline for the 2026 return in MyTax.',
           'A sole trader files financial statements with the Trade Register only if the business is larger than a small company.',
         ] },
@@ -470,10 +470,10 @@ export const tilinpaatosPienyritykselle: Guide = {
       ],
     },
     et: {
-      title: 'Aastaaruanne (tilinpäätös) väikeettevõttele 2026: sisu, tähtajad ja aastalõpu tööd',
+      title: 'Majandusaasta aruanne (tilinpäätös) väikeettevõttele 2026: sisu, tähtajad ja aastalõpu tööd',
       description:
         'Tilinpäätös 2026: mida peab sisaldama väike- ja mikroettevõtte aruanne, kas toiminimi vajab seda, PRH ja maksuameti tähtajad ning plaan jaanuarist augustini.',
-      lead: 'Enamikul Soome ettevõtetel lõpeb majandusaasta 31.12 ja siis algab aastaaruande ehk tilinpäätös’i aeg. Panime kokku, mida peab tegema väike osaühing (osakeyhtiö), täisühing (avoin yhtiö), usaldusühing (kommandiittiyhtiö) ja füüsilisest isikust ettevõtja (toiminimi), millised tähtajad on seadusest ja mida tasub kontrollida juba detsembris. Lõpus on kuude kaupa plaan jaanuarist augustini.',
+      lead: 'Enamikul Soome ettevõtetel lõpeb majandusaasta 31.12 ja siis algab majandusaasta aruande (tilinpäätös) koostamise aeg. Panime kokku, mida peab tegema väike osaühing (osakeyhtiö), täisühing (avoin yhtiö), usaldusühing (kommandiittiyhtiö) ja füüsilisest isikust ettevõtja (toiminimi), millised tähtajad seadus ette näeb ja mida tasub kontrollida juba detsembris. Lõpus on kuude kaupa plaan jaanuarist augustini.',
       body: [
         { t: 'h2', x: 'Mis on tilinpäätös?' },
         { t: 'p', x: 'Tilinpäätös on Soome raamatupidamisseaduse (kirjanpitolaki 1336/1997) järgi koostatav kokkuvõte majandusaasta tulemusest ja ettevõtte finantsseisundist aasta viimasel päeval. See koostatakse raamatupidamise põhjal soome või rootsi keeles ja eurodes. Tilinpäätös ei ole sama mis maksudeklaratsioon: aruanne on raamatupidamisseaduse dokument, deklaratsioon esitatakse aga Soome maksuametile (Verohallinto) OmaVero kaudu. Osaühingul on aruande andmed ühtlasi deklaratsiooni aluseks.' },
@@ -496,7 +496,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'Füüsilisest isikust ettevõtja (toiminimi, liikkeen- tai ammatinharjoittaja) peab pidama raamatupidamist, kuid tilinpäätös on kohustuslik ainult siis, kui nii lõppenud kui ka eelmisel aastal ületatakse vähemalt kaks mikroettevõtte piiri. Tavaline toiminimi ei pea seega aruannet koostama. Raamatupidamine tuleb siiski pidada nii, et nõuded ostjate vastu, võlad tarnijatele ja maksustamiseks vajalikud andmed oleksid selgelt näha.' },
         { t: 'ul', items: [
           'Lihtne (ühekordne) raamatupidamine on lubatud, kui nii lõppenud kui ka eelmisel aastal ületatakse kõige rohkem üks neist: bilansimaht 100 000 €, käive 200 000 €, keskmiselt kolm töötajat.',
-          'Toiminimi majandusaasta on alati kalendriaasta. Kahekordse raamatupidamise korral võib see kalendriaastast erineda.',
+          'Lihtsa raamatupidamise korral on toiminimi majandusaasta alati kalendriaasta. Kahekordse raamatupidamise korral võib see kalendriaastast erineda.',
           'Ettevõtluse maksudeklaratsioon (vorm 5) esitatakse igal aastal, ka aasta eest, mil tegevust ei olnud. 2025. aasta deklaratsiooni tähtaeg oli 1.4.2026. 2026. aasta deklaratsiooni tähtaja leiad OmaVerost.',
           'Äriregistrile esitab toiminimi aruande ainult siis, kui ta on väikeettevõttest suurem.',
         ] },
@@ -603,7 +603,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'Фізична особа-підприємець (toiminimi, liikkeen- tai ammatinharjoittaja) зобов’язана вести бухгалтерію, але tilinpäätös обов’язкова, лише якщо і в завершеному, і в попередньому році перевищено щонайменше два пороги мікрокомпанії. Звичайному toiminimi складати звітність не потрібно. Облік однаково ведуть так, щоб було видно дебіторську й кредиторську заборгованість і дані для оподаткування.' },
         { t: 'ul', items: [
           'Простий (одинарний) облік дозволено, якщо і в завершеному, і в попередньому році перевищено не більше одного з порогів: підсумок балансу 100 000 €, оборот 200 000 €, у середньому три працівники.',
-          'Фінансовий рік toiminimi — завжди календарний. За подвійної бухгалтерії він може відрізнятися від календарного.',
+          'Якщо toiminimi веде просту (одинарну) бухгалтерію, фінансовий рік завжди календарний. За подвійної бухгалтерії він може відрізнятися від календарного.',
           'Податкову декларацію про підприємницьку діяльність (форма 5) подають щороку, навіть якщо діяльності не було. Декларацію за 2025 рік потрібно було подати до 1.4.2026. Строк для декларації за 2026 рік перевірте в OmaVero.',
           'До торговельного реєстру фізична особа-підприємець подає звітність, лише якщо її підприємство більше за малу компанію.',
         ] },
@@ -616,7 +616,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Чергові загальні збори акціонерів (varsinainen yhtiökokous) проводять протягом шести місяців після закінчення року. Вони затверджують звітність, вирішують, як розпорядитися прибутком, і звільняють правління та директора від відповідальності (vastuuvapaus).',
           'Затверджену звітність подають до торговельного реєстру протягом двох місяців після затвердження і не пізніше ніж за вісім місяців після закінчення року. У цей строк подання безкоштовне.',
           'За запізнення PRH призначає збір: 150 € за запізнення до 2 місяців, 300 € — на 2–4 місяці, 600 € — понад 4 місяці або якщо звітність не подано. Збір подвоюється, якщо звітність запізнювалася два або більше років поспіль. Компанію, яка довго не подає звітність, можуть виключити з реєстру або відправити на ліквідацію.',
-          'Звітність за кожен рік зобов’язаний подавати й Oy, що не веде діяльності.',
+          'Звітність за кожен рік зобов’язане подавати й Oy, що не веде діяльності.',
         ] },
         { t: 'p', x: 'Більшість Oy передають звітність до реєстру разом із податковою декларацією. Податкова пересилає її до PRH, лише якщо тип вкладення вибрано за інструкцією. Якщо збори ще не затвердили звітність, її додають із типом «Tilinpäätös vain Verohallinnolle» («лише для податкової»), а затверджену подають після зборів. Насамкінець перевірте в сервісі PRH Virre, що звітність зареєстровано.' },
         { t: 'h3', x: 'Дивіденди та аудитор' },
@@ -648,7 +648,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'p', x: 'Звітність, бухгалтерські книги, план рахунків і перелік книг та матеріалів зберігають щонайменше 10 років від закінчення фінансового року. Первинні документи (tositteet), ділове листування й інші матеріали — щонайменше 6 років від кінця того року, в якому закінчився фінансовий рік. Документи за 2026 рік треба зберігати до кінця 2032 року, а звітність — до 31.12.2036.' },
         { t: 'h2', x: 'Поширені помилки' },
         { t: 'ul', items: [
-          'Звітність Oy надіслано разом із декларацією з неправильним типом вкладення, і вона так і не потрапила до торговельного реєстру. Збір за запізнення однаково надійде.',
+          'Звітність Oy надіслано разом із декларацією з неправильним типом вкладення, і вона так і не потрапила до торговельного реєстру. Збір за запізнення однаково призначать.',
           'Oy, що не веде діяльності, не подає звітність, бо «нічого не відбувалося».',
           'Дивіденди виплачено до затвердження звітності зборами або без оцінки платоспроможності.',
           'Toiminimi не подає декларацію за рік, коли діяльності не було.',
@@ -658,7 +658,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         ] },
         { t: 'note', x: 'Пороги діють для фінансових років, що почалися 1.1.2025 або пізніше: мікрокомпанія 450 000 / 900 000 € / 10 осіб, мала компанія 7 500 000 / 15 000 000 € / 50 осіб. Збори за запізнення (150, 300 і 600 €) стосуються Oy та кооперативів, фінансовий рік яких закінчився 1.12.2024 або пізніше. Точні строки декларацій 2027 року публікують в OmaVero. Джерела: kirjanpitolaki (1336/1997), PMA (1753/2015), закон про акціонерні товариства (624/2006), закон про аудит (1141/2015), закон про оподаткування підприємницької діяльності (360/1968), PRH і Verohallinto.' },
         { t: 'h2', x: 'Допоможемо з річною звітністю' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit складе tilinpäätös і податкову декларацію вашої компанії, розбере з вами амортизацію, склад і нарахування, підготує документи для загальних зборів Oy та пропозицію щодо розподілу прибутку. Затверджену звітність ми подаємо до торговельного реєстру від вашого імені. Наші клієнти можуть передавати чеки й виписки через застосунок Vaavo. Працюємо фінською та російською. Зв’яжіться з нами заздалегідь, до кінця року, — тоді строки не застануть зненацька.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit складе tilinpäätös і податкову декларацію вашої компанії, розбере з вами амортизацію, склад і нарахування, підготує документи для загальних зборів Oy та пропозицію щодо розподілу прибутку. Затверджену звітність ми подаємо до торговельного реєстру від вашого імені. Наші клієнти можуть передавати чеки й виписки через застосунок Vaavo. Працюємо фінською та російською. Зв’яжіться з нами заздалегідь, до кінця року, — тоді строки не застануть вас зненацька.' },
         { t: 'h2', x: 'Офіційні джерела' },
         { t: 'links', items: [
           { label: 'PRH: подання звітності Oy та кооперативів (англійською)', href: SRC.prhOyEn },
@@ -675,7 +675,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Чи потрібна toiminimi tilinpäätös?', a: 'Як правило, ні. Фізична особа-підприємець (toiminimi) зобов’язана складати tilinpäätös, лише якщо і в завершеному, і в попередньому році перевищено щонайменше два пороги мікрокомпанії (баланс 450 000 €, оборот 900 000 €, 10 працівників). Бухгалтерію однаково ведуть, а декларацію (форма 5) подають щороку.' },
+        { q: 'Чи потрібна tilinpäätös для toiminimi?', a: 'Як правило, ні. Фізична особа-підприємець (toiminimi) зобов’язана складати tilinpäätös, лише якщо і в завершеному, і в попередньому році перевищено щонайменше два пороги мікрокомпанії (баланс 450 000 €, оборот 900 000 €, 10 працівників). Бухгалтерію однаково ведуть, а декларацію (форма 5) подають щороку.' },
         { q: 'До якої дати Oy має підготувати звітність, якщо рік закінчується 31.12.2026?', a: 'Tilinpäätös потрібно скласти й підписати, а податкову декларацію подати не пізніше 30.4.2027. Загальні збори — не пізніше 30.6.2027, затверджену звітність подають до торговельного реєстру не пізніше 31.8.2027.' },
         { q: 'Що буде, якщо подати звітність до PRH із запізненням?', a: 'Для Oy та кооперативів призначають збір: 150 € за запізнення до 2 місяців, 300 € — на 2–4 місяці та 600 € — понад 4 місяці або якщо звітність не подано. За повторних запізнень збір подвоюється, а компанію, яка довго не подає звітність, можуть виключити з реєстру.' },
         { q: 'Чи має невелике Oy складати звіт про діяльність?', a: 'Ні. Малій і мікрокомпанії не потрібні ні toimintakertomus, ні звіт про рух грошових коштів. До звітності входять баланс, звіт про прибутки та збитки й примітки, а також пропозиція правління щодо розподілу прибутку.' },
