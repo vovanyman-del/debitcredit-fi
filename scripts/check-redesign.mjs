@@ -500,15 +500,15 @@ async function navigate(width) {
     await page.locator('#suosittele').waitFor();
     await checkCatalogue(page);
     const accordions = page.locator('main button[aria-expanded]:has(+.pc-fold)');
-    assert.equal(await accordions.count(), 13);
-    assert.equal(await page.locator('#faq .pc-fold').count(), 9);
+    assert.equal(await accordions.count(), 14);
+    assert.equal(await page.locator('#faq .pc-fold').count(), 10);
     for (const trigger of await accordions.all()) {
       if (await trigger.getAttribute('aria-expanded') === 'false') await trigger.click();
     }
     const services = await page.locator('.pc-fold[aria-hidden="false"] .tabular-nums').allInnerTexts();
     assert.deepEqual(services.map(priceCents), serviceFees, 'Additional service prices at ' + code + ' ' + width);
     const prices = await page.locator('main').innerText();
-    assert.equal(await page.locator('#faq .pc-fold[aria-hidden="false"]').count(), 9);
+    assert.equal(await page.locator('#faq .pc-fold[aria-hidden="false"]').count(), 10);
     check(!/\{[A-Za-z]+\}/.test(prices), 'Unresolved price labels at ' + code + ' ' + width);
     if (code === 'ru') check(!/\bALV\b/i.test(prices), 'Russian VAT label at ' + width);
   }

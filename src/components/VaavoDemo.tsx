@@ -143,7 +143,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 uut',
     missing2: '2 puudu',
     addReceipt: 'Lisa kviitung',
-    snapOrChoose: 'Pildista või vali kviitung',
     sentToAccountant: 'Kviitung saadetud raamatupidajale',
     booked: 'Kirjendatud',
     receiptBadge: 'Kviitung',
