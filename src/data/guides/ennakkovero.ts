@@ -24,7 +24,7 @@ export const ennakkovero: Guide = {
         { t: 'p', x: 'Jos tuloksesi kasvaa tai pienenee kesken vuoden, muuta ennakkoveroa OmaVerossa. Liian pieni ennakko johtaa jäännösveroon ja korkoon; liian suuri taas sitoo rahaasi turhaan.' },
         { t: 'note', x: 'Korot ja eräpäivät vahvistetaan vuosittain. Varmista ajantasaiset tiedot OmaVerosta tai kirjanpitäjältä. Lähde: vero.fi (2026).' },
         { t: 'h2', x: 'Lisäennakko ja jäännösvero' },
-        { t: 'p', x: 'Jos tulos oli arvioitua suurempi, voit maksaa puuttuvan osan lisäennakkona. Maksamalla lisäennakon ajoissa tilikauden päättymisen jälkeen vältät tai pienennät koron. Jos veroa jää maksamatta, syntyy jäännösvero, jolle lasketaan korkoa.' },
+        { t: 'p', x: 'Jos tulos oli arvioitua suurempi, voit maksaa puuttuvan osan lisäennakkona. Maksamalla lisäennakon ajoissa tilikauden päättymisen jälkeen vältät koron tai pienennät sitä. Jos veroa jää maksamatta, syntyy jäännösvero, jolle lasketaan korkoa.' },
         { t: 'h2', x: 'Apua ennakkoveroon' },
         { t: 'p', x: 'Autamme arvioimaan tuloksesi realistisesti ja pitämään ennakkoveron ajan tasalla, jotta vältät ikäviä yllätyksiä — suomeksi tai venäjäksi. Näet tilanteesi Vaavon asiakasportaalissa.' },
       ],
@@ -63,26 +63,26 @@ export const ennakkovero: Guide = {
     en: {
       title: 'Prepaid tax (ennakkovero): how an entrepreneur pays tax in advance (2026)',
       description:
-        'What is prepaid tax and how is it calculated? How to pay your tax in advance, adjust the prepayment, and avoid a back tax and interest.',
-      lead: 'An entrepreneur pays their income tax mostly in advance, based on estimated profit. We explain how prepaid tax is determined, how to adjust it, and how to avoid a back tax.',
+        'What is prepaid tax and how is it calculated? How to pay your tax in advance, adjust the prepayment, and avoid residual tax and interest.',
+      lead: 'An entrepreneur pays their income tax mostly in advance, based on estimated profit. We explain how prepaid tax is determined, how to adjust it, and how to avoid residual tax.',
       body: [
         { t: 'h2', x: 'What is prepaid tax?' },
-        { t: 'p', x: 'Prepaid tax (ennakkovero) is income tax you pay in advance during the tax year based on your estimated business profit. The tax is paid in instalments via OmaVero. For a toiminimi the profit is taxed as personal income; for a limited company as corporate tax.' },
+        { t: 'p', x: 'Prepaid tax (ennakkovero) is income tax you pay in advance during the tax year based on your estimated business profit. The tax is paid in instalments via OmaVero. For a toiminimi, the profit is taxed as personal income; for a limited company, it is subject to corporate tax.' },
         { t: 'h2', x: 'How is prepaid tax determined?' },
         { t: 'p', x: 'Prepaid tax is based on an estimate of the tax year’s profit. A new entrepreneur gives the estimate themselves; later the Tax Administration uses prior-year data. The number of instalments depends on the size of the tax.' },
         { t: 'h2', x: 'Adjust the prepayment if your income changes' },
-        { t: 'p', x: 'If your profit rises or falls during the year, adjust the prepaid tax in OmaVero. Too low a prepayment leads to a back tax and interest; too high needlessly ties up your money.' },
+        { t: 'p', x: 'If your profit rises or falls during the year, adjust the prepaid tax in OmaVero. Too low a prepayment leads to residual tax and interest; too high needlessly ties up your money.' },
         { t: 'note', x: 'Interest rates and due dates are set yearly. Confirm the current details in OmaVero or with an accountant. Source: vero.fi (2026).' },
         { t: 'h2', x: 'Additional prepayment and back tax' },
-        { t: 'p', x: 'If your profit was higher than estimated, you can pay the missing part as an additional prepayment (lisäennakko). By paying it in time after the financial year ends, you avoid or reduce the interest. If tax remains unpaid, a back tax (jäännösvero) arises, on which interest is charged.' },
+        { t: 'p', x: 'If your profit was higher than estimated, you can pay the missing part as an additional prepayment (lisäennakko). By paying it in time after the financial year ends, you avoid or reduce the interest. If tax remains unpaid, residual tax (jäännösvero) arises, on which interest is charged.' },
         { t: 'h2', x: 'Help with prepaid tax' },
         { t: 'p', x: 'We help you estimate your profit realistically and keep the prepaid tax up to date, so you avoid unpleasant surprises — in Finnish or Russian. You can follow your situation in the Vaavo client portal.' },
       ],
       faq: [
         { q: 'What is prepaid tax?', a: 'Income tax you pay in advance based on your estimated business profit, in instalments via OmaVero.' },
         { q: 'How is prepaid tax calculated?', a: 'Based on an estimate of the tax year’s profit. A new entrepreneur gives the estimate themselves, and later the Tax Administration uses prior-year data.' },
-        { q: 'What if my income changes during the year?', a: 'Adjust the prepaid tax in OmaVero to avoid a back tax or over-paying.' },
-        { q: 'What if I paid too little prepayment?', a: 'A back tax (jäännösvero) arises with interest. To avoid the interest, you can pay an additional prepayment in time after the year ends.' },
+        { q: 'What if my income changes during the year?', a: 'Adjust the prepaid tax in OmaVero to avoid residual tax or overpaying.' },
+        { q: 'What if I paid too little prepayment?', a: 'Residual tax (jäännösvero) is charged, with interest. To avoid the interest, you can pay an additional prepayment in time after the year ends.' },
       ],
     },
     et: {
@@ -92,7 +92,7 @@ export const ennakkovero: Guide = {
       lead: 'Ettevõtja maksab oma tulumaksu peamiselt ette, hinnangulise kasumi alusel. Selgitame, kuidas ettemaks määratakse, kuidas seda muuta ja kuidas vältida juurdemaksu.',
       body: [
         { t: 'h2', x: 'Mis on ettemaks?' },
-        { t: 'p', x: 'Ettemaks (ennakkovero) on tulumaks, mille maksad ette maksuaasta jooksul hinnangulise ärikasumi alusel. Maks makstakse osamaksetena OmaVeros. Toiminimi’l maksustatakse kasum isikliku tuluna ja osaühingul ettevõtte tulumaksuna.' },
+        { t: 'p', x: 'Ettemaks (ennakkovero) on tulumaks, mille maksad ette maksuaasta jooksul hinnangulise ärikasumi alusel. Maks makstakse osamaksetena OmaVeros. Toiminimi-ettevõtjal maksustatakse kasum isikliku tuluna ja osaühingul ettevõtte tulumaksuna.' },
         { t: 'h2', x: 'Kuidas ettemaks määratakse?' },
         { t: 'p', x: 'Ettemaks põhineb maksuaasta kasumi hinnangul. Alustav ettevõtja annab hinnangu ise; edaspidi kasutab maksuamet varasemate aastate andmeid. Osamaksete arv sõltub maksu suurusest.' },
         { t: 'h2', x: 'Muuda ettemaksu, kui tulud muutuvad' },
@@ -113,7 +113,7 @@ export const ennakkovero: Guide = {
     uk: {
       title: 'Авансовий податок (ennakkovero): як підприємець платить податок заздалегідь (2026)',
       description:
-        'Що таке авансовий податок і як він рахується? Як платити податок заздалегідь, змінювати аванс і уникнути доплати (jäännösvero) та відсотків.',
+        'Що таке авансовий податок і як він розраховується? Як платити податок заздалегідь, змінювати аванс і уникнути доплати (jäännösvero) та відсотків.',
       lead: 'Підприємець платить прибутковий податок переважно заздалегідь, за розрахунковим прибутком. Пояснюємо, як визначається авансовий податок, як його змінювати і як уникнути доплати.',
       body: [
         { t: 'h2', x: 'Що таке авансовий податок?' },
@@ -121,8 +121,8 @@ export const ennakkovero: Guide = {
         { t: 'h2', x: 'Як визначається авансовий податок?' },
         { t: 'p', x: 'Авансовий податок ґрунтується на оцінці прибутку податкового року. Початківець дає оцінку сам; надалі податкова використовує дані попередніх років. Кількість частин залежить від розміру податку.' },
         { t: 'h2', x: 'Змінюйте аванс, якщо доходи змінюються' },
-        { t: 'p', x: 'Якщо ваш прибуток зростає або падає протягом року, змініть авансовий податок в OmaVero. Замалий аванс веде до доплати й відсотків; завеликий — даремно заморожує гроші.' },
-        { t: 'note', x: 'Відсотки та терміни сплати підтверджуються щороку. Уточнюйте актуальні дані в OmaVero або в бухгалтера. Джерело: vero.fi (2026).' },
+        { t: 'p', x: 'Якщо ваш прибуток зростає або падає протягом року, змініть авансовий податок в OmaVero. Замалий аванс призводить до доплати й відсотків; завеликий — даремно заморожує гроші.' },
+        { t: 'note', x: 'Відсотки та строки сплати підтверджуються щороку. Уточнюйте актуальні дані в OmaVero або в бухгалтера. Джерело: vero.fi (2026).' },
         { t: 'h2', x: 'Додатковий аванс і доплата' },
         { t: 'p', x: 'Якщо прибуток виявився більшим за розрахунковий, відсутню частину можна сплатити як додатковий аванс (lisäennakko). Сплативши його вчасно після завершення звітного року, ви уникнете або зменшите відсотки. Якщо податок залишається несплаченим, виникає доплата (jäännösvero), на яку нараховуються відсотки.' },
         { t: 'h2', x: 'Допомога з авансовим податком' },
@@ -130,7 +130,7 @@ export const ennakkovero: Guide = {
       ],
       faq: [
         { q: 'Що таке авансовий податок?', a: 'Прибутковий податок, який ви платите заздалегідь за розрахунковим прибутком бізнесу частинами в OmaVero.' },
-        { q: 'Як рахується авансовий податок?', a: 'За оцінкою прибутку податкового року. Початківець дає оцінку сам, далі податкова використовує дані попередніх років.' },
+        { q: 'Як розраховується авансовий податок?', a: 'За оцінкою прибутку податкового року. Початківець дає оцінку сам, далі податкова використовує дані попередніх років.' },
         { q: 'Що, якщо доходи змінюються протягом року?', a: 'Змініть авансовий податок в OmaVero, щоб уникнути доплати або надто великих платежів.' },
         { q: 'Що, якщо я сплатив замало авансу?', a: 'Виникає доплата (jäännösvero) з відсотками. Щоб уникнути відсотків, можна вчасно сплатити додатковий аванс після завершення року.' },
       ],

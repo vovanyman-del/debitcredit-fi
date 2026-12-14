@@ -14,11 +14,11 @@ export const osinkoVaiPalkka: Guide = {
     fi: {
       title: 'Osinko vai palkka? Näin nostat rahaa osakeyhtiöstä verotehokkaasti',
       description:
-        'Osinko vai palkka osakeyhtiöstä? Vertailemme verotuksen 2026: osingon 8 %:n sääntö, 150 000 €:n raja ja palkan edut — sekä miten yhdistät ne fiksusti.',
+        'Osinko vai palkka osakeyhtiöstä? Vertailemme verotusta 2026: osingon 8 %:n sääntö, 150 000 €:n raja ja palkan edut — sekä miten yhdistät ne fiksusti.',
       lead: 'Osakeyhtiön omistaja voi nostaa rahaa palkkana, osinkona tai molempina. Kumpi kannattaa? Käymme läpi verotuksen vuonna 2026 ja sen, miksi yhdistelmä on usein paras ratkaisu.',
       body: [
         { t: 'h2', x: 'Palkka — yhtiölle vähennyskelpoinen' },
-        { t: 'p', x: 'Itsellesi maksama palkka on yhtiölle vähennyskelpoinen kulu, joten se pienentää yhtiön verotettavaa tulosta (yhteisövero 20 %). Palkka verotetaan ansiotulona progressiivisesti, ja siitä maksetaan työnantajan sivukulut. Huom: useimmat omistajayrittäjät ovat YEL-vakuutettuja, jolloin lakisääteinen eläke ja suuri osa sosiaaliturvasta karttuu YEL-työtulon eikä itselle maksetun palkan perusteella.' },
+        { t: 'p', x: 'Itsellesi maksamasi palkka on yhtiölle vähennyskelpoinen kulu, joten se pienentää yhtiön verotettavaa tulosta (yhteisövero 20 %). Palkka verotetaan ansiotulona progressiivisesti, ja siitä maksetaan työnantajan sivukulut. Huom: useimmat omistajayrittäjät ovat YEL-vakuutettuja, jolloin lakisääteinen eläke ja suuri osa sosiaaliturvasta karttuu YEL-työtulon eikä itselle maksetun palkan perusteella.' },
         { t: 'h2', x: 'Osinko — verotehokas tiettyyn rajaan asti' },
         { t: 'p', x: 'Osinko maksetaan yhtiön verojen jälkeisestä voitosta (yhtiö on jo maksanut 20 % yhteisöveroa). Listaamattomasta yhtiöstä osinkoa verotetaan kevyesti tiettyyn rajaan asti:' },
         { t: 'ul', items: [
@@ -44,7 +44,7 @@ export const osinkoVaiPalkka: Guide = {
       ],
       faq: [
         { q: 'Onko osinko vai palkka edullisempi?', a: 'Se riippuu yhtiön voitosta ja nettovarallisuudesta sekä muista tuloistasi. Usein edullisin on yhdistelmä — laskemme sen puolestasi.' },
-        { q: 'Mikä on osingon 8 %:n sääntö?', a: 'Listaamattomasta yhtiöstä osinko enintään 8 % osakkeiden matemaattisesta arvosta verotetaan kevyesti: 150 000 €:een asti 25 % on veronalaista pääomatuloa ja 75 % verovapaata.' },
+        { q: 'Mikä on osingon 8 %:n sääntö?', a: 'Listaamattoman yhtiön osinko, joka on enintään 8 % osakkeiden matemaattisesta arvosta, verotetaan kevyesti: 150 000 €:een asti 25 % on veronalaista pääomatuloa ja 75 % verovapaata.' },
         { q: 'Mikä on 150 000 €:n raja?', a: 'Se on henkilökohtainen vuosiraja kevyemmin verotetulle osingolle ja koskee kaikkia listaamattomien yhtiöiden osinkojasi yhteensä.' },
         { q: 'Voinko nostaa pelkkää osinkoa?', a: 'Voit. YEL-yrittäjän lakisääteinen eläke karttuu YEL-työtulosta palkasta riippumatta, mutta palkan ja osingon yhdistelmä voi silti olla verotuksellisesti järkevä. Paras ratkaisu riippuu kokonaistilanteesta.' },
       ],
@@ -94,7 +94,7 @@ export const osinkoVaiPalkka: Guide = {
       lead: 'A limited-company owner can take money out as salary, dividends or both. Which is better? We go through the 2026 taxation and why a combination is often the best solution.',
       body: [
         { t: 'h2', x: 'Salary — deductible for the company' },
-        { t: 'p', x: 'The salary you pay yourself is a deductible expense for the company, so it lowers the company’s taxable profit (corporate tax 20%). Salary is taxed as earned income on the progressive scale, and employer side costs are paid on it. Note: most owner-entrepreneurs are YEL-insured, in which case the statutory pension and a large part of social security are based on the YEL income (YEL-työtulo), not on the salary you pay yourself.' },
+        { t: 'p', x: 'The salary you pay yourself is a deductible expense for the company, so it lowers the company’s taxable profit (corporate tax 20%). Salary is taxed as earned income on the progressive scale, and the employer pays statutory contributions on it. Note: most owner-entrepreneurs are YEL-insured, in which case the statutory pension and a large part of social security are based on the YEL income (YEL-työtulo), not on the salary you pay yourself.' },
         { t: 'h2', x: 'Dividend — tax-efficient up to a limit' },
         { t: 'p', x: 'A dividend is paid from the company’s after-tax profit (the company has already paid 20% corporate tax). From an unlisted company, dividends are taxed lightly up to certain limits:' },
         { t: 'ul', items: [
@@ -105,14 +105,14 @@ export const osinkoVaiPalkka: Guide = {
         ] },
         { t: 'note', x: 'The figures are for 2026. The €150,000 limit is personal and covers all your unlisted-company dividends combined. The mathematical value is calculated from the company’s net assets. Source: vero.fi, June 2026.' },
         { t: 'h2', x: 'What is the mathematical value?' },
-        { t: 'p', x: 'A share’s mathematical value is the company’s net assets (assets minus liabilities) divided by the number of shares. The higher the net assets, the more lightly-taxed dividend you can take within the 8% rule.' },
+        { t: 'p', x: 'A share’s mathematical value is the company’s net assets (assets minus liabilities) divided by the number of shares. The higher the net assets, the more lightly taxed dividend you can take within the 8% rule.' },
         { t: 'h2', x: 'Which is better — salary or dividend?' },
         { t: 'p', x: 'There is no single right answer. The most efficient approach depends on the company’s profit, its net assets, your other income and how much you value accruing pension and social benefits. Often the best solution is a combination.' },
         { t: 'h2', x: 'A practical rule of thumb' },
         { t: 'ul', items: [
           'Size the salary to your overall situation — a YEL-insured entrepreneur’s pension accrues from the YEL income, not from salary.',
-          'Use the lightly-taxed dividend within the 8% rule.',
-          'Track net assets yearly — they set the favorable dividend amount.',
+          'Use the lightly taxed dividend within the 8% rule.',
+          'Track net assets yearly — they set the favourable dividend amount.',
           'Plan your withdrawals in advance with your accountant.',
         ] },
         { t: 'h2', x: 'Plan it with us' },
@@ -121,7 +121,7 @@ export const osinkoVaiPalkka: Guide = {
       faq: [
         { q: 'Is a dividend or salary more advantageous?', a: 'It depends on the company’s profit and net assets and on your other income. A combination is often the most advantageous — we calculate it for you.' },
         { q: 'What is the 8% dividend rule?', a: 'From an unlisted company, a dividend up to 8% of the shares’ mathematical value is taxed lightly: up to €150,000, 25% is taxable capital income and 75% is tax-free.' },
-        { q: 'What is the €150,000 limit?', a: 'It is a personal annual limit for the lightly-taxed dividend and covers all your unlisted-company dividends combined.' },
+        { q: 'What is the €150,000 limit?', a: 'It is a personal annual limit for the lightly taxed dividend and covers all your unlisted-company dividends combined.' },
         { q: 'Can I take only dividends?', a: 'You can. A YEL-insured entrepreneur’s statutory pension accrues from the YEL income regardless of salary, but a salary/dividend combination is often more tax-efficient. The best choice depends on your situation.' },
       ],
     },
@@ -129,7 +129,7 @@ export const osinkoVaiPalkka: Guide = {
       title: 'Dividend või palk? Kuidas võtta osaühingust raha maksutõhusalt',
       description:
         'Dividend või palk osaühingust? Võrdleme 2026. aasta maksustamist: dividendi 8% reegel, 150 000 € piir ja palga eelised — ning kuidas neid mõistlikult ühendada.',
-      lead: 'Osaühingu omanik saab raha võtta palga, dividendi või mõlemana. Kumb tasub? Vaatame läbi 2026. aasta maksustamise ja selle, miks kombinatsioon on sageli parim lahendus.',
+      lead: 'Osaühingu osanik saab raha võtta palga, dividendi või mõlemana. Kumb tasub? Vaatame läbi 2026. aasta maksustamise ja selle, miks kombinatsioon on sageli parim lahendus.',
       body: [
         { t: 'h2', x: 'Palk — ettevõttele mahaarvatav' },
         { t: 'p', x: 'Endale makstav palk on ettevõttele mahaarvatav kulu, seega vähendab maksustatavat kasumit (ettevõtte tulumaks 20%). Palk maksustatakse teenitud tuluna progresseeruvalt ja sellelt makstakse tööandja kõrvalkulud. NB: enamik omanikettevõtjaid on YEL-kindlustatud — siis arvestatakse pension ja suur osa sotsiaalkaitsest YEL-töötulu (YEL-työtulo), mitte endale makstud palga järgi.' },
@@ -166,11 +166,11 @@ export const osinkoVaiPalkka: Guide = {
     uk: {
       title: 'Дивіденд чи зарплата? Як виводити гроші з Oy податково ефективно',
       description:
-        'Дивіденд чи зарплата з osakeyhtiö? Порівнюємо податки 2026: правило 8% по дивіденду, поріг 150 000 € і плюси зарплати — та як їх розумно поєднати.',
+        'Дивіденд чи зарплата з osakeyhtiö? Порівнюємо податки 2026: правило 8% для дивідендів, поріг 150 000 € і плюси зарплати — та як їх розумно поєднати.',
       lead: 'Власник osakeyhtiö може виводити гроші зарплатою, дивідендом або обома способами. Що вигідніше? Розбираємо оподаткування 2026 року і чому комбінація часто оптимальна.',
       body: [
         { t: 'h2', x: 'Зарплата — вираховується у компанії' },
-        { t: 'p', x: 'Зарплата, яку ви платите собі, є для компанії витратою, що вираховується, тож зменшує оподатковуваний прибуток (корпоративний податок 20%). Зарплата оподатковується як зароблений дохід прогресивно, і з неї сплачуються внески роботодавця. Важливо: більшість власників-підприємців застраховані за YEL — тоді пенсія та значна частина соцзахисту рахуються за YEL-työtulo, а не за зарплатою, яку ви собі платите.' },
+        { t: 'p', x: 'Зарплата, яку ви платите собі, є для компанії витратою, що вираховується, тож зменшує оподатковуваний прибуток (корпоративний податок 20%). Зарплата оподатковується як зароблений дохід прогресивно, і з неї сплачуються внески роботодавця. Важливо: більшість власників-підприємців застраховані за YEL — тоді пенсія та значна частина соцзахисту розраховуються за YEL-työtulo, а не за зарплатою, яку ви собі платите.' },
         { t: 'h2', x: 'Дивіденд — податково ефективний до межі' },
         { t: 'p', x: 'Дивіденд виплачується з прибутку компанії після податків (компанія вже сплатила 20% корпоративного податку). З непублічної компанії дивіденд оподатковується пільгово до певної межі:' },
         { t: 'ul', items: [
@@ -179,14 +179,14 @@ export const osinkoVaiPalkka: Guide = {
           'Дивіденд понад 8%: 75% є оподатковуваним заробленим доходом.',
           'Податок на капітальний дохід — 30% до 30 000 € і 34% понад.',
         ] },
-        { t: 'note', x: 'Цифри наведено на 2026 рік. Поріг 150 000 € особистий і стосується всіх ваших дивідендів з непублічних компаній сумарно. Математична вартість рахується від чистих активів компанії. Джерело: vero.fi, червень 2026.' },
+        { t: 'note', x: 'Цифри наведено на 2026 рік. Поріг 150 000 € особистий і стосується всіх ваших дивідендів з непублічних компаній сумарно. Математичну вартість розраховують на основі чистих активів компанії. Джерело: vero.fi, червень 2026.' },
         { t: 'h2', x: 'Що таке математична вартість?' },
-        { t: 'p', x: 'Математична вартість акції рахується від чистих активів компанії (активи мінус зобовʼязання), поділених на кількість акцій. Що більші чисті активи, то більше пільгово оподатковуваного дивіденду ви можете вивести в межах правила 8%.' },
+        { t: 'p', x: 'Математична вартість акції — це чисті активи компанії (активи мінус зобовʼязання), поділені на кількість акцій. Що більші чисті активи, то більше пільгово оподатковуваного дивіденду ви можете вивести в межах правила 8%.' },
         { t: 'h2', x: 'Що вигідніше — зарплата чи дивіденд?' },
         { t: 'p', x: 'Єдиної правильної відповіді немає. Найефективніший спосіб залежить від прибутку компанії, чистих активів, інших ваших доходів і того, наскільки вам важливе накопичення пенсії та соціальних пільг. Часто найкраще рішення — комбінація.' },
         { t: 'h2', x: 'Практичне правило' },
         { t: 'ul', items: [
-          'Розмір зарплати підбирайте під загальну ситуацію — у YEL-підприємця пенсія йде від YEL-työtulo, а не від зарплати.',
+          'Розмір зарплати підбирайте під загальну ситуацію — у YEL-підприємця пенсія залежить від YEL-työtulo, а не від зарплати.',
           'Використовуйте пільгово оподатковуваний дивіденд у межах правила 8%.',
           'Стежте за чистими активами щороку — вони визначають вигідний розмір дивіденду.',
           'Плануйте виплати заздалегідь разом із бухгалтером.',
@@ -196,9 +196,9 @@ export const osinkoVaiPalkka: Guide = {
       ],
       faq: [
         { q: 'Що вигідніше — дивіденд чи зарплата?', a: 'Залежить від прибутку компанії та чистих активів і ваших інших доходів. Часто вигідніша комбінація — ми її розрахуємо.' },
-        { q: 'Що таке правило 8% по дивіденду?', a: 'З непублічної компанії дивіденд до 8% від математичної вартості акцій оподатковується пільгово: до 150 000 € 25% — оподатковуваний капітальний дохід, 75% — без податку.' },
+        { q: 'Що таке правило 8% для дивідендів?', a: 'З непублічної компанії дивіденд до 8% від математичної вартості акцій оподатковується пільгово: до 150 000 € 25% — оподатковуваний капітальний дохід, 75% — без податку.' },
         { q: 'Що таке поріг 150 000 €?', a: 'Це особистий річний поріг для пільгово оподатковуваного дивіденду; він стосується всіх ваших дивідендів з непублічних компаній сумарно.' },
-        { q: 'Чи можна виводити лише дивіденд?', a: 'Можна. У YEL-підприємця пенсія йде від YEL-työtulo незалежно від зарплати, але комбінація зарплати й дивіденду часто вигідніша за податками. Найкраще рішення залежить від вашої ситуації.' },
+        { q: 'Чи можна виводити лише дивіденд?', a: 'Можна. У YEL-підприємця пенсія залежить від YEL-työtulo, а не від зарплати, але комбінація зарплати й дивіденду часто вигідніша з погляду податків. Найкраще рішення залежить від вашої ситуації.' },
       ],
     },
   },

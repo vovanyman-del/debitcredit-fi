@@ -25,12 +25,12 @@ export const venajankielinenTilitoimisto: Guide = {
           'Индивидуальным предпринимателям (toiminimi): строительство, такси и доставка, услуги, торговля.',
           'Обществам с ограниченной ответственностью (Oy) — от одного владельца до фирм с работниками.',
           'Ассоциациям (ry) и другим объединениям.',
-          'Тем, кто только открывает фирму в Финляндии: регистрация toiminimi или Oy, налоговые регистры.',
+          'Тем, кто только открывает фирму в Финляндии: регистрация toiminimi или Oy, налоговые реестры.',
         ] },
         { t: 'h2', x: 'Что входит в обслуживание' },
         { t: 'ul', items: [
           'Ведение бухгалтерии и ежемесячные декларации НДС.',
-          'Расчёт зарплаты и отчёты в доходный регистр (Tulorekisteri).',
+          'Расчёт зарплаты и отчёты в реестр доходов (Tulorekisteri).',
           'Годовой отчёт (tilinpäätös) и налоговая декларация фирмы.',
           'Текущие вопросы по бухгалтерии и налогам — без доплаты, на русском.',
           'Личный кабинет Vaavo на русском языке: документы, счета, банк, сроки и помощник ИИ, который отвечает на вопросы по вашим цифрам. Кабинет входит в пакет без отдельной подписки.',
@@ -38,7 +38,7 @@ export const venajankielinenTilitoimisto: Guide = {
         { t: 'h2', x: 'Сколько стоит' },
         { t: 'p', x: ru.text(`Месячная цена для toiminimi начинается от ${ru.soleTrader.price}, для Oy — от ${ru.start.price}, без НДС. Цена зависит от числа документов и расчётов зарплаты за месяц. Если документов больше {maxDocs}, запросите индивидуальную цену. Все пакеты и дополнительные услуги есть на странице цен.`) },
         { t: 'h2', x: 'Как перейти к нам от другого бухгалтера' },
-        { t: 'p', x: 'Перенос бухгалтерии от прежнего бюро для новых клиентов бесплатный. Удобнее всего менять бухгалтера на стыке года: прежний бухгалтер закрывает текущий год, а мы начинаем с января. Сменить бюро можно и в середине года — дату согласуем по вашему договору и ближайшим срокам отчётности. Восстановление запущенного учёта — отдельная работа, её объём и цену обсуждаем заранее.' },
+        { t: 'p', x: 'Перенос бухгалтерии от прежнего бюро для новых клиентов бесплатный. Удобнее всего менять бухгалтера на рубеже года: прежний бухгалтер закрывает текущий год, а мы начинаем с января. Сменить бюро можно и в середине года — дату согласуем по вашему договору и ближайшим срокам отчётности. Восстановление запущенного учёта — отдельная работа, её объём и цену обсуждаем заранее.' },
         { t: 'note', x: 'Официальные документы для Vero и PRH составляются на финском языке. Бухгалтер объясняет вам по-русски, что в них написано и что нужно сделать.' },
         { t: 'h2', x: 'Как с нами связаться' },
         { t: 'p', x: 'Напишите в WhatsApp, позвоните или оставьте заявку на сайте. В будни отвечаем в тот же день. Первая консультация бесплатная и ни к чему не обязывает. Приезжать в офис не нужно: работаем удалённо с фирмами по всей Финляндии.' },
@@ -46,7 +46,7 @@ export const venajankielinenTilitoimisto: Guide = {
       faq: [
         { q: 'Можно ли вести всю бухгалтерию на русском?', a: 'Общение с бухгалтером, объяснения и личный кабинет — на русском. Официальная отчётность для Vero и PRH составляется на финском, но мы объясняем её содержание по-русски.' },
         { q: 'Сколько стоит русскоязычный бухгалтер?', a: `Бухгалтерия для toiminimi стоит от ${ru.soleTrader.price}, для Oy — от ${ru.start.price} в месяц без НДС. Цена зависит от числа документов и расчётов зарплаты. Текущие вопросы входят в цену.` },
-        { q: 'Платно ли перейти от другого бухгалтера?', a: 'Нет, перенос бухгалтерии от прежнего бюро для новых клиентов бесплатный. Отдельно оплачивается только восстановление запущенного учёта, если оно нужно.' },
+        { q: 'Нужно ли платить за переход от другого бухгалтера?', a: 'Нет, перенос бухгалтерии от прежнего бюро для новых клиентов бесплатный. Отдельно оплачивается только восстановление запущенного учёта, если оно нужно.' },
         { q: 'Работаете ли вы только в Хельсинки?', a: 'Нет. Бюро находится в Хельсинки, но мы обслуживаем фирмы по всей Финляндии удалённо.' },
         { q: 'На каких языках говорит бухгалтер?', a: 'На русском и финском. Личный кабинет Vaavo доступен на финском, русском, английском, эстонском и украинском.' },
       ],
@@ -86,7 +86,7 @@ export const venajankielinenTilitoimisto: Guide = {
     },
     en: {
       title: 'Russian-speaking accountant in Helsinki and across Finland',
-      description: `Accounting firm Debit Credit serves clients in Finnish and Russian: sole traders, limited companies and associations. From ${en.soleTrader.price}/month, switching from your previous firm is free.`,
+      description: `Accounting firm Debit Credit serves clients in Finnish and Russian: sole traders, limited companies and associations. From ${en.soleTrader.price}/month; switching from your previous firm is free.`,
       lead: 'Debit Credit is a Helsinki accounting firm keeping the books of more than 70 companies and associations across Finland. Our accountant works in Finnish and Russian: you get explanations in Russian, and dealings with the Tax Administration and the Trade Register are handled in Finnish.',
       body: [
         { t: 'h2', x: 'Who we help' },
@@ -109,7 +109,7 @@ export const venajankielinenTilitoimisto: Guide = {
         { t: 'h2', x: 'Switching from another accounting firm' },
         { t: 'p', x: 'Moving your bookkeeping over from your previous firm is free for new clients. The easiest moment is the turn of the year: your previous firm closes the current year and we start in January. Switching mid-year also works. Catching up on neglected bookkeeping is separate work, agreed in advance.' },
         { t: 'h2', x: 'Contact' },
-        { t: 'p', x: 'Message us on WhatsApp, call, or send the contact form. On weekdays we reply the same day. The first consultation is free. We work remotely with companies all over Finland.' },
+        { t: 'p', x: 'Message us on WhatsApp, call, or use the contact form. On weekdays we reply the same day. The first consultation is free. We work remotely with companies all over Finland.' },
       ],
       faq: [
         { q: 'Does Debit Credit serve clients in Russian?', a: 'Yes. Our accountant works in Finnish and Russian, and the Vaavo client portal is also available in Russian.' },
@@ -130,7 +130,7 @@ export const venajankielinenTilitoimisto: Guide = {
           'Vaavo kliendiportaal viies keeles, sisaldub igas paketis.',
         ] },
         { t: 'h2', x: 'Hinnad ja üleminek' },
-        { t: 'p', x: et.text(`Kuuhind algab FIE-le ${et.soleTrader.price} ja OÜ-le ${et.start.price} (+ käibemaks). Hind sõltub dokumentide ja palgalehtede arvust. Kui dokumente on kuus üle {maxDocs}, küsi pakkumist. Raamatupidamise üleviimine eelmiselt büroolt on uutele klientidele tasuta. Lihtsaim aeg vahetuseks on aastavahetus: eelmine büroo lõpetab jooksva aasta ja meie alustame jaanuarist.`) },
+        { t: 'p', x: et.text(`Kuuhind algab FIE-le ${et.soleTrader.price} ja osaühingule ${et.start.price} (+ käibemaks). Hind sõltub dokumentide ja palgalehtede arvust. Kui dokumente on kuus üle {maxDocs}, küsi pakkumist. Raamatupidamise üleviimine eelmiselt büroolt on uutele klientidele tasuta. Lihtsaim aeg vahetuseks on aastavahetus: eelmine büroo lõpetab jooksva aasta ja meie alustame jaanuarist.`) },
       ],
       faq: [
         { q: 'Kas büroo vahetamine on tasuta?', a: 'Jah, raamatupidamise üleviimine eelmiselt büroolt on uutele klientidele tasuta. Hooletusse jäetud raamatupidamise korrastamine on eraldi töö.' },

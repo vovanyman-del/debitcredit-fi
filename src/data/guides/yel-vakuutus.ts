@@ -180,7 +180,7 @@ export const yelVakuutus: Guide = {
         { t: 'h2', x: 'Mistä vakuutuksen saa?' },
         { t: 'p', x: 'YEL-vakuutuksen voi ottaa mistä tahansa työeläkevakuutusyhtiöstä (Elo, Ilmarinen, Varma, Veritas) tai eläkekassasta, jos omalla alallasi toimii sellainen (Apteekkien eläkekassa, Eläkekassa Verso). Lakisääteinen maksuprosentti on sama kaikkialla. Eroja on palvelussa ja verkkoasioinnissa. Vakuutuksen voi myöhemmin siirtää toiseen yhtiöön.' },
         { t: 'h2', x: 'Esimerkki euroina' },
-        { t: 'p', x: 'Aila perustaa toiminimen vuonna 2026 ja tekee siivouspalveluita täyttä päivää. Työeläkeyhtiö vahvistaa hänen YEL-työtulokseen 30 000 euroa vuodessa.' },
+        { t: 'p', x: 'Aila perustaa toiminimen vuonna 2026 ja tekee siivoustöitä kokopäiväisesti. Työeläkeyhtiö vahvistaa hänen YEL-työtulokseen 30 000 euroa vuodessa.' },
         { t: 'ul', items: [
           'Normaali maksu olisi 30 000 × 24,4 % = 7 320 euroa vuodessa eli 610 euroa kuukaudessa.',
           'Aloittavana yrittäjänä Aila maksaa 48 kuukauden ajan 19,032 %: 5 709,60 euroa vuodessa eli 475,80 euroa kuukaudessa. Säästö on 1 610,40 euroa vuodessa.',
@@ -188,7 +188,7 @@ export const yelVakuutus: Guide = {
           'Koska työtulo ylittää 15 481 euroa, Aila voi liittyä yrittäjän työttömyyskassaan. Kelan esimerkissä 20 000 euron YEL-työtulolla sairauspäiväraha on noin 47 euroa arkipäivältä, joten 30 000 euron työtulolla se on suurempi.',
           'Maksut ovat vähennyskelpoisia, joten ne pienentävät Ailan verotettavaa tuloa.',
         ] },
-        { t: 'p', x: 'Jos Aila olisi valinnut alarajan työtulon 9 423,09 euroa, maksu olisi ollut 2 299,23 euroa vuodessa ilman alennusta. Hän säästäisi nyt, mutta eläkettä karttuisi vain noin kolmannes, myös Kelan päivärahat jäisivät selvästi pienemmiksi, eikä hän pääsisi työttömyyskassaan.' },
+        { t: 'p', x: 'Jos Aila olisi valinnut alarajan työtulon 9 423,09 euroa, maksu olisi ollut 2 299,23 euroa vuodessa ilman alennusta. Hän säästäisi nyt, mutta eläkettä karttuisi vain noin kolmannes, Kelan päivärahat jäisivät selvästi pienemmiksi eikä hän pääsisi työttömyyskassaan.' },
         { t: 'h2', x: 'Yleisimmät virheet' },
         { t: 'ul', items: [
           'Liian matala työtulo maksujen säästämiseksi. Sairauspäivärahan, vanhempainrahan ja eläkkeen taso jää pieneksi juuri silloin, kun turvaa tarvitaan.',
@@ -219,8 +219,8 @@ export const yelVakuutus: Guide = {
         { q: 'Paljonko YEL maksaa vuonna 2026?', a: '24,4 % vahvistetusta työtulosta iästä riippumatta. Aloittava yrittäjä saa 22 %:n alennuksen ensimmäisten 48 kuukauden ajan, jolloin maksu on 19,032 %. Esimerkiksi 30 000 euron työtulolla maksu on 7 320 euroa vuodessa, alennuksella 5 709,60 euroa.' },
         { q: 'Tarvitseeko kevytyrittäjä YEL-vakuutuksen?', a: 'Tarvitsee, jos työtulo on vähintään 9 423,09 euroa vuodessa ja muut ehdot täyttyvät. Laskutuspalvelu ei ole työnantaja. Ilman YEL:ää kevytyrittäjän työstä ei myöskään lasketa tuloa Kelan päivärahoihin.' },
         { q: 'Milloin osakeyhtiön osakas tarvitsee YEL:n?', a: 'Kun hän työskentelee yhtiössä johtavassa asemassa ja omistaa yksin yli 30 % tai yhdessä samassa taloudessa asuvien perheenjäsentensä kanssa yli 50 % osakkeista tai äänistä. Muuten yhtiöltä saatu palkka vakuutetaan TyEL:n mukaan.' },
-        { q: 'Mitä tapahtuu, jos otan YEL:n myöhässä?', a: 'Vakuutus otetaan takautuvasti, mutta myös itse myöhässä otettuna enintään kuluvalta ja sitä välittömästi edeltäneeltä kolmelta kalenterivuodelta. Valtiokonttori voi määrätä laiminlyöntimaksun, joka on enintään laiminlyöntiajan maksujen suuruinen. Jos et korjaa tilannetta kehotuksesta, Eläketurvakeskus ottaa vakuutuksen puolestasi kuluvalle ja kolmelle edelliselle vuodelle, eikä alennusta silloin saa.' },
-        { q: 'Voinko vähentää YEL-maksut verotuksessa?', a: 'Kyllä, kokonaan. Toiminimi voi vähentää ne elinkeinotoiminnan, omassa tai puolison verotuksessa, mutta vain kerran. Osakeyhtiön osakas vähentää ne omasta tai puolison ansiotulosta.' },
+        { q: 'Mitä tapahtuu, jos otan YEL:n myöhässä?', a: 'Vakuutus otetaan takautuvasti, mutta itse myöhässä otettunakin enintään kuluvalle ja sitä välittömästi edeltäneelle kolmelle kalenterivuodelle. Valtiokonttori voi määrätä laiminlyöntimaksun, joka on enintään laiminlyöntiajan maksujen suuruinen. Jos et korjaa tilannetta kehotuksesta, Eläketurvakeskus ottaa vakuutuksen puolestasi kuluvalle ja kolmelle edelliselle vuodelle, eikä alennusta silloin saa.' },
+        { q: 'Voinko vähentää YEL-maksut verotuksessa?', a: 'Kyllä, kokonaan. Toiminimiyrittäjä voi vähentää ne elinkeinotoiminnan verotuksessa tai omassa tai puolison verotuksessa, mutta vain kerran. Osakeyhtiön osakas vähentää ne omasta tai puolison ansiotulosta.' },
       ],
     },
     ru: {
@@ -234,7 +234,7 @@ export const yelVakuutus: Guide = {
         { t: 'h2', x: 'Кто обязан оформить YEL' },
         { t: 'p', x: 'Страховка обязательна, если выполнены все условия:' },
         { t: 'ul', items: [
-          'Вам исполнилось 18 лет, и вы ещё не достигли верхнего возраста: 69 лет для родившихся в 1958–1961 годах и 70 лет для родившихся в 1962 году и позже.',
+          'Вам исполнилось 18 лет, и вы ещё не достигли верхнего возрастного предела: 69 лет для родившихся в 1958–1961 годах и 70 лет для родившихся в 1962 году и позже.',
           'Вы сами работаете в бизнесе. Одного владения недостаточно.',
           'Деятельность длится без перерыва не менее четырёх месяцев после 18-летия.',
           'Ваш расчётный доход YEL (YEL-työtulo) — не менее 9 423,09 € в год (2026).',
@@ -276,7 +276,7 @@ export const yelVakuutus: Guide = {
         { t: 'h2', x: 'На что влияет доход YEL' },
         { t: 'ul', items: [
           'Пенсия: каждый год копится 1,5 % годового дохода YEL. От него же зависят пенсия по нетрудоспособности и пенсия по потере кормильца.',
-          'Больничное пособие Kela (sairauspäiväraha): у предпринимателя его считают от дохода YEL, а не от зарплаты из своей фирмы и не от прибыли бизнеса. Общий период ожидания (omavastuuaika) — день заболевания и ещё 9 рабочих дней. Если YEL действует на момент болезни, за этот период платят YEL-päiväraha, а её собственный период ожидания — только день заболевания.',
+          'Больничное пособие Kela (sairauspäiväraha): у предпринимателя его считают от дохода YEL, а не от зарплаты из своей фирмы и не от прибыли бизнеса. Общий период ожидания (omavastuuaika) — день заболевания и ещё 9 рабочих дней. Если YEL действует на момент болезни, за этот период платят YEL-päiväraha, а его собственный период ожидания — только день заболевания.',
           'Пособия по беременности и уходу за ребёнком (vanhempainpäivärahat) тоже считают от дохода YEL. Без действующего YEL доход от предпринимательства в годовой доход для Kela не попадает вовсе — это касается и kevytyrittäjä.',
           'Безработица: вступить в кассу по безработице для предпринимателей можно при доходе YEL от 15 481 € в год (2026). С меньшим доходом остаётся только базовая защита Kela.',
           'Несчастные случаи: YEL не страхует от травм на работе. Можно оформить добровольную страховку от несчастных случаев и профзаболеваний, выплаты по ней привязаны к доходу YEL.',
@@ -306,7 +306,7 @@ export const yelVakuutus: Guide = {
           'Игнорировать требование. Eläketurvakeskus следит за страхованием: если нарушение не исправить, он оформит страховку за счёт предпринимателя за текущий и три предыдущих календарных года. За более ранний период пенсию уже не накопить, а скидку начинающего при принудительном страховании не дают.',
           'Думать, что подработка или kevytyrittäjä не подпадают под YEL. Решают только условия, а не форма бизнеса или занятость.',
           'Акционер osakeyhtiö считает, что зарплата заменяет YEL. Пособия Kela считают от дохода YEL, а не от зарплаты.',
-          'Не ответить на предложение о пересмотре дохода в течение двух недель — доход изменят без вашего мнения.',
+          'Не ответить на предложение о пересмотре дохода в течение двух недель — доход изменят без учёта вашего мнения.',
           'Вычесть взносы YEL дважды: и в декларации бизнеса, и в личной.',
         ] },
         { t: 'note', x: 'Цифры 2026 года: взнос 24,4 %, скидка начинающим 22 % на 48 месяцев, нижний предел дохода 9 423,09 €, верхний 214 000 €, порог для кассы по безработице 15 481 €. В октябре 2026 года правительство внесло в парламент законопроект о реформе YEL: с 2028 года предприниматель мог бы выбирать основой взноса либо нынешний доход YEL, либо облагаемый заработанный доход от бизнеса, при этом доход YEL должен был бы составлять не менее 50 % облагаемого заработанного дохода (в переходный период 2028–2032 годов — постепенно от 30 до 50 %). Скидку начинающим отменили бы для новых предпринимателей, а нынешние могли бы её сохранить. Это ещё не закон, и детали могут измениться при рассмотрении в парламенте. Источники: закон 1272/2006, Eläketurvakeskus, Kela и налоговая Verohallinto.' },
@@ -381,7 +381,7 @@ export const yelVakuutus: Guide = {
           'A new entrepreneur pays 22% less for the first 48 months of their first period of self-employment, i.e. 19.032% of work income. If the business ends earlier, the unused discount months can be used in a later period. The discount does not reduce your pension, which accrues on your confirmed work income.',
           'Flexible payments: once per calendar year you may, under certain conditions, pay 10–100% more or 10–20% less than your work income implies without changing it. Paying more increases your pension; paying less reduces it.',
           'You can split the contribution into 1, 2, 3, 4, 6 or 12 instalments a year, with at least half falling due before August. A single instalment in January is the cheapest option, because interest is added to instalments weighted towards the end of the year.',
-          'You are personally liable for your YEL contributions, also as a limited company shareholder.',
+          'You are personally liable for your YEL contributions, even as a limited company shareholder.',
         ] },
         { t: 'h2', x: 'What YEL work income affects' },
         { t: 'ul', items: [
@@ -450,7 +450,7 @@ export const yelVakuutus: Guide = {
       lead: 'YEL ehk ettevõtja pensionikindlustus on Soomes kohustuslik peaaegu igaühele, kes oma ettevõttes ise töötab: füüsilisest isikust ettevõtjale (toiminimi), arveldusteenuse kaudu töötavale kergettevõtjale ja osaühingu (osakeyhtiö) põhiomanikule. YEL-töötulust oleneb lisaks pensionile ka Kela haigus- ja vanemahüvitis. Panime kokku 2026. aasta piirmäärad, maksed ja reeglid ning näite eurodes.',
       body: [
         { t: 'h2', x: 'Mis on YEL?' },
-        { t: 'p', x: 'YEL on ettevõtjate pensioniseaduse (yrittäjän eläkelaki 1272/2006) järgne kohustuslik töötulupõhine pensionikindlustus. Ettevõtjal pole tööandjat, kes tema pensioni eest maksaks, seega kindlustab ta end ise. YEL ei ole maks: maksed lähevad sinu valitud pensionikindlustusseltsile või pensionikassale ning nende pealt kogunevad pension ja sotsiaalne kaitse. Kohustuslikku YEL-i ei saa asendada vabatahtliku pensionisäästuga. Kui sul on mitu ettevõtet, katab need kõik üks YEL-kindlustus.' },
+        { t: 'p', x: 'YEL on ettevõtjate pensioniseaduse (yrittäjän eläkelaki 1272/2006) kohane kohustuslik töötulupõhine pensionikindlustus. Ettevõtjal pole tööandjat, kes tema pensioni eest maksaks, seega kindlustab ta end ise. YEL ei ole maks: maksed lähevad sinu valitud pensionikindlustusseltsile või pensionikassale ning nende pealt kogunevad pension ja sotsiaalne kaitse. Kohustuslikku YEL-i ei saa asendada vabatahtliku pensionisäästuga. Kui sul on mitu ettevõtet, katab need kõik üks YEL-kindlustus.' },
         { t: 'h2', x: 'Kes peab YEL-kindlustuse võtma?' },
         { t: 'p', x: 'Kindlustus on kohustuslik, kui kõik järgmised tingimused on täidetud:' },
         { t: 'ul', items: [
@@ -465,11 +465,11 @@ export const yelVakuutus: Guide = {
         { t: 'ul', items: [
           'Toiminimi (FIE): YEL, kui tingimused on täidetud.',
           'Avoin yhtiö ja kommandiittiyhtiö (täis- ja usaldusühing): isiklikult vastutavad osanikud on YEL-ettevõtjad. Usaldusühingu usaldusosanik kindlustatakse palga pealt TyEL-i järgi.',
-          'Osaühing (osakeyhtiö): juhtival kohal (tegevjuht, juhatuse liige vms) töötav osanik on YEL-ettevõtja, kui talle kuulub üksi üle 30 % osakutest või häältest või koos samas leibkonnas elavate pereliikmetega üle 50 %. Arvesse läheb ka teise ettevõtte kaudu omamine.',
+          'Osaühing (osakeyhtiö): juhtival kohal (tegevjuht, juhatuse liige vms) töötav osanik on YEL-ettevõtja, kui talle kuulub üksi üle 30 % osadest või häältest või koos samas leibkonnas elavate pereliikmetega üle 50 %. Arvesse läheb ka teise ettevõtte kaudu omamine.',
           'Kergettevõtja: samad reeglid mis teistelgi. Arveldusteenus ei ole sinu tööandja, seega on YEL kohustuslik, kui töötulu on vähemalt 9 423,09 € aastas.',
         ] },
         { t: 'h3', x: 'Pereliikmed' },
-        { t: 'p', x: 'Pereliikmed on abikaasa või elukaaslane ning otsejoones üles- või allapoole sugulased, kes elavad ettevõtjaga samas leibkonnas. Toiminimi-ettevõttes töötav abikaasa on YEL-ettevõtja, samuti muu pereliige, kes töötab palgata. Kui muule pereliikmele kui abikaasale makstakse palka, kindlustatakse ta TyEL-i järgi.' },
+        { t: 'p', x: 'Pereliikmed on abikaasa või elukaaslane ning otsejoone ülenejad või alanejad sugulased, kes elavad ettevõtjaga samas leibkonnas. Toiminimi-ettevõttes töötav abikaasa on YEL-ettevõtja, samuti muu pereliige, kes töötab palgata. Kui muule pereliikmele kui abikaasale makstakse palka, kindlustatakse ta TyEL-i järgi.' },
         { t: 'h3', x: 'Kes YEL-i ei vaja?' },
         { t: 'ul', items: [
           'Ettevõtja, kelle töötulu jääb alla 9 423,09 € aastas. Vabatahtliku YEL-kindlustuse saab avalduse alusel siiski võtta, kuid mitte tagasiulatuvalt.',
@@ -529,7 +529,7 @@ export const yelVakuutus: Guide = {
           'Töötulu ülevaatuse ettepanekule ei vastata kahe nädala jooksul ja töötulu muutub ilma sinu hinnanguta.',
           'YEL-maksed arvatakse maha kaks korda – nii ettevõtluse kui ka isiklikus deklaratsioonis.',
         ] },
-        { t: 'note', x: '2026. aasta arvud: makse 24,4 %, alustaja soodustus 22 % 48 kuu jooksul, töötulu alampiir 9 423,09 €, ülempiir 214 000 € ja töötuskassa piir 15 481 €. 2026. aasta oktoobris andis valitsus parlamendile üle YEL-i reformi eelnõu: alates 2028. aastast võiks ettevõtja valida makse aluseks kas praeguse töötulu või ettevõtluse maksustatava teenitud tulu kusjuures töötulu peaks olema vähemalt 50 % maksustatavast teenitud tulust (üleminekuajal 2028–2032 järk-järgult 30–50 %). Alustaja soodustus kaoks uutel ettevõtjatel, praegused võiksid selle säilitada. Eelnõu ei ole veel seadus ja üksikasjad võivad parlamendis menetlemise käigus muutuda. Allikad: ettevõtjate pensioniseadus (1272/2006), Eläketurvakeskus, Kela ja Soome maksuamet.' },
+        { t: 'note', x: '2026. aasta arvud: makse 24,4 %, alustaja soodustus 22 % 48 kuu jooksul, töötulu alampiir 9 423,09 €, ülempiir 214 000 € ja töötuskassa piir 15 481 €. 2026. aasta oktoobris andis valitsus parlamendile üle YEL-i reformi eelnõu: alates 2028. aastast võiks ettevõtja valida makse aluseks kas praeguse töötulu või ettevõtluse maksustatava teenitud tulu, kusjuures töötulu peaks olema vähemalt 50 % maksustatavast teenitud tulust (üleminekuajal 2028–2032 järk-järgult 30–50 %). Alustaja soodustus kaoks uutel ettevõtjatel, praegused võiksid selle säilitada. Eelnõu ei ole veel seadus ja üksikasjad võivad parlamendis menetlemise käigus muutuda. Allikad: ettevõtjate pensioniseadus (1272/2006), Eläketurvakeskus, Kela ja Soome maksuamet.' },
         { t: 'h2', x: 'Aitame YEL-i õigesti paika panna' },
         { t: 'p', x: 'Tilitoimisto Debit Credit aitab välja selgitada, kas sul on YEL-kohustus, ja vaatab koos sinuga läbi, milline töötulu sobib sinu tööga ja vajaliku kaitsega. Kirjendame YEL-maksed, hoolitseme, et need arvataks maksustamisel maha õigesti ja ainult kord, ning aitame, kui pensionikindlustusseltsi ülevaatuse ettepanek saabub. Teenindame soome ja vene keeles. Võta ühendust ja vaatame sinu YEL-olukorra koos üle.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -548,7 +548,7 @@ export const yelVakuutus: Guide = {
         { q: 'Kas YEL on kohustuslik ka kõrvaltegevusena?', a: 'Jah, kui tingimused on täidetud: oled 18–69-aastane (1962. aastal või hiljem sündinutel kuni 70), töötad ettevõttes, tegevus on kestnud vähemalt neli kuud ja töötulu on vähemalt 9 423,09 € aastas (2026). See, kas töö on põhitöö, ei loe.' },
         { q: 'Kui palju YEL 2026. aastal maksab?', a: '24,4 % kinnitatud töötulust vanusest olenemata. Alustav ettevõtja saab esimesed 48 kuud 22 % soodustust ja makse on 19,032 %. Näiteks 30 000 € töötulu korral on makse 7 320 € aastas, soodustusega 5 709,60 €.' },
         { q: 'Kas kergettevõtja vajab YEL-i?', a: 'Jah, kui töötulu on vähemalt 9 423,09 € aastas ja muud tingimused on täidetud. Arveldusteenus ei ole tööandja. Ilma YEL-ita ei arvestata kergettevõtja tööd ka Kela hüvitiste puhul.' },
-        { q: 'Millal vajab YEL-i osaühingu osanik?', a: 'Kui ta töötab ühingus juhtival kohal ja talle kuulub üksi üle 30 % osakutest või häältest või koos samas leibkonnas elavate pereliikmetega üle 50 %. Muidu kindlustatakse ühingult saadud palk TyEL-i järgi.' },
+        { q: 'Millal vajab YEL-i osaühingu osanik?', a: 'Kui ta töötab ühingus juhtival kohal ja talle kuulub üksi üle 30 % osadest või häältest või koos samas leibkonnas elavate pereliikmetega üle 50 %. Muidu kindlustatakse ühingult saadud palk TyEL-i järgi.' },
         { q: 'Mis juhtub, kui võtan YEL-i hilinemisega?', a: 'Kindlustus võetakse tagasiulatuvalt, kuid ka ise hilinemisega võttes kõige rohkem jooksva ja kolme eelmise kalendriaasta eest. Riigikassa võib määrata hooletustasu kuni hooletusaja maksete suuruses. Kui meeldetuletuse peale olukorda ei paranda, võtab Eläketurvakeskus kindlustuse sinu eest jooksva ja kolme eelmise aasta eest ning alustaja soodustust siis ei ole.' },
         { q: 'Kas YEL-makseid saab maksudest maha arvata?', a: 'Jah, täies ulatuses. Toiminimi saab need maha arvata ettevõtluse, oma või abikaasa maksustamisel, kuid ainult üks kord. Osaühingu osanik arvab need maha oma või abikaasa teenitud tulust.' },
       ],
@@ -556,7 +556,7 @@ export const yelVakuutus: Guide = {
     uk: {
       title: 'YEL 2026: пенсійне страхування підприємця у Фінляндії',
       description:
-        'YEL 2026: хто мусить оформити страховку, як визначають дохід YEL (työtulo), внесок 24,4 % і знижка 22 % новачкам, допомоги Kela, податковий вирахунок.',
+        'YEL 2026: хто мусить оформити страховку, як визначають дохід YEL (työtulo), внесок 24,4 % і знижка 22 % новачкам, допомоги Kela, податкове вирахування.',
       lead: 'YEL — обов’язкове пенсійне страхування підприємця. Воно потрібне майже кожному, хто сам працює у своєму бізнесі: власнику toiminimi, «легкому» підприємцю (kevytyrittäjä) і основному власнику osakeyhtiö. Від доходу YEL залежить не лише пенсія, а й допомоги Kela у разі хвороби та по догляду за дитиною. Зібрали ліміти, ставки й правила 2026 року та приклад у євро.',
       body: [
         { t: 'h2', x: 'Що таке YEL' },
@@ -574,7 +574,7 @@ export const yelVakuutus: Guide = {
         { t: 'h3', x: 'Усе вирішує форма бізнесу' },
         { t: 'ul', items: [
           'Toiminimi (фізична особа-підприємець): YEL, якщо виконано умови.',
-          'Avoin yhtiö і kommandiittiyhtiö: учасники з особистою відповідальністю — підприємці за YEL. «Мовчазного» учасника kommandiittiyhtiö страхують за TyEL, як працівника.',
+          'Avoin yhtiö і kommandiittiyhtiö: учасники з особистою відповідальністю — підприємці за YEL. Учасника-вкладника (командитора) kommandiittiyhtiö страхують за TyEL, як працівника.',
           'Osakeyhtiö: акціонер на керівній посаді (toimitusjohtaja, член правління чи подібне) — підприємець за YEL, якщо йому одному належить понад 30 % акцій або голосів чи разом із членами сім’ї, які живуть з ним в одному домогосподарстві, — понад 50 %. Ураховується й володіння через іншу компанію.',
           'Kevytyrittäjä: ті самі правила, що й для всіх. Сервіс виставлення рахунків — не ваш роботодавець, тож YEL обов’язковий, якщо дохід YEL становить щонайменше 9 423,09 € на рік.',
         ] },
@@ -615,7 +615,7 @@ export const yelVakuutus: Guide = {
         { t: 'ul', items: [
           'Toiminimi: внески YEL вираховують або в податковій декларації бізнесу (форма 5), або у своїй попередньо заповненій декларації, або в декларації чоловіка чи дружини — але лише один раз. Якщо внески проведено в бухгалтерії як витрати, а вирахування ви робите особисто, у формі 5 їх треба зазначити як невираховувані витрати.',
           'Акціонер osakeyhtiö зі страховкою YEL: страховка й внески особисті. Їх вираховують зі свого заробленого доходу або доходу чоловіка чи дружини в попередньо заповненій декларації, у пункті YEL- tai MYEL-maksut.',
-          'Особисте вирахування заощаджує суму, що дорівнює вашій ставці податку на зароблений дохід. Добровільний YEL, якщо дохід нижчий за поріг, теж вираховується.',
+          'Особисте вирахування зменшує податок на суму внесків, помножену на вашу ставку податку на зароблений дохід. Добровільний YEL, якщо дохід нижчий за поріг, теж вираховується.',
         ] },
         { t: 'h2', x: 'Де оформити страховку' },
         { t: 'p', x: 'YEL можна оформити в будь-якій пенсійній страховій компанії (Elo, Ilmarinen, Varma, Veritas) або в пенсійній касі, якщо така є у вашій галузі (Apteekkien eläkekassa, Eläkekassa Verso). Ставку внеску встановлює закон, і вона скрізь однакова. Різниця — у сервісі та онлайн-кабінеті. Страховку можна згодом перевести до іншої компанії.' },
@@ -635,8 +635,8 @@ export const yelVakuutus: Guide = {
           'Не оформити страховку за шість місяців. На заяву пенсійної компанії Valtiokonttori може призначити штраф (laiminlyöntimaksu) у розмірі до суми внесків за пропущений період — тобто заплатити доведеться до подвійної суми.',
           'Ігнорувати вимогу. Eläketurvakeskus стежить за страхуванням: якщо порушення не виправити, він оформить страховку за рахунок підприємця за поточний і три попередні календарні роки. За раніший період пенсію вже не накопичити, а знижки початківця за примусового страхування не дають.',
           'Вважати, що підробіток або kevytyrittäjä не підпадають під YEL. Вирішують лише умови, а не форма бізнесу чи зайнятість.',
-          'Акціонер osakeyhtiö вважає, що зарплата замінює YEL. Допомоги Kela рахують від доходу YEL, а не від зарплати.',
-          'Не відповісти на пропозицію щодо перегляду доходу протягом двох тижнів — дохід змінять без вашої думки.',
+          'Вважати, що зарплата акціонера osakeyhtiö замінює YEL. Допомоги Kela рахують від доходу YEL, а не від зарплати.',
+          'Не відповісти на пропозицію щодо перегляду доходу протягом двох тижнів — дохід змінять без урахування вашої думки.',
           'Вирахувати внески YEL двічі: і в декларації бізнесу, і в особистій.',
         ] },
         { t: 'note', x: 'Цифри 2026 року: внесок 24,4 %, знижка початківцям 22 % на 48 місяців, нижня межа доходу 9 423,09 €, верхня 214 000 €, поріг для каси з безробіття 15 481 €. У жовтні 2026 року уряд вніс до парламенту законопроєкт про реформу YEL: з 2028 року підприємець міг би обирати основою внеску або нинішній дохід YEL, або оподатковуваний зароблений дохід від бізнесу, при цьому дохід YEL мав би становити щонайменше 50 % оподатковуваного заробленого доходу (у перехідний період 2028–2032 років — поступово від 30 до 50 %). Знижку початківцям скасували б для нових підприємців, а чинні могли б її зберегти. Це ще не закон, і деталі можуть змінитися під час розгляду в парламенті. Джерела: закон 1272/2006, Eläketurvakeskus, Kela і податкова Verohallinto.' },

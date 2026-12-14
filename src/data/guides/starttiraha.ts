@@ -26,7 +26,7 @@ export const starttiraha: Guide = {
         { t: 'note', x: 'Summat ja käytännöt voivat muuttua, ja myöntäminen on harkinnanvaraista. Lähde: Työmarkkinatori (tarkistettu 6/2026). Varmista ajantasaiset tiedot omalta työllisyysalueeltasi.' },
         { t: 'h2', x: 'Kuka voi saada starttirahan?' },
         { t: 'ul', items: [
-          'Ryhdyt päätoimiseksi yrittäjäksi (myös palkkatyöstä, opiskelusta tai sivutoimisesta yrittäjyydestä siirtyvä).',
+          'Ryhdyt päätoimiseksi yrittäjäksi (myös jos siirryt palkkatyöstä, opinnoista tai sivutoimisesta yrittäjyydestä).',
           'Sinulla on riittävät valmiudet yritystoimintaan.',
           'Yritystoiminta arvioidaan kannattavaksi.',
           'Et ole aloittanut päätoimista yritystoimintaa ennen starttirahan hakemista.',
@@ -55,7 +55,7 @@ export const starttiraha: Guide = {
       title: 'Starttiraha 2026: кому положено, сколько и как подать',
       description:
         'Starttiraha 2026: около 800 €/мес до 12 месяцев новому предпринимателю. Кто может получить, какие условия и как подать — понятный гид.',
-      lead: 'Starttiraha (стартовое пособие) обеспечивает доход на старте, когда вы становитесь предпринимателем на полную занятость. Разбираем сумму, срок, условия и подачу в 2026 году.',
+      lead: 'Starttiraha (стартовое пособие) обеспечивает доход на старте, когда предпринимательство становится вашим основным занятием. Разбираем сумму, срок, условия и подачу в 2026 году.',
       body: [
         { t: 'h2', x: 'Что такое starttiraha?' },
         { t: 'p', x: 'Starttiraha — дискреционное пособие (выдаётся по усмотрению), которое помогает с доходом, когда вы начинаете предпринимательство на полную занятость. Его теперь выдаёт ваш työllisyysalue (служба занятости региона), то есть службы занятости муниципалитета (функции TE-toimisto перешли муниципалитетам в реформе TE 2025 года).' },
@@ -63,7 +63,7 @@ export const starttiraha: Guide = {
         { t: 'p', x: 'Starttiraha равна базовому пособию по безработице (peruspäiväraha) — около 37 €/день, то есть примерно 800 €/мес в 2026 году. Выплачивается за пять дней в неделю и является налогооблагаемым доходом, с которого удерживается налог авансом (ennakonpidätys).' },
         { t: 'h2', x: 'Как долго платят starttiraha?' },
         { t: 'p', x: 'Starttiraha назначается максимум на 12 месяцев. Первый период — до шести месяцев, после чего можно подать на продление на второй шестимесячный период, если условия по-прежнему выполняются.' },
-        { t: 'note', x: 'Суммы и практики могут меняться, а назначение — на усмотрение службы. Источник: Työmarkkinatori (проверено 06/2026). Уточняйте актуальные данные в своём työllisyysalue.' },
+        { t: 'note', x: 'Суммы и порядок могут меняться, а назначение — на усмотрение службы. Источник: Työmarkkinatori (проверено 06/2026). Уточняйте актуальные данные в своём työllisyysalue.' },
         { t: 'h2', x: 'Кто может получить starttiraha?' },
         { t: 'ul', items: [
           'Вы становитесь предпринимателем на полную занятость (в т. ч. переходя из наёмной работы, учёбы или подработки).',
@@ -138,7 +138,7 @@ export const starttiraha: Guide = {
       lead: 'Stardiraha (starttiraha) tagab sissetuleku alguses, kui hakkad täiskohaga ettevõtjaks. Vaatame läbi summa, kestuse, tingimused ja taotlemise 2026. aastal.',
       body: [
         { t: 'h2', x: 'Mis on stardiraha?' },
-        { t: 'p', x: 'Starttiraha on kaalutlusõiguslik toetus, mis aitab sissetulekuga, kui alustad täiskohaga ettevõtlust. Seda annab nüüd sinu tööhõivepiirkond (työllisyysalue) ehk omavalitsuse tööhõiveteenused (TE-büroo ülesanded läksid omavalitsustele 2025. aasta TE-reformis).' },
+        { t: 'p', x: 'Starttiraha on kaalutlusõiguslik toetus, mis tagab sissetuleku, kui alustad täiskohaga ettevõtlust. Seda annab nüüd sinu tööhõivepiirkond (työllisyysalue) ehk omavalitsuse tööhõiveteenused (TE-büroo ülesanded läksid omavalitsustele 2025. aasta TE-reformis).' },
         { t: 'h2', x: 'Kui suur on stardiraha 2026?' },
         { t: 'p', x: 'Starttiraha võrdub töötu põhipäevarahaga (peruspäiväraha) — umbes 37 €/päev ehk umbes 800 €/kuus 2026. aastal. Seda makstakse viie päeva eest nädalas ja see on maksustatav tulu, millelt peetakse kinni tulumaksu ettemaks (ennakonpidätys).' },
         { t: 'h2', x: 'Kui kaua stardiraha makstakse?' },
@@ -150,7 +150,7 @@ export const starttiraha: Guide = {
           'Sul on piisavad oskused ettevõtte juhtimiseks.',
           'Ettevõtlus hinnatakse elujõuliseks.',
           'Sa pole täiskohaga ettevõtlust alustanud enne starttiraha taotlemist.',
-          'Sa ei saa samale ajale muud toetust, nagu õppetoetust või palka.',
+          'Sa ei saa samal ajal muud toetust, nagu õppetoetust või palka.',
         ] },
         { t: 'h2', x: 'Kuidas stardiraha taotleda?' },
         { t: 'ol', items: [
@@ -182,7 +182,7 @@ export const starttiraha: Guide = {
         { t: 'h2', x: 'Скільки становить starttiraha у 2026?' },
         { t: 'p', x: 'Starttiraha дорівнює базовій допомозі по безробіттю (peruspäiväraha) — близько 37 €/день, тобто приблизно 800 €/міс у 2026 році. Виплачується за п’ять днів на тиждень і є оподатковуваним доходом, з якого утримується податок авансом (ennakonpidätys).' },
         { t: 'h2', x: 'Як довго платять starttiraha?' },
-        { t: 'p', x: 'Starttiraha надається максимум на 12 місяців. Перший період — до шести місяців, після чого можна подати на продовження на другий шестимісячний період, якщо умови досі виконуються.' },
+        { t: 'p', x: 'Starttiraha надається максимум на 12 місяців. Перший період — до шести місяців, після чого можна подати заявку на продовження на другий шестимісячний період, якщо умови досі виконуються.' },
         { t: 'note', x: 'Суми та практики можуть змінюватися, а надання — на розсуд служби. Джерело: Työmarkkinatori (перевірено 06/2026). Уточнюйте актуальні дані у своєму työllisyysalue.' },
         { t: 'h2', x: 'Хто може отримати starttiraha?' },
         { t: 'ul', items: [
@@ -199,7 +199,7 @@ export const starttiraha: Guide = {
           'Starttiraha не виплачується заднім числом за вже почату діяльність, тож подайте заявку завчасно, до початку.',
           'Після позитивного рішення зареєструйте бізнес і почніть роботу.',
         ] },
-        { t: 'h2', x: 'Порада: хороший бізнес-план вирішує' },
+        { t: 'h2', x: 'Порада: усе вирішує хороший бізнес-план' },
         { t: 'p', x: 'Рішення ухвалюється на основі бізнес-плану та розрахунку рентабельності. Ретельний, реалістичний план помітно підвищує ваші шанси. Допоможемо скласти план і розрахунок.' },
         { t: 'h2', x: 'Допомога з поданням на starttiraha' },
         { t: 'p', x: 'Допоможемо з бізнес-планом, розрахунком рентабельності та реєстрацією компанії — фінською або російською. Так ви подасте заявку на starttiraha правильно і вчасно.' },

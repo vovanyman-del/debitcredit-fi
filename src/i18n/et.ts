@@ -3,7 +3,7 @@ import { pricing } from './prices/et';
 export const et = {
   meta: {
     title: 'Raamatupidamisbüroo Debit Credit — Raamatupidamine Helsingis',
-    description: 'Raamatupidamine, maksundus, palgaarvestus ja ettevõtte asutamine Helsingis. Raamatupidajad räägivad soome ja vene keelt, Vaavo kabinet ja tugi viies keeles.',
+    description: 'Raamatupidamine, maksundus, palgaarvestus ja ettevõtte asutamine Helsingis. Raamatupidajad räägivad soome ja vene keelt, Vaavo kliendiportaal ja tugi viies keeles.',
   },
   nav: {
     guides: "Juhendid",
@@ -24,8 +24,8 @@ export const et = {
     hero: {
       price: 'Toiminimi alates {tmi}, Oy alates {oy} kuus + käibemaks',
       eyebrow: 'Raamatupidamine Helsingis · raamatupidajad räägivad soome ja vene keelt',
-      title: 'Näed alati, kus sa oled.',
-      subtitle: 'Raamatupidamine, maksud ja aruandlus kontrolli all. Vaavo kliendiportaalis näed pangakontot, makse ja aruandeid internetis — alati ajakohane, enam mitte «anna paberid ja oota».',
+      title: 'Näed alati, kus sa seisad.',
+      subtitle: 'Raamatupidamine, maksud ja aruandlus kontrolli all. Vaavo kliendiportaalis näed pangakontot, makse ja aruandeid internetis alati ajakohasena — enam ei pea paberid ära andma ja ootama.',
       cta: 'Tasuta konsultatsioon',
       ctaSecondary: 'Vaata Vaavot',
     },
@@ -62,7 +62,7 @@ export const et = {
       title: 'Kolm põhjust — ja igaühes tunned ära iseenda',
       opening: { title: 'Asutan ettevõtte', desc: 'Valime koos sobiva vormi, registreerime ettevõtte ja selgitame iga sammu — ilma raamatupidamisžargoonita.', cta: 'Alusta vestlusest' },
       switching: { title: 'Tahan vahetada raamatupidajat', desc: 'Üleminek on lihtne: võtame asjad eelmiselt raamatupidajalt üle ilma seisakuteta.', cta: 'Vaheta rahulikult' },
-      blackbox: { title: 'Must kast tüütab', desc: 'Soovid läbipaistvust. Vaavos näed iga kuu, kuhu raha läheb.', cta: 'Näe kõike' },
+      blackbox: { title: 'Must kast tüütab', desc: 'Soovid läbipaistvust. Vaavos näed iga kuu, kuhu raha läheb.', cta: 'Vaata kõike' },
     },
     invisible: {
       eyebrow: 'Mida sa saad',
@@ -102,9 +102,9 @@ export const et = {
     },
     packages: {
       eyebrow: 'Hinnad',
-      title: 'Läbipaistev. Vaavo igas paketis',
-      subtitle: 'Suunanäitaja ettevõtte suuruse järgi. Täpse hinna arvutame konsultatsioonil.',
-      perMonth: ' / kuu + ALV',
+      title: 'Läbipaistvad hinnad. Vaavo igas paketis',
+      subtitle: 'Orienteeruvad hinnad ettevõtte suuruse järgi. Täpse hinna arvutame konsultatsioonil.',
+      perMonth: ' / kuu + käibemaks',
       popular: 'Populaarseim',
       vaavoIncluded: 'Vaavo on hinnas',
       choose: 'Vali',
@@ -114,7 +114,7 @@ export const et = {
     team: {
       eyebrow: 'Meeskond',
       title: 'Päris inimesed, kes tunnevad sinu ettevõtet',
-      subtitle: 'Saad nimelise raamatupidaja — mitte musta kasti ega juturoboti.',
+      subtitle: 'Saad oma kindla raamatupidaja — mitte musta kasti ega juturoboti.',
       name: 'Vladimir Nyman',
       role: 'Asutaja ja raamatupidaja',
       langs: 'Raamatupidajad räägivad soome ja vene keelt',
@@ -170,7 +170,7 @@ export const et = {
       title: 'Palgaarvestus',
       items: [
         'Kuu-, tunni- ja tükitööpalgad',
-        'Töölepingud (liht- ja keerulised)',
+        'Töölepingud (lihtsad ja keerulised)',
         'Tulorekisteri aruanded',
         'Pensioni- ja tööandjaaruanded',
         'Palga- ja töötõendid',
@@ -184,7 +184,7 @@ export const et = {
       items: [
         'Toiminimi (FIE) registreerimine',
         'Oy (osaühing) asutamine — täispakett',
-        'Ühistu, usaldusühingu ja ühenduse asutamine',
+        'Ühistu, usaldusühingu ja mittetulundusühingu asutamine',
         'PRH registreerimine ja maksuameti registrid',
         'Pangadokumendid ja esialgne seadistamine',
       ],
@@ -265,7 +265,7 @@ export const et = {
     },
     apps: {
       title: "Vaavo arvutis ja telefonis",
-      description: "Kliendiportaal töötab brauseris soome, vene, inglise, eesti ja ukraina keeles. Omarakendus on saadaval iPhone’ile ja iPadile App Store’is ning Android-telefonidele Google Plays. Kasutamine kuulub raamatupidamisteenuse hinna sisse.",
+      description: "Kliendiportaal töötab brauseris soome, vene, inglise, eesti ja ukraina keeles. Rakendus on saadaval iPhone’ile ja iPadile App Store’is ning Android-telefonidele Google Plays. Kasutamine kuulub raamatupidamisteenuse hinna sisse.",
       appStore: "Laadi alla App Store’ist",
       googlePlay: "Laadi alla Google Playst",
     },
@@ -302,7 +302,7 @@ export const et = {
       currentLabel: 'majandusaasta aruannet',
     },
     lifecycle: 'Oleme sinuga kogu teekonna — asutamisest ja kasvust kuni vajadusel korrektse lõpetamiseni.',
-    languages: 'Raamatupidajad räägivad soome ja vene keelt · Vaavo kabinet ja tugi: RU · FI · EN · ET · UK',
+    languages: 'Raamatupidajad räägivad soome ja vene keelt · Vaavo kliendiportaal ja tugi: RU · FI · EN · ET · UK',
     story: {
       title: 'Meie lugu',
       p1: 'Raamatupidamisbüroo Debit Credit asutati Helsingis eesmärgiga pakkuda kaasaegset ja läbipaistvat raamatupidamist, eriti väikestele ja keskmise suurusega ettevõtetele.',
@@ -314,7 +314,7 @@ export const et = {
       transparency: { title: 'Läbipaistvus', desc: 'Selged hinnad, avatud suhtlus ja alati ajakohane juurdepääs finantsandmetele.' },
       expertise: { title: 'Asjatundlikkus', desc: 'Sügav teadmine Soome maksuseadusandlusest ja raamatupidamise nõuetest.' },
       technology: { title: 'Tehnoloogia', desc: 'Vaavo platvorm ja AI-tööriistad teevad raamatupidamise tõhusamaks.' },
-      multilingual: { title: 'Mitmekeelsus', desc: 'Raamatupidajad räägivad soome ja vene keelt. Vaavo kabinet ja tugi kõigis viies keeles: RU, FI, EN, ET, UK.' },
+      multilingual: { title: 'Mitmekeelsus', desc: 'Raamatupidajad räägivad soome ja vene keelt. Vaavo kliendiportaal ja tugi kõigis viies keeles: RU, FI, EN, ET, UK.' },
     },
     founder: {
       title: 'Asutaja',
@@ -334,7 +334,7 @@ export const et = {
     title: 'Kontakt',
     subtitle: 'Võta ühendust — vastame samal päeval.',
     form: {
-      sourceLabel: "Kust sa meist kuulsid? (vabatahtlik)",
+      sourceLabel: "Kust sa meist kuulsid? (valikuline)",
       sourceHint: "Sinu vastus aitab meil mõista, kust päringud tulevad.",
       referrerLabel: "Kes meid soovitas? (valikuline)",
       referrerHint: "Soovitaja saab 100 € soodustust, kui uus klient on tasunud oma esimese arve.",
@@ -361,13 +361,13 @@ export const et = {
   },
   howWeWork: {
     title: 'Kuidas peame sinu raamatupidamist',
-    subtitle: 'Saada tšekid ja arved Vaavos. Meie raamatupidaja kontrollib dokumente, võrdleb neid maksetega ja koostab ettevõtte aruanded. Näed neid kliendiportaalis.',
+    subtitle: 'Saada kviitungid ja arved Vaavosse. Meie raamatupidaja kontrollib dokumente, võrdleb neid maksetega ja koostab ettevõtte aruanded. Näed neid kliendiportaalis.',
     intro: 'Lõime Vaavo Debit Creditis oma meeskonna ja klientide jaoks. Kliendiportaali kasutamine kuulub sinu raamatupidamislepingusse ilma lisatasuta.',
     cta: 'Tutvu Vaavo kliendiportaaliga',
     features: {
-      documents: { title: 'Tšekid ja arved', desc: 'Pildista tšekki või laadi arve Vaavosse. Saad raamatupidajale sõnumis selgitada, millise projekti jaoks materjale ostsid.' },
+      documents: { title: 'Kviitungid ja arved', desc: 'Pildista kviitung või laadi arve Vaavosse. Saad raamatupidajale sõnumis selgitada, millise projekti jaoks materjale ostsid.' },
       review: { title: 'Kannete kontroll', desc: 'Vaavo loeb dokumendilt andmed ja pakub välja kande. Meie raamatupidaja kontrollib andmeid ja kinnitab kande.' },
-      payments: { title: 'Maksete võrdlus', desc: 'Võrdleme pangatehinguid arvete ja tšekkidega. Kui mõni dokument puudub, küsib raamatupidaja seda sinult Vaavos.' },
+      payments: { title: 'Maksete võrdlus', desc: 'Võrdleme pangatehinguid arvete ja kviitungitega. Kui mõni dokument puudub, küsib raamatupidaja seda sinult Vaavos.' },
       reports: { title: 'Ettevõtte aruanded', desc: 'Kasumiaruandest näed kirjendatud tulusid ja kulusid ning bilansist ettevõtte varasid ja kohustisi. Arvude kohta saad küsida oma raamatupidajalt.' },
     },
   },
@@ -382,8 +382,8 @@ export const et = {
         intro: 'Levinumad ettevõtlusvormid Soomes on:',
         items: [
           { title: 'Toiminimi / Tmi (FIE)', desc: 'Kõige lihtsam vorm. Sobib vabakutselistele ja väikeettevõtjatele. Eraldi juriidilist isikut ei ole — ettevõtja vastutab isiklikult.' },
-          { title: 'Osakeyhtiö / Oy (osaühing)', desc: 'Populaarseim ettevõtlusvorm. Eraldi juriidiline isik, piiratud vastutus. Miinimumkapitali nõuet pole (kaotati 2019). Sobib kasvuks.' },
-          { title: 'Kommandiittiyhtiö / Ky (usaldusühing)', desc: 'Äriühing vaikiva ja vastutava partneriga. Sobib väikestele pereettevõtetele.' },
+          { title: 'Osakeyhtiö / Oy (osaühing)', desc: 'Populaarseim ettevõtlusvorm. Eraldi juriidiline isik, piiratud vastutus. Miinimumkapitali nõuet pole (kaotati 2019. aastal). Sobib kasvuks.' },
+          { title: 'Kommandiittiyhtiö / Ky (usaldusühing)', desc: 'Äriühing täisosaniku ja usaldusosanikuga. Sobib väikestele pereettevõtetele.' },
           { title: 'Osuuskunta (ühistu)', desc: 'Demokraatial põhinev vorm. Sobib ühisettevõtluseks ja ühistutegevuseks.' },
         ],
       },
@@ -421,7 +421,7 @@ export const et = {
       },
       starttiraha: {
         title: 'Starttiraha (starditoetus)',
-        desc: 'Starttiraha on TE-palvelut toetus alustavatele ettevõtjatele. See on umbes 37,21 €/päevas ja seda makstakse kuni 12 kuud. Taotle starttiraha enne ettevõtluse alustamist. Vajad äriplaani ja tasuvusarvutust.',
+        desc: 'Starttiraha on TE-teenuste (TE-palvelut) toetus alustavatele ettevõtjatele. See on umbes 37,21 €/päevas ja seda makstakse kuni 12 kuud. Taotle starttiraha enne ettevõtluse alustamist. Vajad äriplaani ja tasuvusarvutust.',
       },
       mistakes: {
         title: 'Levinumad vead',
@@ -444,7 +444,7 @@ export const et = {
       title: 'Kuidas vahetamine käib',
       items: [
         { title: 'Võta meiega ühendust', desc: 'Räägi oma praegusest olukorrast. Hindame sinu vajadused ja anname pakkumise.' },
-        { title: 'Lõpetame vana lepingu', desc: 'Hoolitseme ülesütlemise ja andmete ülekande eelmiselt büroolt.' },
+        { title: 'Lõpetame vana lepingu', desc: 'Hoolitseme ülesütlemise ja eelmiselt büroolt andmete ülekandmise eest.' },
         { title: 'Andmete ülekanne', desc: 'Viime raamatupidamismaterjalid, kviitungid ja ajaloolised andmed meie süsteemi.' },
         { title: 'Valmis!', desc: 'Sinu raamatupidamine jätkub katkestusteta uues büroos.' },
       ],
@@ -455,7 +455,7 @@ export const et = {
         'Selged ja prognoositavad kuuhinnad',
         'Vaavo platvorm — alati ajakohane ülevaade rahaasjadest',
         'Kiire suhtlus — vastame samal päeval',
-        'Raamatupidajad soome ja vene keeles · Vaavo kabinet viies keeles',
+        'Raamatupidajad soome ja vene keeles · Vaavo kliendiportaal viies keeles',
         'Kaasaegsed tööriistad ja AI raamatupidamise abiks',
       ],
     },
@@ -526,7 +526,7 @@ export const et = {
     netYear: "Jääb kätte aastas",
     netMonth: "kuus",
     share: "Maksude ja YEL-maksete osa kasumist",
-    belowMinYel: "YEL-töötulu on alla miinimumi 9 423,09 €, seega arvestus on tehtud ilma YEL-kindlustuseta.",
+    belowMinYel: "YEL-töötulu on alla miinimumi 9 423,09 €, seega on arvestus tehtud ilma YEL-kindlustuseta.",
     assumptionsTitle: "Mida kalkulaator eeldab",
     assumptions: [
       "Sul ei ole muid tulusid ja ettevõttel ei ole netovara, seega maksustatakse kogu kasum teenitud tuluna (ansiotulo).",
@@ -547,7 +547,7 @@ export const et = {
     hubCardCta: "Ava kalkulaator",
   },
   common: {
-    vaavoLangs: 'Vaavo kabinet ja tugi: soome, vene, inglise, eesti, ukraina.',
+    vaavoLangs: 'Vaavo kliendiportaal ja tugi: soome, vene, inglise, eesti, ukraina.',
     contactUs: 'Võta ühendust',
     learnMore: 'Loe lähemalt',
     allRightsReserved: 'Kõik õigused kaitstud.',

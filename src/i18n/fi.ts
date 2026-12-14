@@ -3,7 +3,7 @@ import { pricing } from './prices/fi';
 export const fi = {
   meta: {
     title: 'Tilitoimisto Debit Credit — Kirjanpito Helsingissä',
-    description: 'Kirjanpito, verotus, palkanlaskenta ja yrityksen perustaminen Helsingissä. Kirjanpitäjät palvelevat suomeksi ja venäjäksi, Vaavo-kabinetti ja tuki viidellä kielellä.',
+    description: 'Kirjanpito, verotus, palkanlaskenta ja yrityksen perustaminen Helsingissä. Kirjanpitäjät palvelevat suomeksi ja venäjäksi, Vaavo-asiakasportaali ja tuki viidellä kielellä.',
   },
   nav: {
     guides: "Oppaat",
@@ -25,7 +25,7 @@ export const fi = {
       price: 'Toiminimi alkaen {tmi}, Oy\u00a0alkaen\u00a0{oy} kuukaudessa + alv',
       eyebrow: 'Kirjanpito Helsingissä · kirjanpitäjät puhuvat suomea ja venäjää',
       title: 'Kirjanpito kunnossa. Tiedät aina, missä mennään.',
-      subtitle: 'Kirjanpito, verot ja raportointi hallinnassa. Vaavo-asiakasportaalissa näet pankin, verot ja raportit verkossa, aina ajan tasalla — ei enää «anna paperit ja odota».',
+      subtitle: 'Kirjanpito, verot ja raportointi hallinnassa. Vaavo-asiakasportaalissa näet pankin, verot ja raportit verkossa, aina ajan tasalla — ei enää ”anna paperit ja odota”.',
       cta: 'Ilmainen konsultaatio',
       ctaSecondary: 'Katso Vaavo',
     },
@@ -59,8 +59,8 @@ export const fi = {
     },
     personas: {
       eyebrow: 'Miksi meille tullaan',
-      title: 'Kolme syytä — ja jokaisessa tunnistat itsesi',
-      opening: { title: 'Perustan yrityksen', desc: 'Valitsemme yhtiömuodon alusta asti, rekisteröimme ja selitämme jokaisen vaiheen — ilman kirjanpitojargonia.', cta: 'Aloita keskustelusta' },
+      title: 'Kolme tilannetta — tunnistatko omasi?',
+      opening: { title: 'Perustan yrityksen', desc: 'Autamme valitsemaan yritysmuodon, hoidamme rekisteröinnin ja selitämme jokaisen vaiheen — ilman kirjanpitojargonia.', cta: 'Aloita keskustelusta' },
       switching: { title: 'Haluan vaihtaa tilitoimistoa', desc: 'Vaihto on helppoa: haemme aineistot edelliseltä tilitoimistolta ilman katkoja toiminnassa.', cta: 'Vaihda rauhassa' },
       blackbox: { title: 'Kyllästyin mustaan laatikkoon', desc: 'Haluat läpinäkyvyyttä. Vaavossa näet joka kuukausi, mihin rahat menevät.', cta: 'Näe kaikki' },
     },
@@ -85,7 +85,7 @@ export const fi = {
       },
       formation: {
         title: 'Yrityksen perustaminen',
-        desc: 'Toiminimen, osakeyhtiön ja muiden yhtiömuotojen perustaminen rekisteröinteineen.',
+        desc: 'Toiminimen, osakeyhtiön ja muiden yritysmuotojen perustaminen rekisteröinteineen.',
       },
       payroll: {
         title: 'Palkanlaskenta',
@@ -103,7 +103,7 @@ export const fi = {
     packages: {
       eyebrow: 'Hinnat',
       title: 'Läpinäkyvää. Vaavo joka paketissa',
-      subtitle: 'Suuntaa antava koko bisneksen mukaan. Tarkan hinnan laskemme konsultaatiossa.',
+      subtitle: 'Hinnat ovat suuntaa antavia ja riippuvat yrityksen koosta. Tarkan hinnan laskemme konsultaatiossa.',
       perMonth: ' / kk + ALV',
       popular: 'Suosituin',
       vaavoIncluded: 'Vaavo sisältyy hintaan',
@@ -130,7 +130,7 @@ export const fi = {
       subtitle: '15 minuuttia suomeksi tai venäjäksi, ilman sitoumuksia.',
       cta: 'Ilmainen konsultaatio',
       whatsapp: 'WhatsApp',
-      whatsappNote: "Kysymys yrityksestä tai veroista? Kirjoita WhatsAppissa – arkisin vastaamme samana päivänä, ensimmäinen vastaus on maksuton.",
+      whatsappNote: "Kysymys yrityksestä tai veroista? Kirjoita meille WhatsAppiin – arkisin vastaamme samana päivänä, ensimmäinen vastaus on maksuton.",
     },
   },
   services: {
@@ -185,7 +185,7 @@ export const fi = {
         'Toiminimen perustaminen ja rekisteröinti',
         'Osakeyhtiön perustaminen kokonaisuutena',
         'Osuuskunnan, kommandiittiyhtiön ja yhdistyksen perustaminen',
-        'PRH-rekisteröinti ja verohallinnon rekisterit',
+        'PRH-rekisteröinti ja Verohallinnon rekisterit',
         'Pankkiasiakirjat ja alkuvaiheet',
       ],
     },
@@ -214,12 +214,12 @@ export const fi = {
     features: {
       sales: { title: "Myyntilaskut", desc: "Laadi ja lähetä laskuja sekä seuraa avoimia ja maksettuja laskuja suoraan asiakasportaalissa." },
       incoming: { title: "Ostolaskut", desc: "Vastaanota ja lataa ostolaskuja, tarkastele asiakirjoja ja toimita ne kirjanpitäjälle samassa palvelussa." },
-      ai: { title: "Tositteiden älykäs käsittely", desc: "Tekoäly tunnistaa kuitit ja laskut sekä ehdottaa kirjauskategoriaa ja vastaavaa pankkitapahtumaa. Kirjanpitäjä tarkastaa ja vahvistaa lopputuloksen." },
+      ai: { title: "Tositteiden älykäs käsittely", desc: "Tekoäly tunnistaa kuitit ja laskut sekä ehdottaa kirjanpitotiliä ja vastaavaa pankkitapahtumaa. Kirjanpitäjä tarkastaa ja vahvistaa lopputuloksen." },
       bank: { title: 'Pankkiyhteys', desc: 'Pankkitilisi tapahtumat päivittyvät automaattisesti. Näet tulot, menot ja saldon yhdellä silmäyksellä.' },
       files: { title: 'Dokumenttihallinta', desc: 'Tositteet, sopimukset ja raportit turvallisesti yhdessä paikassa. Järjestelmällinen arkisto kuukausittain.' },
       messages: { title: 'Viestintä', desc: 'Viestit kirjanpitäjälle suoraan sovelluksessa. Ei enää sähköpostin kaivelua.' },
       analytics: { title: "Yrityksesi raportit", desc: "Seuraa tuloja, menoja, tuloslaskelmaa ja tasetta. Kirjanpitoraportit perustuvat kirjanpitäjän käsittelemiin tietoihin." },
-      aiHelper: { title: "Apuri auttaa taloudessa ja Vaavon käytössä", desc: "Kysy veroista, kirjanpidosta tai Vaavon toiminnoista. Apuri kertoo, mistä toiminto löytyy ja miten edetä, suomeksi, venäjäksi, englanniksi, viroksi tai ukrainaksi." },
+      aiHelper: { title: "Apuri auttaa talousasioissa ja Vaavon käytössä", desc: "Kysy veroista, kirjanpidosta tai Vaavon toiminnoista. Apuri kertoo, mistä toiminto löytyy ja miten edetä, suomeksi, venäjäksi, englanniksi, viroksi tai ukrainaksi." },
       mileage: { title: "Sähköinen ajopäiväkirja", desc: "Pidä kirjaa työajoista Vaavossa ja säilytä matkojen tiedot kirjanpitoa varten." },
     },
     demo: {
@@ -302,7 +302,7 @@ export const fi = {
       currentLabel: 'tilinpäätöstä',
     },
     lifecycle: 'Olemme mukana koko matkan — perustamisesta ja kasvusta aina tarvittaessa hallittuun lopettamiseen asti.',
-    languages: 'Kirjanpitäjät palvelevat suomeksi ja venäjäksi · Vaavo-kabinetti ja tuki: RU · FI · EN · ET · UK',
+    languages: 'Kirjanpitäjät palvelevat suomeksi ja venäjäksi · Vaavo-asiakasportaali ja tuki: RU · FI · EN · ET · UK',
     story: {
       title: 'Tarinamme',
       p1: 'Tilitoimisto Debit Credit perustettiin Helsingissä tavoitteena tarjota modernia ja läpinäkyvää kirjanpitoa erityisesti pienille ja keskisuurille yrityksille.',
@@ -314,7 +314,7 @@ export const fi = {
       transparency: { title: 'Läpinäkyvyys', desc: 'Selkeät hinnat, avoin viestintä ja pääsy taloustietoihin verkossa.' },
       expertise: { title: 'Asiantuntemus', desc: 'Syvällinen osaaminen Suomen verolainsäädännöstä ja kirjanpidon vaatimuksista.' },
       technology: { title: 'Teknologia', desc: 'Vaavo-alusta ja tekoälytyökalut tekevät kirjanpidosta tehokkaampaa.' },
-      multilingual: { title: 'Monikielisyys', desc: 'Kirjanpitäjät palvelevat suomeksi ja venäjäksi. Vaavo-kabinetti ja tuki kaikilla viidellä kielellä: RU, FI, EN, ET, UK.' },
+      multilingual: { title: 'Monikielisyys', desc: 'Kirjanpitäjät palvelevat suomeksi ja venäjäksi. Vaavo-asiakasportaali ja tuki kaikilla viidellä kielellä: RU, FI, EN, ET, UK.' },
     },
     founder: {
       title: 'Perustaja',
@@ -336,14 +336,14 @@ export const fi = {
     form: {
       sourceLabel: "Mistä kuulit meistä? (vapaaehtoinen)",
       sourceHint: "Vastauksesi auttaa meitä ymmärtämään, mistä yhteydenotot tulevat.",
-      referrerLabel: "Kuka suositteli meitä? (valinnainen)",
+      referrerLabel: "Kuka suositteli meitä? (vapaaehtoinen)",
       referrerHint: "Suosittelija saa 100 € alennuksen, kun uusi asiakas on maksanut ensimmäisen laskunsa.",
       sourceEmpty: "En halua vastata",
       sources: {"search":"Google tai muu hakukone","ai":"Tekoäly, esim. Gemini tai ChatGPT","referral":"Suositus","publication":"Artikkeli tai ilmoitus","direct_email":"Sain teiltä sähköpostin","other":"Muu"},
       name: 'Nimi',
       email: 'Sähköposti',
       phone: 'Puhelinnumero',
-      company: 'Yritys (valinnainen)',
+      company: 'Yritys (vapaaehtoinen)',
       message: 'Viesti',
       submit: 'Lähetä viesti',
       privacyNotice: 'Lähettämällä lomakkeen hyväksyt, että käsittelemme tietojasi yhteydenottosi hoitamiseksi. Lue lisää tietosuojaselosteesta.',
@@ -355,7 +355,7 @@ export const fi = {
       email: 'Sähköposti',
       address: 'Osoite',
       hours: 'Aukioloajat',
-      hoursValue: 'Ma–Pe 9:00–17:00',
+      hoursValue: 'ma–pe 9.00–17.00',
       social: 'Sosiaalinen media',
     },
   },
@@ -383,8 +383,8 @@ export const fi = {
         items: [
           { title: 'Toiminimi (Tmi)', desc: 'Yksinkertaisin muoto. Sopii freelancereille ja pienille yrittäjille. Ei erillistä oikeushenkilöä — yrittäjä vastaa henkilökohtaisesti.' },
           { title: 'Osakeyhtiö (Oy)', desc: 'Suosituin yritysmuoto. Erillinen oikeushenkilö, rajoitettu vastuu. Ei vähimmäisosakepääomaa (vaatimus poistui vuonna 2019). Sopii kasvuun.' },
-          { title: 'Kommandiittiyhtiö (Ky)', desc: 'Henkilöyhtiö, jossa äänetön ja vastuunalainen yhtiömies. Sopii pienille perheyrityksille.' },
-          { title: 'Osuuskunta', desc: 'Demokraattinen yhtiömuoto, jonka jokainen jäsen omistaa yhdessä. Sopii yhteisölliseen yrittäjyyteen ja osuustoimintaan.' },
+          { title: 'Kommandiittiyhtiö (Ky)', desc: 'Henkilöyhtiö, jossa on vähintään yksi vastuunalainen ja yksi äänetön yhtiömies. Sopii pienille perheyrityksille.' },
+          { title: 'Osuuskunta', desc: 'Demokraattinen yritysmuoto, jonka jäsenet omistavat yhdessä. Sopii yhteisölliseen yrittäjyyteen ja osuustoimintaan.' },
         ],
       },
       registration: {
@@ -395,17 +395,17 @@ export const fi = {
           'Valitse yrityksen nimi ja tarkista saatavuus PRH:sta',
           'Täytä perustamisilmoitus (Y1, Y2 tai Y3)',
           'Rekisteröidy kaupparekisteriin (PRH)',
-          'Rekisteröidy verohallinnon rekistereihin (ALV, ennakkoperintä, työnantaja)',
+          'Rekisteröidy Verohallinnon rekistereihin (ALV, ennakkoperintä, työnantaja)',
           'Avaa yritystili pankissa',
-          'Järjestä kirjanpito — ota tilitoimisto tai hoida itse',
+          'Järjestä kirjanpito — valitse tilitoimisto tai hoida se itse',
         ],
       },
       taxes: {
         title: 'Verotus',
-        intro: 'Suomessa yrittäjän tulee ymmärtää ainakin nämä verotyypit:',
+        intro: 'Suomessa yrittäjän tulee tuntea ainakin nämä verolajit:',
         items: [
           { title: 'Arvonlisävero (ALV)', desc: 'Yleinen ALV-kanta on 25,5 %. ALV-ilmoitukset tehdään kuukausittain tai neljännesvuosittain OmaVero-palvelussa.' },
-          { title: 'Tulovero', desc: 'Yrityksen tulovero on 20 % (Oy). Toiminimen tulo verotetaan yrittäjän henkilökohtaisena tulona.' },
+          { title: 'Tulovero', desc: 'Osakeyhtiön tuloveroprosentti on 20 %. Toiminimen tulos verotetaan yrittäjän henkilökohtaisena tulona.' },
           { title: 'Työnantajamaksut', desc: 'Sosiaaliturvamaksu, TyEL-eläkevakuutus, tapaturmavakuutus ja työttömyysvakuutusmaksu.' },
         ],
       },
@@ -444,7 +444,7 @@ export const fi = {
       title: 'Näin vaihtaminen tapahtuu',
       items: [
         { title: 'Ota meihin yhteyttä', desc: 'Kerro nykyisestä tilanteestasi. Arvioimme tarpeesi ja annamme tarjouksen.' },
-        { title: 'Autamme vanhan sopimuksen irtisanomisessa', desc: 'Autamme irtisanomisessa ja hoidamme tiedonsiirron edelliseltä tilitoimistolta.' },
+        { title: 'Autamme vanhan sopimuksen irtisanomisessa', desc: 'Neuvomme irtisanomisessa ja hoidamme tiedonsiirron edelliseltä tilitoimistolta.' },
         { title: 'Siirrämme tiedot', desc: 'Siirrämme kirjanpitoaineiston, tositteet ja historiatiedot järjestelmäämme.' },
         { title: 'Valmista!', desc: 'Kirjanpitosi jatkuu keskeytyksettä uudessa tilitoimistossa.' },
       ],
@@ -455,7 +455,7 @@ export const fi = {
         'Selkeät ja ennustettavat kuukausihinnat',
         'Vaavo-asiakasportaali — taloutesi ajan tasalla',
         'Nopea viestintä — vastaamme samana päivänä',
-        'Kirjanpitäjät suomeksi ja venäjäksi · Vaavo-kabinetti viidellä kielellä',
+        'Kirjanpitäjät suomeksi ja venäjäksi · Vaavo-asiakasportaali viidellä kielellä',
         'Modernit työkalut ja tekoäly kirjanpidon apuna',
       ],
     },
@@ -547,7 +547,7 @@ export const fi = {
     hubCardCta: "Avaa laskuri",
   },
   common: {
-    vaavoLangs: 'Vaavo-kabinetti ja asiakastuki: suomi, venäjä, englanti, viro, ukraina.',
+    vaavoLangs: 'Vaavo-asiakasportaali ja asiakastuki: suomi, venäjä, englanti, viro, ukraina.',
     contactUs: 'Ota yhteyttä',
     learnMore: 'Lisätietoja',
     allRightsReserved: 'Kaikki oikeudet pidätetään.',

@@ -52,7 +52,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Huolehdi ALV- ja veroilmoituksista ajallaan.',
         ] },
         { t: 'h2', x: 'Apua perustamiseen' },
-        { t: 'p', x: 'Hoidamme osakeyhtiön perustamisen kokonaisuutena ja kirjanpidon — suomeksi tai venäjäksi. Näet taloutesi Vaavo-asiakasportaalissa.' },
+        { t: 'p', x: 'Hoidamme osakeyhtiön perustamisen ja kirjanpidon kokonaisuutena — suomeksi tai venäjäksi. Näet taloutesi Vaavo-asiakasportaalissa.' },
       ],
       faq: [
         { q: 'Paljonko osakeyhtiön perustaminen maksaa?', a: 'Ohjattu sähköinen perustaminen YTJ-palvelussa maksaa 300 € ja tavallinen perustamisilmoitus 400 € (2026). Osakepääomaa ei vaadita (0 €).' },
@@ -64,7 +64,7 @@ export const osakeyhtionPerustaminen: Guide = {
     ru: {
       title: 'Открытие osakeyhtiö (Oy) пошагово в Финляндии (2026)',
       description:
-        'Как открыть osakeyhtiö в Финляндии 2026: этапы, расходы (PRH 300 €), реестры, аудит и что делать после регистрации — понятный гид.',
+        'Как открыть osakeyhtiö в Финляндии в 2026 году: этапы, расходы (PRH 300 €), реестры, аудит и что делать после регистрации — понятный гид.',
       lead: 'Открыть osakeyhtiö сегодня быстро и недорого. Разбираем этапы, расходы и реестры, а также то, что стоит сделать сразу после регистрации.',
       body: [
         { t: 'h2', x: 'До регистрации: что вы решаете' },
@@ -72,14 +72,14 @@ export const osakeyhtionPerustaminen: Guide = {
           'Название компании и возможные вспомогательные названия.',
           'Сфера деятельности и место регистрации.',
           'Участники и распределение акций.',
-          'Уставный капитал — может быть 0 € (минимума нет с 2019).',
+          'Уставный капитал — может быть 0 € (минимума нет с 2019 года).',
           'Правление и, при необходимости, директор.',
         ] },
         { t: 'h2', x: 'Пошагово' },
         { t: 'ol', items: [
           'Подготовьте документы: учредительный договор и устав (для пакета подходит стандартный устав).',
           'Войдите в сервис YTJ через банковские коды и выберите управляемую регистрацию osakeyhtiö.',
-          'Заполните данные компании и встаньте на нужные налоговые реестры: реестр предоплаты, реестр НДС (ALV) (если оборот выше 20 000 €) и реестр работодателя (если нанимаете).',
+          'Заполните данные компании и зарегистрируйтесь в нужных налоговых реестрах: реестр предоплаты, реестр НДС (ALV) (если оборот выше 20 000 €) и реестр работодателя (если нанимаете).',
           'Оплатите сбор и отправьте — одно заявление идёт в PRH и налоговую.',
           'Y-tunnus вы обычно получаете в течение нескольких рабочих дней; запись в торговый реестр может занять чуть дольше.',
         ] },
@@ -93,7 +93,7 @@ export const osakeyhtionPerustaminen: Guide = {
         ] },
         { t: 'note', x: 'Сборы PRH выросли с 1.1.2026. Управляемый пакет требует капитала 0 €, стандартного устава и наличия финского henkilötunnus у всех участников. Уточняйте актуальные сборы в PRH. Источник: prh.fi (06/2026).' },
         { t: 'h2', x: 'Нужен ли osakeyhtiö аудитор?' },
-        { t: 'p', x: 'Небольшой osakeyhtiö не нуждается в аудиторе, если за два подряд отчётных года превышено не более одного из порогов: оборот 200 000 €, баланс 100 000 € или в среднем три работника. Большинство начинающих компаний остаются ниже порогов.' },
+        { t: 'p', x: 'Небольшой osakeyhtiö не нуждается в аудиторе, если за два отчётных года подряд превышено не более одного из порогов: оборот 200 000 €, баланс 100 000 € или в среднем три работника. Большинство начинающих компаний остаются ниже порогов.' },
         { t: 'h2', x: 'После регистрации' },
         { t: 'ul', items: [
           'Откройте отдельный банковский счёт компании и не смешивайте личные средства со средствами фирмы.',
@@ -108,7 +108,7 @@ export const osakeyhtionPerustaminen: Guide = {
         { q: 'Сколько стоит открыть osakeyhtiö?', a: 'Управляемая электронная регистрация в YTJ — 300 €, обычное заявление — 400 € (2026). Уставный капитал не требуется (0 €).' },
         { q: 'Сколько времени занимает регистрация?', a: 'Y-tunnus обычно выдают в течение нескольких рабочих дней. Запись в торговый реестр может занять дольше, но начать работу можно с Y-tunnus.' },
         { q: 'Можно ли открыть osakeyhtiö одному?', a: 'Да. Один человек может открыть osakeyhtiö и владеть им полностью.' },
-        { q: 'Нужен ли небольшому osakeyhtiö аудитор?', a: 'Нет, если он остаётся ниже порогов (оборот 200 000 €, баланс 100 000 €, 3 работника — не более одного может быть превышено за два подряд года).' },
+        { q: 'Нужен ли небольшому osakeyhtiö аудитор?', a: 'Нет, если он остаётся ниже порогов (оборот 200 000 €, баланс 100 000 €, 3 работника — не более одного может быть превышено за два года подряд).' },
       ],
     },
     en: {
@@ -136,7 +136,7 @@ export const osakeyhtionPerustaminen: Guide = {
         { t: 'h2', x: 'What does founding an Oy cost in 2026?' },
         { t: 'ul', items: [
           'Guided electronic founding in YTJ: €300.',
-          'Regular electronic foundation notification: €400.',
+          'Regular electronic start-up notification: €400.',
           'Share capital: €0.',
           'Bookkeeping: a monthly fee (from a few dozen euros).',
           'A possible audit (not mandatory for a small company).',
@@ -155,10 +155,10 @@ export const osakeyhtionPerustaminen: Guide = {
         { t: 'p', x: 'We handle the entire company formation and the bookkeeping — in Finnish or Russian. You can track your finances in the Vaavo client portal.' },
       ],
       faq: [
-        { q: 'How much does it cost to set up an Oy?', a: 'Guided electronic founding in YTJ costs €300 and the regular foundation notification €400 (2026). No share capital is required (€0).' },
+        { q: 'How much does it cost to set up an Oy?', a: 'Guided electronic founding in YTJ costs €300 and the regular start-up notification €400 (2026). No share capital is required (€0).' },
         { q: 'How long does founding take?', a: 'You usually get a Business ID within a few business days. The Trade Register entry can take longer, but you can start operating with the Business ID.' },
         { q: 'Can I found a limited company alone?', a: 'Yes. A single person can found a limited company and own it entirely.' },
-        { q: 'Does a small Oy need an auditor?', a: 'No, if it stays below the limits (turnover €200,000, balance €100,000, 3 employees — at most one may be exceeded in two consecutive years).' },
+        { q: 'Does a small Oy need an auditor?', a: 'No, if it stays below the limits (turnover €200,000, balance-sheet total €100,000, 3 employees — at most one may be exceeded in two consecutive years).' },
       ],
     },
     et: {
@@ -180,7 +180,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Valmista dokumendid: asutamisleping ja põhikiri (juhitud paketi jaoks piisab standardpõhikirjast).',
           'Logi YTJ-teenusesse pangakoodidega ja vali osaühingu juhitud asutamine.',
           'Täida ettevõtte andmed ja registreeru vajalikesse maksuregistritesse: ettemaksuregister, käibemaksu (ALV) register (kui käive ületab 20 000 €) ja tööandjaregister (kui palkad).',
-          'Maksa menetlustasu ja saada — sama teade läheb PRH-le ja maksuametile.',
+          'Maksa menetlustasu ja saada teade ära — sama teade läheb PRH-le ja maksuametile.',
           'Y-tunnuse saad tavaliselt mõne tööpäeva jooksul; äriregistri kanne võib võtta veidi kauem.',
         ] },
         { t: 'h2', x: 'Mis maksab osaühingu asutamine 2026?' },
@@ -196,7 +196,7 @@ export const osakeyhtionPerustaminen: Guide = {
         { t: 'p', x: 'Väike osaühing ei vaja audiitorit, kui kahel järjestikusel majandusaastal ületatakse kõige rohkem üks järgmistest: käive 200 000 €, bilansimaht 100 000 € või keskmiselt kolm töötajat. Enamik alustavaid ettevõtteid jääb piiridest allapoole.' },
         { t: 'h2', x: 'Pärast asutamist' },
         { t: 'ul', items: [
-          'Ava ettevõttele eraldi pangakonto ega sega isiklikke vahendeid ettevõtte omadega.',
+          'Ava ettevõttele eraldi pangakonto ja ära sega isiklikke vahendeid ettevõtte omadega.',
           'Korralda kahekordne raamatupidamine — see on osaühingule kohustuslik.',
           'Lepi kokku, kuidas raha välja võtad: palga ja/või dividendina.',
           'Esita ALV- ja maksudeklaratsioonid õigeaegselt.',
@@ -229,9 +229,9 @@ export const osakeyhtionPerustaminen: Guide = {
         { t: 'ol', items: [
           'Підготуйте документи: установчий договір і статут (для пакета підходить стандартний статут).',
           'Увійдіть у сервіс YTJ через банківські коди й оберіть кероване відкриття osakeyhtiö.',
-          'Заповніть дані компанії та станьте на потрібні податкові реєстри: реєстр передоплати, реєстр ПДВ (ALV) (якщо оборот понад 20 000 €) і реєстр роботодавця (якщо наймаєте).',
+          'Заповніть дані компанії та зареєструйтеся в потрібних податкових реєстрах: реєстр авансового стягнення податку (ennakkoperintärekisteri), реєстр ПДВ (ALV) (якщо оборот понад 20 000 €) і реєстр роботодавця (якщо наймаєте).',
           'Сплатіть збір і надішліть — одна заява йде в PRH і податкову.',
-          'Y-tunnus ви зазвичай отримуєте протягом кількох робочих днів; запис у торговий реєстр може зайняти трохи довше.',
+          'Y-tunnus ви зазвичай отримуєте протягом кількох робочих днів; внесення до торгового реєстру може тривати трохи довше.',
         ] },
         { t: 'h2', x: 'Скільки коштує відкрити osakeyhtiö у 2026?' },
         { t: 'ul', items: [
@@ -243,7 +243,7 @@ export const osakeyhtionPerustaminen: Guide = {
         ] },
         { t: 'note', x: 'Збори PRH зросли з 1.1.2026. Керований пакет вимагає капіталу 0 €, стандартного статуту і наявності фінського henkilötunnus у всіх учасників. Уточнюйте актуальні збори в PRH. Джерело: prh.fi (06/2026).' },
         { t: 'h2', x: 'Чи потрібен osakeyhtiö аудитор?' },
-        { t: 'p', x: 'Невеликий osakeyhtiö не потребує аудитора, якщо за два поспіль звітні роки перевищено не більше одного з порогів: оборот 200 000 €, баланс 100 000 € або в середньому три працівники. Більшість компаній-початківців залишаються нижче порогів.' },
+        { t: 'p', x: 'Невеликий osakeyhtiö не потребує аудитора, якщо за два звітні роки поспіль перевищено не більше одного з порогів: оборот 200 000 €, баланс 100 000 € або в середньому три працівники. Більшість компаній-початківців залишаються нижче порогів.' },
         { t: 'h2', x: 'Після реєстрації' },
         { t: 'ul', items: [
           'Відкрийте окремий банківський рахунок компанії й не змішуйте особисті кошти з коштами фірми.',
@@ -256,9 +256,9 @@ export const osakeyhtionPerustaminen: Guide = {
       ],
       faq: [
         { q: 'Скільки коштує відкрити osakeyhtiö?', a: 'Кероване електронне відкриття в YTJ коштує 300 €, а звичайна заява — 400 € (2026). Статутний капітал не потрібен (0 €).' },
-        { q: 'Скільки часу займає реєстрація?', a: 'Y-tunnus зазвичай видають протягом кількох робочих днів. Запис у торговий реєстр може зайняти довше, але почати роботу можна з Y-tunnus.' },
+        { q: 'Скільки триває реєстрація?', a: 'Y-tunnus зазвичай видають протягом кількох робочих днів. Внесення до торгового реєстру може тривати довше, але почати роботу можна з Y-tunnus.' },
         { q: 'Чи можна відкрити osakeyhtiö одному?', a: 'Так. Одна особа може відкрити osakeyhtiö і володіти ним повністю.' },
-        { q: 'Чи потрібен невеликому osakeyhtiö аудитор?', a: 'Ні, якщо він залишається нижче порогів (оборот 200 000 €, баланс 100 000 €, 3 працівники — не більше одного може бути перевищено за два поспіль роки).' },
+        { q: 'Чи потрібен невеликому osakeyhtiö аудитор?', a: 'Ні, якщо він залишається нижче порогів (оборот 200 000 €, баланс 100 000 €, 3 працівники — не більше одного може бути перевищено за два роки поспіль).' },
       ],
     },
   },
