@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import PageHeader from '../components/PageHeader';
 import VaavoDemo from '../components/VaavoDemo';
+import { portalCopy } from '../signature/portalCopy';
 import PortalFilms from '../signature/portalFilms';
 import PortalTrend from '../signature/portalTrend';
 import '../signature/portal.css';
@@ -93,16 +94,16 @@ export default function VaavoPage() {
     <div className="inside portal-page">
       <PageHeader eyebrow={t.vaavo.free} title={t.vaavo.title} subtitle={t.vaavo.subtitle}>
         <div className="portal-start">
-          <Link to="#video" className="pill light">
+          <Link to="#tour" className="pill light">
+            {portalCopy[locale].tour}
+            <Arrow />
+          </Link>
+          <Link to="#video" className="inside-link">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M3 2 14 8 3 14Z" />
             </svg>
             {t.vaavo.video.mainLabel}
           </Link>
-          <a href={productUrl} className="inside-link">
-            {t.vaavo.productLink}
-            <Arrow outward />
-          </a>
         </div>
       </PageHeader>
 

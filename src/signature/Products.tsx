@@ -3,8 +3,10 @@ import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { Arrow } from '../pages/InsideDetails';
+import { portalCopy } from './portalCopy';
 import { copy } from './copy';
 import { destinations, productCopy } from './productCopy';
+import { revealVideo } from './videoPosition';
 import VaavoVideo from '../components/VaavoVideo';
 import { vaavoVideo, VAAVO_SHORT_TOPICS, formatDuration, type VaavoVideoTopic } from '../data/vaavoVideos';
 
@@ -21,10 +23,9 @@ export default function Products() {
     flushSync(() => select(topic));
     const video = screen.current?.querySelector('video');
     if (!video) return;
-    if (video.paused) void video.play().catch(() => { /* Keep native controls available. */ });
-    else video.pause();
-    const rect = video.getBoundingClientRect();
-    if (rect.bottom > innerHeight || rect.top < 0) video.scrollIntoView({block:'center'});
+    if (!video.paused) return video.pause();
+    void video.play().catch(() => { /* Keep native controls available. */ });
+    revealVideo(video);
   }
   const label = (topic: VaavoVideoTopic) => topic === 'main' ? v.mainLabel : v.shorts[topic];
   const films = ['main', ...VAAVO_SHORT_TOPICS] as const;
@@ -48,7 +49,7 @@ export default function Products() {
             ))}
           </div>
           <figure ref={screen}>
-            <VaavoVideo key={selected} topic={selected} title={label(selected)} />
+            <div><VaavoVideo key={selected} topic={selected} title={label(selected)} /></div>
             <figcaption>{v.disclaimer}</figcaption>
           </figure>
         </div>
@@ -56,7 +57,8 @@ export default function Products() {
           {contents.scenarios.map((s, i) => <div key={s.tab}>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-            <Link className="further" to={localePath(destinations[i])}>{s.link}<Arrow outward /></Link>
+            <Link className="further" to={localePath(i === 0 ? '/vaavo#tour' : destinations[i])}>
+              {i === 0 ? portalCopy[locale].tour : s.link}<Arrow outward /></Link>
           </div>)}
         </div>
         <p className="connections">{contents.services}</p>

@@ -1,0 +1,97 @@
+/* The menu and the list share a fixed writing margin, even when a selection
+   adds a check mark. Only the paper underneath the type changes shape. */
+.service-book {
+  --leather:#20332d;
+  --gilt:#ddb88d;
+  --binding-paper:linear-gradient(114deg,#eff0e8,#fcfaf3 32%,#f6efe0 92%,#e9dfcb);
+}
+.service-book .service-list li button,
+.service-book .service-list li button:hover,
+.service-book .service-list li button[aria-pressed=true] {
+  padding-inline:clamp(.65rem,1.3vw,1.15rem);
+  gap:1rem;
+}
+.service-book .service-list h2 {text-wrap:balance;}
+.service-book .service-list li button::before {
+  background:linear-gradient(104deg,#f9f6f0,#faf9f5);
+  transform:scaleX(.93); opacity:0;
+}
+.service-book .service-list li button[aria-pressed=true] {color:#273b31;}
+.service-book .service-list li button[aria-pressed=true]::before {
+  opacity:1; transform:none; background:var(--binding-paper);
+  box-shadow:inset 2px 0 #af8354,inset 0 1px #fff,0 6px 12px -11px #625035;
+}
+.service-book .service-list li button[aria-pressed=true] i {
+  background:var(--leather); border-color:var(--leather); color:#ffecd6;
+}
+.service-book .service-index .service-enquire.red {
+  background:var(--leather); color:#fff9ee;
+}
+.service-book .service-index .service-enquire.red svg {color:var(--gilt);}
+.service-book .service-enquire b {font-weight:550; margin-inline-start:.26em;}
+.service-book .service-enquire b::before {content:"· ";margin-right:.16em;}
+.service-book :is(.service-index,.service-list) :is(button,a,select):focus-visible {
+  outline:2px solid #a25a31; outline-offset:3px;
+}
+@media (hover:hover) {
+  .service-book .service-list li button:hover::before {opacity:1;transform:none;}
+}
+@media (min-width:891px) and (min-height:641px) {
+  .service-book .service-index {
+    color:#fffdf6;
+    padding:clamp(1.05rem,2.1vw,2.4rem) clamp(1.1rem,1.8vw,2rem);
+    background:linear-gradient(90deg,#0d1d19,#394c43 1.4%,#233632 3%,#1a2c28 4.3%,transparent 6%),
+      radial-gradient(ellipse at 87% 0%,#3e5042,transparent 70%),#172923;
+    box-shadow:inset 0 0 0 1px #24372c40,0 1px #6c6045,0 2px #e6decb,0 4px #f4eddd,
+      0 5px #b8ac98,0 6px #344237,0 16px 21px -12px #29231463;
+  }
+  .service-book .service-index nav a {
+    color:#f8f3e7; border-color:#eee1c338; padding-inline:.78rem;
+    gap:clamp(.5rem,1.45vw,1.2rem); font-weight:480;
+    overflow-wrap:anywhere; hyphens:auto;
+  }
+  /* Reserve the badge column before a first choice, including two-digit counts. */
+  .service-book .service-index nav small,
+  .service-book .service-index nav a:not(:has(small))::after {flex:0 0 2ch;text-align:right;font-size:.83em;}
+  .service-book .service-index nav a:not(:has(small))::after {content:"";}
+  .service-book .service-index nav a:first-child {border-top:0;}
+  .service-book .service-index nav a span,.service-book .service-index nav small {color:var(--gilt);}
+  .service-book .service-index nav a::before {background:var(--gilt);}
+  .service-book .service-index nav a[aria-current] {
+    color:var(--leather); background:var(--binding-paper);
+    border-color:transparent; box-shadow:-1px 5px 10px -6px #0e1714;
+  }
+  .service-book .service-index nav a[aria-current] :is(span,small){color:#895020;}
+  .service-book .service-notes {border-color:#eee1c338;}
+  .service-book .service-count b {color:#f3ce9c;}
+  .service-book .service-count button {color:#f3ebdc;}
+  .service-book .service-index .service-enquire,
+  .service-book .service-index .service-enquire.red {background:#fffaf0;color:var(--leather);}
+  .service-book .service-index .service-enquire.red {background:linear-gradient(100deg,#dfb57f,#f3d9b2);}
+  .service-book .service-index .service-enquire.red svg {color:inherit;}
+  .service-book .service-index :is(button,a):focus-visible {outline-color:#fed7a6;}
+}
+@media (max-width:890px), (max-height:640px) {
+  .service-book .service-index {
+    background:#fbfaf6; border-color:#dbd3c4; padding-inline:.6rem;
+    box-shadow:0 6px 12px -12px #463720;
+  }
+  .service-book .service-index .service-select {background:transparent;}
+  .service-book .service-index .service-enquire {padding-inline:.8rem;white-space:nowrap;}
+  .service-book .service-index .service-notes {gap:.4rem;max-width:none;}
+  .service-book .service-count {gap:.5rem;}
+  .service-book .service-count button {min-height:2.8rem;padding-block:.4rem;}
+}
+@media(max-width:540px){
+  .service-book .service-index {width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;gap:.45rem;}
+  .service-book .service-index .service-select {font-size:.92rem;}
+  .service-book .service-index .service-enquire {padding-inline:.72rem;gap:.38rem;}
+  .service-book .service-list li button {font-size:.97rem;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .service-book .service-list button::before {transition:opacity .32s,transform .4s var(--turn);}
+  .service-book .service-index .service-enquire b {display:inline-block;animation:service-count-in .35s var(--turn);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .service-book :is(a,button,i),.service-book :is(a,button,i)::before,.service-book i::after {transition:none;}
+}

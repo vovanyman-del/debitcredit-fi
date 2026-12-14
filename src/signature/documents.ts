@@ -1,27 +1,29 @@
+import { leafCount } from './paperStock';
 import type { Riffle } from './riffle';
 import { paperPick } from './paperPick';
 import { sheets } from './folio';
 import { ledgerVertex } from './ledgerShader';
 import { ledgerFragment } from './paperLight';
 import { printFace, printHeads } from './stationery';
-import { closedSpine, vertexFor, sculptures, type Shape } from './sculptures';
+import { closedSpine, sculptures, vertexFor, type Shape } from './sculptures';
 import { depthPass, link } from './lightBox';
 
 export const printScale=1.5;
 
 export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
-  const layers=shape?sculptures[shape].count:85;
+  const layers=shape?sculptures[shape].count:leafCount;
+  const loop=shape?closedSpine(shape):false;
   const vertex=shape?vertexFor(shape):ledgerVertex;
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if(!gl) return;
   const program=link(gl,vertex,ledgerFragment);
   const small=canvas.clientWidth<=760;
-  const shadow=depthPass(gl,vertex,shape?768:small?1024:1536);
+  const shadow=depthPass(gl,vertex,small?1024:1536);
   gl.useProgram(program);
   gl.uniform1i(gl.getUniformLocation(program,'depthAtlas'),1);
   gl.uniform1f(gl.getUniformLocation(program,'texel'),shadow.ready?1/shadow.resolution:0);
   gl.enable(gl.DEPTH_TEST);
-  const {vertices,indices}=sheets(shape?15:small?26:36);
+  const {vertices,indices}=sheets(small?24:shape?30:36);
   const vbo=gl.createBuffer(),ibo=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
   gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
@@ -30,7 +32,6 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
   const pick=paperPick(gl,vertex);
-  const closed=shape?closedSpine(shape):false;
   const [hit,...passes]=[pick.program,shadow.program,program].map(shader=>{
     const location=(name:string)=>gl.getUniformLocation(shader,name);
     return {shader,riffle:location('riffle'),view:location('view'),flow:location('flow'),roll:location('roll'),fx:location('fx'),reveal:location('reveal')};
@@ -41,7 +42,9 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
   gl.texParameteri(target,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(target,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-  const scale=shape ? .75 : small ? 1 : printScale;
+  const af=gl.getExtension('EXT_texture_filter_anisotropic');
+  if(af)gl.texParameterf(target,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  const scale=small ? 1 : shape ? 1.25 : printScale;
   const w=Math.round(768*scale),h=Math.round(1088*scale);
   const art=document.createElement('canvas'),thumb=document.createElement('canvas');
   thumb.width=w;thumb.height=h;
@@ -50,12 +53,13 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
     if(resize)thumb.getContext('2d')!.drawImage(sheet,0,0,w,h);
     gl.texSubImage3D(target,0,0,0,index,w,h,1,gl.RGBA,gl.UNSIGNED_BYTE,resize?thumb:sheet);
   };
-  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,shape?3:5);
+  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,shape?4:5);
   for(let i=0;i<3;i++){
     printFace(art,i,0,scale);
     upload(art,i);
   }
-  if (!shape) { printHeads(art,scale); upload(art,4); }
+  printHeads(art,scale);
+  upload(art,shape?3:4);
   gl.generateMipmap(target);
   return {
     print(sheet:HTMLCanvasElement) {
@@ -69,7 +73,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
         gl.uniform4f(hit.flow,layers,page,scroll,portrait?1:0);
         gl.uniform4f(hit.roll,turn,light,shape?-1:kind,phase);
         gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,layers);
-      }),layers,closed);
+      }),layers,loop);
       const riffle=brush?.pose;
       for(const pass of passes){
         const depth=pass.shader===shadow.program;

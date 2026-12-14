@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useI18n } from '../i18n/context';
+import { revealVideo } from './videoPosition';
 import VaavoVideo from '../components/VaavoVideo';
 import { VAAVO_SHORT_TOPICS, formatDuration, vaavoVideo } from '../data/vaavoVideos';
 import { copy } from './copy';
@@ -31,9 +32,7 @@ export default function PortalFilms() {
     void video.play().catch(() => {
       /* The user can retry with the native controls. */
     });
-    const bounds = video.getBoundingClientRect();
-    const top = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
-    if (bounds.top < top || bounds.bottom > innerHeight) video.scrollIntoView({ block: 'center' });
+    revealVideo(video);
   }
 
   return (

@@ -15,7 +15,8 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   let turn=0, goal=0, orbit=0, tilt=0, targetOrbit=0, targetTilt=0;
   let phase=-1,kind=0,pull=0,scan=0,flip=0;
   const riffle=new Riffle();
-  let pendingTap=false;
+  let pendingTap=false, attempted=false;
+  let width=0, height=0;
   let drag:{id:number;left:number;top:number;base:number;travel:number}|null=null;
   function showStill(){
     riffle.reset();
@@ -25,7 +26,8 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     state(false,false);
   }
   function init(){
-    if(motion.matches)return;
+    if(motion.matches || ended)return;
+    attempted=true;
     try{
       renderer=createDocuments(canvas);
       if(!renderer)return showStill();
@@ -38,24 +40,27 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(!renderer)return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2950000/(w*h)));
-    const width=Math.round(dpr*w),height=Math.round(dpr*h);
-    if(canvas.width!==width||canvas.height!==height){
-      canvas.width=width;canvas.height=height;
-    }
+    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2180000/(w*h)));
+    width=Math.round(dpr*w);
+    height=Math.round(dpr*h);
     schedule();
   }
   function schedule(){
     if(!ended&&renderer&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
   }
   function draw(){
+    // Resizing clears the WebGL buffer. Repaint in the same frame.
+    if(width && height && (canvas.width!==width || canvas.height!==height)){
+      canvas.width=width;
+      canvas.height=height;
+    }
     renderer?.render(clock,orbit,tilt,page,offset,pull,turn,narrow.matches,kind,phase,scan,flip,light,riffle);
   }
   function select(index:number){
 
     chapter=index;
 
-    if(!running)page=index;
+    if(!running || !renderer)page=index;
     schedule();
   }
   function goTo(index:number){
@@ -148,8 +153,8 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
       targetTilt=Math.max(-.37,Math.min(.37,dy/box.height*.84));
       schedule();
     }else if(running&&e.pointerType!=='touch'){
-      targetOrbit=(x-.64)*.09;
-      targetTilt=(y-.48)*.06;
+      targetOrbit=(x-.64)*.25;
+      targetTilt=(y-.48)*.15;
     }
     const mobile=narrow.matches;
     const hover=e.target===canvas&&e.pointerType!=='touch'&&x>(mobile?.15:.45);
@@ -197,9 +202,14 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(!drag&&running)targetOrbit=targetTilt=0;
   }
   function lost(e:Event){e.preventDefault();showStill();}
-  const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)schedule();});
+  const view=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(!visible)return;
+    // A deep link into the home page need not compile the cover shaders.
+    if(!attempted)init();
+    schedule();
+  });
   const sizes=new ResizeObserver(resize);
-  init();
   scroll();
   view.observe(stage);
   sizes.observe(canvas);

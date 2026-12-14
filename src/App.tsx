@@ -1,30 +1,34 @@
 import { bookkeepingCheckPath } from './i18n/checkLink';
-import { Navigate, Routes, Route, useLocation, useNavigationType, useParams } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation, useParams, type Location } from 'react-router-dom';
 import { EstimateContext, initialEstimate } from './signature/estimate';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { I18nProvider, useI18n } from './i18n/context';
 import { pageMeta } from './pageMeta';
 import { guides } from './data/guideCards';
 import type { Guide } from './data/guides/types';
+import ReadingPosition from './components/ReadingPosition';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
-import PricingPage from './pages/PricingPage';
+
 import VaavoPage from './pages/VaavoPage';
 import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
+
 import HowWeWorkPage from './pages/HowWeWorkPage';
 import EntrepreneurGuidePage from './pages/EntrepreneurGuidePage';
 import SwitchAccountantPage from './pages/SwitchAccountantPage';
-import PrivacyPage from './pages/PrivacyPage';
-import TermsPage from './pages/TermsPage';
+import PrivacyPage, { ContactPrivacy } from './pages/PrivacyPage';
+
 import ToiminimiCalculatorPage from './pages/ToiminimiCalculatorPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // The prerenderer pipes onAllReady, keeping complete article HTML without JS.
 // Each guide module is named after its slug and exports a single Guide.
+const PricingPage = lazy(() => import('./pages/PricingPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 const CheckPage = lazy(() => import('./pages/CheckPage'));
 const GuideHubPage = lazy(() => import('./pages/GuideHubPage'));
 
@@ -60,24 +64,10 @@ function GuideRoute() {
 }
 
 const loading = (
-  <div className="min-h-screen grid justify-center pt-20" aria-busy="true">
+  <div className="min-h-screen grid justify-center pt-20" aria-busy="true" data-route-loading="">
     <div className="h-10 w-10 rounded-full border-4 border-warm-200 border-t-brand-600 motion-safe:animate-spin" />
   </div>
 );
-
-function ScrollToTop() {
-  const { pathname, hash, key, state } = useLocation();
-  // Only a live example swap stays in place. Opening its URL still follows the chapter.
-  const keepPosition = useNavigationType() === 'REPLACE' && state?.preserveExampleScroll === true;
-  const draft = pathname.endsWith('/yhteystiedot') && (state?.serviceDraft || state?.enquiryPlan);
-  useEffect(() => {
-    if (keepPosition) return;
-    const target = document.getElementById(hash ? hash.slice(1) : draft ? 'message' : '');
-    if (target) target.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash, key, draft, keepPosition]);
-  return null;
-}
 
 // Keep the document <title> and meta description localized on client-side
 // navigation (the prerendered head is correct on first load; this stops the
@@ -102,22 +92,22 @@ function LegacyPageRedirect() {
   return <Navigate replace to={{ pathname: localePath('/nain-toimimme'), search, hash }} />;
 }
 
-function AppRoutes() {
+function AppRoutes(rememberContact: (page: Location) => void) {
   return (
     <>
       <Route index element={<HomePage />} />
       <Route path="palvelut" element={<ServicesPage />} />
       <Route path={bookkeepingCheckPath.slice(1)} element={<Suspense fallback={loading}><CheckPage /></Suspense>} />
-      <Route path="hinnasto" element={<PricingPage />} />
+      <Route path="hinnasto" element={<Suspense fallback={loading}><PricingPage /></Suspense>} />
       <Route path="vaavo" element={<VaavoPage />} />
       <Route path="meista" element={<AboutPage />} />
-      <Route path="yhteystiedot" element={<ContactPage />} />
+      <Route path="yhteystiedot" element={<Suspense fallback={loading}><ContactPage rememberContact={rememberContact} /></Suspense>} />
       <Route path="nain-toimimme" element={<HowWeWorkPage />} />
       <Route path="tilitoimistoille" element={<LegacyPageRedirect />} />
       <Route path="yrittajaksi" element={<EntrepreneurGuidePage />} />
       <Route path="vaihda-tilitoimistoa" element={<SwitchAccountantPage />} />
       <Route path="tietosuoja" element={<PrivacyPage />} />
-      <Route path="kayttoehdot" element={<TermsPage />} />
+      <Route path="kayttoehdot" element={<Suspense fallback={loading}><TermsPage /></Suspense>} />
       <Route
         path="opas"
         element={
@@ -141,18 +131,26 @@ function AppRoutes() {
 }
 
 function Layout() {
+  const location = useLocation();
+  // Keep the live form mounted while reading the policy. Only the routing key
+  // goes into browser history; a direct link or refresh shows the full page.
+  const [contact, rememberContact] = useState<Location>();
+  const policy = contact && location.pathname.endsWith('/tietosuoja') &&
+    location.state?.policyOrigin === contact.key;
+  const page = policy ? contact : location;
   return (
     <I18nProvider>
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
-          <ScrollToTop />
           <DocumentHead />
-          <Routes>
-            <Route path="/*">{AppRoutes()}</Route>
+          <Routes location={page}>
+            <Route path="/*">{AppRoutes(rememberContact)}</Route>
           </Routes>
+          <ReadingPosition page={page} />
+          {policy && <ContactPrivacy />}
         </main>
-        <Footer />
+        <Footer rememberContact={rememberContact} />
       </div>
     </I18nProvider>
   );

@@ -1,14 +1,21 @@
-import { useContext, useState } from 'react';
+import { useContext, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { EstimateContext, initialEstimate, type Volume } from './estimate';
 import { MAX_DOCS, MAX_PAYSLIPS, SIGNUP_OPEN } from '../data/signup';
-import { firstExtraDocCents } from '../data/pricingV3';
 import { pricingLabels } from '../i18n/world/pricing';
 import { calculateEstimate, contactPath, thresholds } from './planMath';
 import { useI18n } from '../i18n/context';
 import { Arrow } from '../pages/InsideDetails';
 import { priceCopy } from './priceCopy';
 import './price-finder.css';
+
+// Fine engraved lines on the estimate. The paper opens with the document
+// count. Only the decorative ink moves continuously, never the euro amount.
+const engraving = <svg className="pf-engraving" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  {Array.from({ length: 28 }, (_, line) =>
+    <path key={line} d={`M${8 + line * 3} 174 C${106 + line} 128 ${3 + line * 4} 64 ${96 + line * 2} -14`} />
+  )}
+</svg>;
 
 const countLimits = { payments: MAX_DOCS, payroll: MAX_PAYSLIPS };
 const controlLimits = { payments: 250, payroll: 20 };
@@ -36,7 +43,9 @@ function VolumeControl({ field, value, included, scale, setValue }: {
   function enter(n: number) {
     const next = Math.min(countLimit, Math.max(min, Math.trunc(n)));
     setEmpty(false);
-    setValue(field, next);
+    // Retain a widened range when the next edit comes from a step button
+    // or arrow key. Otherwise a single step can move the thumb half a track.
+    setValue(field, next, Math.max(scale, value, next));
   }
   return (
     <div className="pf-control">
@@ -47,15 +56,20 @@ function VolumeControl({ field, value, included, scale, setValue }: {
             disabled={value <= min} onClick={() => enter(value - 1)}>−</button>
           <input type="number" id={numberId} inputMode="numeric" aria-describedby={field === 'payments' ? 'price-hint' : undefined} min={min} step={1} max={countLimit}
             value={empty ? '' : value} data-size={String(value).length}
-            onFocus={event => event.currentTarget.select()} onBlur={() => setEmpty(false)}
+            onFocus={event => event.currentTarget.select()} onBlur={event => {
+              // Browsers preserve leading zeroes in type=number during editing.
+              event.currentTarget.value = String(value);
+              setEmpty(false);
+            }}
             onKeyDown={event => {
+              if (event.ctrlKey || event.metaKey || event.altKey) return;
               if (['e', 'E', '+', '-', '.', ','].includes(event.key)) event.preventDefault();
               if (event.key === 'Enter') event.currentTarget.blur();
             }}
             onChange={event => {
               const input = event.currentTarget;
               if (Number.isFinite(input.valueAsNumber)) enter(input.valueAsNumber);
-              else { setEmpty(true); setValue(field, min); }
+              else setEmpty(true);
             }} />
           <button type="button" aria-label={c.increase + ' · ' + label} aria-controls={numberId}
             disabled={value >= countLimit} onClick={() => enter(value + 1)}>+</button>
@@ -68,7 +82,7 @@ function VolumeControl({ field, value, included, scale, setValue }: {
         </div>
         <input id={id} type="range" min={min} max={max} step="1" value={value}
           aria-labelledby={id + '-label'} aria-describedby={id + '-limits'}
-          onChange={event => setValue(field, event.currentTarget.valueAsNumber, max)} />
+          onChange={event => { setEmpty(false); setValue(field, event.currentTarget.valueAsNumber, max); }} />
       </div>
       <div className="pf-limits" id={id + '-limits'}>
         <span>{min}</span>
@@ -97,7 +111,7 @@ export default function PriceFinder({ catalogue = false }: { catalogue?: boolean
     const irregularPayroll = estimate.irregularPayroll && (field !== 'payroll' || value > 0);
     change({ ...estimate, [field]: value, irregularPayroll });
   }
-  const contactLabel = month ? (SIGNUP_OPEN ? v3.chooseB : v3.chooseA) : t.pricing.requestQuote;
+  const contactLabel = month ? (SIGNUP_OPEN ? v3.chooseB : c.requestEstimate) : t.pricing.requestQuote;
   const forms = [['tmi', v3.plans.toiminimi.name], ['oy', c.oy]] as const;
 
   return (
@@ -146,37 +160,46 @@ export default function PriceFinder({ catalogue = false }: { catalogue?: boolean
             <p className="pf-note">{v3.extras.cheapest}</p>
           </div>
           <div className="pf-summary">
-            <div className="pf-amount">
-              <div>
+            <div className="pf-amount" style={{
+              '--pf-open': Math.min(1, Math.sqrt(estimate.payments / controlLimits.payments)),
+            } as CSSProperties}>
+              {engraving}
+              <div className="pf-total">
                 <p id="price-estimate">{c.estimate}</p>
                 <output aria-labelledby="price-estimate" htmlFor="price-payments-number price-payroll-number price-tmi price-oy"
-                  aria-atomic="true" style={{ fontSize: Math.min(20, (month ? 167 : 268) / summary.length) + 'cqi' }}>
+                  aria-atomic="true" aria-describedby="price-volume" style={{ fontSize: Math.min(20, (month ? 164 : 264) / summary.length) + 'cqi' }}>
                   <span key={summary}>{summary}</span>
                 </output>
+                <span id="price-volume" key={estimate.payments}>{labels.count(estimate.payments, v3.units.doc)}</span>
               </div>
-              {month && <div className="pf-tier" aria-live="polite">
+              {month && <div className="pf-tier" aria-live="polite" aria-atomic="true">
+                <p>{c.planContents}</p>
                 <strong key={month.plan.id}>{name}</strong>
-                <span>{labels.count(month.plan.includedDocs, v3.units.doc)}</span>
+                <span key={month.plan.includedDocs}>{labels.count(month.plan.includedDocs, v3.units.doc)}</span>
+              </div>}
+              {month && <div className="pf-spread" aria-hidden="true">
+                {[month.baseCents, docsCharge, payrollCharge].map((cents, i) =>
+                  <span key={i} style={{ width: 100 * cents / month.totalCents + '%' }} />)}
               </div>}
             </div>
             <div className="pf-breakdown">
               {month ? <>
-                <div className="pf-spread" aria-hidden="true">
-                  {[month.baseCents, docsCharge, payrollCharge].map((cents, i) =>
-                    <span key={i} style={{ width: 100 * cents / month.totalCents + '%' }} />)}
-                </div>
                 <dl>
                   <div>
                     <dt>{c.plan} {name}</dt>
-                    <dd>{labels.money(month.baseCents)}</dd>
+                    <dd><span key={month.baseCents}>{labels.money(month.baseCents)}</span></dd>
                   </div>
                   <div>
-                    <dt>{c.extraDocs} <span>{month.extraDocParts.length ? month.extraDocParts.map(part => `${part.count} × ${labels.money(part.cents)}`).join(' + ') : `0 × ${labels.money(firstExtraDocCents(month.plan))}`}</span></dt>
-                    <dd>{labels.money(docsCharge)}</dd>
+                    <dt>{c.extraDocs}{month.extraDocs > 0 &&
+                      <span>{month.extraDocParts.map((part, i) =>
+                        <span key={part.cents}>{i > 0 && '+ '}{part.count} × {labels.money(part.cents)}</span>
+                      )}</span>}</dt>
+                    <dd><span key={docsCharge}>{labels.money(docsCharge)}</span></dd>
                   </div>
                   <div>
-                    <dt>{c.extraPayroll} <span>{month.extraPayroll} × {labels.money(month.payrollCents)}</span></dt>
-                    <dd>{labels.money(payrollCharge)}</dd>
+                    <dt>{c.extraPayroll}{month.extraPayroll > 0 &&
+                      <span>{month.extraPayroll} × {labels.money(month.payrollCents)}</span>}</dt>
+                    <dd><span key={payrollCharge}>{labels.money(payrollCharge)}</span></dd>
                   </div>
                 </dl>
                 <p className="pf-note">{t.pricing.note} {c.note}</p>

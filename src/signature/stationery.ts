@@ -95,7 +95,7 @@ function printReceipt(ctx: CanvasRenderingContext2D, alternate: boolean) {
   }
   const divider = (y: number) => dots(y, x, end, 8, 5, black, 1.65);
 
-  centre(store.toUpperCase(), 65, 39, true);
+  centre(copy.documents[0].toUpperCase() + '  /  ' + store, 65, 30, true);
   centre(copy.subjects[0] + ' / Helsinki', 97);
   centre(sample, 126, 19, true);
   divider(148);
@@ -190,7 +190,7 @@ function printInvoice(ctx: CanvasRenderingContext2D) {
   box(0, 0, 8, 27, ink); box(11, 0, 8, 27, ink); box(22, 0, 8, 17, copper);
   ctx.restore();
   text(printer, 104, 76, 28, 700);
-  text(copy.documents[1].toUpperCase(), 442, 76, 29, 700);
+  text(copy.documents[1].toUpperCase(), 442, 77, 35, 700);
   right('1 (1)', 711, 74, 13);
   text(sample, 442, 99, 13, 700, copper);
 
@@ -251,7 +251,7 @@ function printStatement(ctx: CanvasRenderingContext2D) {
 
   for (let i = 0; i < 4; i++) box(55 + i * 8, 61 - 4 * i, 5, 18 + 4 * i, pine);
   text('Yrityspankki', 99, 76, 26, 700, pine);
-  text('TILIOTE', 450, 76, 27, 700, pine);
+  text('TILIOTE', 435, 76, 33, 700, pine);
   right('10 / 2026', 712, 74, 14, 700, pine);
   rule(97, 2.4, pine);
   text(sample, 56, 125, 13, 700, pine);

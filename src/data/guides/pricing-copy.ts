@@ -11,7 +11,6 @@ export function guidePricing(locale: Locale) {
   const translations: Record<Locale, Translations> = { fi, ru, en, et, uk };
   const labels = pricingLabels(locale, translations[locale].pricing, 'site');
   return {
-    effective: translations[locale].pricing.v3.hero.eyebrow,
     soleTrader: labels.plans.find(plan => plan.id === 'toiminimi')!,
     start: labels.plans.find(plan => plan.id === 'start')!,
     basic: labels.plans.find(plan => plan.id === 'basic')!,

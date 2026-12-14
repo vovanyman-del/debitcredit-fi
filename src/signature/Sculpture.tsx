@@ -35,7 +35,7 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     const media=window.matchMedia('(prefers-reduced-motion: reduce)');
     let renderer:ReturnType<typeof createDocuments>;
     let active=false, frame=0, last=0, ended=false, clock=1, drag=0, x=0, y=0, goalX=0, goalY=0;
-    let input=target.current, scroll=0, travel=0;
+    let input=0, scroll=0, travel=0, width=0, height=0;
     const riffle=new Riffle();
     let pointer:{id:number;start:number;rotation:number}|null=null;
     const context=host.closest('.page-sky, .guide-intro, .testimonial') || host;
@@ -53,11 +53,9 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     function size(){
       const w=host.clientWidth,h=host.clientHeight;
       if(!w||!h) return;
-      const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(1650000/(w*h)));
-      const width=Math.round(w*scale),height=Math.round(h*scale);
-      if(el.width!==width||el.height!==height) {
-        el.width=width; el.height=height;
-      }
+      const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(1340000/(w*h)));
+      width=Math.round(w*scale);
+      height=Math.round(h*scale);
       request();
     }
     function unavailable(){
@@ -73,14 +71,19 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
       if(renderer && !moving && continuous && now-last < 31) { request(); return; }
       last=now;
       try{
+        if(width && height && (el.width!==width || el.height!==height)) {
+          el.width=width;
+          el.height=height;
+        }
         renderer??=createDocuments(el,shape);
         if(!renderer){ unavailable();return; }
-        if(!el.dataset.rendered)setAvailable(true);
+        const initial=!el.dataset.rendered;
+        if(initial)setAvailable(true);
         if(continuous){
-          clock+=dt;
+          if(!initial)clock+=dt;
           riffle.step(dt);
         }else riffle.reset();
-        const f=1-Math.exp(-dt*(pointer?17:6.7));
+        const f=initial?0:1-Math.exp(-dt*(pointer?17:6.7));
         x+=f*(drag+goalX-x);
         y+=f*(goalY-y);
         input+=f*(target.current-input);

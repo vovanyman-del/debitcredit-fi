@@ -39,7 +39,7 @@ export const pricing = {
       'Register Oy (limited company)': 'Oy (osaühing) registreerimine',
       'Register Ry/Ky/Osuuskunta': 'Ry/Ky/Osuuskunta registreerimine',
       'Business plan': 'Äriplaan',
-      'Business plan (Finnvera/Business Finland)': 'Äriplaan (Finnvera/Business Finland)',
+      'Business plan (Finnvera/Business Finland)': 'Plaan Finnverale või Business Finlandile',
       'Business consulting': 'Ärinõustamine',
       'Tax consulting': "Eraldi uurimist nõudvad maksuülesanded",
       'Interpreter/translator': 'Tõlk / tõlkija',
@@ -115,7 +115,7 @@ export const pricing = {
       noFit: 'Ükski pakett ei sobi? Küsi individuaalset pakkumist →',
       everyPackage: 'Igas paketis: nimeline raamatupidaja, raamatupidamine, käibemaksudeklaratsioonid, igakuine finantsaruanne, tavapärased raamatupidamis- ja maksuküsimused ning kogu Vaavo ja rakendus viies keeles.',
       toseTitle: 'Mis on dokument (tosite)?',
-      toseText: 'Üks pangakonto tehing või kviitung või arve, mis ei läinud läbi pangakonto. Arve ja selle tasumine on üks dokument.',
+      toseText: 'Loenda pangatehingud ning lisa kviitungid ja arved, mida väljavõttel pole. Arve ja selle tasumine loetakse üheks dokumendiks.',
       plans: {
         toiminimi: {
           name: 'Toiminimi',
@@ -425,7 +425,7 @@ export const pricing = {
     },
     consultationTitle: "Teenuses sisalduv nõustamine",
     consultationIncluded: "Meie klientide tavapärased raamatupidamis- ja maksuküsimused sisalduvad paketi hinnas. Eraldi uurimist, teabe kogumist või ametiasutustesse helistamist vajavad ülesanded on tasulised lisatööd.",
-    portalIncluded: "Vaavo kuulub igasse paketti: arvete koostamine portaalis, dokumendid, pank, sõidupäevik ja Apuri. Portaali või rakenduse eest eraldi kuutasu ei ole. Raamatupidamise lisatööde eest tasutakse hinnakirja järgi.",
+    portalIncluded: 'Iga pakett sisaldab arvete koostamist, dokumentide saatmist, pangaühendust, sõidupäevikut ja abilist Apuri. Portaali ja rakenduse jaoks pole eraldi tellimust vaja. Raamatupidamise lisatööde eest tasud hinnakirja järgi.',
     referralTitle: "Soovita meid – saad 100 € soodustust",
     referralText: "Kui sinu soovitatud ettevõte või ühing sõlmib meiega raamatupidamislepingu ja tasub oma esimese arve, saad ühekordse 100 € soodustuse oma järgmiselt arvelt. Raamatupidamise üleviimise eest eelmiselt büroolt me uuelt kliendilt tasu ei võta. Soodustust rahas välja ei maksta. Uus klient võiks pöördumisel nimetada soovitaja nime.",
     referralCta: "Võta ühendust",

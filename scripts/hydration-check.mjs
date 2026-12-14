@@ -9,7 +9,7 @@ const ROUTES = process.env.ROUTES
   ? process.env.ROUTES.split(',')
   : ['/', '/hinnasto', '/palvelut', '/vaavo', '/meista'];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
 let anyProblem = false;
 
 for (const route of ROUTES) {
@@ -22,8 +22,9 @@ for (const route of ROUTES) {
   await page.waitForTimeout(600); // let hydration + lazy chunks settle
 
   const counts = await page.evaluate(() => ({
-    headers: document.querySelectorAll('header').length,
-    footers: document.querySelectorAll('footer').length,
+    // Count site chrome separately from the heading of a section or article.
+    headers: document.querySelectorAll('header:not(main header)').length,
+    footers: document.querySelectorAll('footer:not(main footer)').length,
     h1: document.querySelectorAll('h1').length,
     h2: document.querySelectorAll('h2').length,
     // main text length excluding header/footer chrome
@@ -31,7 +32,7 @@ for (const route of ROUTES) {
   }));
 
   const hydrationMsgs = msgs.filter((m) => /hydrat|did not match|server html|server rendered|minified react error #(418|419|423|425)/i.test(m));
-  const doubled = counts.headers > 1 || counts.footers > 1;
+  const doubled = counts.headers !== 1 || counts.footers !== 1 || counts.h1 !== 1;
   const empty = counts.mainText < 50;
   const bad = doubled || empty || hydrationMsgs.length > 0;
   if (bad) anyProblem = true;

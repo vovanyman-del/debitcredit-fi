@@ -1,32 +1,71 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type KeyboardEvent } from 'react';
 import { useI18n, locales } from '../i18n/context';
 
 export default function LanguageSwitcher() {
   const { locale, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const initialRow = useRef(0);
 
   const current = locales.find((l) => l.code === locale)!;
 
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
+    if (!open) return;
+    menu.current?.querySelectorAll('button')[initialRow.current]?.focus({ preventScroll: true });
+    const handler = (e: Event) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', handler);
-    document.addEventListener('keydown', key);
+    document.addEventListener('pointerdown', handler);
+    document.addEventListener('focusin', handler);
     return () => {
-      document.removeEventListener('mousedown', handler);
-      document.removeEventListener('keydown', key);
+      document.removeEventListener('pointerdown', handler);
+      document.removeEventListener('focusin', handler);
     };
-  }, []);
+  }, [open]);
+  function dismiss() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+  function keyboard(event: KeyboardEvent<HTMLDivElement>) {
+    if (open && event.key === 'Escape') {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
+    if (open && event.key === 'Tab') {
+      // Move outside the menu on the next tab stop in either direction.
+      dismiss();
+      return;
+    }
+    const options = menu.current?.querySelectorAll('button');
+    const selected = options ? Array.from(options).findIndex(item => item === event.target) : -1;
+    const n = locales.length;
+    let index: number;
+    switch (event.key) {
+      case 'ArrowDown': index = (selected + 1) % n; break;
+      case 'ArrowUp': index = selected < 0 ? n - 1 : (selected - 1 + n) % n; break;
+      case 'Home': index = 0; break;
+      case 'End': index = n - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    if (options) options[index].focus();
+    else {
+      initialRow.current = index;
+      setOpen(true);
+    }
+  }
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" onKeyDown={keyboard}>
       <button
-        onClick={() => setOpen(!open)}
+        ref={trigger}
+        onClick={() => {
+          initialRow.current = locales.indexOf(current);
+          setOpen(!open);
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${current.label} — ${current.code.toUpperCase()}`}
@@ -58,17 +97,21 @@ export default function LanguageSwitcher() {
       </button>
       {open && (
         <div
+          ref={menu}
           role="menu"
+          aria-label={current.label}
           className="absolute right-0 top-full mt-1 bg-white text-ink-900 rounded-xl shadow-lg border border-warm-200 py-1 z-50 min-w-[160px]"
         >
           {locales.map((l) => (
             <button
               key={l.code}
               role="menuitemradio"
+              tabIndex={-1}
+              lang={l.code}
               aria-checked={l.code === locale}
               onClick={() => {
                 setLocale(l.code);
-                setOpen(false);
+                dismiss();
               }}
               className={`w-full flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-warm-50 transition-colors ${l.code === locale ? 'text-brand-600 font-semibold' : 'text-warm-700'}`}
             >

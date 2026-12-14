@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { fill, NBSP } from '../i18n/format';
@@ -10,6 +10,7 @@ import { EstimateContext } from './estimate';
 import { planCopy } from './planCopy';
 import { annualEstimate, calculateEstimate, contactPath } from './planMath';
 import { revealFold } from './revealFold';
+import { useFirstMonth } from './useFirstMonth';
 import { priceCopy } from './priceCopy';
 import PriceFinder from './PriceFinder';
 import './plan-comparison.css';
@@ -22,6 +23,7 @@ function YearEstimate() {
   const c = t.pricing.v3.calculator;
   const { money, euros } = pricingLabels(locale, t.pricing, 'site');
   const quote = annualEstimate(estimate);
+  const showGift = useFirstMonth();
   const limit = euros(TMI_ANNUAL_TURNOVER_LIMIT_EUR);
   const hours = quote.kind === 'price' && !quote.annualFlat
     ? Math.floor(quote.annualHalfHours / 2) +
@@ -31,7 +33,9 @@ function YearEstimate() {
     <section className="pc pc-year wrap" id="laskuri" aria-labelledby="annual-title">
       <div>
         <h2 id="annual-title">{t.pricing.v3.quick.detailsLink}</h2>
-        <p>{priceCopy[locale].yearBasis}</p>
+        {quote.kind === 'price' && <p>{priceCopy[locale].yearBasis}</p>}
+        {quote.kind === 'price' && showGift &&
+          <p data-first-month="" className="pc-year-offer">{priceCopy[locale].yearPromotion}</p>}
         {estimate.form === 'tmi' && quote.kind === 'price' &&
           <fieldset>
             <legend>{c.turnoverLabel}</legend>
@@ -128,12 +132,14 @@ export default function PlanComparison() {
 
   // The list is for reading. A link can reveal any package without changing
   // either the visitor's monthly volume or the automatic estimate.
-  useEffect(() => {
+  // Reveal the requested row before the router positions the single hash
+  // target. A second scroll here would race the route, especially for #pc-*.
+  useLayoutEffect(() => {
     const row = Array.from(catalogue.current?.querySelectorAll<HTMLDetailsElement>('.pc-row') ?? [])
       .find(node => hash === '#' + node.id || hash === '#pc-' + node.id);
     if (row) {
       row.open = true;
-      row.scrollIntoView();
+      row.style.setProperty('--pc-summary-height', (row.querySelector('summary')?.offsetHeight ?? 0) + 'px');
     }
   }, [hash, key]);
 

@@ -28,7 +28,7 @@ export default function PortalTrend() {
         <p>
           {t.home.heroCard.turnover} · {label(month)}
         </p>
-        <span key={month}>{amount(month)}</span>
+        <span>{amount(month)}</span>
       </div>
       <div className="pr-plot" role="group" aria-label={t.home.heroCard.turnover}>
         {columns.map(([height], i) => (

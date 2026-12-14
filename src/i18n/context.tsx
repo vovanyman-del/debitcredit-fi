@@ -3,7 +3,7 @@
    useI18n hook and the locales list by design (every consumer imports from
    here). Splitting them only to satisfy Fast Refresh would add churn for no
    runtime benefit. */
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { fi } from './fi';
 import { en } from './en';
@@ -35,6 +35,24 @@ interface I18nContextType {
 
 const I18nContext = createContext<I18nContextType>(null!);
 
+// A page can grow or shrink in translation. Locate the same section instead
+// of reusing the URL fragment, which may be many screens away by now.
+function translationPlace() {
+  const top = window.scrollY;
+  if (top < 1) return { top: 0 };
+  const bar = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
+  const probe = bar + Math.min(115, innerHeight * .17);
+  let nearest: HTMLElement | undefined;
+  for (const section of document.querySelectorAll<HTMLElement>('main :is(section,article,div,form)[id]')) {
+    if (section.closest('dialog,[hidden]')) continue;
+    const rect = section.getBoundingClientRect();
+    if (rect.height > 64 && rect.top <= probe && rect.bottom > probe) nearest = section;
+  }
+  return nearest
+    ? { top, section: nearest.id, offset: nearest.getBoundingClientRect().top }
+    : { top };
+}
+
 function detectLocale(pathname: string): Locale {
   const seg = pathname.split('/')[1];
   return LANG_CODES.has(seg) ? (seg as Locale) : 'fi';
@@ -48,7 +66,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   // Keep <html lang> in sync on client-side navigation / language change
   // (SSR/prerender sets it correctly on first load).
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
@@ -62,10 +80,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [locale]);
 
   const setLocale = (newLocale: Locale) => {
+    if (newLocale === locale) return;
     const currentPath = location.pathname;
     const stripped = currentPath.replace(/^\/(en|ru|et|uk)/, '') || '/';
     const pathname = newLocale === 'fi' ? stripped : `/${newLocale}${stripped}`;
-    navigate({pathname, search: location.search, hash: location.hash});
+    navigate({ pathname, search: location.search, hash: location.hash }, {
+      state: { ...location.state, translationPlace: translationPlace() },
+    });
   };
 
   return (

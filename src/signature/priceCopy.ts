@@ -4,7 +4,10 @@ type PriceCopy = {
   oy: string;
   irregular: string;
   extraDocs: string;
+  planContents: string;
+  requestEstimate: string;
   yearBasis: string;
+  yearPromotion: string;
   title: string;
   enquiry: string;
   preview: string;
@@ -24,7 +27,10 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     oy: 'Oy',
     irregular: 'Palkkoja ei makseta joka kuukausi',
     extraDocs: 'Lisätositteet',
-    yearBasis: 'Arviossa käytämme samaa tositteiden ja palkkojen määrää vuoden jokaiselle kuukaudelle.',
+    planContents: 'Paketissa',
+    requestEstimate: 'Pyydä tarjous tällä laskelmalla',
+    yearBasis: 'Arviossa tositteiden ja palkkalaskelmien määrä on sama kaikkina 12 kuukautena.',
+    yearPromotion: 'Vuosihinnasta ei ole vähennetty uuden asiakkaan maksutonta ensimmäistä kuukautta.',
     preview: 'Viestien lähetys on pois käytöstä tässä esikatselussa.',
     enquiry: 'Hei! Pyytäisin tarjousta yritykseni kirjanpidosta.',
     title: 'Kirjanpidon hinta',
@@ -42,7 +48,10 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     oy: 'Oy',
     irregular: 'Зарплаты не каждый месяц',
     extraDocs: 'Документы сверх пакета',
-    yearBasis: 'Для годовой оценки берём одинаковое число документов и расчётов зарплаты во всех 12 месяцах.',
+    planContents: 'В пакете',
+    requestEstimate: 'К заявке с расчётом',
+    yearBasis: 'Считаем 12 месяцев с одинаковым количеством документов и расчётов зарплаты.',
+    yearPromotion: 'Сумма за год указана без учёта бесплатного первого месяца для новых клиентов.',
     preview: 'В этом предварительном просмотре отправка сообщений отключена.',
     enquiry: 'Здравствуйте! Прошу рассчитать стоимость бухгалтерского обслуживания.',
     title: 'Стоимость бухгалтерии',
@@ -60,7 +69,10 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     oy: 'Oy',
     irregular: 'We do not pay wages every month',
     extraDocs: 'Extra documents',
-    yearBasis: 'The estimate uses the same number of documents and payslips for each of the 12 months.',
+    planContents: 'Included in',
+    requestEstimate: 'Request a quote based on this estimate',
+    yearBasis: 'We use the same number of documents and payslips for each of the 12 months.',
+    yearPromotion: 'The annual estimate is shown before the free first month for new clients is applied.',
     preview: 'Message sending is disabled in this preview.',
     enquiry: 'Hello, could you send me a quote for bookkeeping?',
     title: 'Bookkeeping fees',
@@ -78,7 +90,10 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     oy: 'Oy',
     irregular: 'Palka ei maksta iga kuu',
     extraDocs: 'Lisadokumendid',
-    yearBasis: 'Aastahinnangus kasutame kõigi 12 kuu puhul sama dokumentide ja palgaarvestuste arvu.',
+    planContents: 'Paketis',
+    requestEstimate: 'Küsi selle arvutuse põhjal pakkumist',
+    yearBasis: 'Arvestame kõigil 12 kuul sama arvu dokumentide ja palgalehtedega.',
+    yearPromotion: 'Aastahinnas ei ole arvestatud uute klientide tasuta esimest kuud.',
     preview: 'Selles eelvaates ei saa sõnumeid saata.',
     enquiry: 'Tere! Soovin raamatupidamise hinnapakkumist.',
     title: 'Raamatupidamise hind',
@@ -96,7 +111,10 @@ export const priceCopy: Record<Locale, PriceCopy> = {
     oy: 'Oy',
     irregular: 'Зарплати не щомісяця',
     extraDocs: 'Документи понад пакет',
-    yearBasis: 'Для річної оцінки беремо однакову кількість документів і розрахунків зарплати для всіх 12 місяців.',
+    planContents: 'У пакеті',
+    requestEstimate: 'До заявки з розрахунком',
+    yearBasis: 'Беремо однакову кількість документів і розрахунків зарплати для кожного з 12 місяців.',
+    yearPromotion: 'Річну суму вказано без урахування безплатного першого місяця для нових клієнтів.',
     preview: 'У цьому попередньому перегляді надсилання повідомлень вимкнено.',
     enquiry: 'Добрий день! Прошу розрахувати вартість бухгалтерського обслуговування.',
     title: 'Вартість бухгалтерії',

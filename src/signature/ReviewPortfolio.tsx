@@ -1,22 +1,97 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
-import { printFace } from './stationery';
+import { useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { printFace, printHeads, printWidth } from './stationery';
 import './reviewPortfolio.css';
 
-function Document({kind}:{kind:number}) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(()=>{
-    const canvas=ref.current!;
-    const paint=()=>printFace(canvas,kind,0,1.25);
-    if (!('IntersectionObserver' in window)) { paint(); return; }
-    const observer=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting)) return;
+// Use the very same specimen headers as the paper fan. The part inside the
+// pocket is occluded, so keep the register rows close to the printed heading.
+const kinds = [2, 0, 1] as const;
+function paintDocuments(root: HTMLElement) {
+  const sheets = root.querySelectorAll<HTMLCanvasElement>('.rv-insert canvas');
+  const headers = document.createElement('canvas');
+  const source = document.createElement('canvas');
+  const flat = document.createElement('canvas');
+  printHeads(headers, 1);
+  sheets.forEach((canvas, index) => {
+    const kind = kinds[index];
+    const width = printWidth(kind);
+    canvas.width = flat.width = width;
+    canvas.height = flat.height = 1088;
+    const c = flat.getContext('2d');
+    const target = canvas.getContext('2d');
+    if (!c || !target) return;
+    printFace(source, kind);
+    c.fillStyle = '#fff';
+    c.fillRect(0, 0, width, flat.height);
+    if (kind === 0) {
+      // Thermal tape has a different aspect ratio and a cut edge.
+      c.drawImage(headers, 42, 16, 411, 86, 112, 34, 366, 82);
+      c.drawImage(source, 0, 24, 768, 128, 0, 132, width, 128);
+      c.drawImage(source, 0, 221, 768, 806, 0, 266, width, 806);
+    } else {
+      c.drawImage(headers, 0, kind * 1088 / 3, 768, 160, 0, 0, width, 160);
+      c.drawImage(source, 0, 282, 768, 806, 0, 170, width, 914);
+    }
+
+    // Soft daylight across the bowed fibres and a contact shadow where the
+    // sheet enters the pocket. Shade the ink and the stock in one pass.
+    c.globalCompositeOperation = 'multiply';
+    const cross = c.createLinearGradient(0, 0, width, 0);
+    cross.addColorStop(0, '#e3d3bf');
+    cross.addColorStop(.035, '#f4ebdf');
+    cross.addColorStop(.24, '#fffdf5');
+    cross.addColorStop(.47, kind === 0 ? '#e5d6c6' : '#f8f2e7');
+    cross.addColorStop(.62, '#fffdf9');
+    cross.addColorStop(.89, '#efe5d6');
+    cross.addColorStop(1, '#fffdf7');
+    c.fillStyle = cross;
+    c.fillRect(0, 0, width, flat.height);
+    const falloff = c.createLinearGradient(0, 0, 0, flat.height);
+    falloff.addColorStop(0, '#ffffff');
+    falloff.addColorStop(.38, '#fffef9');
+    falloff.addColorStop(.54, '#ecdbc9');
+    falloff.addColorStop(.68, '#927963');
+    falloff.addColorStop(1, '#473522');
+    c.fillStyle = falloff;
+    c.fillRect(0, 0, width, flat.height);
+
+    // Curve the printing along with the page edge, with a shallower bow on
+    // the invoice and a more pronounced curl across the narrow receipt.
+    for (let x = 0; x < width; x += 2) {
+      const t = x / width;
+      const bow = kind === 0 ? 8 * Math.sin(t * 7.2 + .6) : (kind === 2 ? -7 : 6) * Math.sin(t * 5.7);
+      const cut = kind === 0 ? Math.abs((x % 14) - 7) * .7 : 0;
+      const top = 10 + bow + cut;
+      target.drawImage(flat, x, 0, 2, flat.height, x, top, 2, canvas.height - top);
+    }
+  });
+  root.dataset.printed = '';
+}
+
+function Papers() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const root = ref.current!;
+    if (root.hasAttribute('data-printed')) return;
+    // The full check page opens on the folder. The home-page version is
+    // further down and can defer drawing until just before it scrolls in.
+    if (root.closest('.check-sky') || !('IntersectionObserver' in window)) {
+      paintDocuments(root);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
-      paint();
-    },{rootMargin:'320px'});
-    observer.observe(canvas);
-    return ()=>observer.disconnect();
-  },[kind]);
-  return <span className={'rv-insert rv-insert-'+kind}><canvas ref={ref}/></span>;
+      paintDocuments(root);
+    }, {rootMargin:'320px'});
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+  return <span className="rv-papers" ref={ref}>
+    {kinds.map(kind => <span className={'rv-insert rv-insert-' + kind} key={kind}>
+      <img src={`/images/insert-${kind}.webp`} loading="lazy" alt="" width={printWidth(kind)} height="1088"/>
+      <canvas/>
+    </span>)}
+  </span>;
 }
 
 export default function ReviewPortfolio({choose,label,hint,dragging,busy}:{
@@ -27,18 +102,22 @@ export default function ReviewPortfolio({choose,label,hint,dragging,busy}:{
       if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       const el=event.currentTarget, rect=el.getBoundingClientRect();
       const x=(event.clientX-rect.left)/rect.width-.5, y=(event.clientY-rect.top)/rect.height-.5;
-      el.style.setProperty('--pitch',(-y*12)+'deg');
-      el.style.setProperty('--yaw',(x*14)+'deg');
+      el.style.setProperty('--pitch',(-y*7)+'deg');
+      for (const [i,kind] of [2, 1, 0].entries()) {
+        const near = Math.max(0, 1 - Math.abs(x - (i-1)*.27) * 3);
+        el.style.setProperty('--skim-'+kind, (-3.35*near*near)+'cqw');
+      }
+      el.style.setProperty('--yaw',(x*9)+'deg');
       el.style.setProperty('--glint', (50+x*70)+'%');
     }} onPointerLeave={({currentTarget:el})=>{
-      for(const prop of ['--pitch','--yaw','--glint']) el.style.removeProperty(prop);
+      for(const prop of ['--pitch','--yaw','--glint','--skim-0','--skim-1','--skim-2']) el.style.removeProperty(prop);
     }}>
     <span className="rv-set" aria-hidden="true">
       <span className="rv-shadow"/>
       <span className="rv-case">
         <span className="rv-liner"/>
-        {Array.from({length:15},(_,i)=><span className="rv-edge" key={i} style={{'--n':i} as CSSProperties}/>)}
-        <Document kind={2}/><Document kind={0}/><Document kind={1}/>
+        {Array.from({length:8},(_,i)=><span className="rv-edge" key={i} style={{'--n':i} as CSSProperties}/>)}
+        <Papers/>
         <span className="rv-sleeve">
           <span className="rv-emboss">
             <svg viewBox="0 0 46 40" fill="currentColor">

@@ -106,7 +106,7 @@ export const fi = {
       subtitle: 'Suuntaa antava koko bisneksen mukaan. Tarkan hinnan laskemme konsultaatiossa.',
       perMonth: ' / kk + ALV',
       popular: 'Suosituin',
-      vaavoIncluded: 'Vaavo sisältyy',
+      vaavoIncluded: 'Vaavo sisältyy hintaan',
       choose: 'Valitse',
       viewAll: 'Kaikki paketit',
       note: 'Tarkan hinnan laskemme — ota yhteyttä.',
@@ -193,7 +193,7 @@ export const fi = {
       title: 'Konsultointi',
       items: [
         'Liiketoimintasuunnitelmat',
-        'Liiketoimintasuunnitelmat (Finnvera/Business Finland)',
+        'Suunnitelma Finnveralle tai Business Finlandille',
         'Kasvustrategia ja kustannusoptimointi',
         'Verosuunnittelu ja -optimointi',
         'Tulkkaus- ja käännöspalvelut (viranomaisasiointi)',
@@ -253,7 +253,7 @@ export const fi = {
       intro: "Kuka on maksanut laskunsa, ovatko tositteet kirjanpitäjällä ja mistä saa apua? Tutustu Vaavoon lyhyesti.",
       mainLabel: "Tutustu Vaavoon",
       moreTitle: "Lisää sinulle tärkeistä asioista",
-      moreIntro: "Kolme lyhyttä videota — valitse sinua kiinnostava aihe.",
+      moreIntro: "Katso Vaavon esittely tai valitse yksi kolmesta lyhyestä videosta.",
       disclaimer: "Ohjelmiston aidot näkymät, kuvitteelliset tiedot. Yrittäjää esittävä kuva ja ääni on tuotettu tekoälyllä.",
       homeLink: "Kolme lyhyttä videota lisää Vaavo-sivulla",
       play: "Toista",
@@ -438,8 +438,8 @@ export const fi = {
   },
   switchAccountant: {
     title: 'Vaihda tilitoimistoa',
-    subtitle: 'Tilitoimiston vaihtaminen on helpompaa kuin luulet.',
-    intro: 'Jos nykyinen tilitoimistosi ei vastaa odotuksiasi, vaihtaminen on yksinkertainen prosessi. Hoidamme siirron puolestasi — sinun ei tarvitse huolehtia mistään.',
+    subtitle: 'Siirrämme uuden asiakkaan kirjanpidon edellisestä tilitoimistosta maksutta.',
+    intro: 'Kerro, mikä tilitoimisto hoitaa kirjanpitoasi nyt tai mitä ohjelmaa käytät. Sovimme kanssasi vaihtopäivän ja järjestämme aineiston siirron.',
     steps: {
       title: 'Näin vaihtaminen tapahtuu',
       items: [

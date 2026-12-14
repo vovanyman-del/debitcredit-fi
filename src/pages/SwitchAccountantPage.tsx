@@ -6,22 +6,27 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import { JourneyChoice, JourneyDescription } from '../signature/JourneyChoice';
 import { journeyCopy } from '../signature/journeyCopy';
-import { printFace } from '../signature/stationery';
+import { printFace, printHeads } from '../signature/stationery';
 import { Arrow } from './InsideDetails';
 
-const leaves = 16;
+const leaves = 21;
 
 // Fan folded sheets around one spine. Move a group across for each handover
 // stage, staggering only the leaves between the old and new positions.
 function Ledger({ step, total }: { step: number; total: number }) {
   const ledger = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const host=ledger.current;
-    if(!host)return;
-    const plate=document.createElement('canvas');
-    for(const kind of [1,2]){
-      printFace(plate,kind,0,.5);
-      host.style.setProperty(kind===1?'--printed-invoice':'--printed-bank','url("'+plate.toDataURL('image/webp',.94)+'")');
+    const host = ledger.current;
+    if (!host) return;
+    const plate = document.createElement('canvas');
+    const heads = document.createElement('canvas');
+    printHeads(heads, 1);
+    for (const kind of [1, 2]) {
+      printFace(plate, kind);
+      // These small pages use the same legible headers as the paper fan.
+      plate.getContext('2d')?.drawImage(heads, 0, kind * heads.height / 3, 768, 160, 0, 0, 768, 137);
+      const side = kind === 1 ? '--printed-invoice' : '--printed-bank';
+      host.style.setProperty(side, 'url("' + plate.toDataURL('image/webp', .97) + '")');
     }
   }, []);
   const opened = Math.round(step * leaves / (total - 1));
@@ -30,11 +35,12 @@ function Ledger({ step, total }: { step: number; total: number }) {
       <div>
         {Array.from({ length: leaves }, (_, i) => {
           const left = i < opened;
-          const angle = -59 + 3.3 * i - (left ? 112 : 0);
+          const progress = i / (leaves - 1);
+          const angle = (left ? -175 : -40) + 35 * progress;
           return (
             <span key={i} style={{
-              transform: 'rotateY(' + angle + 'deg)',
-              transitionDelay: (left ? i : leaves - i - 1) * 13 + 'ms',
+              transform: 'rotateY(' + angle + 'deg) rotateZ(' + ((i % 5) - 2) * .32 + 'deg)',
+              transitionDelay: (left ? i : leaves - i - 1) * 10 + 'ms',
             }} />
           );
         })}

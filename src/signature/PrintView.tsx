@@ -34,8 +34,8 @@ export default function PrintView({kind, phase}:{kind:number; phase:number}) {
       <button type="button" aria-label={labels.zoom} aria-pressed={large} data-kind={kind}
         className="proof" onClick={event=>{
           const rect=event.currentTarget.getBoundingClientRect();
-          const fraction=(event.clientX-rect.x)/rect.width;
-          const row=(event.clientY-rect.y)/rect.height;
+          const fraction=event.detail===0 ? .5 : (event.clientX-rect.x)/rect.width;
+          const row=event.detail===0 ? .5 : (event.clientY-rect.y)/rect.height;
           zoom(!large);
           requestAnimationFrame(()=>{
             const d=dialog.current,c=proof.current;
