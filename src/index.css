@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
-@import '@fontsource-variable/source-serif-4/standard.css';
-@import '@fontsource-variable/source-serif-4/standard-italic.css';
+@import './typography/display.css';
 @import './inside.css';
 @import './site.css';
 @import './home.css';
 @import './signature/hero.css';
 @import './signature/flow.css';
 @import "./signature/slip.css";
+@import "./signature/phoneCovers.css";
 
 @theme {
   --color-warm-50: #f7f6f1;
@@ -65,6 +65,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 /* Visible keyboard focus for all interactive elements (was relying on the weak

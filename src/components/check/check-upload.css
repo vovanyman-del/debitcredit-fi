@@ -55,3 +55,42 @@
 .check-upload-table caption {text-align:left;color:var(--color-ink-700);padding-bottom:.5rem;}
 .check-upload-table :is(td,th) {padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line);}
 .check-upload-table th {font-weight:550;}
+.check-file-details .check-file-rows {margin-block:1rem;break-inside:avoid;}
+.check-file-rows dl {display:flex;flex-wrap:wrap;gap:.85rem 2rem;align-items:end;}
+.check-file-rows dt,.check-file-rows p {font-size:.875rem;line-height:1.5;color:var(--color-ink-700);}
+.check-file-rows dt::first-letter {text-transform:uppercase;}
+.check-file-rows dd {font-variant-numeric:tabular-nums;font-weight:520;}
+.check-file-rows p {margin-top:.7rem;max-width:76ch;text-wrap:pretty;}
+@media screen and (max-width:800px) {
+  .check-file-rows dl {display:grid;gap:.5rem;}
+  .check-file-rows dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:.08rem .85rem;}
+  .check-file-rows dl>div:first-child {flex-wrap:wrap;}
+}
+@media print {
+  .check-file-details > section {break-inside:avoid;}
+  .check-file-details :is(h3,.check-format) {break-after:avoid;}
+  .check-file-rows dl {column-gap:1.45rem;}
+}
+/* A comparison keeps both years visible below the full row heading. */
+@media screen and (max-width:440px) {
+  .check-file-details [data-comparison] {
+    max-height:clamp(16rem,calc(100svh - var(--bar) - 1rem),34rem);
+    scroll-margin-block-start:var(--bar);
+  }
+  .check-file-details [data-comparison] :is(table,caption,thead,tbody) {display:block;}
+  .check-file-details [data-comparison] tr {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .8rem;
+    padding:.55rem .28rem;border-bottom:1px solid var(--line);
+  }
+  .check-file-details [data-comparison] :is(td,th) {
+    padding:0;border:0;overflow-wrap:anywhere;line-height:1.4;
+  }
+  .check-file-details [data-comparison] thead {
+    position:sticky;top:0;z-index:1;background:var(--color-canvas,#faf9f5);
+    color:var(--color-ink-700);font-size:.84rem;
+  }
+  .check-file-details [data-comparison] thead th {max-width:12em;text-wrap:balance;}
+  .check-file-details [data-comparison] thead td {position:absolute;width:1px;height:1px;clip-path:inset(50%);}
+  .check-file-details [data-comparison] tbody th {grid-column:1 / -1;}
+  .check-file-details [data-comparison] tbody td {font-size:clamp(.86rem,4vw,.925rem);}
+}

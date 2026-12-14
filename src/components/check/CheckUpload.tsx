@@ -5,8 +5,10 @@ import type { ReadProgress } from '../../check/progress';
 import { createUploadReader } from '../../check/upload-client';
 import type { UploadRequest, UploadResult } from '../../check/upload-reader';
 import type { Locale } from '../../i18n/context';
-import { money } from '../../i18n/format';
+import { money, plural } from '../../i18n/format';
+import { checkSummary } from '../../i18n/world/checkSummary';
 import { checkPageCopy, checkProgressCopy, checkReaderCopy, checkUploadCopy, worldCheck } from '../../i18n/world/check';
+import { checkFileRows } from '../../i18n/world/checkFileRows';
 import { checkColumns } from '../../i18n/world/checkColumns';
 import { lines } from '../../check/schema';
 import { statementLabels } from '../../check/statement';
@@ -101,12 +103,13 @@ function remainingText(copy: typeof checkProgressCopy[Locale], seconds: number) 
   return copy.remaining.replace('{time}', time);
 }
 
-export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExample, renderReport }: {
+export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExample, renderReport, consult }: {
+  consult?: ReactNode;
   locale: Locale;
   initialFiles?: File[];
   onInitialFilesUsed?: () => void;
   showExample: () => void;
-  renderReport?: (results: ReactNode | null) => ReactNode;
+  renderReport?: (results: ReactNode | null, stats?: { findings: number; checked: number }) => ReactNode;
 }) {
   const page = checkPageCopy[locale];
   const reader = checkReaderCopy[locale];
@@ -182,6 +185,11 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
 
   function load(selected: File[]) {
     if (!selected.length) return;
+    // The comparison button and drag-and-drop can start a check far below the result.
+    const outside = input.current?.closest('.check-sky')?.getBoundingClientRect();
+    if (outside && outside.bottom < 100) {
+      requestAnimationFrame(() => document.querySelector('.check-feedback')?.scrollIntoView({ block: 'start' }));
+    }
     reset();
     setSelectedFiles(selected.map(file => file.name));
     files.current = selected;
@@ -208,6 +216,16 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
   const intro = checkLink[locale];
   const dragging = useWindowFileDrop(selected => load(selected));
   const choose = () => input.current?.click();
+  const books = uploads.flatMap(upload => upload.books);
+  const reviews = books.flatMap(book => book.review ?? []);
+  const checked = reviews.flatMap(review => review.checked);
+  const findings = reviews.flatMap(review => review.findings);
+  const summary = checkSummary[locale];
+  const partial = books.some(book => !(book.report?.rowCount || book.transactions?.length || book.statement?.rows.length || book.balances?.length));
+  const limitation = partial && (checked.length || findings.length) ? copy.sourceNeedsReview
+    : books.some(book => book.report?.unverifiedStatements) ? copy.unverifiedStatements : undefined;
+  const verdict = findings.length ? findings.length + ' ' + plural(findings.length, summary.questions, locale)
+    : checked.length ? summary.clear : summary.missing;
   const controls = <div className="page-sky check-sky check-drop-zone" data-dragging={dragging || undefined}>
       <div className="wrap">
         <div className="check-upload-controls">
@@ -219,13 +237,16 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
           event.target.value = '';
         }} />
         <div className="rv-buttons">
-          <button type="button" className="check-choose-files pill light" onClick={choose}>{copy.chooseFiles}<Arrow outward /></button>
+          <button type="button" id="check-files" className="check-choose-files pill light" onClick={choose}>{copy.chooseFiles}<Arrow outward /></button>
           <button type="button" className="inside-link check-example-link" onClick={showExample}>
             {page.viewExample}<Arrow />
           </button>
         </div>
         <p className="rv-drop-line">{intro.dropLine}</p>
         <p className="rv-formats">{checkFormats}</p>
+       </div>
+       <ReviewPortfolio label={copy.chooseFiles} hint={intro.drop} choose={choose} dragging={dragging} busy={processing?.active}/>
+       <div className="check-feedback">
         <p className="check-selected-files" role="status">{selectedFiles.length > 0 && <>
           <strong>{copy.selectedFiles}</strong> · {selectedFiles.length === 1 ? <bdi>{selectedFiles[0]}</bdi> : selectedFiles.length}
         </>}</p>
@@ -245,17 +266,16 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
           <bdi>{name}</bdi> <span data-done={event?.phase === 'done' || undefined}>{event?.phase === 'done' && <span aria-hidden="true">✓ </span>}{fileStatus(progressCopy, event)}</span>
         </li>)}</ul>}
         {processing.active && <button type="button" onClick={() => { reset(); setAnnouncement('stopped'); }}>{progressCopy.stop}</button>}
-        {!processing.active && <a className="check-result-link" href="#check-result">{copy.result}</a>}
+        {!processing.active && <a className="check-result-link" href="#check-result"><span>{verdict}</span><Arrow /></a>}
       </div>}
        </div>
-       <ReviewPortfolio label={copy.chooseFiles} hint={intro.drop} choose={choose} dragging={dragging} busy={processing?.active}/>
       </div>
     </div>;
 
-  const reviews = uploads.flatMap(({ books }) => books.flatMap(book => book.review ?? []));
   const results = !processing?.active && uploads.length > 0 ? (
     <div className="check-upload-results" id="check-result">
-      <CheckReport locale={locale} review={{ checked: reviews.flatMap(review => review.checked), findings: reviews.flatMap(review => review.findings) }} />
+      <CheckReport locale={locale} consult={consult} onChoose={choose}
+        limitation={limitation} review={{ checked, findings }} />
       {uploads.flatMap(({ name, books }, index) => books.map((book, bookIndex) => {
         const preview = book.question?.mapping;
         const hasData = Boolean(book.report?.rowCount || book.transactions?.length || book.statement?.rows.length || book.balances?.length);
@@ -303,10 +323,17 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
                   </table>
                 </div>}
                 {report?.summary.source && <p>{reader.vatAdjusted} {reader.sourceAmounts} · {money(report.summary.source.debit, locale)} / {money(report.summary.source.credit, locale)}</p>}
-                {report && <dl className="check-upload-columns">
-                  <div><dt>{checkColumns[locale].table.debit} / {checkColumns[locale].table.credit}</dt><dd>{money(report.summary.debit, locale)} / {money(report.summary.credit, locale)}</dd></div>
-                  <div><dt>{copy.reviewStatus}</dt><dd>{report.questionRows} / {report.rowCount}</dd></div>
-                </dl>}
+                {report && <div className="check-file-rows">
+                  <dl>
+                    <div>
+                      <dt>{checkColumns[locale].table.debit} / {checkColumns[locale].table.credit}</dt>
+                      <dd>{money(report.summary.debit, locale)} / {money(report.summary.credit, locale)}</dd>
+                    </div>
+                    <div><dt>{checkFileRows[locale].total}</dt><dd>{report.rowCount}</dd></div>
+                    <div><dt>{checkFileRows[locale].uncertain}</dt><dd>{report.questionRows}</dd></div>
+                  </dl>
+                  <p>{checkFileRows[locale].explanation}</p>
+                </div>}
                 {report?.unverifiedStatements && <p>{copy.unverifiedStatements}</p>}
                 {!report && Boolean(book.balances?.length) && <div className="check-upload-table">
                   <table>
@@ -330,18 +357,38 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
                     <tr key={line}><th scope="row">{label}</th><td>{money(report.values[line as keyof typeof lines], locale)}</td></tr>
                   ))}</tbody></table>
                 </div>}
-                {Boolean(book.statement?.rows.length) && <div className="check-upload-table">
-                  <table>
-                    {book.statement!.partial && <caption>{reader.partialStatement}</caption>}
-                    <thead><tr><td />{statementPeriods.length ? statementPeriods.map((label, index) => <th key={label} scope="col">{columnTitle(label, index)}</th>)
-                      : <><th scope="col">{copy.currentYear}</th>{hasComparative && <th scope="col">{copy.previousYear}</th>}</>}</tr></thead>
-                    <tbody>{book.statement!.rows.map((row, i) => (
-                      <tr key={i}><th scope="row">{row.label}</th>{statementPeriods.length && row.series
-                        ? statementPeriods.map(label => {
+                {book.statement && book.statement.rows.length > 0 && <div
+                  className="check-upload-table"
+                  data-comparison={(statementPeriods.length === 2 || (!statementPeriods.length && hasComparative)) || undefined}
+                  role="region"
+                  aria-label={name}
+                  tabIndex={0}
+                >
+                  {/* Keep table roles in browsers that drop them when small-screen rows use grid. */}
+                  <table role="table">
+                    {book.statement.partial && <caption>{reader.partialStatement}</caption>}
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <td role="cell" />
+                        {statementPeriods.length ? statementPeriods.map((label, index) => (
+                          <th key={label} role="columnheader" scope="col">{columnTitle(label, index)}</th>
+                        )) : <>
+                          <th role="columnheader" scope="col">{copy.currentYear}</th>
+                          {hasComparative && <th role="columnheader" scope="col">{copy.previousYear}</th>}
+                        </>}
+                      </tr>
+                    </thead>
+                    <tbody role="rowgroup">{book.statement.rows.map((row, i) => (
+                      <tr key={i} role="row">
+                        <th role="rowheader" scope="row">{row.label}</th>
+                        {statementPeriods.length && row.series ? statementPeriods.map(label => {
                           const entry = row.series?.find(item => item.period === label);
-                          return <td key={label}>{entry ? money(entry.cents, locale) : '—'}</td>;
-                        })
-                        : <><td>{money(row.expected, locale)}</td>{hasComparative && <td>{row.comparative === undefined ? '—' : money(row.comparative, locale)}</td>}</>}</tr>
+                          return <td key={label} role="cell">{entry ? money(entry.cents, locale) : '—'}</td>;
+                        }) : <>
+                          <td role="cell">{money(row.expected, locale)}</td>
+                          {hasComparative && <td role="cell">{row.comparative === undefined ? '—' : money(row.comparative, locale)}</td>}
+                        </>}
+                      </tr>
                     ))}</tbody>
                   </table>
                 </div>}
@@ -357,7 +404,10 @@ export function CheckUpload({ locale, initialFiles, onInitialFilesUsed, showExam
     <section className="check-upload">
       <FileDropOverlay show={dragging} text={intro.dropNow} />
       {controls}
-      {renderReport ? renderReport(results) : results}
+      {renderReport ? renderReport(results, results ? {
+        findings: findings.length,
+        checked: new Set([...checked, ...findings.map(finding => finding.section)]).size,
+      } : undefined) : results}
     </section>
   );
 }

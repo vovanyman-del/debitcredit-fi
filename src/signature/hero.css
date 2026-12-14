@@ -30,8 +30,8 @@
   letter-spacing:-.064em; margin:clamp(1.7rem,3.8vh,3rem) 0 0 -.043em;
   font-optical-sizing:auto; font-kerning:normal;
 }
-:lang(et) .folio-hero[data-page="0"] h1 { font-size:min(6.39vw,11.3svh,7.8rem); }
-.folio-hero[data-page="2"] h1 { font-size:min(7.86vw,13.5svh,9.18rem); }
+:lang(et) .folio-hero[data-page="0"] .headline h1 { font-size:min(6.39vw,11.3svh,7.8rem); }
+.folio-hero[data-page="2"] .headline h1 { font-size:min(7.86vw,13.5svh,9.18rem); }
 .headline h1 em, .headline h1 span { display:block; }
 .headline h1 em { font-weight:350; letter-spacing:-.065em; color:#eed5b8; }
 .headline p {
@@ -136,4 +136,25 @@
 }
 @media (max-width:760px) {
   .chapters button { display:flex; flex-direction:column; justify-content:flex-start; gap:.15rem; align-items:flex-start; }
+}
+
+/* Match the renderer's .70w / 1.09h optical scale and projection centre.
+   The still has transparent overscan so it can also fill wide windows. */
+@media (min-width:761px) and (aspect-ratio > 1/1) {
+  .folio-art {
+    container-type:size; --origin-x:81.6%;
+    transition:translate .46s cubic-bezier(.22,.7,.21,1);
+  }
+  /* Leave room for the long headline while the front corners are moving. */
+  .folio-hero:not([data-story]) .folio-art {
+    translate:3.45% 0;
+    mask-image:linear-gradient(90deg,transparent 42%,#0002 45%,#000 55%);
+  }
+  .folio-hero[data-still="1"] .folio-art { --origin-x:82.85%; }
+  .folio-hero[data-still="2"] .folio-art { --origin-x:84.1%; }
+  .folio-hero .folio-art .still {
+    width:auto; height:min(100cqh,64.22cqw); max-width:none;
+    inset:53.35% auto auto var(--origin-x);
+    transform:translate(calc(-1 * var(--origin-x)),-53.35%);
+  }
 }

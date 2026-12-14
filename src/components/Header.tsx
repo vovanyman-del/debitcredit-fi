@@ -1,48 +1,70 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
+import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import Wordmark from './Wordmark';
 import { Arrow } from '../pages/InsideDetails';
 
 export default function Header() {
-  const { t, localePath } = useI18n();
-  const { pathname } = useLocation();
+  const { t, localePath, locale } = useI18n();
+  const { key } = useLocation();
   const [menu, setMenu] = useState('');
   const [raised, setRaised] = useState(false);
-  const open = menu === pathname;
+  const open = menu === key;
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  useEffect(() => {
+  const panel = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
     const update = () => {
       setRaised(window.scrollY > 14);
       const distance = document.documentElement.scrollHeight-window.innerHeight;
       header.current?.style.setProperty('--reading',String(Math.max(0,Math.min(1,window.scrollY/Math.max(1,distance)))));
     };
-    function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape' && open) {
+    function keyboard(e: KeyboardEvent) {
+      if (!open || e.defaultPrevented) return;
+      if (e.key === 'Escape') {
         setMenu('');
         toggle.current?.focus();
+      } else if (e.key === 'Tab') {
+        const last = panel.current?.lastElementChild as HTMLAnchorElement | null;
+        if (e.shiftKey && e.target === toggle.current) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && e.target === last) {
+          e.preventDefault();
+          toggle.current?.focus();
+        }
       }
     }
-    const dismiss = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setMenu('');
+    const dismiss = (e: Event) => {
+      if (!panel.current?.contains(e.target as Node) && !toggle.current?.contains(e.target as Node)) setMenu('');
     };
+    const resize = () => {
+      update();
+      if (open && !toggle.current?.offsetWidth) setMenu('');
+    };
+    const measure = new ResizeObserver(update);
+    measure.observe(document.body);
     update();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize',update);
-    document.addEventListener('keydown', escape);
+    window.addEventListener('resize',resize);
+    document.addEventListener('keydown', keyboard);
     document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
     return () => {
+      measure.disconnect();
       window.removeEventListener('scroll', update);
-      window.removeEventListener('resize',update);
-      document.removeEventListener('keydown', escape);
+      window.removeEventListener('resize',resize);
+      document.removeEventListener('keydown', keyboard);
       document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
     };
-  }, [open,pathname]);
+  }, [open,key]);
   const links = [
     ['/palvelut', t.nav.services],
     ['/hinnasto', t.nav.pricing],
+    [bookkeepingCheckPath, checkLink[locale].short],
     ['/vaavo', t.nav.vaavo],
     ['/opas', t.nav.guides],
     ['/meista', t.nav.about],
@@ -72,7 +94,10 @@ export default function Header() {
           <button
             ref={toggle}
             className="hamburger"
-            onClick={() => setMenu(open ? '' : pathname)}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setMenu(open ? '' : key);
+            }}
             aria-label={t.nav.menu}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -83,7 +108,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" className="wrap mobile-nav">
+        <nav id="mobile-nav" ref={panel} className="wrap mobile-nav">
           {[
             ['/', t.nav.home],
             ...links,

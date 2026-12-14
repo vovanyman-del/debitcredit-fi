@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEntryState } from '../components/useEntryState';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { Arrow } from '../pages/InsideDetails';
@@ -34,7 +35,7 @@ export default function Hero() {
   const { locale, t, localePath } = useI18n();
   const c = copy[locale];
   const j = journalCopy[locale], s=servicesCopy[locale];
-  const [kind,pick]=useState(0);
+  const [kind,pick]=useEntryState<number>('document',0);
   const [phase,step]=useState(-1);
   const opened=phase>=0;
   const item=purchaseExamples[kind] ?? purchaseExamples[0];
@@ -45,21 +46,50 @@ export default function Hero() {
   const pull=useRef<HTMLButtonElement>(null);
   const advance=useRef<HTMLDivElement>(null);
 
-  const [chapter, go] = useState(0);
+  const [chapter, go] = useEntryState<number>('cover',0);
+  const cover = useRef<HTMLDivElement>(null);
+  const idle = chapter===0 && !opened;
+  // Retain the opening cover's natural height when a shorter title replaces
+  // it. The controls remain in the same place even on a short phone.
+  useLayoutEffect(()=>{
+    const node=cover.current!;
+    if(!idle)return;
+    node.style.removeProperty('min-height');
+    const capture=()=>{node.dataset.height=String(node.getBoundingClientRect().height);};
+    const sizes=new ResizeObserver(capture);
+    capture();
+    sizes.observe(node);
+    return ()=>sizes.disconnect();
+  },[idle,locale]);
+  useLayoutEffect(()=>{
+    if(idle)return;
+    const node=cover.current!;
+    if(node.dataset.height)node.style.minHeight=node.dataset.height+'px';
+    const width=window.innerWidth;
+    const reset=()=>{
+      // Mobile browser chrome and keyboards resize only the visual height.
+      if(window.innerWidth===width && matchMedia('(pointer:coarse)').matches)return;
+      delete node.dataset.height;
+      node.style.removeProperty('min-height');
+    };
+    window.addEventListener('resize',reset);
+    return ()=>window.removeEventListener('resize',reset);
+  },[idle,locale]);
+  const still=(kind+chapter)%3;
   const scene = useRef<HTMLCanvasElement>(null);
   const motion = useRef<ReturnType<typeof mountFolio>>(undefined);
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const controls = mountFolio(scene.current!, sheet.current!, (active, on) => {
       setAvailable(active);
       setPlaying(on);
     },pick,()=>step(0));
     motion.current = controls;
     return () => controls?.stop();
-  }, []);
+  }, [pick]);
   useEffect(() => motion.current?.select(chapter), [chapter]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if(phase>=0)printSheet(sheet.current!,kind,phase,locale,printScale);
     motion.current?.updateSheet(phase,kind);
   },[phase,kind,locale]);
@@ -79,11 +109,11 @@ export default function Hero() {
   },[phase]);
 
   return (
-    <section className="folio-hero" data-page={chapter} data-face={kind} data-story={opened || undefined} data-step={phase}>
+    <section className="folio-hero" data-page={chapter} data-still={still} data-face={kind} data-story={opened || undefined} data-step={phase}>
       <div className="folio-art" aria-hidden="true">
         <picture>
-          <source media="(max-width:760px), (max-aspect-ratio:1/1)" srcSet={['/images/leaf-mobile.webp','/images/open-mobile.webp','/images/turn-mobile.webp'][kind]} />
-          <img className="still" src={['/images/leaf.webp','/images/open.webp','/images/turn.webp'][kind]} alt="" fetchPriority="high" />
+          <source media="(max-width:760px), (max-aspect-ratio:1/1)" srcSet={['/images/leaf-mobile.webp','/images/open-mobile.webp','/images/turn-mobile.webp'][still]} />
+          <img className="still" src={['/images/leaf.webp','/images/open.webp','/images/turn.webp'][still]} alt="" fetchPriority="high" />
         </picture>
         <canvas className="scene" ref={scene} />
         <canvas ref={sheet} className="printed" />
@@ -105,7 +135,7 @@ export default function Hero() {
           <button type="button" className="leaf-next" aria-label={labels.next} title={labels.next} onClick={()=>motion.current?.rotate(1)}><Arrow/></button>
         </div>
       </div>}
-      <div className="wrap cover">
+      <div ref={cover} className="wrap cover">
         {opened ? <div className="cover-main paper-story">
           <button className="close-story" type="button" onClick={dismiss} aria-label={j.close} title={j.close}>
             <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" strokeWidth="1.5"/></svg>
@@ -117,9 +147,17 @@ export default function Hero() {
           </div>
           <div aria-live="polite" aria-atomic="true" className="paper-body">
             <div key={phase+'-'+kind}>
-              <h1>{phase===2?s.month:bank?(phase===0?labels.bankTitle:labels.bankDone):phase===1?j.matched:s.subjects[kind]}</h1>
+              <div className="paper-title">
+                <h1>{phase===2?s.month:bank?(phase===0?labels.bankTitle:labels.bankDone):phase===1?j.matched:s.subjects[kind]}</h1>
+                {[s.month,labels.bankTitle,labels.bankDone,j.matched,...s.subjects].map((title,i)=>
+                  <span key={i} aria-hidden="true">{title}</span>)}
+              </div>
               <div className="paper-total">{euros(amount,locale)}<span>{phase===2?s.stages[3]:bank?labels.bankTotal:phase===0?item.date:item.paid}</span></div>
-              <p>{bank?[labels.bankIntro,labels.bankMatch,labels.bankReport][phase]:phase===2?j.report:(kind?j.invoice:j.receipt)[phase]}</p>
+              <div className="paper-description">
+                <p>{bank?[labels.bankIntro,labels.bankMatch,labels.bankReport][phase]:phase===2?j.report:(kind?j.invoice:j.receipt)[phase]}</p>
+                {[labels.bankIntro,labels.bankMatch,labels.bankReport,j.report,...j.invoice,...j.receipt].map((line,i)=>
+                  <span key={i} aria-hidden="true">{line}</span>)}
+              </div>
             </div>
           </div>
           <div ref={advance} className="story-actions">

@@ -1,4 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import {
+  CHECK_PAID_OPEN, checkPriceCents, isValidBusinessId,
+  isValidCheckEmail, isValidCheckPhone, isValidFinancialYear,
+} from '../src/data/checkOrder.js';
 import { selectionFromParams, selectionPriceCents } from '../src/data/signup.js';
 import { money } from '../src/i18n/format.js';
 
@@ -22,7 +26,7 @@ const ORIGINS: Record<string, string> = {
   joulu: 'Uuden asiakkaan etu',
 };
 
-const PLANS = {
+const PLAN_NAMES = {
   toiminimi: 'Toiminimi', start: 'Start', basic: 'Basic', medium: 'Medium', large: 'Large', custom: 'Tarjouksen mukaan',
 };
 const SITE_ANSWERS = { yes: 'tarvitsee', no: 'ei tarvitse', have: 'on jo' };
@@ -37,7 +41,7 @@ export function selectionSummary(raw: unknown) {
   const sel = selectionFromParams(new URLSearchParams(raw));
   if (!sel) return null;
   const total = selectionPriceCents(sel);
-  const plan = PLANS[sel.plan];
+  const plan = PLAN_NAMES[sel.plan];
   const parts = [
     plan,
     sel.form === 'oy' ? 'Oy' : sel.form === 'tmi' ? 'toiminimi' : '',
@@ -51,8 +55,59 @@ export function selectionSummary(raw: unknown) {
   return { plan, line: parts.filter(Boolean).join(' · ') };
 }
 
+const CHECK_FIELDS = new Set([
+  'source', 'name', 'email', 'phone', 'businessId', 'companyForm', 'financialYear',
+  'software', 'otherSoftware', 'terms', 'findings', 'checked', '_gotcha',
+]);
+const CHECK_SOFTWARE = { procountor: 'Procountor', fennoa: 'Fennoa', kitsas: 'Kitsas' };
+
+function isSingleLine(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 120 && !!value.trim() && !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(value);
+}
+
+/** Separate contract from an enquiry. No attachments, free text, prices or report contents. */
+function checkOrderMessage(body: Record<string, unknown>) {
+  if (!CHECK_PAID_OPEN || Object.keys(body).some(key => !CHECK_FIELDS.has(key))) return null;
+  const { name, email, phone, businessId, companyForm, financialYear, software, otherSoftware, findings, checked } = body;
+  if (body.terms !== true || (body._gotcha !== undefined && body._gotcha !== '')) return null;
+  if (!isSingleLine(name) || typeof email !== 'string' || !isValidCheckEmail(email)
+    || typeof phone !== 'string' || !isValidCheckPhone(phone)) return null;
+  if (typeof businessId !== 'string' || (businessId !== '' && !isValidBusinessId(businessId))) return null;
+  if (companyForm !== 'tmi' && companyForm !== 'oy') return null;
+  if (typeof financialYear !== 'string' || !isValidFinancialYear(financialYear)) return null;
+  let program = label(CHECK_SOFTWARE, software);
+  if (software === 'other') {
+    if (!isSingleLine(otherSoftware)) return null;
+    program = 'Muu – ' + otherSoftware.trim();
+  } else if (!program || (otherSoftware !== undefined && otherSoftware !== '')) return null;
+
+  let counters = '';
+  if (findings !== undefined || checked !== undefined) {
+    if (typeof findings !== 'number' || !Number.isSafeInteger(findings) || findings < 0
+      || typeof checked !== 'number' || !Number.isSafeInteger(checked) || checked < 0 || checked > 6
+      || (checked === 0 && findings > 0)) return null;
+    counters = `Maksuton tarkistus: ${findings} havaintoa, tarkistettu ${checked}/6 osa-aluetta`;
+  }
+  const text = [
+    'Lähde: check_paid',
+    `Nimi: ${name.trim()}`,
+    `Sähköposti: ${email}`,
+    `Puhelin: ${phone}`,
+    `Y-tunnus: ${businessId || 'ei ilmoitettu'}`,
+    `Yritysmuoto: ${companyForm === 'oy' ? 'Oy' : 'toiminimi'}`,
+    `Tilikausi: ${financialYear}`,
+    `Kirjanpito-ohjelma: ${program}`,
+    `Tarkistuksen hinta: ${money(checkPriceCents(companyForm), 'fi')} + alv`,
+    'Kertatilauksen ehdot hyväksytty.',
+    'Laskutus yhteenvedon lähettämisen jälkeen. Maksuaika 7 päivää.',
+    counters,
+  ].filter(Boolean).join('\n');
+  return { subject: 'Kirjanpitäjän tarkistus – tilaus', email, text };
+}
+
 /** The same body is used in the network-free regression test and in the mail handler. */
 export function contactMessage(body: Record<string, unknown>) {
+  if (body.source === 'check_paid') return checkOrderMessage(body);
   const clean = (key: string) => typeof body[key] === 'string' ? body[key].trim() : '';
   const name = clean('name');
   const email = clean('email');
@@ -62,6 +117,7 @@ export function contactMessage(body: Record<string, unknown>) {
   const chosen = selectionSummary(body.selection);
   if (!name || !email || (!message && !chosen) || /[\r\n]/.test(name + email)) return null;
   const origin = chosen ? ORIGINS.hinnasto : label(ORIGINS, body.source);
+  const credit = origin === ORIGINS.hinnasto && body.reviewCredit === 'yes';
   const referral = origin ? body.referralSource : body.source;
   const source = label(SOURCE_LABELS, referral);
   const referrer = referral === 'referral' ? clean('referrer').slice(0, 200) : '';
@@ -73,6 +129,7 @@ export function contactMessage(body: Record<string, unknown>) {
     company ? `Yritys: ${company}` : '',
     origin ? `Yhteydenoton lähde: ${origin}` : '',
     chosen ? `Valinta: ${chosen.line}` : '',
+    credit ? 'Asiakas pyytää tarkistuksen hyvitystä. Tarkista yhteenvedon lähetyspäivä ja 30 päivän määräaika ennen ensimmäistä maksullista laskua.' : '',
     source ? `Mistä kuulit meistä: ${source}` : '',
     referrer ? `Suosittelija: ${referrer}` : '',
     message ? `\nViesti:\n${message}` : '',
@@ -115,7 +172,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (body._gotcha) return res.status(200).json({ ok: true });
   const mail = contactMessage(body);
   if (!mail) {
-    return res.status(400).json({ error: 'Name, email and a message or valid selection are required' });
+    return res.status(400).json({ error: body.source === 'check_paid'
+      ? 'Invalid review order' : 'Name, email and a message or valid selection are required' });
   }
 
   if (!MAILGUN_API_KEY || !MAILGUN_DOMAIN) {

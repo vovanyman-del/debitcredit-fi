@@ -12,9 +12,6 @@
 .further { display:inline-flex; align-items:center; gap:1rem; color:#8d4426; letter-spacing:-.019em; font-weight:530; }
 .further:hover { color:#602a0c; }
 .services { display:grid; grid-template-columns: minmax(0,.82fr) minmax(0,1fr); align-items:center; gap:9%; }
-.photograph { overflow:hidden; background:#e1dbd4; position:relative; }
-.services .photograph { aspect-ratio:4/5; }
-.photograph img { height:100%; width:100%; object-fit:cover; }
 .directory { margin-top:clamp(2rem,4.2vw,4.5rem); border-top:1px solid var(--line); }
 .directory details { border-bottom:1px solid var(--line); }
 .directory summary {
@@ -62,8 +59,16 @@
 .capabilities a { margin-top:auto; font-size:.95rem; }
 .capabilities a:hover { color:white; }
 .platform .connections { margin-top:clamp(2.5rem,4.6vw,5rem); }
-.profile { display:grid; grid-template-columns:.85fr 1.19fr; align-items:center; gap:8%; }
-.profile .photograph { aspect-ratio:1.5; }
+.profile { display:grid; grid-template-columns:1fr .95fr; align-items:center; gap:8%; scroll-margin-top:calc(var(--bar) + 1.5rem); }
+/* The card sits below the top third of the book on a sideways phone. */
+@media (orientation:landscape) and (max-width:760px) and (max-height:430px) {
+  .profile#vladimir { scroll-margin-top:calc(var(--bar) + 1.5rem - (100vw - 40px) * .29); }
+}
+.principal-direct {display:flex; flex-wrap:wrap; gap:.1rem 1.65rem; margin-top:1.55rem;}
+.principal-direct a {display:inline-flex; min-height:44px; align-items:center; font-weight:520; font-size:clamp(.97rem,1.15vw,1.25rem); letter-spacing:-.02em; text-decoration:underline; text-decoration-color:#8d442653; text-underline-offset:.32em;}
+.principal-direct a:hover {color:#8d4426; text-decoration-color:currentColor;}
+
+.profile-desk { position:relative; isolation:isolate; aspect-ratio:1.12; }
 .principal h2 { max-width:8.25em; }
 .signature .principal p:not(.kicker) { margin-top:1.65rem; max-width:27em; }
 .principal .further { margin-top:1.9rem; }
@@ -88,15 +93,11 @@
 .signature .article-line p:not(.kicker) { max-width:50em; font-size:clamp(.96rem,1.1vw,1.125rem); }
 .shortlist { display:flex; flex-wrap:wrap; gap:1.2rem 2.8rem; margin-top:2.4rem; }
 @keyframes rise-softly { from {opacity:.33;transform:translateY(25px);} to {opacity:1;transform:none;} }
-@keyframes develop { from {transform:scale(1.09);} to {transform:none;} }
 @media (prefers-reduced-motion:no-preference) {
   .in-frame,.directory details[open] div,.screening figure>div { animation:rise-softly .76s cubic-bezier(.15,.55,.3,1) both; }
-  .photograph.in-frame img { animation:develop 1.6s cubic-bezier(.17,.55,.33,1) both; }
 }
 @media (max-width:970px) {
   .services,.profile { gap:5%; }
-  .services .photograph { aspect-ratio:auto; align-self:stretch; max-height:41rem; }
-  .profile .photograph { aspect-ratio:1; }
   .screening { gap:4%; grid-template-columns:.88fr 1.12fr; }
   .film-menu button { gap:.7rem; }
   .figures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:2.5rem; }
@@ -108,7 +109,6 @@
   .signature :is(.services,.office-section > .wrap,.platform,.reading) { padding-block:3.85rem; }
   .services,.screening,.profile,.capabilities,.platform-intro { display:flex; flex-direction:column; gap:2.15rem; align-items:stretch; }
   .scope { order:-1; }
-  .services .photograph { height:clamp(16rem,76vw,27rem); }
   .services img { object-position:50% 62%; }
   .directory { margin-top:1.8rem; }
   .directory summary { grid-template-columns:2.2rem 1fr auto; }
@@ -123,7 +123,7 @@
   .signature .capabilities p:not(.kicker) { margin-block:.79rem 1.1rem; }
   .figures { grid-template-columns:1fr 1fr; gap:1.8rem .9rem; }
   .figures dd { font-size:clamp(1.96rem,8.15vw,3.25rem); }
-  .profile .photograph { aspect-ratio:1.45; }
+  .profile-desk { aspect-ratio:1.19; order:-1; }
   .testimonial blockquote { font-size:clamp(1.66rem,6.2vw,2.5rem); }
   .testimonial figcaption { margin-top:1.7rem; font-size:.89rem; }
   .testimonial .wrap>span { font-size:6rem; height:3.2rem; }

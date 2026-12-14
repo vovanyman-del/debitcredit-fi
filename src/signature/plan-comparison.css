@@ -13,6 +13,7 @@
 .pc-heading { padding-block:.85rem; font-size:.92rem; color:#595953; align-items:end; }
 .pc-rows { border-bottom:1px solid var(--pf-line); }
 .pc-row { border-top:1px solid var(--pf-line); }
+.pc-row .pc-sheet[id] { scroll-margin-block-start:calc(var(--bar) + 1.5rem + var(--pc-summary-height,0px)); }
 .pc-row summary { list-style:none; cursor:pointer; padding-block:1.3rem; }
 .pc-row summary::-webkit-details-marker { display:none; }
 .pc-row[data-current=true] summary { box-shadow:inset 3px 0 var(--pf-accent); background:#f7f5ef; }
@@ -109,6 +110,8 @@
 .pc-year h2 { margin-bottom:1.25rem; }
 .pc-year input { accent-color:var(--pf-accent); }
 .pc-year p { color:#595953; }
+.pc-year .pc-year-offer { margin-top:.75rem; color:var(--pf-accent); text-wrap:pretty; }
+.pc-year dt { min-width:0; text-wrap:pretty; hyphens:auto; }
 .pc-year fieldset label { display:inline-flex; margin-right:1.45rem; }
 .pc-year dl>div,.pc-rates dl>div,.pc-rates>div { display:flex; justify-content:space-between; align-items:baseline; gap:.8rem; }
 .pc-year dl>div,.pc-rates dl>div { padding-block:.86rem; border-bottom:1px solid #1c201f38; }

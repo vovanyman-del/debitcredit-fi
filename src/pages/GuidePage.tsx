@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { relatedGuides } from '../data/guideCards';
 import { blocksToText, keepAmountsTogether, type Guide } from '../data/guides/types';
 import GuideBlocks from '../components/GuideBlocks';
 import Sculpture from '../signature/Sculpture';
 import { journal, topicFor } from '../signature/journalCopy';
+import { editorial } from '../signature/officeEditorial';
 import '../signature/journal.css';
 
 export default function GuidePage({ guide }: { guide: Guide }) {
@@ -16,6 +17,34 @@ export default function GuidePage({ guide }: { guide: Guide }) {
 
   const labels = journal[locale];
   const [large, setLarge] = useState(false);
+  const article = useRef<HTMLElement>(null);
+  const readingPoint = useRef<{ element: HTMLElement; top: number; fraction: number } | null>(null);
+
+  function resizeText() {
+    const body = article.current;
+    if (!body) return;
+    const first = body.querySelector('h2[id]');
+    const line = first ? parseFloat(getComputedStyle(first).scrollMarginTop) : 0;
+    const blocks = [...body.querySelectorAll<HTMLElement>('h2[id],p,li,dt,dd')];
+    const anchor = blocks.find(block => {
+      const { top } = block.getBoundingClientRect();
+      return block.matches('h2[id]') && top >= line - 10 && top < line + 76;
+    }) ?? blocks.find(block => block.getBoundingClientRect().bottom > line);
+    if (anchor) {
+      const { top, height } = anchor.getBoundingClientRect();
+      const fraction = Math.max(0, line - top) / Math.max(height, 1);
+      readingPoint.current = { element: anchor, top: top + fraction * height, fraction };
+    }
+    setLarge(value => !value);
+  }
+  useLayoutEffect(() => {
+    const point = readingPoint.current;
+    if (!point) return;
+    readingPoint.current = null;
+    const { top, height } = point.element.getBoundingClientRect();
+    const delta = top + point.fraction * height - point.top;
+    if (Math.abs(delta) > .5) window.scrollBy({top: delta, behavior:'instant'});
+  }, [large]);
   const outline = useMemo(() => {
     const sections = c.body.flatMap((block, i) => (block.t === 'h2' ? [{ id: 'part-' + i, title: block.x }] : []));
     if (c.faq.length) sections.push({ id: 'questions', title: g.faqTitle });
@@ -67,8 +96,8 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       </section>
 
       <div className="wrap reader-body">
-        <Outline key={locale} chapters={outline} large={large} enlarge={() => setLarge((value) => !value)} />
-        <article className="inside-content guide-article">
+        <Outline key={locale} chapters={outline} large={large} enlarge={resizeText} />
+        <article className="inside-content guide-article" ref={article}>
           <GuideBlocks body={c.body} />
 
           {/* FAQ */}
@@ -93,7 +122,9 @@ export default function GuidePage({ guide }: { guide: Guide }) {
             <h2 className="text-xl sm:text-2xl font-bold">{g.ctaTitle}</h2>
             <p className="mt-2 text-white/80 leading-relaxed">{g.ctaText}</p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <Link to={localePath('/yhteystiedot')} className="inside-pill inside-primary">
+              <Link to={localePath('/yhteystiedot#message')}
+                state={{ serviceDraft: editorial[locale].ask(c.title) + '\n\n' }}
+                className="inside-pill inside-primary">
                 {t.home.hero.cta}
               </Link>
               <Link
@@ -171,8 +202,6 @@ type Chapter = { id: string; title: string };
 function Outline({ chapters, large, enlarge }: { chapters: Chapter[]; large: boolean; enlarge: () => void }) {
   const { locale } = useI18n();
   const labels = journal[locale];
-  const { hash } = useLocation();
-  const initialHash = useRef(hash);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLElement>(null);
@@ -181,8 +210,6 @@ function Outline({ chapters, large, enlarge }: { chapters: Chapter[]; large: boo
 
   useEffect(() => {
     const headings = chapters.map(({ id }) => document.getElementById(id));
-    // A linked section may not yet exist when the lazy article starts loading.
-    if (initialHash.current) document.getElementById(initialHash.current.slice(1))?.scrollIntoView();
     let frame = 0;
     function update() {
       frame = 0;
@@ -213,7 +240,33 @@ function Outline({ chapters, large, enlarge }: { chapters: Chapter[]; large: boo
     };
   }, [chapters]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!open) return;
+    const nav = menu.current!;
+    const list = links.current!;
+    function place() {
+      if (!toggle.current?.offsetWidth) {
+        setOpen(false);
+        return;
+      }
+      const rect = nav.getBoundingClientRect();
+      const above = rect.top - parseFloat(getComputedStyle(nav).top);
+      const below = window.innerHeight - rect.bottom;
+      list.toggleAttribute('data-above', above > below);
+      list.style.setProperty('--room', Math.max(0, Math.max(above, below) - 6) + 'px');
+    }
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { passive:true });
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place);
+      list.removeAttribute('data-above');
+      list.style.removeProperty('--room');
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
     const list = links.current;
     const link = list?.querySelector<HTMLElement>('[aria-current]');
     if (!link || !list || !list.clientHeight) return;
@@ -271,7 +324,7 @@ function Outline({ chapters, large, enlarge }: { chapters: Chapter[]; large: boo
           aria-label={large ? labels.standard : labels.enlarge}
           title={large ? labels.standard : labels.enlarge}
           aria-pressed={large}
-          onClick={enlarge}
+          onClick={() => { setOpen(false); enlarge(); }}
         >
           <span aria-hidden="true">A{large ? '−' : '+'}</span>
         </button>

@@ -70,8 +70,8 @@
 .pr-top { border-bottom:1px solid #fff3; padding-bottom:1.2rem; font-size:.96rem; }
 .pr-example { font-size:.74rem; font-weight:540; text-transform:uppercase; letter-spacing:.11em; color:#eac09a; }
 .pr-readout { flex-wrap:wrap; margin:1.65rem 0; color:#efeeea; letter-spacing:-.018em; }
-.pr-readout p { font-size:.89rem; }
-.pr-readout span { font:355 clamp(1.92rem,3.4vw,3.8rem)/1.1 var(--display); letter-spacing:-.036em; color:#f3d6ba; }
+.pr-readout p { font-size:.89rem; font-variant-numeric:tabular-nums; }
+.pr-readout span { font:355 clamp(1.92rem,3.4vw,3.8rem)/1.1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:-.036em; color:#f3d6ba; }
 .pr-plot {
   display:flex; height:clamp(10rem,16vw,16rem); margin-bottom:4rem;
   background:linear-gradient(to bottom,#ffffff1f 1px,transparent 1px) 0 0/100% 25%; border-bottom:1px solid #fff4;
@@ -115,7 +115,7 @@
   @keyframes portal-fade { from { opacity:.15; transform:translateY(.58rem); } to { opacity:1; transform:none; } }
   @keyframes portal-rise { from { opacity:0; transform:translateY(2rem); } to { opacity:1; transform:none; } }
   @keyframes portal-bar { from { transform:scaleY(0); } to { transform:none; } }
-  .portal-player>div:not([hidden]),.pr-readout span,.portal-faq details[open] p { animation:portal-fade .32s ease-out; }
+  .portal-faq details[open] p { animation:portal-fade .32s ease-out; }
   .portal-index button::after { transition:transform .28s linear; }
   .portal-index button span,.portal-faq summary span::after,.pr-plot span { transition:all .28s ease; }
   .portal-grid>div::before { content:''; position:absolute; inset:-1px 0 auto; height:1px; background:#a55d38; transform:scaleX(0); transform-origin:left; transition:transform .55s; }
@@ -159,4 +159,14 @@
   .pr-stats { grid-template-columns:1fr; padding-top:.75rem; }
   .pr-stat,.pr-stat+.pr-stat { display:flex; align-items:center; justify-content:space-between; border:0; padding:.45rem 0; }
   .pr-value { margin:0; }
+}
+@media (max-width:690px) {
+  .portal-page :is(h2,h3):lang(ru) { hyphens:manual; text-wrap:balance; }
+  .portal-page .portal-subheading:lang(ru) { font-size:clamp(1.86rem,8.35vw,2.24rem); }
+}
+.portal-start .pill svg { transform:rotate(90deg); }
+@media (max-width:690px) {
+  .portal-start { gap:.7rem 1.45rem; }
+  .portal-start .pill { font-size:.88rem; padding:.8rem 1rem; text-wrap:balance; }
+  .portal-start .inside-link { min-height:44px; }
 }

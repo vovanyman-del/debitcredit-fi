@@ -5,11 +5,11 @@
 // in every locale it renders the app to HTML and writes a ready-to-serve
 // dist/<route>/index.html, so each URL returns real text without executing JS.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const { render, getHead, get404Head, buildSitemap, ALL_PATHS } = await import(
+const { render, getHead, get404Head, buildSitemap, ALL_PATHS, bookkeepingCheckPath } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
@@ -31,14 +31,50 @@ for (const marker of [ROOT_MARKER, SEO_MARKER, '<html lang="fi">']) {
   }
 }
 
+// Lazy pages already have server-rendered content. Its layout must not
+// depend on how quickly the route's script and stylesheet arrive.
+const manifestFile = 'dist/.vite/manifest.json';
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+function initialStyles(url) {
+  const path = url.replace(/^\/(en|ru|et|uk)(?=\/|$)/, '');
+  const page = path === '/opas' ? 'GuideHubPage' : path.startsWith('/opas/') ? 'GuidePage'
+    : path === '/hinnasto' ? 'PricingPage' : path === '/yhteystiedot' ? 'ContactPage'
+    : path === '/kayttoehdot' ? 'TermsPage' : path === bookkeepingCheckPath ? 'CheckPage' : null;
+  if (!page) return '';
+  const seen = new Set(['index.html']);
+  const css = new Set();
+  function visit(key) {
+    if (seen.has(key)) return;
+    seen.add(key);
+    const chunk = manifest[key];
+    for (const dep of chunk.imports ?? []) visit(dep);
+    for (const file of chunk.css ?? []) css.add(file);
+  }
+  visit('src/pages/' + page + '.tsx');
+  return Array.from(css, file => `<link rel="stylesheet" crossorigin href="/${file}">\n    `).join('');
+}
+
+function headingFonts(lang, url) {
+  // Spaces, punctuation and numbers in a Cyrillic heading use the Latin
+  // subset. A late swap can rewrap the whole title by a line.
+  const display = subset => manifest[`src/typography/source-serif-4-${subset}-display-normal.woff2`].file;
+  const fonts = [display('latin')];
+  if (lang === 'ru' || lang === 'uk') fonts.push(display('cyrillic'), 'fonts/inter-latin.woff2');
+  // These pages lead with italic figures, prices or step numbers.
+  if (/\/(meista|hinnasto|toiminimen-verolaskuri|nain-toimimme|palvelut|opas|yhteystiedot)$/.test(url)) {
+    fonts.push(manifest['src/typography/source-serif-4-latin-display-italic.woff2'].file);
+  }
+  return fonts.map(file => `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
+}
+
 // Build a route's full HTML: per-locale <html lang>, unique <title>/<meta
 // description>, then the canonical/hreflang/OG/JSON-LD block, then the app body.
-function injectHead(html, { lang, title, description, head }) {
+function injectHead(html, { lang, title, description, head }, url = '') {
   return html
     .replace('<html lang="fi">', `<html lang="${lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${description}" />`)
-    .replace(SEO_MARKER, () => head);
+    .replace(SEO_MARKER, () => headingFonts(lang, url) + '\n' + head);
 }
 
 // Route table from seo.ts (base pages + guide hub/articles); 404 is handled separately.
@@ -62,7 +98,8 @@ for (const url of urls) {
     throw new Error(`Empty render output for ${url}`);
   }
   const headData = getHead(url);
-  const html = injectHead(template, headData).replace(
+  const shellForRoute = template.replace('<script type="module"', () => initialStyles(url) + '<script type="module"');
+  const html = injectHead(shellForRoute, headData, url).replace(
     ROOT_MARKER,
     `<div id="root">${appHtml}</div>`,
   );
@@ -89,5 +126,8 @@ for (const url of urls) {
 const lastmod = new Date().toISOString().slice(0, 10);
 writeFileSync(join('dist', 'sitemap.xml'), buildSitemap(lastmod));
 console.log(`  wrote dist/sitemap.xml  (lastmod=${lastmod})`);
+
+// The compilation metadata can include local paths and is not public.
+unlinkSync(manifestFile);
 
 console.log(`\n✓ Pre-rendered ${count} routes.`);

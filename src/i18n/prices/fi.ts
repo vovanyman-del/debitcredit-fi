@@ -39,7 +39,7 @@ export const pricing = {
       'Register Oy (limited company)': 'Osakeyhtiön perustaminen',
       'Register Ry/Ky/Osuuskunta': 'Yhdistyksen, Ky:n tai osuuskunnan perustaminen',
       'Business plan': 'Liiketoimintasuunnitelma',
-      'Business plan (Finnvera/Business Finland)': 'Liiketoimintasuunnitelma (Finnvera/Business Finland)',
+      'Business plan (Finnvera/Business Finland)': 'Suunnitelma Finnveralle tai Business Finlandille',
       'Business consulting': 'Yrityskonsultointi',
       'Tax consulting': "Erillistä selvitystä vaativat verotoimeksiannot",
       'Interpreter/translator': 'Tulkkaus/käännöspalvelu',
@@ -115,7 +115,7 @@ export const pricing = {
       noFit: 'Eikö mikään paketti sovi? Pyydä yksilöllinen tarjous →',
       everyPackage: 'Jokaisessa paketissa: nimetty kirjanpitäjä, kirjanpito, ALV-ilmoitukset, kuukausittainen talousraportti, tavanomaiset kirjanpito- ja verokysymykset sekä koko Vaavo ja sovellus viidellä kielellä.',
       toseTitle: 'Mikä on tosite?',
-      toseText: 'Yksi pankkitilin tapahtuma tai sellainen kuitti tai lasku, jota ei makseta pankkitililtä. Lasku ja sen maksu ovat yksi tosite.',
+      toseText: 'Laske tilitapahtumat ja lisää kuitit ja laskut, jotka eivät näy tiliotteella. Lasku ja sen maksu lasketaan yhdeksi tositteeksi.',
       plans: {
         toiminimi: {
           name: 'Toiminimi',
@@ -425,7 +425,7 @@ export const pricing = {
     },
     consultationTitle: "Palveluun sisältyvä neuvonta",
     consultationIncluded: "Asiakkaidemme tavanomaiset kirjanpito- ja verokysymykset sisältyvät paketin hintaan. Erillistä perehtymistä, tiedonhankintaa tai viranomaispuheluja vaativat toimeksiannot veloitetaan lisätöinä.",
-    portalIncluded: "Vaavo sisältyy jokaiseen pakettiin: laskutus portaalissa, asiakirjat, pankki, ajopäiväkirja ja Apuri. Portaalista tai sovelluksesta ei veloiteta erillistä tilausta. Kirjanpidon lisätyöt veloitetaan hinnaston mukaan.",
+    portalIncluded: 'Kaikkiin paketteihin kuuluvat laskutus, tositteiden toimitus, pankkiyhteys, ajopäiväkirja ja Apuri. Et tarvitse erillistä tilausta portaaliin tai sovellukseen. Veloitamme kirjanpidon lisätyöt hinnaston mukaan.',
     referralTitle: "Suosittele meitä – saat 100 € alennuksen",
     referralText: "Kun suosittelemasi yritys tai yhdistys tekee kanssamme kirjanpitosopimuksen ja maksaa ensimmäisen laskunsa, saat kertaluonteisen 100 € alennuksen seuraavasta laskustasi. Kirjanpidon siirrosta edelliseltä tilitoimistolta emme veloita uutta asiakasta. Alennusta ei makseta rahana. Uuden asiakkaan kannattaa mainita suosittelijan nimi yhteydenotossa.",
     referralCta: "Ota yhteyttä",

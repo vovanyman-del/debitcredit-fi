@@ -1,11 +1,13 @@
-// node scripts/portable.mjs — create ../DebitCredit-Leaves.html without changing dist.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+// node scripts/portable.mjs builds the standalone test preview without changing v9 or dist.
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const output = resolve(root, '../DebitCredit-Leaves.html');
+const folder = process.env.PREVIEW_DIR || '../DebitCredit-2027-M6-v10';
+mkdirSync(resolve(root,folder), { recursive: true });
+const output = resolve(root,folder,'DebitCredit-Leaves.html');
 const mime = {
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.avif': 'image/avif', '.gif': 'image/gif',
@@ -40,21 +42,20 @@ const portable = {
         .replace(/const handleSubmit =[\s\S]*?\n  const social =/,
           'const handleSubmit = (e: FormEvent<HTMLFormElement>) => e.preventDefault();\n  const social =')
         .replace('disabled={preview || isSubmitting}', 'disabled');
-      if (code.includes('/api/contact') || !code.includes('role="note"') || !/type="submit"\s+disabled\s/.test(code)) {
+      if (code.includes('/api/contact') || !code.includes('role="note"') || !/<button\b[^>]*\btype="submit"[^>]*\sdisabled(?=[\s>])/.test(code)) {
         throw new Error('The preview needs an inactive contact form. Check the ContactPage markup.');
       }
     }
 
     // Handle both JSX image attributes and computed URLs assigned to new Image().
-    // Video files stay beside the preview. If moved, the public site is the fallback.
+    // Keep all video next to the test preview, with no external fallback.
     return code
       .replace(/url\(\s*["']?(\/images\/[\w./-]+)["']?\s*\)/g, (_, path) => 'url(' + embed(path) + ')')
       .replace(/(src|srcSet|poster)=["'](\/images\/[^"']+)["']/g, '$1={"$2"}')
       .replace(/(["'`])\/images\/[^"'`\n]+\1/g, 'window.dcImage($&)')
       .replace(/poster=\{(\w+\.poster)\}/g, 'poster={window.dcImage($1)}')
       .replace(/<source\s+src=\{(\w+\.src)\}\s+type=["']video\/mp4["']\s*\/>/g,
-        '<source src={"./debitcredit-leaves/public" + $1} type="video/mp4"/>' +
-        '<source src={"https://debitcredit.fi" + $1} type="video/mp4"/>');
+        '<source src={"./debitcredit-leaves/public" + $1} type="video/mp4"/>');
   },
 };
 
@@ -78,7 +79,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob: data:; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src file: https://debitcredit.fi https://www.debitcredit.fi; connect-src data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; worker-src blob: data:; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src file:; connect-src data: blob:; form-action 'none'; base-uri 'none'">
 <meta name="description" content="">
 <title>Debit Credit</title>
 <link rel="icon" href="${embed('/favicon.svg')}">

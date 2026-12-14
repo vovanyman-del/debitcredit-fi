@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { company } from '../data/pricing';
@@ -6,43 +5,16 @@ import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import { Arrow } from './InsideDetails';
 import { officeCopy } from '../signature/servicesExtrasCopy';
+import { contactCard, editorial } from '../signature/officeEditorial';
+import FounderCard from '../signature/FounderCard';
 import { useReadingPosition } from '../signature/servicesScroll';
 import '../signature/servicesAbout.css';
-
-// The final number stays in the server HTML and the accessibility tree.
-function Fact({ value, position }: { value: string; position: number }) {
-  const visual = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const node = visual.current!;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches || !('IntersectionObserver' in window)) return;
-    let frame = 0;
-    const goal = parseInt(value, 10);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now() + position * 90;
-      const count = (time: number) => {
-        const p = motion.matches ? 1 : Math.max(0, Math.min(1, (time - start) / 1100));
-        node.textContent = value.replace(/^\d+/, String(Math.round(goal * (1 - (1 - p) ** 3))));
-        if (p < 1) frame = requestAnimationFrame(count);
-      };
-      frame = requestAnimationFrame(count);
-    }, { threshold: .35 });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      node.textContent = value;
-    };
-  }, [value, position]);
-  return <dd><span className="sr-only">{value}</span><span aria-hidden="true" ref={visual}>{value}</span></dd>;
-}
 
 export default function AboutPage() {
   const { t, locale, localePath } = useI18n();
   const a = t.about;
   const copy = officeCopy[locale];
+  const { testimonial } = t.home;
   const { chapters, active } = useReadingPosition();
   const values = [
     { ...a.values.transparency, to: '/hinnasto' },
@@ -69,12 +41,12 @@ export default function AboutPage() {
       </PageHeader>
       <div className="inside-content wrap company-story">
         <dl className="about-numbers">
-          {facts.map(({ l, v }, i) => <div key={l}><dt>{l}</dt><Fact value={v} position={i} /></div>)}
+          {facts.map(({ l, v }) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
         </dl>
 
         <div className="company-biography" ref={chapters}>
-          <div className="company-building" data-chapter-index={active}>
-            <img src="/images/light.webp" alt="" loading="lazy" />
+          <div className="company-desk" data-chapter-index={active}>
+            <FounderCard />
             <nav aria-label={t.nav.about}>
               <Link to={localePath('/meista#story')} aria-current={active === 0 ? 'location' : undefined}>
                 {a.story.title}
@@ -98,7 +70,10 @@ export default function AboutPage() {
               <p>{a.founder.desc}</p>
               <p>{a.founder.education}</p>
               <small>{company.name} · {company.address} · Y-tunnus {company.ytunnus}</small>
-              <Link className="inside-link" to={localePath('/yhteystiedot')}>{t.nav.contact} <Arrow /></Link>
+              <div className="founder-actions">
+                <Link className="inside-link" to={localePath('/yhteystiedot')}>{t.nav.contact} <Arrow /></Link>
+                <a className="inside-link" download="Debit-Credit.vcf" href={contactCard}>{editorial[locale].save} <Arrow outward /></a>
+              </div>
             </section>
           </div>
         </div>
@@ -117,15 +92,18 @@ export default function AboutPage() {
         </section>
 
         <section className="company-support">
-          <p>{a.lifecycle}</p>
-          <p>{a.languages}</p>
+          <figure>
+            <blockquote>{testimonial.quote}</blockquote>
+            <figcaption>{testimonial.author}<span>{testimonial.company}</span></figcaption>
+          </figure>
+          <div><p>{a.lifecycle}</p><p>{a.languages}</p></div>
         </section>
 
         <section className="company-partners">
           <h2>{a.partners.title}</h2>
           <div>
             {partners.map(({ name, desc }, i) => (
-              <details key={name} name="partners" open={i === 0}>
+              <details key={name} open={i === 0}>
                 <summary>{name}<i aria-hidden="true" /></summary>
                 <div>
                   <p>{desc}</p>

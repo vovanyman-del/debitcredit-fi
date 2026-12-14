@@ -7,6 +7,7 @@ import CtaBand from '../components/CtaBand';
 import { servicesCopy } from '../signature/servicesCopy';
 import { useReadingPosition } from '../signature/servicesScroll';
 import '../signature/services.css';
+import '../signature/serviceSelection.css';
 
 const VAAVO_DEV_PATHS = {
   fi: '/kehitys/',
@@ -43,7 +44,9 @@ export default function ServicesPage() {
   ].join('\n\n') : undefined;
 
   function choose(key?: string) {
-    const updated = !key ? [] : picked.includes(key) ? picked.filter(id => id !== key) : [...picked, key];
+    // Multiple taps may reach this handler before React commits the next view.
+    const ids = currentSelection;
+    const updated = !key ? [] : ids.includes(key) ? ids.filter(id => id !== key) : [...ids, key];
     currentSelection = updated;
     setPicked(updated);
   }
@@ -86,7 +89,7 @@ export default function ServicesPage() {
             <Link to={localePath(serviceDraft ? '/yhteystiedot#message' : '/yhteystiedot')} state={{ serviceDraft }}
               className={'service-enquire pill ' + (picked.length ? 'red' : 'dark')}>
               <span>{t.services.cta}</span>
-              <span>{copy.enquire}{picked.length > 0 && <b key={picked.length}> ({picked.length})</b>}</span>
+              <span>{copy.enquire}{picked.length > 0 && <b key={picked.length}>{picked.length}</b>}</span>
               <Arrow outward />
             </Link>
           </div>

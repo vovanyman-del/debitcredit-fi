@@ -39,7 +39,7 @@ export const pricing = {
       'Register Oy (limited company)': 'Register limited company (Oy)',
       'Register Ry/Ky/Osuuskunta': 'Register association/LP/cooperative',
       'Business plan': 'Business plan',
-      'Business plan (Finnvera/Business Finland)': 'Business plan (Finnvera/Business Finland)',
+      'Business plan (Finnvera/Business Finland)': 'Plan for Finnvera or Business Finland',
       'Business consulting': 'Business consulting',
       'Tax consulting': "Tax assignments requiring separate research",
       'Interpreter/translator': 'Interpreter / translator',
@@ -115,7 +115,7 @@ export const pricing = {
       noFit: 'No package fits? Ask for a tailored offer →',
       everyPackage: 'Every package includes a named accountant, bookkeeping, VAT returns, a monthly financial report, routine bookkeeping and tax questions, and all of Vaavo with the app in five languages.',
       toseTitle: 'What is a document (tosite)?',
-      toseText: 'One bank account transaction, or a receipt or invoice that did not go through the bank account. An invoice and its payment are one document.',
+      toseText: 'Count bank transactions, then add receipts and invoices that don’t appear on your statement. An invoice and its payment count as one document.',
       plans: {
         toiminimi: {
           name: 'Toiminimi',
@@ -425,7 +425,7 @@ export const pricing = {
     },
     consultationTitle: "Advice included in your service",
     consultationIncluded: "Our clients’ routine bookkeeping and tax questions are included in the package price. Assignments requiring separate research, information gathering or calls to authorities are charged as additional work.",
-    portalIncluded: "Vaavo is included in every package: invoicing in the portal, documents, banking, mileage log and Apuri. There is no separate portal or app subscription. Additional accounting work is charged according to the price list.",
+    portalIncluded: 'Every package includes invoicing, document uploads, bank connections, a mileage log and the Apuri assistant. The portal and app require no separate subscription. We bill additional bookkeeping work according to the price list.',
     referralTitle: "Recommend us — get €100 off",
     referralText: "When a company or association you recommend signs a bookkeeping agreement with us and pays its first invoice, you get a one-time €100 discount on your next invoice. We do not charge the new client for moving the bookkeeping over from the previous accounting firm. The discount is not paid out in cash. The new client should mention the name of the person who recommended us when getting in touch.",
     referralCta: "Contact us",

@@ -59,3 +59,39 @@ test('the uploaded report uses its own coverage, statuses and evidence', () => {
   assert.ok(html.includes('По строке «OMA PÄÄOMA» в книге получилось 123,45\u00a0€. В файле tase.csv указано 234,56\u00a0€.'));
   assert.doesNotMatch(html, new RegExp(worldCheck.ru.example));
 });
+
+test('distinguishes no data from limited checking and selects the checked page', () => {
+  const empty = renderToStaticMarkup(<CheckReport locale="ru" review={{ checked: [], findings: [] }} />);
+  assert.match(empty, /Недостаточно данных/);
+  assert.doesNotMatch(empty, /rb-sheet|замечаний нет/);
+  const partial = renderToStaticMarkup(<CheckReport locale="ru" review={{ checked: ['closing','closing'], findings: [] }} />);
+  assert.match(partial, /Проверено 1 из 6/);
+  assert.match(partial, /<strong>06<\/strong>/);
+  assert.match(partial, /замечаний нет/);
+});
+
+test('each discrepancy has its own figure, including the opening difference and signed balance', () => {
+  const result = renderToStaticMarkup(<CheckReport locale="ru" review={{
+    checked: ['closing'], findings: [
+      { kind:'openingMismatch', section:'closing', label:'Bank', actual:1107228, expected:1157228, file:'ledger.csv', reference:'previous.csv' },
+      { kind:'negativeEquity', section:'closing', amount:-552693, file:'current.csv' },
+    ],
+  }}/>);
+  assert.match(result, /<em>2<\/em> вопроса к бухгалтеру/);
+  assert.ok(result.includes(money(50000,'ru')));
+  assert.ok(result.includes(money(-552693,'ru')));
+  assert.ok(result.includes(money(1107228,'ru')) && result.includes(money(1157228,'ru')));
+  assert.doesNotMatch(result, /открыть пример|undefined|NaN/);
+});
+
+test('does not infer an amount for a potential duplicate or omit items beyond the preview', () => {
+  const html = renderToStaticMarkup(<CheckReport locale="ru" review={{
+    checked: ['purchases'], findings: Array.from({length: 5}, (_,i) => ({
+      section:'purchases', kind:'duplicate', file:'ledger.csv', vouchers:String(i), date:'2025-06-10',
+    })),
+  }}/>);
+  assert.match(html, /<em>5<\/em> вопросов к бухгалтеру/);
+  assert.match(html, /Все вопросы/);
+  assert.equal((html.match(/class="check-note-number"/g) ?? []).length,5);
+  assert.doesNotMatch(html, /€|class="review-value"/);
+});

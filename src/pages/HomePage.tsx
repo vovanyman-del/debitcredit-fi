@@ -1,7 +1,11 @@
+import { company } from '../data/pricing';
+import FounderCard from '../signature/FounderCard';
+import InvoiceJourney from '../signature/InvoiceJourney';
 import HomeCheckDrop from '../components/check/HomeCheckDrop';
 import Sculpture from '../signature/Sculpture';
 import ServiceBook from '../signature/ServiceBook';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useEntryState } from '../components/useEntryState';
 import { Link } from 'react-router-dom';
 import { Arrow } from './InsideDetails';
 import Hero from '../signature/Hero';
@@ -15,8 +19,8 @@ import { copy } from '../signature/copy';
 function Services() {
   const { t, locale, localePath } = useI18n();
   const h = t.home;
-  const [selected, select] = useState(0);
-  const [collapsed, collapse] = useState(false);
+  const [selected, select] = useEntryState<number>('service',0);
+  const [collapsed, collapse] = useEntryState<boolean>('serviceFolded',false);
   function openSection(index:number) {
     collapse(false);
     select(index);
@@ -66,16 +70,18 @@ function Office() {
   return (
     <section className="office-section">
       <div className="wrap">
-        <div className="profile">
+        <div className="profile" id="vladimir">
           <div className="principal">
             <p className="kicker">{copy[locale].firm}</p>
             <h2>{team.name}</h2>
             <p>{team.desc}</p>
+            <div className="principal-direct">
+              <a href={'tel:'+company.phone}>{company.phone}</a>
+              <a href={'mailto:'+company.email}>{company.email}</a>
+            </div>
             <Link className="further" to={localePath('/meista')}>{t.nav.about}<Arrow outward/></Link>
           </div>
-          <figure className="photograph">
-            <img src="/images/light.webp" width="1672" height="941" loading="lazy" fetchPriority="low" alt="" />
-          </figure>
+          <figure className="profile-desk"><FounderCard /></figure>
         </div>
         <dl aria-label={numbers.subtitle} className="figures">
           {facts.map(([n,d]) => <div key={d}><dt>{d}</dt><dd aria-label={n}>{n}</dd></div>)}
@@ -125,38 +131,26 @@ export default function HomePage() {
   const host=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    const targets=host.current!.querySelectorAll('.photograph, .figures, .directory, .article-line, .profile .principal, .testimonial blockquote, .platform-intro');
+    const targets=host.current!.querySelectorAll('.profile-desk, .figures, .directory, .article-line, .profile .principal, .testimonial blockquote, .platform-intro');
     if(reduce.matches || !('IntersectionObserver' in window)) return;
     const enter = new IntersectionObserver(entries=>{
       for (const item of entries) if(item.isIntersecting) {
         item.target.classList.add('in-frame');
         enter.unobserve(item.target);
-        if(item.target.matches('.figures')){
-          item.target.querySelectorAll('dd').forEach((el,i)=>{
-            const text=el.textContent || '';
-            const digits=text.replace(/[^0-9]/g,'');
-            if(!digits)return;
-            const start=performance.now()+i*80;
-            const tick=(now:number)=>{
-              if(!el.isConnected)return;
-              const p=Math.min(1,Math.max(0,(now-start)/990));
-              let n=0;
-              const v=Math.floor(Number(digits)*(1-(1-p)**3)).toString().padStart(digits.length,' ');
-              el.textContent=p===1||reduce.matches?text:text.replace(/[0-9]/g,()=>v[n++]).trimStart();
-              if(p<1&&!reduce.matches)requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          });
-        }
       }
     }, {threshold:0,rootMargin:'64px 0px'});
-    for(const node of targets) enter.observe(node);
+    // Already in view on a restored page. Keep the text still under the reader.
+    for(const node of targets) {
+      const rect=node.getBoundingClientRect();
+      if(rect.top>=innerHeight || rect.bottom<=0)enter.observe(node);
+    }
     return ()=>enter.disconnect();
   },[]);
   return (
     <div className="signature" ref={host}>
       <Hero />
       <Services />
+      <InvoiceJourney />
       <PriceFinder />
       <HomeCheckDrop />
       <Products />

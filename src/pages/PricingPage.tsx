@@ -6,6 +6,8 @@ import {
   EXTRA_DOC_TIERS, TOIMINIMI_EXTRA_DOC_CENTS, PAYROLL_CENTS, START_PAYROLL_CENTS,
   E_INVOICE_CENTS, ANNUAL_HOURLY_CENTS, TMI_ANNUAL_FLAT_CENTS, TMI_ANNUAL_TURNOVER_LIMIT_EUR,
 } from '../data/pricingV3';
+import { CHECK_PAID_OPEN } from '../data/checkOrder';
+import { reviewPolicy, reviewPrice } from '../i18n/world/reviewPolicy';
 import { SIGNUP_OPEN } from '../data/signup';
 import { pricingLabels } from '../i18n/world/pricing';
 import { fill } from '../i18n/format';
@@ -49,6 +51,7 @@ function AccordionSection({ title, children }: { title: string; children: React.
 
 export default function PricingPage() {
   const { t, locale, localePath } = useI18n();
+  const policy = reviewPolicy[locale];
   const hp = t.home.packages;
   const labels = planCopy[locale];
   const { estimate } = useContext(EstimateContext);
@@ -151,6 +154,10 @@ export default function PricingPage() {
         <section id="faq" className="mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]">
           <h2>{v3.faq.title}</h2>
           <div className="border-b border-ink-900/15">
+            {CHECK_PAID_OPEN && <AccordionSection title={policy.priceQuestion}>
+              <p>{reviewPrice(locale)}. {policy.credit} {policy.gift} {policy.once}</p>
+              <Link to={localePath('/kirjanpidon-tarkistus#accountant-review')} className="inside-link mt-4">{policy.title}<Arrow /></Link>
+            </AccordionSection>}
             {v3.faq.items.map(item => (
               <AccordionSection key={item.q} title={item.q}>
                 <p>{keepAmountsTogether(text(SIGNUP_OPEN && item.aB ? item.aB : item.a))}</p>

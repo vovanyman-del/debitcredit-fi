@@ -13,10 +13,13 @@ export function useReadingPosition() {
     let previous = -1;
     const measure = () => {
       frame = 0;
-      const margin = parseFloat(getComputedStyle(items[0]).scrollMarginTop) || 0;
-      const cursor = Math.max(margin + 30, innerHeight * .42);
-      const next = items.reduce((index, element, i) =>
-        element.getBoundingClientRect().top <= cursor ? i : index, 0);
+      // On narrow screens the founder link includes the business card
+      // above the heading. Match the scroll margin of each destination.
+      const next = items.reduce((index, element, i) => {
+        const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+        const cursor = Math.max(margin + 30, innerHeight * .42);
+        return element.getBoundingClientRect().top <= cursor ? i : index;
+      }, 0);
       if (next !== previous) {
         setActive(next);
         previous = next;

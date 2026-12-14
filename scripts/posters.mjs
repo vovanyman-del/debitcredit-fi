@@ -8,8 +8,8 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const desktop = { viewport: { width: 1380, height: 845 }, deviceScaleFactor: 1.6 };
-const mobile = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 };
+const desktop = { viewport: { width: 2535, height: 845 }, deviceScaleFactor: 1.45 };
+const mobile = { viewport: { width: 390, height: 234 }, deviceScaleFactor: 2 };
 const names = ['leaf', 'open', 'turn'];
 const files = new Map();
 
@@ -101,7 +101,9 @@ async function capture(browser, url, portrait) {
 try {
   await server.listen();
   const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/__posters__.html';
-  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+  const browser = await chromium.launch(process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : { channel: process.env.CHROME_CHANNEL || 'chrome' });
   try {
     await capture(browser, url, false);
     await capture(browser, url, true);

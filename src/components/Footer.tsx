@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
 import Wordmark from './Wordmark';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, type Location } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { company } from '../data/pricing';
 
@@ -29,7 +29,9 @@ function watchYear(update:()=>void) {
   };
 }
 
-export default function Footer() {
+export default function Footer({ rememberContact }: { rememberContact: (page: Location) => void }) {
+  const page = useLocation();
+  const fromContact = page.pathname.endsWith('/yhteystiedot');
   const year = useSyncExternalStore(watchYear,currentYear,renderedYear);
   const { t, localePath, locale } = useI18n();
 
@@ -94,7 +96,9 @@ export default function Footer() {
         <div className="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-warm-400">&copy; {year} {company.name}. {t.common.allRightsReserved}</p>
           <div className="flex gap-6">
-            <Link to={localePath('/tietosuoja')} className="text-xs text-warm-400 hover:text-warm-300 transition-colors">{t.nav.privacy}</Link>
+            <Link to={localePath('/tietosuoja')} state={fromContact ? { policyOrigin: page.key } : undefined}
+              onClick={() => { if (fromContact) rememberContact(page); }} aria-haspopup={fromContact ? 'dialog' : undefined}
+              className="text-xs text-warm-400 hover:text-warm-300 transition-colors">{t.nav.privacy}</Link>
             <Link to={localePath('/kayttoehdot')} className="text-xs text-warm-400 hover:text-warm-300 transition-colors">{t.nav.terms}</Link>
           </div>
         </div>

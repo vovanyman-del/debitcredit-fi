@@ -3,9 +3,10 @@
 }
 .check-sky .wrap {
   grid-template-columns: minmax(0,1.04fr) minmax(0,1fr);
-  gap:4%;padding-block:clamp(2rem,4vw,5rem);
+  column-gap:4%;row-gap:0;padding-block:clamp(2rem,4vw,5rem);
 }
 .check-sky .wrap .check-upload-controls:first-child {width:100%;}
+.check-sky .check-feedback {grid-column:1 / -1;min-width:0;pointer-events:auto;}
 .check-sky .page-intro {max-width:29em;}
 .check-sky .kicker {letter-spacing:.105em;text-wrap:pretty;}
 .check-sky .rv-buttons {margin-top:clamp(1.7rem,3vw,3rem);}

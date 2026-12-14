@@ -106,7 +106,7 @@ export const en = {
       subtitle: 'A guide by business size. We calculate the exact price during a consultation.',
       perMonth: ' / mo + VAT',
       popular: 'Popular',
-      vaavoIncluded: 'Vaavo included',
+      vaavoIncluded: 'Vaavo is included',
       choose: 'Choose',
       viewAll: 'All packages',
       note: 'We’ll calculate the exact price — just write to us.',
@@ -193,7 +193,7 @@ export const en = {
       title: 'Consulting',
       items: [
         'Business plans',
-        'Business plans (Finnvera/Business Finland)',
+        'Plan for Finnvera or Business Finland',
         'Growth strategy and cost optimisation',
         'Tax planning and optimisation',
         'Interpretation and translation services (authority visits)',
@@ -253,7 +253,7 @@ export const en = {
       intro: "Who’s paid, does your accountant have all the documents, and where can you turn for help? A short introduction to Vaavo.",
       mainLabel: "Meet Vaavo",
       moreTitle: "A closer look at what matters to you",
-      moreIntro: "Three short videos — choose the task you have in mind.",
+      moreIntro: "Watch the Vaavo overview or choose one of three short videos.",
       disclaimer: "Real app screens with fictional data. The entrepreneur image and narration were generated with AI.",
       homeLink: "Three more short videos on the Vaavo page",
       play: "Play",
@@ -438,8 +438,8 @@ export const en = {
   },
   switchAccountant: {
     title: 'Switch Your Accountant',
-    subtitle: 'Switching accountants is easier than you think.',
-    intro: 'If your current accounting firm doesn’t meet your expectations, switching is a simple process. We handle the transition for you — there’s nothing for you to worry about.',
+    subtitle: 'We transfer your books from your previous accountant free of charge when you become a client.',
+    intro: 'Tell us who handles your books now or which software you use. We’ll agree on a handover date with you and arrange the transfer of your records.',
     steps: {
       title: 'How Switching Works',
       items: [

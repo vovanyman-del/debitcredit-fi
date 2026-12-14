@@ -32,7 +32,9 @@ const html = `<!doctype html>
 try {
   await server.listen();
   const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/__forms__.html';
-  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+  const browser = await chromium.launch(process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : { channel: process.env.CHROME_CHANNEL || 'chrome' });
   try {
     const page = await browser.newPage({ viewport: { width: 1360, height: 840 }, deviceScaleFactor: 1 });
     await page.route(url, route => route.fulfill({ contentType: 'text/html', body: html }));
@@ -45,8 +47,8 @@ try {
       const scene = await page.evaluateHandle(async shape => {
         const { createDocuments } = await import('/src/signature/documents.ts');
         const canvas = document.createElement('canvas');
-        canvas.width = 1360;
-        canvas.height = 840;
+        // Square overscan matches the projection in flow.css at any header height.
+        canvas.width = canvas.height = 1416;
         document.body.replaceChildren(canvas);
         const model = createDocuments(canvas, shape);
         if (!model) throw new Error('Could not initialize WebGL2 for ' + shape);
@@ -56,7 +58,7 @@ try {
         const data = await scene.evaluate(model => {
           model.render(1);
           // Read the complete framebuffer before the browser clears it.
-          return document.querySelector('canvas').toDataURL('image/webp', .94).split(',')[1];
+          return document.querySelector('canvas').toDataURL('image/webp', .87).split(',')[1];
         });
         files.set('form-' + name + '.webp', Buffer.from(data, 'base64'));
       } finally {

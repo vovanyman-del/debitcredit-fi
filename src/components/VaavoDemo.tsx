@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { locales, useI18n, type Locale } from '../i18n/context';
+import { usePaperSwipe } from '../signature/usePaperSwipe';
+import { money } from '../i18n/format';
 import { copy } from '../signature/copy';
 import { portalCopy } from '../signature/portalCopy';
 import '../signature/portalDemo.css';
@@ -17,7 +19,12 @@ interface ScreenStrings {
   new3: string;
   missing2: string;
   addReceipt: string;
-  snapOrChoose: string;
+  sendSample: string;
+  seePayment: string;
+  missing1: string;
+  total: string;
+  exercise: string;
+  restart: string;
   sentToAccountant: string;
   booked: string;
   receiptBadge: string;
@@ -31,6 +38,12 @@ interface ScreenStrings {
 
 const SCREEN: Record<Locale, ScreenStrings> = {
   fi: {
+    sendSample: 'Lähetä esimerkkikuitti',
+    seePayment: 'Vertaa maksuun',
+    missing1: '1 puuttuu',
+    total: 'Yhteensä',
+    exercise: 'Kokeile kuitin lähettämistä',
+    restart: 'Kokeile uudelleen',
     platform: 'Taloushallintoalusta',
     email: 'Sähköposti',
     password: 'Salasana',
@@ -43,7 +56,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 uutta',
     missing2: '2 puuttuu',
     addReceipt: 'Lisää kuitti',
-    snapOrChoose: 'Kuvaa tai valitse kuitti',
     sentToAccountant: 'Kuitti lähetetty kirjanpitäjälle',
     booked: 'Kirjattu',
     receiptBadge: 'Kuitti',
@@ -55,6 +67,12 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     language: 'Kieli',
   },
   ru: {
+    sendSample: 'Передать пример чека',
+    seePayment: 'Сверить с оплатой',
+    missing1: '1 не хватает',
+    total: 'Итого',
+    exercise: 'Как передать чек бухгалтеру',
+    restart: 'Повторить пример',
     platform: 'Платформа для бухгалтерии',
     email: 'Эл. почта',
     password: 'Пароль',
@@ -67,7 +85,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 новых',
     missing2: '2 не хватает',
     addReceipt: 'Добавить чек',
-    snapOrChoose: 'Сфотографируйте или выберите чек',
     sentToAccountant: 'Чек отправлен бухгалтеру',
     booked: 'Учтено',
     receiptBadge: 'Чек',
@@ -79,6 +96,12 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     language: 'Язык',
   },
   en: {
+    sendSample: 'Send sample receipt',
+    seePayment: 'Compare with payment',
+    missing1: '1 missing',
+    total: 'Total',
+    exercise: 'Try sending a receipt',
+    restart: 'Try again',
     platform: 'Accounting platform',
     email: 'Email',
     password: 'Password',
@@ -91,7 +114,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 new',
     missing2: '2 missing',
     addReceipt: 'Add receipt',
-    snapOrChoose: 'Snap or choose a receipt',
     sentToAccountant: 'Receipt sent to your accountant',
     booked: 'Booked',
     receiptBadge: 'Receipt',
@@ -103,6 +125,12 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     language: 'Language',
   },
   et: {
+    sendSample: 'Saada näidiskviitung',
+    seePayment: 'Võrdle maksega',
+    missing1: '1 puudu',
+    total: 'Kokku',
+    exercise: 'Proovi kviitungi saatmist',
+    restart: 'Proovi uuesti',
     platform: 'Raamatupidamisplatvorm',
     email: 'E-post',
     password: 'Parool',
@@ -115,7 +143,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 uut',
     missing2: '2 puudu',
     addReceipt: 'Lisa kviitung',
-    snapOrChoose: 'Pildista või vali kviitung',
     sentToAccountant: 'Kviitung saadetud raamatupidajale',
     booked: 'Kirjendatud',
     receiptBadge: 'Kviitung',
@@ -127,6 +154,12 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     language: 'Keel',
   },
   uk: {
+    sendSample: 'Передати зразок чека',
+    seePayment: 'Звірити з оплатою',
+    missing1: 'Бракує 1',
+    total: 'Разом',
+    exercise: 'Як передати чек бухгалтеру',
+    restart: 'Повторити приклад',
     platform: 'Платформа для бухгалтерії',
     email: 'Ел. пошта',
     password: 'Пароль',
@@ -139,7 +172,6 @@ const SCREEN: Record<Locale, ScreenStrings> = {
     new3: '3 нових',
     missing2: 'Бракує 2',
     addReceipt: 'Додати чек',
-    snapOrChoose: 'Сфотографуйте або виберіть чек',
     sentToAccountant: 'Чек відправлено бухгалтеру',
     booked: 'Враховано',
     receiptBadge: 'Чек',
@@ -152,27 +184,44 @@ const SCREEN: Record<Locale, ScreenStrings> = {
   },
 };
 
+const purchase = { merchant: 'K-Market', cents: 2345 };
+
+function Receipt({ language }: { language: Locale }) {
+  const s = SCREEN[language];
+  return (
+    <div className="pd-paper" lang={language}>
+      <strong>{purchase.merchant}</strong>
+      <small>{s.receiptBadge} · 03 / 2025</small>
+      <div>{s.total} <b>{money(purchase.cents, language)}</b></div>
+      <small>S-Pankki ···4521</small>
+      <i aria-hidden="true" />
+      <small>{copy[language].demo}</small>
+    </div>
+  );
+}
+
 type DeviceProps = {
+  sent: boolean;
+  setSent: (sent: boolean) => void;
   index: number;
   language: Locale;
   translate: (locale: Locale) => void;
   select: (index: number) => void;
 };
 
-function Device({ index, language, translate, select }: DeviceProps) {
-  const [sent, setSent] = useState(false);
+function Device({ index, language, translate, select, sent, setSent }: DeviceProps) {
   const s = SCREEN[language];
   const rows = [
     [s.bankTx, s.new3, 3],
-    [s.vatStatus, '1 245,00 €', 4],
+    [s.vatStatus, money(124500, language), 4],
     [s.messages, '1', 4],
-    [s.receipts, s.missing2, 2],
+    [s.receipts, sent ? s.missing1 : s.missing2, 2],
   ] as const;
   const transactions = [
-    ['Telia Finland', '−29,90 €', s.booked],
-    ['K-Market', '−23,45 €', s.receiptBadge],
-    ['Asiakas Oy', '+2 500,00 €', s.pending],
-    ['Wolt', '−12,90 €', s.booked],
+    ['Telia Finland', money(-2990, language), s.booked],
+    [purchase.merchant, money(-purchase.cents, language), sent ? '✓ ' + s.receiptBadge : s.addReceipt],
+    ['Asiakas Oy', '+' + money(250000, language), s.pending],
+    ['Wolt', money(-1290, language), s.booked],
   ];
   const back = (
     <button type="button" className="pd-back" aria-label={portalCopy[language].home} onClick={() => select(1)}>
@@ -207,6 +256,9 @@ function Device({ index, language, translate, select }: DeviceProps) {
           <strong>{s.greeting}</strong>
           <small>Creative Design Oy</small>
         </div>
+        <button type="button" className="pd-action pd-entry" onClick={() => select(sent ? 3 : 2)}>
+          {sent ? s.seePayment : '＋ ' + s.addReceipt}
+        </button>
         <div className="pd-rows">
           {rows.map(([name, value, to]) => (
             <button type="button" key={name} onClick={() => select(to)}>
@@ -215,9 +267,6 @@ function Device({ index, language, translate, select }: DeviceProps) {
             </button>
           ))}
         </div>
-        <button type="button" className="pd-action" onClick={() => select(2)}>
-          ＋ {s.addReceipt}
-        </button>
       </>
     );
   if (index === 2)
@@ -228,15 +277,8 @@ function Device({ index, language, translate, select }: DeviceProps) {
           {s.addReceipt}
         </div>
         <div className="pd-upload" data-sent={sent}>
-          <div className="pd-paper">
-            <strong>K-Market</strong>
-            <i />
-            <i />
-            <i />
-            <b>23,45 €</b>
-            <div />
-          </div>
-          <span>kuitti_2025_03.jpg</span>
+          <Receipt language={language} />
+          <span role="status">{sent ? '✓ ' + s.sentToAccountant : 'kuitti_2025_03.jpg'}</span>
         </div>
         <button
           type="button"
@@ -244,7 +286,7 @@ function Device({ index, language, translate, select }: DeviceProps) {
           aria-live="polite"
           onClick={() => (sent ? select(3) : setSent(true))}
         >
-          {sent ? '✓ ' + s.sentToAccountant : s.snapOrChoose}
+          {sent ? s.seePayment : s.sendSample}
         </button>
       </>
     );
@@ -257,19 +299,28 @@ function Device({ index, language, translate, select }: DeviceProps) {
         </div>
         <div className="pd-account">
           <small>S-Pankki ···4521</small>
-          <strong>12 450,00 €</strong>
+          <strong>{money(1245000, language)}</strong>
         </div>
         <div className="pd-rows">
-          {transactions.map(([name, amount, status]) => (
-            <div key={name}>
-              <span>
-                {name}
-                <small>{amount}</small>
-              </span>
-              <b>{status}</b>
-            </div>
-          ))}
+          {transactions.map(([name, amount, status]) => {
+            const row = (
+              <>
+                <span>{name}<small>{amount}</small></span>
+                <b>{status}</b>
+              </>
+            );
+            return name === purchase.merchant ? (
+              <button key={name} type="button" className="pd-payment" data-sent={sent} onClick={() => select(2)}>
+                {row}
+              </button>
+            ) : <div key={name}>{row}</div>;
+          })}
         </div>
+        {sent && (
+          <button type="button" className="pd-restart" onClick={() => { setSent(false); select(1); }}>
+            {s.restart} ↺
+          </button>
+        )}
       </>
     );
   if (index === 4)
@@ -350,9 +401,10 @@ function Halo() {
 export default function VaavoDemo() {
   const { t, locale } = useI18n();
   const scene = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(1);
+  const [sent, setSent] = useState(false);
   const [language, translate] = useState(locale);
-  const [auto, setAuto] = useState(true);
+  const [auto, setAuto] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
   const c = copy[locale];
@@ -373,8 +425,16 @@ export default function VaavoDemo() {
     setAuto(false);
     setActive(index);
   }
+  const swipe = usePaperSwipe(direction => select(direction === 1 ? next : previous));
+  function selectInPhone(index: number) {
+    select(index);
+    const phone = scene.current?.querySelector('.pd-phone');
+    if (phone && index === 2 && phone.getBoundingClientRect().bottom > window.innerHeight) {
+      phone.scrollIntoView({ block: 'center' });
+    }
+  }
   function tilt(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || (!event.movementX && !event.movementY)) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -389,7 +449,7 @@ export default function VaavoDemo() {
         <div className="pd-intro">
           <p className="kicker">{portalCopy[locale].tour}</p>
           <h2 className="portal-heading" id="portal-tour">
-            {t.vaavo.cta}
+            {SCREEN[locale].exercise}
           </h2>
         </div>
         <div className="pd-list">
@@ -411,13 +471,17 @@ export default function VaavoDemo() {
           ))}
         </div>
         <div className="pd-caption" aria-hidden="true">
-          <b>{steps[active].title}</b>
-          <p>{steps[active].desc}</p>
+          {steps.map((step, i) => <div key={i} data-active={active === i}>
+            <b>{step.title}</b>
+            <p>{step.desc}</p>
+          </div>)}
         </div>
-        <div className="pd-scene" ref={scene} onPointerMove={tilt}>
+        <div className="pd-scene" ref={scene} data-stage={active} data-sent={sent} onPointerMove={tilt}>
           <Halo />
+          <div className="pd-slip" aria-hidden="true"><Receipt language={language} /></div>
           <div
             className="pd-phone"
+            {...swipe}
             onPointerEnter={(e) => setHovering(e.pointerType === 'mouse')}
             onPointerLeave={() => setHovering(false)}
             onFocusCapture={() => setAuto(false)}
@@ -430,7 +494,7 @@ export default function VaavoDemo() {
                 <small>{copy[language].demo}</small>
               </div>
               <div key={active} id="pd-screen" lang={language}>
-                <Device index={active} language={language} translate={translate} select={select} />
+                <Device sent={sent} setSent={setSent} index={active} language={language} translate={translate} select={selectInPhone} />
               </div>
             </div>
           </div>

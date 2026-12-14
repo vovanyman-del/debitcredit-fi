@@ -106,7 +106,7 @@ export const et = {
       subtitle: 'Orienteeruvad hinnad ettevõtte suuruse järgi. Täpse hinna arvutame konsultatsioonil.',
       perMonth: ' / kuu + käibemaks',
       popular: 'Populaarseim',
-      vaavoIncluded: 'Vaavo sisaldub',
+      vaavoIncluded: 'Vaavo on hinnas',
       choose: 'Vali',
       viewAll: 'Kõik paketid',
       note: 'Täpse hinna arvutame — võta ühendust.',
@@ -193,7 +193,7 @@ export const et = {
       title: 'Nõustamine',
       items: [
         'Äriplaanid',
-        'Äriplaanid (Finnvera/Business Finland)',
+        'Plaan Finnverale või Business Finlandile',
         'Kasvustrateegia ja kulude optimeerimine',
         'Maksuplaneerimine ja -optimeerimine',
         'Tõlketeenused (ametiasutuste külastused)',
@@ -253,7 +253,7 @@ export const et = {
       intro: "Kes on arve maksnud, kas kõik dokumendid on raamatupidajal ja kust saab abi? Lühike tutvus Vaavoga.",
       mainLabel: "Tutvu Vaavoga",
       moreTitle: "Lähemalt sellest, mis sulle tähtis",
-      moreIntro: "Kolm lühikest videot — vali endale oluline teema.",
+      moreIntro: "Vaata Vaavo tutvustust või vali üks kolmest lühivideost.",
       disclaimer: "Programmi tegelikud vaated väljamõeldud andmetega. Ettevõtjat kujutav pilt ja hääl on loodud tehisintellekti abil.",
       homeLink: "Veel kolm lühivideot Vaavo lehel",
       play: "Esita",
@@ -438,8 +438,8 @@ export const et = {
   },
   switchAccountant: {
     title: 'Vaheta raamatupidajat',
-    subtitle: 'Raamatupidaja vahetamine on lihtsam, kui arvad.',
-    intro: 'Kui praegune raamatupidamisbüroo ei vasta sinu ootustele, on vahetamine lihtne protsess. Meie hoolitseme ülemineku eest — sinul pole vaja millegi pärast muretseda.',
+    subtitle: 'Uutele klientidele toome raamatupidamise eelmisest büroost üle tasuta.',
+    intro: 'Ütle meile, kes praegu sinu raamatupidamist teeb või millist programmi kasutad. Lepime sinuga kokku ülemineku kuupäeva ja korraldame dokumentide üleandmise.',
     steps: {
       title: 'Kuidas vahetamine käib',
       items: [
