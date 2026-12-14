@@ -39,6 +39,8 @@ import { yrityksenVuosijuhlaOsakeyhtiossa } from './yrityksen-vuosijuhla-osakeyh
 import { vanhatOstolaskutMaksettuMyohemmin } from './vanhat-ostolaskut-maksettu-myohemmin';
 import { vakuutuksetIlmanYelia } from './vakuutukset-ilman-yelia';
 import { yrityksenOsoitteenMuutos } from './yrityksen-osoitteen-muutos';
+import { saldovahvistusVastapuolenKanssa } from './saldovahvistus-vastapuolen-kanssa';
+import { kuittienSailyttaminen } from './kuittien-sailyttaminen';
 
 export * from './types';
 
@@ -84,6 +86,8 @@ export const guides: Guide[] = [
   vanhatOstolaskutMaksettuMyohemmin,
   vakuutuksetIlmanYelia,
   yrityksenOsoitteenMuutos,
+  saldovahvistusVastapuolenKanssa,
+  kuittienSailyttaminen,
 ];
 
 export const guideSlugs: string[] = guides.map((g) => g.slug);
@@ -174,6 +178,12 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   }
   if (slug === yrityksenOsoitteenMuutos.slug) {
     return [osakeyhtionPerustaminen, laskunKorjaaminenHyvityslasku, toiminimenLopettaminen].slice(0, limit);
+  }
+  if (slug === saldovahvistusVastapuolenKanssa.slug) {
+    return [laskunKorjaaminenHyvityslasku, vanhatOstolaskutMaksettuMyohemmin, tilinpaatosPienyritykselle].slice(0, limit);
+  }
+  if (slug === kuittienSailyttaminen.slug) {
+    return [matkalaskuJaKuitit, vuokrasopimusTositteena, toiminimenLopettaminen].slice(0, limit);
   }
   const i = guides.findIndex((g) => g.slug === slug);
   if (i === -1) return guides.slice(0, limit);
