@@ -123,9 +123,9 @@ export const palkkaItselleTosite: Guide = {
       ],
     },
     et: {
-      title: 'Kas on vaja tšekki, kui maksin endale palka?',
-      description: 'Osaühingu omaniku palga dokument on palgaleht ja teade Tulorekisterisse, mitte tšekk. Palk, dividend, laen omanikule ja FIE eraväljavõte.',
-      lead: 'Tšekki ei ole vaja. Raamatupidamise dokument on palgaleht (palkkalaskelma) ning osaühingu omaniku palk teatatakse Tulorekisterisse 5 päeva jooksul pärast väljamakset. FIE (toiminimi) endale palka ei maksa: ettevõtte kontolt võetud raha on eraväljavõte (yksityisotto).',
+      title: 'Kas on vaja kviitungit, kui maksin endale palka?',
+      description: 'Osaühingu osaniku palga dokument on palgaleht ja teade Tulorekisterisse, mitte kviitung. Palk, dividend, laen omanikule ja FIE eraväljavõte.',
+      lead: 'Kviitungit ei ole vaja. Raamatupidamise dokument on palgaleht (palkkalaskelma) ning osaühingu osaniku palk teatatakse Tulorekisterisse 5 päeva jooksul pärast väljamakset. FIE (toiminimi) endale palka ei maksa: ettevõtte kontolt võetud raha on eraväljavõte (yksityisotto).',
       body: [
         { t: 'ul', items: [
           'Dividendide üle otsustab üldkoosolek; dokument on otsuse protokoll. Dividende Tulorekisterisse ei teatata.',

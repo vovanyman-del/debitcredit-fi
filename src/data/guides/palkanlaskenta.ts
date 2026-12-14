@@ -41,7 +41,7 @@ export const palkanlaskenta: Guide = {
         { t: 'p', x: 'Laskemme palkat, hoidamme ennakonpidätyksen, tulorekisteri-ilmoitukset ja työnantajamaksut — suomeksi tai venäjäksi. Sinä keskityt liiketoimintaan.' },
       ],
       faq: [
-        { q: 'Paljonko työntekijä maksaa palkan päälle?', a: 'Lakisääteiset sivukulut ovat yhteensä noin 20 % bruttopalkasta. Lisäksi tulevat lomapalkka ja muut työehtosopimuksen mukaiset kulut.' },
+        { q: 'Paljonko työnantajalle tulee kuluja palkan päälle?', a: 'Lakisääteiset sivukulut ovat yhteensä noin 20 % bruttopalkasta. Lisäksi tulevat lomapalkka ja muut työehtosopimuksen mukaiset kulut.' },
         { q: 'Milloin palkka ilmoitetaan tulorekisteriin?', a: 'Viiden kalenteripäivän kuluessa palkanmaksupäivästä.' },
         { q: 'Mikä on TyEL?', a: 'Työntekijän eläkevakuutus. Vuonna 2026 työnantajan osuus on noin 17 % ja työntekijän osuus 7,30 % palkasta.' },
         { q: 'Onko työterveyshuolto pakollinen?', a: 'Kyllä. Työnantajan on järjestettävä työntekijöille ennaltaehkäisevä työterveyshuolto.' },
@@ -51,10 +51,10 @@ export const palkanlaskenta: Guide = {
       title: 'Расчёт зарплаты: как платить зарплату работнику в Финляндии (2026)',
       description:
         'Как работает расчёт зарплаты? Удержание налога, взносы работодателя (~20 %), отчёт в Tulorekisteri и сколько стоит наём работника — понятный гид.',
-      lead: 'Наём первого работника приносит расчёт зарплаты и обязанности работодателя. Разбираем, из чего складывается зарплата, сколько она стоит работодателю и как её отчитывать.',
+      lead: 'С первым работником появляются расчёт зарплаты и обязанности работодателя. Разбираем, из чего складывается зарплата, сколько она стоит работодателю и как о ней отчитываться.',
       body: [
         { t: 'h2', x: 'Из чего складывается зарплата?' },
-        { t: 'p', x: 'Из брутто-зарплаты удерживается аванс по налогу (по налоговой карте) и доли работника по пенсионному и страховке от безработицы. Остаётся нетто-зарплата, которую работник получает на счёт.' },
+        { t: 'p', x: 'Из брутто-зарплаты удерживается аванс по налогу (по налоговой карте) и доли работника в пенсионном взносе и взносе по безработице. Остаётся нетто-зарплата, которую работник получает на счёт.' },
         { t: 'h2', x: 'Взносы работодателя — около 20 % сверх зарплаты' },
         { t: 'p', x: 'Помимо брутто-зарплаты работодатель платит обязательные взносы, которые в сумме составляют около 20 % от зарплаты. Большая часть — пенсионный взнос (TyEL, доля работодателя около 17 %).' },
         { t: 'ul', items: [
@@ -75,7 +75,7 @@ export const palkanlaskenta: Guide = {
           'Письменный трудовой договор.',
         ] },
         { t: 'h2', x: 'Мы сделаем расчёт зарплаты' },
-        { t: 'p', x: 'Считаем зарплаты, оформляем удержание налога, отчёты в Tulorekisteri и взносы работодателя — по-русски или по-фински. Вы занимаетесь бизнесом.' },
+        { t: 'p', x: 'Считаем зарплаты, оформляем удержание налога, отчёты в Tulorekisteri и взносы работодателя — по-русски или по-фински. А вы занимаетесь бизнесом.' },
       ],
       faq: [
         { q: 'Сколько работник стоит сверх зарплаты?', a: 'Обязательные взносы — в сумме около 20 % от брутто-зарплаты. Дополнительно идут отпускные и прочие расходы по коллективному договору.' },
@@ -87,13 +87,13 @@ export const palkanlaskenta: Guide = {
     en: {
       title: 'Payroll: how to pay an employee’s salary in Finland (2026)',
       description:
-        'How does payroll work? Withholding, employer side costs (~20%), Incomes Register reporting, and what hiring an employee costs — a clear guide.',
+        'How does payroll work? Withholding, employer contributions (~20%), Incomes Register reporting, and what hiring an employee costs — a clear guide.',
       lead: 'Hiring your first employee brings payroll and employer obligations. We go through what makes up the salary, how much it costs the employer, and how the salary is reported.',
       body: [
         { t: 'h2', x: 'What makes up the salary?' },
         { t: 'p', x: 'From the gross salary, tax withholding (per the tax card) and the employee’s shares of the pension and unemployment insurance contributions are deducted. What remains is the net salary the employee receives.' },
-        { t: 'h2', x: 'Employer side costs — about 20% on top of salary' },
-        { t: 'p', x: 'On top of the gross salary, the employer pays statutory side costs that total about 20% of the salary. The largest part is the pension contribution (TyEL, the employer share is about 17%).' },
+        { t: 'h2', x: 'Employer contributions — about 20% on top of salary' },
+        { t: 'p', x: 'On top of the gross salary, the employer pays statutory contributions that total about 20% of the salary. The largest part is the pension contribution (TyEL, the employer share is about 17%).' },
         { t: 'ul', items: [
           'Pension contribution (TyEL).',
           'Health insurance contribution.',
@@ -115,7 +115,7 @@ export const palkanlaskenta: Guide = {
         { t: 'p', x: 'We calculate the salaries and handle the withholding, the Incomes Register reports and the employer contributions — in Finnish or Russian. You focus on the business.' },
       ],
       faq: [
-        { q: 'How much does an employee cost on top of the salary?', a: 'Statutory side costs total about 20% of the gross salary. On top come holiday pay and other costs under the collective agreement.' },
+        { q: 'How much does an employee cost on top of the salary?', a: 'Statutory employer contributions total about 20% of the gross salary. On top come holiday pay and other costs under the collective agreement.' },
         { q: 'When is salary reported to the Incomes Register?', a: 'Within five calendar days of the salary payment date.' },
         { q: 'What is TyEL?', a: 'The employee’s pension insurance. In 2026 the employer share is about 17% and the employee share is 7.30% of the salary.' },
         { q: 'Is occupational health care mandatory?', a: 'Yes. The employer must arrange preventive occupational health care for employees.' },
@@ -140,7 +140,7 @@ export const palkanlaskenta: Guide = {
         ] },
         { t: 'note', x: 'Maksumäärad muutuvad igal aastal ja osa sõltub palgasummast ja tegevusalast. Kasuta umbes 20 % orientiirina ja kontrolli ajakohaseid numbreid. Allikas: vero.fi ja tyoelake.fi, juuni 2026.' },
         { t: 'h2', x: 'Tulorekisteri teade' },
-        { t: 'p', x: 'Iga makstud palk teatatakse tuluregistrisse (Tulorekisteri) viie kalendripäeva jooksul maksepäevast. Lisaks esitab tööandja igakuise eraldi teate. Hilinenud teadetest võib tulla viivistasu.' },
+        { t: 'p', x: 'Iga makstud palk teatatakse tuluregistrisse (Tulorekisteri) viie kalendripäeva jooksul maksepäevast. Lisaks esitab tööandja igakuise eraldi teate. Hilinenud teadete eest võib tulla hilinemistasu.' },
         { t: 'h2', x: 'Pea meeles ka neid' },
         { t: 'ul', items: [
           'Kollektiivleping (TES) võib määrata miinimumpalga ja lisad.',
@@ -162,16 +162,16 @@ export const palkanlaskenta: Guide = {
       title: 'Розрахунок зарплати: як платити зарплату працівнику у Фінляндії (2026)',
       description:
         'Як працює розрахунок зарплати? Утримання податку, внески роботодавця (~20 %), звіт у Tulorekisteri і скільки коштує найм працівника — зрозумілий гід.',
-      lead: 'Найм першого працівника приносить розрахунок зарплати та обовʼязки роботодавця. Розбираємо, з чого складається зарплата, скільки вона коштує роботодавцю і як її звітувати.',
+      lead: 'З наймом першого працівника зʼявляються розрахунок зарплати та обовʼязки роботодавця. Розбираємо, з чого складається зарплата, скільки вона коштує роботодавцю і як про неї звітувати.',
       body: [
         { t: 'h2', x: 'З чого складається зарплата?' },
-        { t: 'p', x: 'З брутто-зарплати утримується аванс із податку (за податковою карткою) та частки працівника з пенсійного і страхування від безробіття. Залишається нетто-зарплата, яку працівник отримує на рахунок.' },
+        { t: 'p', x: 'З брутто-зарплати утримуються аванс податку (за податковою карткою) та частки працівника в пенсійному внеску і внеску на страхування від безробіття. Залишається нетто-зарплата, яку працівник отримує на рахунок.' },
         { t: 'h2', x: 'Внески роботодавця — близько 20 % понад зарплату' },
         { t: 'p', x: 'Окрім брутто-зарплати, роботодавець сплачує обовʼязкові внески, які разом становлять близько 20 % від зарплати. Більша частина — пенсійний внесок (TyEL, частка роботодавця близько 17 %).' },
         { t: 'ul', items: [
           'Пенсійний внесок (TyEL).',
-          'Внесок медичного страхування.',
-          'Внесок страхування від безробіття.',
+          'Внесок на медичне страхування.',
+          'Внесок на страхування від безробіття.',
           'Страхування від нещасних випадків і профзахворювань.',
           'Групове страхування життя.',
         ] },

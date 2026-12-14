@@ -236,7 +236,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Eräpäivän jälkeen maksetulle verolle lasketaan viivästyskorkoa. Vuonna 2026 viivästyskorko on 9,5 % (perintöverossa 4,5 %). Lain mukaan korko on viitekorko lisättynä seitsemällä prosenttiyksiköllä, ja se vahvistetaan vuosittain. Korkoa lasketaan eräpäivää seuraavasta päivästä maksupäivään saakka todellisten päivien mukaan, eikä sillä ole vähimmäismäärää. Viivästyskorkoa maksetaan myös myöhästymismaksulle ja veronkorotukselle.' },
         { t: 'p', x: 'Esimerkki: 5 000 euron ALV maksetaan 30 päivää myöhässä. Viivästyskorko on 5 000 × 9,5 % × 30 / 365 = 39,04 euroa. Maksa vero ja korko yhdellä kertaa samoilla maksutiedoilla, sillä maksu käytetään ensin korolle ja vasta sitten verolle. OmaVerossa korko on laskettu summaan valmiiksi.' },
         { t: 'p', x: 'Koron perimättä jättämistä voi hakea vain poikkeustilanteissa, kuten äkillisen vakavan sairastumisen tai laajan tietoliikennehäiriön vuoksi. Unohdus, maksuvaikeudet tai kirjanpitäjän virhe eivät ole peruste.' },
-        { t: 'p', x: 'Maksamattomasta verosta tulee yhteenvedossa maksukehotus 1–3 kertaa, ennen kuin vero lähetetään ulosottoon. Verovelkarekisteristä näkyy, onko yrityksellä vähintään 10 000 euroa verovelkaa tai oma-aloitteisten verojen ilmoituslaiminlyöntejä viimeisten 6 kuukauden ajalta. Yritysten tiedot ovat julkisia, toiminimen tiedot näkyvät vain tunnistautuneille käyttäjille. Myös luottoyhtiöt voivat tarkistaa tiedot.' },
+        { t: 'p', x: 'Maksamattomasta verosta tulee yhteenvedossa maksukehotus 1–3 kertaa, ennen kuin vero lähetetään ulosottoon. Verovelkarekisteristä näkyy, onko yrityksellä vähintään 10 000 euroa verovelkaa tai oma-aloitteisten verojen ilmoituslaiminlyöntejä viimeisten 6 kuukauden ajalta. Yritysten tiedot ovat julkisia, toiminimen tiedot näkyvät vain tunnistautuneille käyttäjille. Myös luottotietoyhtiöt voivat tarkistaa tiedot.' },
         { t: 'h2', x: 'Maksujärjestely, jos rahat eivät riitä' },
         { t: 'p', x: 'Tilapäisissä maksuvaikeuksissa voit hakea OmaVerossa maksujärjestelyä (Veroasiat → Maksaminen → Maksujärjestelypyyntö). Maksujärjestelyyn kuuluvaa velkaa ei lähetetä ulosottoon eikä julkaista verovelkarekisterissä.' },
         { t: 'ul', items: [
@@ -244,7 +244,7 @@ export const verotili: Guide = {
           'Kesto enintään 2 vuotta, 1–24 kuukausierää ja pienin erä 20 euroa. Ensimmäinen eräpäivä voi olla enintään 30 päivän päässä pyynnöstä.',
           'Mukaan tulevat jo erääntyneet verot ja 45 päivän sisällä erääntyvät verot. Oma-aloitteisissa veroissa anna ensin ilmoitus ja odota, että vero näkyy OmaVerossa maksettavana. ALV näkyy 1–2 päivässä, työnantajasuoritukset voivat näkyä hitaammin.',
           'Lisäajalta maksetaan viivästyskorkoa. Järjestely voi raueta, jos erät tai muut verot myöhästyvät tai ilmoituksia ei anneta ajallaan.',
-          'Käsittely kestää noin viikon. Hae järjestelyä heti eräpäivänä, kun tiedät, ettet pysty maksamaan.',
+          'Käsittely kestää noin viikon. Hae järjestelyä viimeistään eräpäivänä, heti kun tiedät, ettet pysty maksamaan.',
         ] },
         { t: 'h2', x: 'Yleisimmät virheet' },
         { t: 'ul', items: [
@@ -352,10 +352,10 @@ export const verotili: Guide = {
           'Неиспользованный платёж, например переплата, сам не возвращается: подайте заявление в OmaVero в разделе saldoerittely → «Veroihin käytettävissä olevat maksut».',
           'Возвраты меньше 10 € не выплачиваются: они ждут следующих возвратов или идут на налоги.',
           'На возврат начисляется hyvityskorko — в 2026 году 0,5 %. Он не облагается налогом.',
-          'Налоговая сначала направляет возврат на просроченные налоги. Если не подана какая-либо декларация, по любому налогу, возврат не выплачивается.',
-          'Для возвратов укажите номер счёта в OmaVero; действовать может только один счёт.',
+          'Налоговая сначала направляет возврат на просроченные налоги. Если не подана какая-либо декларация по любому налогу, возврат не выплачивается.',
+          'Для возвратов укажите номер счёта в OmaVero; указать можно только один счёт.',
         ] },
-        { t: 'p', x: 'Не ждите возврата ALV, чтобы заплатить другие налоги. Если декларация по ALV застряла на проверке, возврат нельзя сразу зачесть во взносы работодателя с тем же сроком, и на неоплаченную сумму придёт требование. Налоговая советует платить налоги не позднее срока.' },
+        { t: 'p', x: 'Не ждите возврата ALV, чтобы заплатить другие налоги. Если декларация по ALV застряла на проверке, возврат нельзя сразу зачесть в счёт взносов работодателя с тем же сроком, и на неоплаченную сумму придёт требование. Налоговая советует платить налоги не позднее срока.' },
         { t: 'h2', x: 'Опоздание с декларацией: myöhästymismaksu' },
         { t: 'p', x: 'За декларацию по ALV или по другому налогу на самодекларации, поданную в OmaVero с опозданием, назначается плата за просрочку (myöhästymismaksu) — даже если налога к уплате нет или подана декларация «без деятельности» (ei toimintaa).' },
         { t: 'ul', items: [
@@ -504,7 +504,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Tax paid after its due date accrues late-payment interest (viivästyskorko). In 2026 the rate is 9.5% (4.5% for inheritance tax). By law it is the reference rate plus seven percentage points, set annually. Interest runs from the day after the due date until the payment date, by actual days, and has no minimum amount. Late-filing penalties and tax increases also accrue late-payment interest.' },
         { t: 'p', x: 'Example: €5,000 of VAT is paid 30 days late. The interest is 5,000 × 9.5% × 30 / 365 = €39.04. Pay the tax and the interest in one go with the same payment details, as a payment is applied to interest first and only then to tax. In MyTax the interest is already included in the amount.' },
         { t: 'p', x: 'You can apply for the interest to be waived only in exceptional cases, such as sudden serious illness or a wide telecommunications outage. Forgetting, payment difficulties or an accountant’s mistake are not grounds.' },
-        { t: 'p', x: 'An unpaid tax gets a payment demand in the summary 1–3 times before it is sent for enforcement (ulosotto). The tax debt register (verovelkarekisteri) shows whether a company has at least €10,000 of tax debt or has neglected self-assessed tax returns in the last 6 months. Company data is public; sole traders’ data is visible only to identified users. Credit companies can check it too.' },
+        { t: 'p', x: 'An unpaid tax gets a payment demand in the summary 1–3 times before it is sent for enforcement (ulosotto). The tax debt register (verovelkarekisteri) shows whether a company has at least €10,000 of tax debt or has neglected self-assessed tax returns in the last 6 months. Company data is public; sole traders’ data is visible only to identified users. Credit reference agencies can check it too.' },
         { t: 'h2', x: 'Payment arrangement if cash runs short' },
         { t: 'p', x: 'If your payment difficulties are temporary, you can apply for a payment arrangement (maksujärjestely) in MyTax (Veroasiat → Maksaminen → Maksujärjestelypyyntö). Debt under an arrangement is not sent for enforcement or published in the tax debt register.' },
         { t: 'ul', items: [
@@ -512,7 +512,7 @@ export const verotili: Guide = {
           'Up to 2 years, 1–24 monthly instalments, smallest instalment €20. The first due date can be at most 30 days from the request.',
           'It includes taxes already overdue and taxes due within 45 days. For self-assessed taxes, file first and wait until the tax shows as payable in MyTax: VAT shows in 1–2 days, employer contributions can take longer.',
           'Interest is charged for the extra time. The arrangement may lapse if instalments or other taxes are paid late or returns are not filed on time.',
-          'Processing takes about a week. Apply on the due date as soon as you know you cannot pay.',
+          'Processing takes about a week. Apply by the due date, as soon as you know you cannot pay.',
         ] },
         { t: 'h2', x: 'Common mistakes' },
         { t: 'ul', items: [
@@ -569,7 +569,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Need on maksud, mida maksuamet eraldi ei määra: maksja arvutab summa ise, deklareerib ja maksab selle. Arvet ega maksekorraldust nende kohta ei tule. Väikeettevõtte jaoks on olulisemad:' },
         { t: 'ul', items: [
           'Käibemaks (ALV), mis deklareeritakse käibedeklaratsiooniga OmaVeros.',
-          'Tööandja maksed (työnantajasuoritukset): palgast kinni peetud maks (ennakonpidätys) ja tööandja ravikindlustusmakse (työnantajan sairausvakuutusmaksu), mis deklareeritakse tulude registrisse Tulorekisteri.',
+          'Tööandja maksed (työnantajasuoritukset): palgast kinni peetud maks (ennakonpidätys) ja tööandja ravikindlustusmakse (työnantajan sairausvakuutusmaksu), mis deklareeritakse tuluregistrisse (Tulorekisteri).',
           'Lisaks näiteks aktsiisid, dividendidelt ja intressidelt kinni peetud maks ning kinnipeetav tulumaks (lähdevero).',
         ] },
         { t: 'p', x: 'Ettemaks (ennakkovero) ei ole omaalgatuslik maks, vaid tulumaks, mille määrab maksuamet. Osaühing (osakeyhtiö) maksab selle siiski sama üldise viitenumbriga nagu ALV ja tööandja maksed, nii et kõik on näha ühes saldos. Ettemaksust on meil eraldi juhend.' },
@@ -625,7 +625,7 @@ export const verotili: Guide = {
         ] },
         { t: 'p', x: 'Ära oota ALV tagastust, et teisi makse tasuda. Kui ALV deklaratsioon jääb menetlusse, ei saa tagastust kohe kasutada samal päeval tasumisele kuuluvate tööandja maksete katteks ja tasumata summa kohta tuleb maksenõue. Maksuamet soovitab maksud tasuda hiljemalt tähtpäeval.' },
         { t: 'h2', x: 'Hilinenud deklaratsioon: hilinemistasu' },
-        { t: 'p', x: 'Hilinemisega esitatud ALV deklaratsiooni või muu OmaVerosse esitatava omaalgatusliku maksu deklaratsiooni eest määratakse hilinemistasu (myöhästymismaksu) – ka siis, kui tasumisele kuuluvat maksu ei ole või esitad deklaratsiooni „tegevuseta“ (ei toimintaa).' },
+        { t: 'p', x: 'Hilinemisega esitatud käibedeklaratsiooni või muu OmaVerosse esitatava omaalgatusliku maksu deklaratsiooni eest määratakse hilinemistasu (myöhästymismaksu) – ka siis, kui tasumisele kuuluvat maksu ei ole või esitad deklaratsiooni „tegevuseta“ (ei toimintaa).' },
         { t: 'ul', items: [
           'Kuni 45 päeva hilinemist: 3 € päevas, kokku kuni 135 €. Näiteks 35 päeva: 105 €.',
           'Üle 45 päeva: 135 € pluss 2 % hilinenult deklareeritud tasumisele kuuluvast maksust. Maksusummal põhinev osa on kuni 15 000 € maksuliigi kohta perioodis. Näiteks 50 päeva ja maks 5 000 €: 135 + 100 = 235 €.',
@@ -651,7 +651,7 @@ export const verotili: Guide = {
         { t: 'h2', x: 'Levinumad vead' },
         { t: 'ul', items: [
           'Otsitakse vana verotili’d või selle väljavõtet, kuigi ajakohased andmed on OmaVero saldo jaotuses, tehingute väljavõttes ja kokkuvõttes.',
-          'Jäetakse esitamata ALV deklaratsioon kuu kohta, mil müüki ei olnud. Deklaratsioon on vaja iga perioodi kohta ja hilinemistasu tuleb ka siis.',
+          'Jäetakse esitamata käibedeklaratsioon kuu kohta, mil müüki ei olnud. Deklaratsioon on vaja iga perioodi kohta ja hilinemistasu tuleb ka siis.',
           'Tööandjate registrisse kuuluv ettevõte unustab märke „Ei palkanmaksua“ kuu kohta, mil palka ei makstud.',
           'Üldist viitenumbrit ja maksuliikide viitenumbreid kasutatakse segamini ja raha läheb vale maksu katteks – näiteks jaanuari ettemaksuks mõeldud makse kantakse veebruari osamakseks.',
           'Makstakse enne deklaratsiooni või deklareeritakse vale perioodi kohta, nii et makse jääb kasutamata ja maks paistab tasumata.',
@@ -660,7 +660,7 @@ export const verotili: Guide = {
           'Tehingute väljavõtte negatiivset lõppsaldot peetakse võlaks.',
         ] },
         { t: 'note', x: '2026. aasta arvud: viivis 9,5 %, tagastuse intress 0,5 %, hilinemistasu 3 € päevas (kuni 135 €). Allikad: Soome maksuamet – omaalgatuslike maksude maksmine (uuendatud 29.4.2026), viivis, hilinemistasu, tagastused (29.4.2026) ja maksegraafik (23.4.2026); seadus 768/2016. Määrad kinnitatakse igal aastal.' },
-        { t: 'h2', x: 'Hoolitseme omaalgatuslike maksude eest sinu eest' },
+        { t: 'h2', x: 'Hoolitseme sinu omaalgatuslike maksude eest' },
         { t: 'p', x: 'Tilitoimisto Debit Credit hoolitseb selle eest, et ALV deklaratsioonid ning Tulorekisteri palga- ja eraldi teated läheksid tähtajaks, arvutab maksud iga tähtpäeva jaoks, aitab valida sobiva maksustamisperioodi ja selgitab OmaVero saldo, kui maksed on läinud valesti või tagastus ei tule. Kui maksud on juba hilinenud, vaatame koos üle parandused ja vajaduse korral maksegraafiku. Teenindame soome ja vene keeles. Võta ühendust ja vaatame sinu ettevõtte maksuolukorra üle.' },
         { t: 'h2', x: 'Ametlikud allikad' },
         { t: 'links', items: [
@@ -754,7 +754,7 @@ export const verotili: Guide = {
           'Невикористаний платіж, наприклад переплата, сам не повертається: подайте заяву в OmaVero в розділі saldoerittely → «Veroihin käytettävissä olevat maksut».',
           'Повернення менше 10 € не виплачуються: вони чекають наступних повернень або йдуть на податки.',
           'На повернення нараховується hyvityskorko — у 2026 році 0,5 %. Він не оподатковується.',
-          'Податкова спершу спрямовує повернення на прострочені податки. Якщо не подано будь-яку декларацію, з будь-якого податку, повернення не виплачується.',
+          'Податкова спершу спрямовує повернення на прострочені податки. Якщо не подано хоч одну декларацію з будь-якого податку, повернення не виплачується.',
           'Для повернень вкажіть номер рахунку в OmaVero; діяти може лише один рахунок.',
         ] },
         { t: 'p', x: 'Не чекайте повернення ALV, щоб сплатити інші податки. Якщо декларація з ALV застрягла на перевірці, повернення не можна одразу зарахувати у внески роботодавця з тим самим строком, і на несплачену суму надійде вимога. Податкова радить платити податки не пізніше строку.' },
