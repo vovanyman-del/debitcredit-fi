@@ -25,7 +25,7 @@ import type { Guide } from './types';
 //   asiasta on sovittu muuten. Vapaaehtoista muuhun kuin tuomioistuinmenettelyyn perustuvaa verolliseen myyntiin
 //   kohdistuvan saatavan anteeksiantoa ei pidetä myyjän luottotappiona vaan alennukseen rinnastettavana eränä."
 //   11.3 Maksuperuste: "vero kohdistetaan sille verokaudelle, jolloin myyntihinta tai sen osa on kertynyt".
-// - Elinkeinoverolaki 360/1968 (Finlex) 17 § 1 mom. 2 k.: deductible losses include "myyntisaamisten
+// - Elinkeinoverolaki 360/1968 (Finlex) 17 § 2 kohta: deductible losses include "myyntisaamisten
 //   arvonalenemiset, muun rahoitusomaisuuden lopullisiksi todetut arvonalenemiset".
 // - Vero, syventävä ohje Saamisten arvonalenemisten vähennyskelpoisuus elinkeinotulon verotuksessa
 //   (VH/3950/00.01.00/2025, 25.8.2025), 3.2: "Myyntisaamiset saadaan vähentää verotuksessa siltä osin kuin
@@ -35,7 +35,8 @@ import type { Guide } from './types';
 //   hyväksytty luottotappio osoittautuu myöhemmin aiheettomaksi, se luetaan EVL 4 §:n tai 5 a §:n nojalla tuloksi
 //   sinä verovuonna, jona aiheettomuus on todettu."; "EVL 22 §:n 2 momentin mukaan menetys on lähtökohtaisesti sen
 //   verovuoden kulua, jonka aikana se on todettu."; 4.1: final loss for other receivables e.g. confirmed bankruptcy
-//   distribution list, restructuring programme; "Kun velallinen on kotitalous, ulosottoviranomaisen velkojalle
+//   distribution list, restructuring programme; "Esimerkiksi riippumattomien osapuolten välillä tapahtuva velan
+//   anteeksianto tai saamisen luovuttaminen alle nimellisarvon realisoivat yleensä lopullisen arvonalenemisen."; "Kun velallinen on kotitalous, ulosottoviranomaisen velkojalle
 //   antamaa todistusta velallisen varattomuudesta voidaan myös lähtökohtaisesti pitää osoituksena lopullisesta
 //   arvonalenemisesta."
 // - Kirjanpitolaki 1336/1997 (Finlex) 5 luku 2 § 1 mom. 1 k.: "saamiset nimellisarvoon, kuitenkin enintään
@@ -69,10 +70,10 @@ export const luottotappioMaksamatonLasku: Guide = {
     ru: {
       title: 'Клиент не платит по счёту — когда можно списать его в кредитные потери и вернётся ли ALV?',
       description: 'Кредитная потеря (luottotappio): когда списать неоплаченный счёт, какие нужны доказательства, вычет в налоге, корректировка ALV и оплата после списания.',
-      lead: 'Неоплаченный счёт можно списать в кредитные потери, когда после попыток взыскания оплаты уже обоснованно не ждут, — окончательной потери, например итогов банкротства, ждать не нужно. ALV с этой продажи уменьшают в декларации того месяца, в котором потерю записали в бухгалтерию; если клиент потом всё же заплатит, налог с полученной суммы платят снова.',
+      lead: 'Неоплаченный счёт можно списать в кредитные потери, когда после попыток взыскания оплаты уже обоснованно не ждут, — окончательной потери, например итогов банкротства, ждать не нужно. ALV с этой продажи уменьшают в декларации за налоговый период, в который входит месяц, к которому потерю по хорошей бухгалтерской практике относят в учёте; если клиент потом всё же заплатит, налог с полученной суммы платят снова.',
       body: [
         { t: 'h2', x: 'Окончательная или вероятная потеря' },
-        { t: 'p', x: 'По закону о бухгалтерском учёте дебиторскую задолженность показывают по номиналу, но не выше вероятной стоимости. Поэтому списывать можно уже вероятную потерю (todennäköinen luottotappio): Vero пишет, что кредитную потерю записывают, когда вероятно, что оплаты больше не будет. Окончательная потеря (lopullinen luottotappio) — когда долг юридически пропал: утверждён список распределения в банкротстве, в программе санации долг сокращён, долг прощён.' },
+        { t: 'p', x: 'По закону о бухгалтерском учёте дебиторскую задолженность показывают по номиналу, но не выше вероятной стоимости. Поэтому списывать можно уже вероятную потерю (todennäköinen luottotappio): Vero пишет, что кредитную потерю записывают, когда вероятно, что оплаты больше не будет. Окончательная потеря (lopullinen luottotappio) — когда долг юридически пропал: утверждён список распределения в банкротстве, в программе санации долг сокращён или независимые стороны договорились о прощении долга (это для налога на прибыль; в ALV добровольное прощение приравнивается к скидке).' },
         { t: 'p', x: 'Основанием и доказательством служат, например:' },
         { t: 'ul', items: [
           'напоминания и безрезультатное взыскание (perintä) — с данными о неплатёжеспособности должника;',
@@ -81,7 +82,7 @@ export const luottotappioMaksamatonLasku: Guide = {
         ] },
         { t: 'p', x: 'Доказательства хранят вместе с бухгалтерскими материалами. Не кредитная потеря: клиент платёжеспособен и просто отказывается платить, долг даже не пытались взыскать или о нём договорились иначе.' },
         { t: 'h2', x: 'Налог на прибыль (EVL)' },
-        { t: 'p', x: 'В налогообложении предпринимательской деятельности снижение стоимости дебиторской задолженности за продажи вычитается, когда оплаты обоснованно уже не ждут и снижение стоимости очевидно; окончательность не требуется. Доказательством Vero считает, например, то, что долг не оплачен несмотря на попытки взыскания. Обычно вычитают то, что по правилам хорошей бухгалтерской практики можно было записать в расходы. Если клиент позже заплатит, полученное становится доходом того года, когда это выяснилось. Для займов и других требований, не связанных с продажами, нужна окончательная потеря.' },
+        { t: 'p', x: 'В налогообложении предпринимательской деятельности снижение стоимости дебиторской задолженности за продажи вычитается, когда оплаты обоснованно уже не ждут и снижение стоимости очевидно; окончательность не требуется (EVL 17 §). Доказательством Vero считает, например, то, что долг не оплачен несмотря на попытки взыскания. Обычно вычитают то, что по правилам хорошей бухгалтерской практики можно было записать в расходы. Если клиент позже заплатит, полученное становится доходом того года, когда это выяснилось. Для займов и других требований, не связанных с продажами, нужна окончательная потеря.' },
         { t: 'h2', x: 'ALV: уменьшение в месяце списания' },
         { t: 'p', x: 'Из налоговой базы вычитают кредитную потерю по продаже, задекларированной как облагаемая (AVL 78 §). Уменьшение относят к календарному месяцу, в котором потерю по хорошей бухгалтерской практике записывают в учёт (AVL 139 §), — старые декларации исправлять не нужно. База уменьшается на сумму без налога, то есть ALV с этой продажи уменьшает налог к уплате за этот месяц. Покупателю свой вычет исправлять не нужно. Если по списанному счёту позже придут деньги, их без налога добавляют к базе того периода, когда они получены, по ставке, действовавшей на дату продажи.' },
         { t: 'p', x: 'Пример. Счёт на 1 255 € = 1 000 € + ALV 25,5 % 255 €. Взыскание не дало результата, потерю записывают в ноябре: 1 000 € в расходы, ALV за ноябрь уменьшается на 255 €. В следующем году клиент платит 400 €: 318,73 € — доход, 81,27 € — ALV к уплате за месяц получения.' },
@@ -109,17 +110,17 @@ export const luottotappioMaksamatonLasku: Guide = {
       ],
       faq: [
         { q: 'Нужно ли ждать окончания банкротства клиента?', a: 'Нет. Счёт за продажу можно списать, когда оплаты обоснованно уже не ждут, например после безрезультатного взыскания. Окончательная потеря нужна для займов и других требований, не связанных с продажами.' },
-        { q: 'В декларации за какой месяц уменьшают ALV?', a: 'В декларации за месяц, в котором кредитную потерю записали в бухгалтерию. Декларацию месяца продажи не исправляют.' },
+        { q: 'В декларации за какой месяц уменьшают ALV?', a: 'В декларации за календарный месяц, к которому кредитную потерю по хорошей бухгалтерской практике следует отнести в учёте. Декларацию месяца продажи не исправляют.' },
         { q: 'Клиент заплатил после списания. Что делать?', a: 'Полученная сумма без налога добавляется к налоговой базе месяца получения по ставке на дату продажи, а в налоге на прибыль она становится доходом этого года.' },
       ],
     },
     fi: {
       title: 'Asiakas ei maksa laskua — milloin saan kirjata sen luottotappioksi ja saanko arvonlisäveron takaisin?',
       description: 'Luottotappio maksamattomasta laskusta: milloin kirjataan, mikä riittää näytöksi, vähennys tuloverotuksessa, alv:n oikaisu ja myöhemmin kertyvä maksu.',
-      lead: 'Maksamattoman laskun voi kirjata luottotappioksi, kun maksua ei perintäyrityksistä huolimatta perustellusti enää odoteta – lopullista menetystä, kuten konkurssin jakoluetteloa, ei tarvitse odottaa. Myynnin arvonlisävero oikaistaan sen kuukauden ilmoituksella, jolle luottotappio kirjataan, ja jos asiakas maksaa myöhemmin, kertyneestä määrästä tilitetään vero uudelleen.',
+      lead: 'Maksamattoman laskun voi kirjata luottotappioksi, kun maksua ei perintäyrityksistä huolimatta perustellusti enää odoteta – lopullista menetystä, kuten konkurssin jakoluetteloa, ei tarvitse odottaa. Myynnin arvonlisävero oikaistaan sen verokauden ilmoituksella, johon kuuluu kuukausi, jolle luottotappio kirjataan, ja jos asiakas maksaa myöhemmin, kertyneestä määrästä tilitetään vero uudelleen.',
       body: [
         { t: 'h2', x: 'Lopullinen vai todennäköinen luottotappio' },
-        { t: 'p', x: 'Kirjanpitolain mukaan saamiset merkitään taseeseen nimellisarvoon, kuitenkin enintään todennäköiseen arvoon. Siksi jo todennäköinen luottotappio kirjataan: Verohallinnon mukaan luottotappio kirjataan hyvän kirjanpitotavan mukaan silloin, kun on todennäköistä, että saamisesta ei enää saada suoritusta. Lopullinen luottotappio on kyseessä, kun saaminen on oikeudellisesti menetetty: konkurssin jakoluettelo on vahvistettu, saneerausohjelmassa saatavaa on leikattu tai velka on annettu anteeksi.' },
+        { t: 'p', x: 'Kirjanpitolain mukaan saamiset merkitään taseeseen nimellisarvoon, kuitenkin enintään todennäköiseen arvoon. Siksi jo todennäköinen luottotappio kirjataan: Verohallinnon mukaan luottotappio kirjataan hyvän kirjanpitotavan mukaan silloin, kun on todennäköistä, että saamisesta ei enää saada suoritusta. Lopullinen luottotappio on kyseessä, kun saaminen on oikeudellisesti menetetty: konkurssin jakoluettelo on vahvistettu, saneerausohjelmassa saatavaa on leikattu tai riippumattomien osapuolten välillä velka on annettu anteeksi (tuloverotuksessa; arvonlisäverotuksessa vapaaehtoinen anteeksianto rinnastetaan alennukseen).' },
         { t: 'p', x: 'Kirjauksen perusteena ja näyttönä käyvät esimerkiksi:' },
         { t: 'ul', items: [
           'maksumuistutukset ja tulokseton perintä sekä tieto velallisen maksukyvyttömyydestä;',
@@ -163,10 +164,10 @@ export const luottotappioMaksamatonLasku: Guide = {
     en: {
       title: 'A customer won’t pay an invoice — when can I book it as a credit loss, and do I get the VAT back?',
       description: 'Credit losses in Finland: when to write off an unpaid invoice, what evidence you need, income tax deduction, VAT correction and payment received later.',
-      lead: 'You can write off an unpaid invoice as a credit loss once, despite collection efforts, payment can no longer reasonably be expected — you do not have to wait for a final loss such as a bankruptcy distribution. The VAT on the sale is corrected in the return for the month in which the credit loss is booked, and if the customer pays later, VAT is due again on the amount received.',
+      lead: 'You can write off an unpaid invoice as a credit loss once, despite collection efforts, payment can no longer reasonably be expected — you do not have to wait for a final loss such as a bankruptcy distribution. The VAT on the sale is corrected in the return for the tax period that includes the month in which the credit loss is booked, and if the customer pays later, VAT is due again on the amount received.',
       body: [
         { t: 'h2', x: 'Final or probable credit loss' },
-        { t: 'p', x: 'Under the Accounting Act, receivables are shown at nominal value but at most at their probable value. A probable credit loss is therefore booked: the Tax Administration says a credit loss is booked under good accounting practice when it is probable that the receivable will no longer be paid. A final credit loss is one where the receivable is legally lost: a bankruptcy distribution list has been confirmed, the claim has been cut in a restructuring programme, or the debt has been forgiven.' },
+        { t: 'p', x: 'Under the Accounting Act, receivables are shown at nominal value but at most at their probable value. A probable credit loss is therefore booked: the Tax Administration says a credit loss is booked under good accounting practice when it is probable that the receivable will no longer be paid. A final credit loss is one where the receivable is legally lost: a bankruptcy distribution list has been confirmed, the claim has been cut in a restructuring programme, or the debt has been forgiven between independent parties (for income tax; for VAT a voluntary forgiveness counts as a discount).' },
         { t: 'p', x: 'Grounds and evidence include, for example:' },
         { t: 'ul', items: [
           'payment reminders and unsuccessful collection, together with information on the debtor’s insolvency;',
@@ -209,11 +210,11 @@ export const luottotappioMaksamatonLasku: Guide = {
     },
     et: {
       title: 'Klient ei maksa arvet — millal võin selle kanda lootusetu nõudena kahjumisse ja kas saan käibemaksu tagasi?',
-      description: 'Lootusetu nõue Soomes (luottotappio): millal maksmata arve maha kanda, milline tõendus on vaja, tulumaksu mahaarvamine, käibemaksu korrigeerimine.',
-      lead: 'Maksmata arve võib kanda kahjumisse (luottotappio), kui sissenõudmiskatsetest hoolimata ei ole makse laekumist enam põhjust oodata – lõplikku kahju, näiteks pankroti jaotusnimekirja, ei pea ootama. Müügi käibemaksu (ALV) korrigeeritakse selle kuu deklaratsioonis, millesse kahjum kirjendatakse; kui klient hiljem maksab, tuleb laekunud summalt maks uuesti tasuda.',
+      description: 'Lootusetu nõue Soomes (luottotappio): millal maksmata arve maha kanda, milliseid tõendeid on vaja, tulumaks, käibemaksu korrigeerimine ja hilisem makse.',
+      lead: 'Maksmata arve võib kanda kahjumisse (luottotappio), kui sissenõudmiskatsetest hoolimata ei ole makse laekumist enam põhjust oodata – lõplikku kahju, näiteks pankroti jaotusnimekirja, ei pea ootama. Müügi käibemaksu (ALV) korrigeeritakse selle maksustamisperioodi deklaratsioonis, kuhu kuulub kuu, millesse kahjum kirjendatakse; kui klient hiljem maksab, tuleb laekunud summalt maks uuesti tasuda.',
       body: [
         { t: 'h2', x: 'Lõplik või tõenäoline kahjum' },
-        { t: 'p', x: 'Soome raamatupidamisseaduse järgi kantakse nõuded bilanssi nimiväärtuses, kuid mitte kõrgemalt kui tõenäoline väärtus. Seepärast kirjendatakse juba tõenäoline kahjum: Soome maksuameti (Vero) järgi kirjendatakse kahjum hea raamatupidamistava kohaselt siis, kui on tõenäoline, et nõudelt enam makset ei laeku. Lõplik kahjum on siis, kui nõue on õiguslikult kadunud: pankroti jaotusnimekiri on kinnitatud, saneerimiskavas on nõuet vähendatud või võlg on andeks antud.' },
+        { t: 'p', x: 'Soome raamatupidamisseaduse järgi kantakse nõuded bilanssi nimiväärtuses, kuid mitte kõrgemalt kui tõenäoline väärtus. Seepärast kirjendatakse juba tõenäoline kahjum: Soome maksuameti (Vero) järgi kirjendatakse kahjum hea raamatupidamistava kohaselt siis, kui on tõenäoline, et nõudelt enam makset ei laeku. Lõplik kahjum on siis, kui nõue on õiguslikult kadunud: pankroti jaotusnimekiri on kinnitatud, saneerimiskavas on nõuet vähendatud või sõltumatud osapooled on võla andeks andnud (tulumaksus; käibemaksus käsitletakse vabatahtlikku andestamist allahindlusena).' },
         { t: 'p', x: 'Aluseks ja tõendiks sobivad näiteks:' },
         { t: 'ul', items: [
           'meeldetuletused ja tulutu sissenõudmine (perintä) koos teabega võlgniku maksejõuetuse kohta;',
@@ -257,10 +258,10 @@ export const luottotappioMaksamatonLasku: Guide = {
     uk: {
       title: 'Клієнт не оплачує рахунок — коли можна списати його в кредитні втрати і чи повернеться ALV?',
       description: 'Кредитна втрата (luottotappio): коли списати неоплачений рахунок, які потрібні докази, вирахування в податку, коригування ALV та оплата після списання.',
-      lead: 'Неоплачений рахунок можна списати в кредитні втрати, коли після спроб стягнення оплати вже обґрунтовано не чекають, — остаточної втрати, наприклад підсумків банкрутства, чекати не потрібно. ALV з цього продажу зменшують у декларації того місяця, у якому втрату записали в облік; якщо клієнт потім усе ж заплатить, податок з отриманої суми сплачують знову.',
+      lead: 'Неоплачений рахунок можна списати в кредитні втрати, коли після спроб стягнення оплати вже обґрунтовано не чекають, — остаточної втрати, наприклад підсумків банкрутства, чекати не потрібно. ALV з цього продажу зменшують у декларації за податковий період, що охоплює місяць, до якого втрату за хорошою бухгалтерською практикою відносять в обліку; якщо клієнт потім усе ж заплатить, податок з отриманої суми сплачують знову.',
       body: [
         { t: 'h2', x: 'Остаточна чи ймовірна втрата' },
-        { t: 'p', x: 'За законом про бухгалтерський облік дебіторську заборгованість показують за номіналом, але не вище ймовірної вартості. Тому списують уже ймовірну втрату (todennäköinen luottotappio): Податкова адміністрація (Vero) пише, що кредитну втрату записують, коли ймовірно, що оплати більше не буде. Остаточна втрата (lopullinen luottotappio) — коли борг юридично втрачено: затверджено список розподілу в банкрутстві, у програмі санації борг скорочено або борг прощено.' },
+        { t: 'p', x: 'За законом про бухгалтерський облік дебіторську заборгованість показують за номіналом, але не вище ймовірної вартості. Тому списують уже ймовірну втрату (todennäköinen luottotappio): Податкова адміністрація (Vero) пише, що кредитну втрату записують, коли ймовірно, що оплати більше не буде. Остаточна втрата (lopullinen luottotappio) — коли борг юридично втрачено: затверджено список розподілу в банкрутстві, у програмі санації борг скорочено або незалежні сторони домовилися про прощення боргу (це для податку на прибуток; в ALV добровільне прощення прирівнюється до знижки).' },
         { t: 'p', x: 'Підставою й доказом слугують, наприклад:' },
         { t: 'ul', items: [
           'нагадування та безрезультатне стягнення (perintä) разом з даними про неплатоспроможність боржника;',
@@ -297,7 +298,7 @@ export const luottotappioMaksamatonLasku: Guide = {
       ],
       faq: [
         { q: 'Чи треба чекати завершення банкрутства клієнта?', a: 'Ні. Рахунок за продаж можна списати, коли оплати обґрунтовано вже не чекають, наприклад після безрезультатного стягнення. Остаточна втрата потрібна для позик та інших вимог, не пов’язаних із продажем.' },
-        { q: 'У декларації за який місяць зменшують ALV?', a: 'За місяць, у якому кредитну втрату записали в облік. Декларацію місяця продажу не виправляють.' },
+        { q: 'У декларації за який місяць зменшують ALV?', a: 'За календарний місяць, до якого кредитну втрату за хорошою бухгалтерською практикою слід віднести в обліку. Декларацію місяця продажу не виправляють.' },
         { q: 'Клієнт заплатив після списання. Що робити?', a: 'Отриману суму без податку додають до податкової бази місяця надходження за ставкою на дату продажу, а в податку на прибуток вона стає доходом цього року.' },
       ],
     },
