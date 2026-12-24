@@ -45,6 +45,8 @@ import { hankinnatEnnenVuodenvaihdetta } from './hankinnat-ennen-vuodenvaihdetta
 import { osakaslaina } from './osakaslaina';
 import { varastonInventointiTilikaudenLopussa } from './varaston-inventointi-tilikauden-lopussa';
 import { luottotappioMaksamatonLasku } from './luottotappio-maksamaton-lasku';
+import { lahjakorttienMyynti } from './lahjakorttien-myynti';
+import { toiminimenOmaPankkitili } from './toiminimen-oma-pankkitili';
 
 export * from './types';
 
@@ -96,6 +98,8 @@ export const guides: Guide[] = [
   osakaslaina,
   varastonInventointiTilikaudenLopussa,
   luottotappioMaksamatonLasku,
+  lahjakorttienMyynti,
+  toiminimenOmaPankkitili,
 ];
 
 export const guideSlugs: string[] = guides.map((g) => g.slug);
@@ -204,6 +208,12 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   }
   if (slug === luottotappioMaksamatonLasku.slug) {
     return [laskunKorjaaminenHyvityslasku, alvOpas, saldovahvistusVastapuolenKanssa].slice(0, limit);
+  }
+  if (slug === lahjakorttienMyynti.slug) {
+    return [alvOpas, ravintolanKirjanpito, alvLaskeminenVerollisestaHinnasta].slice(0, limit);
+  }
+  if (slug === toiminimenOmaPankkitili.slug) {
+    return [toiminimenVerotus, palkkaItselleTosite, kuittienSailyttaminen].slice(0, limit);
   }
   const i = guides.findIndex((g) => g.slug === slug);
   if (i === -1) return guides.slice(0, limit);
