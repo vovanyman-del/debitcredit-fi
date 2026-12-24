@@ -83,7 +83,7 @@ async function measure(path, testPlayback) {
         ttfbMs: Math.round(nav.responseStart), loadMs: Math.round(nav.loadEventEnd),
         fcpMs: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
         viewport: [innerWidth, innerHeight],
-        webgl: !!document.querySelector('.scene[data-rendered=true]'), assets,
+        book: !!document.querySelector('.play-state'), assets,
       };
     });
     const { assets, ...metrics } = vitals;

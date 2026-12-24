@@ -1,32 +1,5 @@
 /* Keep the projection and the pre-rendered frame at the same aspect ratio.
    The expanded document has its own projection and full-height canvas. */
-@media (max-aspect-ratio:1/1), (max-width:760px) {
-  .folio-hero:not([data-story]) {
-    --fan-width:min(100vw, max(19rem,68svh));
-    --fan-height:calc(.6 * var(--fan-width));
-    --fan-top:calc(var(--bar) - .08 * var(--fan-height));
-    background:radial-gradient(ellipse at 58% 15%,#302e27,#181916 44%,#131513 82%);
-  }
-  .folio-hero:not([data-story]) .folio-art {
-    width:var(--fan-width); height:var(--fan-height);
-    top:var(--fan-top); margin-inline:auto;
-    mask-image:linear-gradient(to bottom,transparent 6%,#000 18%,#000 77%,#000a 86%,transparent 98%);
-  }
-  .folio-hero:not([data-story]) .folio-art::after { background:none; }
-  .folio-hero:not([data-story]) .folio-art .scene { clip-path:none; }
-  .folio-hero:not([data-story]) .cover-main {
-    padding-top:calc(.88 * var(--fan-height)); margin-block:0 auto;
-    padding-bottom:clamp(1.25rem,3.8svh,3rem);
-  }
-  .folio-hero:not([data-story]) .leaf-controls {
-    top:calc(var(--fan-top) + .5 * var(--fan-height));
-  }
-  .folio-hero:not([data-story]) .scene-nav {
-    position:absolute;top:calc(var(--bar) + .375rem);right:0;
-  }
-  .folio-hero:not([data-story]) .more-circle { display:none; }
-  .folio-hero:not([data-story]) .chapters { width:100%; }
-}
 
 @media (max-width:760px) {
   .folio-hero:not([data-story]) .cover { min-height:100svh; }
@@ -84,7 +57,6 @@
     padding-inline:1.38rem; font-size:.952rem;
   }
   .edition>.cover-actions a.text-act { font-size:.905rem; }
-  .folio-hero:not([data-story]) .cover-main { padding-bottom:clamp(.92rem,2.22svh,1.8rem); }
 }
 @media (max-width:760px) and (max-height:720px) {
   .folio-hero .dateline { display:none; }
@@ -94,12 +66,8 @@
   .edition>.cover-actions { margin-top:.92rem; }
 }
 @media (max-height:610px) and (max-width:500px) {
-  .folio-hero:not([data-story]) { --fan-width:min(90vw,49svh); }
   .folio-hero .headline h1 { font-size:12vw; }
   .hero-terms .hero-rates { font-size:.9rem; }
   .headline .hero-terms { font-size:.825rem; }
-}
-
-@media (max-width:680px) {
 }
 

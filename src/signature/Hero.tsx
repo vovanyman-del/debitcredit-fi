@@ -6,13 +6,13 @@ import { Arrow } from '../pages/InsideDetails';
 import { leafCopy } from './leafCopy';
 import PrintView from './PrintView';
 import HeroOffer from './HeroOffer';
-import { printScale } from './documents';
 import { printSheet } from './print';
 import { euros, journalCopy } from './slipCopy';
 import { servicesCopy, purchaseExamples } from './servicesCopy';
 import { dossier, dossierCopy } from './dossierCopy';
 import { copy } from './copy';
-import { mountFolio } from './motion';
+import { mountBook, type Book } from './openBook';
+import './openBook.css';
 
 function HelsinkiTime() {
   const { locale } = useI18n();
@@ -79,23 +79,22 @@ export default function Hero() {
     window.addEventListener('resize',reset);
     return ()=>window.removeEventListener('resize',reset);
   },[idle,locale]);
-  const still=(kind+chapter)%3;
   const scene = useRef<HTMLCanvasElement>(null);
-  const motion = useRef<ReturnType<typeof mountFolio>>(undefined);
+  const hold = useRef<HTMLDivElement>(null);
+  const motion = useRef<Book>(undefined);
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(false);
   useLayoutEffect(() => {
-    const controls = mountFolio(scene.current!, sheet.current!, (active, on) => {
+    const controls = mountBook(scene.current!, hold.current!, (active, on) => {
       setAvailable(active);
       setPlaying(on);
     },pick,()=>step(0));
     motion.current = controls;
-    return () => controls?.stop();
+    return () => controls.stop();
   }, [pick]);
-  useEffect(() => motion.current?.select(chapter), [chapter]);
   useLayoutEffect(() => {
-    if(phase>=0)printSheet(sheet.current!,kind,phase,locale,printScale);
-    motion.current?.updateSheet(phase,kind);
+    if(phase>=0)printSheet(sheet.current!,kind,phase,locale,1.5);
+    motion.current?.show(phase,kind);
   },[phase,kind,locale]);
   const dismiss=useCallback(()=>{
     step(-1);
@@ -120,13 +119,14 @@ export default function Hero() {
   },[opened,kind]);
 
   return (
-    <section className="folio-hero" data-page={chapter} data-still={still} data-face={kind} data-story={opened || undefined} data-step={phase}>
+    <section className="folio-hero" data-page={chapter} data-face={kind} data-story={opened || undefined} data-step={phase}>
       <div className="folio-art" aria-hidden="true">
-        <picture>
-          <source media="(max-width:760px), (max-aspect-ratio:1/1)" srcSet={['/images/leaf-mobile.webp','/images/open-mobile.webp','/images/turn-mobile.webp'][still]} />
-          <img className="still" src={['/images/leaf.webp','/images/open.webp','/images/turn.webp'][still]} alt="" fetchPriority="high" />
-        </picture>
-        <canvas className="scene" ref={scene} />
+        <div className="book-plate">
+          <img className="still" src="/images/desk/home.webp" srcSet="/images/desk/home-small.webp 1200w, /images/desk/home.webp 2016w"
+            sizes="(max-width:760px) 144vw, max(100vw, 160vh)" width="2016" height="1260" alt="" draggable="false" fetchPriority="high" />
+          <canvas className="scene" ref={scene} />
+          <div className="book-hold" ref={hold} />
+        </div>
         <canvas ref={sheet} className="printed" />
       </div>
       {opened && <PrintView kind={kind} phase={phase} />}

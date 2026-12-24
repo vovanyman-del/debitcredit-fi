@@ -159,7 +159,7 @@ async function audit(page, path) {
     await page.waitForFunction(() => [...document.querySelectorAll('.folio-hero img')].some(img =>
       img.complete && img.naturalWidth && img.getBoundingClientRect().width > 0 &&
       getComputedStyle(img).visibility !== 'hidden' && getComputedStyle(img).opacity !== '0'));
-    check(!await page.locator('.folio-hero canvas[data-rendered="true"]').count(), path + ' motion enabled with reduced motion');
+    check(!await page.locator('.folio-hero .play-state').count(), path + ' motion enabled with reduced motion');
   } else if (path.endsWith('/kirjanpidon-tarkistus')) {
     check(await page.locator('main input[type=file]').count() > 0, path + ' upload missing');
     check(await page.locator('main .check-page-example').count() === 1, path + ' example missing');
@@ -219,18 +219,11 @@ async function audit(page, path) {
 async function checkFolio(page, width) {
   const hero = page.locator('.folio-hero');
   await hero.waitFor();
-  const supported = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
-  if (supported) {
-    const canvas = hero.locator('canvas[data-rendered="true"]');
-    await canvas.waitFor({ timeout: 15000 });
-    check(await canvas.evaluate(el => el.width > 0 && el.height > 0 &&
-      el.getContext('webgl2')?.isContextLost() === false), 'Invalid WebGL surface at ' + width);
-  } else {
-    await hero.locator('img').first().waitFor();
-    check(await hero.locator('img').first().evaluate(img => img.naturalWidth > 0 &&
-      getComputedStyle(img).opacity !== '0'), 'Missing static hero at ' + width);
-    console.log('WebGL2 unavailable, checked static image at ' + width);
-  }
+  await hero.locator('.play-state').waitFor({ timeout: 15000 });
+  check(await hero.locator('.still').evaluate(img => img.naturalWidth > 0 && getComputedStyle(img).opacity !== '0'),
+    'Missing first desk at ' + width);
+  check(await hero.locator('canvas.scene').evaluate(el => el.width > 300 && el.dataset.leaf !== undefined),
+    'The book does not turn at ' + width);
 
   await checkAutomaticEstimate(page);
 }

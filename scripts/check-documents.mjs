@@ -24,7 +24,7 @@ async function checkDocuments(prefix, width, height, file, reduce) {
   page.on('request', request => { if (request.method() === 'POST') errors.push(label + ' unexpected POST'); });
   await page.route('**/_vercel/insights/script.js', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   const el = selector => page.locator(selector);
-  const scene = el('.folio-art canvas.scene');
+  const hold = el('.book-hold');
   const face = (kind, phase = -1) =>
     el('.folio-hero[data-face="' + kind + '"][data-step="' + phase + '"]').waitFor();
   const amount = [/86[.,]00/, /148[.,]00/, /[-−].*234[.,]00/];
@@ -97,19 +97,17 @@ async function checkDocuments(prefix, width, height, file, reduce) {
     await el('.pull-slip').waitFor({ state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(lang => document.documentElement.lang === lang, prefix.slice(1) || 'fi');
-    const webgl = !reduce && await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
-    if (webgl) await el('.folio-art canvas.scene[data-rendered="true"]').waitFor();
-    else {
-      assert.equal(await scene.getAttribute('data-rendered'), null);
-      await page.waitForFunction(() => document.querySelector('.folio-art .still')?.naturalWidth > 0);
-    }
+    await page.waitForFunction(() => document.querySelector('.folio-art .still')?.naturalWidth > 0);
+    // The pictures of the turning leaves have arrived, unless motion is unwelcome.
+    if (reduce) assert.equal(await el('.play-state').count(), 0);
+    else await el('.play-state').waitFor();
     await face(0);
-    // Hit the document itself, avoiding the navigation, copy and masked edges.
-    const box = await scene.boundingBox();
-    const x = box.x + box.width * .76;
-    const y = box.y + box.height * (narrow ? .235 : .47);
-    assert(await scene.evaluate((canvas, { x, y }) => document.elementFromPoint(x, y) === canvas, { x, y }),
-      'Canvas is not hit-testable');
+    // Hit the open page itself, avoiding the navigation and the copy.
+    const box = await hold.boundingBox();
+    const x = box.x + box.width * .44;
+    const y = box.y + box.height * .5;
+    assert(await hold.evaluate((book, { x, y }) => document.elementFromPoint(x, y) === book, { x, y }),
+      'The book cannot be reached');
     await page.mouse.move(x, y);
     await page.mouse.down();
     // Tap immediately after release, even if the sheet is still turning.
@@ -118,9 +116,7 @@ async function checkDocuments(prefix, width, height, file, reduce) {
     await face(1);
     if (mobile) await page.touchscreen.tap(x, y);
     else await page.mouse.click(x, y);
-    // The live stack opens the very sheet under the cursor, of any kind.
     await el('.paper-story').waitFor();
-    if (webgl) await el('.paper-choice button').nth(1).click();
     await checkStep(1, 0);
     assert.equal(await el('dialog.print-view[open]').count(), 0, 'First tap should open only the story');
     const expand = el('.inspect-print');

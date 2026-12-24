@@ -1,20 +1,7 @@
 .folio-hero {
   isolation:isolate; position:relative; margin-top:calc(-1 * var(--bar));
-  color:#fbf9f3; background:radial-gradient(ellipse at 68% 48%,#4a4239,#1d1e1c 52%,#121413);
+  color:#fbf9f3;
   overflow:clip;
-}
-.folio-art,.folio-art canvas,.folio-art img,.folio-art::after {
-  position:absolute; inset:0; width:100%; height:100%;
-}
-.folio-art { z-index:-1; }
-.folio-art img { object-fit:fill; pointer-events:none; }
-.folio-art:has(canvas[data-rendered]) img { visibility:hidden; }
-.folio-art canvas { touch-action:pan-y pinch-zoom; }
-.folio-art canvas:not([data-rendered]) { pointer-events:none; }
-.folio-art::after {
-  content:''; pointer-events:none;
-  background:linear-gradient(to bottom,#10110fb3,transparent 23%,transparent 71%,#0e100fbd 98%),
-  linear-gradient(to right,#12141344,transparent 28%,#17181677 42%,transparent 63%);
 }
 .cover {
   display:flex; flex-direction:column; padding-top:var(--bar); position:relative;
@@ -65,11 +52,6 @@
 .more-circle { border:1px solid #fff9; width:3.35rem; height:3.35rem; transform:rotate(90deg); }
 .more-circle:hover,.play-state:hover { background:white; color:#1e1e1c; }
 .folio-hero :focus-visible { outline-color:#ffdeaa; outline-offset:6px; }
-@media (hover:hover) and (min-width:880px) {
-  .folio-art canvas { cursor:grab; }
-  .folio-art::before { content:""; position:absolute; inset:0 55% 0 0; z-index:1; }
-  .folio-art canvas:active { cursor:grabbing; }
-}
 @media (prefers-reduced-motion:no-preference) {
   @keyframes reveal-title { from { opacity:0; transform:translateY(.28em); filter:blur(3px); } to { opacity:1; transform:none; filter:blur(0); } }
   .edition h1 span,.edition h1 em,.edition p,.cover-actions { animation:reveal-title .83s cubic-bezier(.22,.74,.24,1) both; }
@@ -85,9 +67,6 @@
 }
 @media (max-aspect-ratio:1/1), (max-width:760px) {
   .cover { min-height:max(43rem,100svh); }
-  .folio-art::after { background:linear-gradient(180deg,#13141298,transparent 15%,#15161438 28%,#141613df 53%,#121411fe 76%),
-  linear-gradient(90deg,#14161399 10%,transparent 70%); }
-  .folio-art canvas { clip-path:inset(0 0 16%); }
   .cover-main { padding-top:clamp(7.4rem,19svh,19rem); padding-bottom:clamp(2.75rem,5.75vh,5.25rem); }
   .headline h1, .folio-hero[data-page="2"] .headline h1 { font-size:clamp(3.2rem,11.5vw,7.25rem); line-height:.97; }
   :lang(et) .folio-hero[data-page="0"] .headline h1 { font-size:9.55vw; }
@@ -118,7 +97,6 @@
 @media (max-width:500px){
   .cover-actions { flex-direction:column; align-items:flex-start; gap:.65rem; }
   .cover-actions .text-act { font-size:.875rem; }
-  .folio-art::after { background:linear-gradient(180deg,#121413b8,transparent 15%,#1314122b 25%,#131412c6 43%,#131412 66%),linear-gradient(90deg,#15161380,transparent); }
   .cover-main { padding-top:clamp(6rem,20svh,14rem); }
 }
 @media (max-height:720px) and (max-width:500px) {
@@ -130,8 +108,6 @@
 .headline h1 em { letter-spacing:-.043em; word-spacing:.075em; }
 .dateline, .headline h1,.headline p { pointer-events:auto; width:fit-content; }
 @media (min-aspect-ratio:1/1) and (min-width:761px) {
-  .folio-art { mask-image:linear-gradient(90deg,transparent 39%,#0001 44%,#000 56%); }
-  .folio-art::after { background:linear-gradient(to bottom,#10110fa3,transparent 23%,transparent 71%,#0e100fe3 98%); }
   .headline h1 { font-size:min(7.84vw,13.3svh,9.5rem); }
 }
 @media (max-width:760px) {
@@ -141,20 +117,5 @@
 /* Match the renderer's .70w / 1.09h optical scale and projection centre.
    The still has transparent overscan so it can also fill wide windows. */
 @media (min-width:761px) and (aspect-ratio > 1/1) {
-  .folio-art {
-    container-type:size; --origin-x:81.6%;
-    transition:translate .46s cubic-bezier(.22,.7,.21,1);
-  }
   /* Leave room for the long headline while the front corners are moving. */
-  .folio-hero:not([data-story]) .folio-art {
-    translate:3.45% 0;
-    mask-image:linear-gradient(90deg,transparent 42%,#0002 45%,#000 55%);
-  }
-  .folio-hero[data-still="1"] .folio-art { --origin-x:82.85%; }
-  .folio-hero[data-still="2"] .folio-art { --origin-x:84.1%; }
-  .folio-hero .folio-art .still {
-    width:auto; height:min(100cqh,64.22cqw); max-width:none;
-    inset:53.35% auto auto var(--origin-x);
-    transform:translate(calc(-1 * var(--origin-x)),-53.35%);
-  }
 }

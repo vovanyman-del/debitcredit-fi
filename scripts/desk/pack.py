@@ -9,7 +9,7 @@ FRAMES = 6
 names = ['binder', 'pricing', 'portal', 'about', 'books', 'book', 'contact', 'handover', 'start', 'process', 'tax', 'signing', 'file', 'pile']
 os.makedirs(out, exist_ok=True)
 rows = []
-for name in names:
+for name in names if os.path.exists(f'{src}/{names[0]}.png') else []:
     info = json.load(open(f'{src}/{name}.json'))
     still = Image.open(f'{src}/{name}.png').convert('RGB')
     still.save(f'{out}/{name}.webp', quality=80, method=6)
@@ -23,7 +23,7 @@ for name in names:
     region = 'null' if not region else '[' + ', '.join(f'{v:.5f}' for v in region) + ']'
     rows.append(f"  {name}: {{\n    region: {region},\n    spots: [\n" + ''.join(
         f"      {{ kind: {s['kind']}, hero: {'true' if s['hero'] else 'false'}, at: {json.dumps(s['at'])} }},\n" for s in spots) + '    ],\n  },\n')
-open(os.path.join(root, 'src/signature/deskScenes.ts'), 'w').write('''// Written by scripts/desk/pack.py together with public/images/desk. Do not edit the coordinates by hand.
+if rows: open(os.path.join(root, 'src/signature/deskScenes.ts'), 'w').write('''// Written by scripts/desk/pack.py together with public/images/desk. Do not edit the coordinates by hand.
 export type Desk = ''' + ' | '.join(f"'{n}'" for n in names) + ''';
 
 type Spot = {
@@ -46,4 +46,17 @@ export const byPage: Record<string, Desk> = {
 // at: corners of a sheet, in per cent of the picture.
 export const deskScenes: Record<Desk, { region: [number, number, number, number] | null; spots: Spot[] }> = {
 ''' + ''.join(rows) + '};\n')
-print(sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)) // 1024, 'KiB')
+
+# The first desk (home.py): a still, and the pictures of the leaves that fall.
+if os.path.exists(f'{src}/home-0.png'):
+    book = f'{out}/home'
+    os.makedirs(book, exist_ok=True)
+    whole = Image.open(f'{src}/home-0.png').convert('RGB')
+    whole.save(f'{out}/home.webp', quality=82, method=6)
+    whole.resize((1200, 750), Image.LANCZOS).save(f'{out}/home-small.webp', quality=80, method=6)
+    for f in range(60):
+        rest = f % 10 == 0  # a document lying open is looked at; the others are only passed through
+        frame = whole.crop((798, 0, 2016, 1260)) if f == 0 else Image.open(f'{src}/home-{f}.png').convert('RGB')
+        frame.save(f'{book}/{f}.webp', quality=82 if rest else 64, method=6)
+        if f % 2 == 0: frame.resize((725, 750) if rest else (560, 580), Image.LANCZOS).save(f'{book}/s{f}.webp', quality=78 if rest else 60, method=6)
+print(sum(os.path.getsize(os.path.join(d, f)) for d, _, files in os.walk(out) for f in files) // 1024, 'KiB')
