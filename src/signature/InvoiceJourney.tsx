@@ -10,7 +10,7 @@ import { servicesCopy, purchaseExamples } from './servicesCopy';
 import './invoiceJourney.css';
 
 const invoice=purchaseExamples[1];
-const last=5;
+const last=3;
 const limit=(n:number)=>Math.max(0,Math.min(last,n));
 const serial=(n:number)=>String(n+1).padStart(2,'0');
 
@@ -72,7 +72,7 @@ export default function InvoiceJourney() {
         remember(null);
       }
       if(manual.current)return;
-      const next=limit(Math.floor(distance/range*6));
+      const next=limit(Math.floor(distance/range*(last+1)));
       if(current.current!==next){current.current=next;select(next);}
     }
     function queue(){
@@ -100,7 +100,7 @@ export default function InvoiceJourney() {
       reduce.removeEventListener('change',size);
     };
   },[remember,select]);
-  const date=step<3?invoice.date:step===3?invoice.paid:s.month;
+  const date=step<2?invoice.date:step===2?invoice.paid:s.month;
 
   return <section id="invoice" ref={track} aria-labelledby="invoice-title" className="invoice-route">
     <div className="invoice-scene" ref={panel}>

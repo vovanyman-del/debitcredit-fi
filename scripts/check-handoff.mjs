@@ -78,7 +78,8 @@ async function review(locale, width, height) {
       assert.equal(await book.locator('.rb-choices button').nth(i).getAttribute('aria-pressed'),'true');
       assert.equal(await book.locator('.rb-sheet strong').innerText(),'0'+(i+1));
     }
-    await get('a[href*="source=tarkistus"]').last().click();
+    // This one opens a new tab, so that the finished report stays open.
+    await page.goto(host + await get('a[href*="source=tarkistus"]').last().getAttribute('href'));
     await source('tarkistus');
     await page.clock.setFixedTime(new Date('2027-01-31T22:00:00Z'));
     await visit('/','.dc-book');

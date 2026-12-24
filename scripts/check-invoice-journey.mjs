@@ -22,11 +22,11 @@ for(const engine of modes) {
       const steps=p.locator('.invoice-steps button');
       const active=async i=>assert.equal(await steps.nth(i).getAttribute('aria-current'),'step');
       const checkSize=async()=>assert.equal(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),true);
-      assert.equal(await steps.count(),6);
+      assert.equal(await steps.count(),4);
       await p.waitForFunction(()=>document.querySelector('.invoice-art [data-active]')||document.querySelector('.invoice-still').height>500);
       for(const [width,height] of [[320,568],[390,844],[768,1024],[1440,900]]){
         await p.setViewportSize({width,height});
-        for(const i of [0,1,2,3,4,5]){
+        for(const i of [0,1,2,3]){
           const item=steps.nth(i);
           if(width<760)await item.tap();else await item.click();
           await active(i);
@@ -43,7 +43,7 @@ for(const engine of modes) {
       await p.keyboard.press('ArrowRight');
       await active(1);
       await p.keyboard.press('End');
-      await active(5);
+      await active(3);
       await p.locator('.invoice-actions a').click();
       await p.locator('#tour').waitFor();
       await p.waitForFunction(()=>Math.abs(document.querySelector('#tour').getBoundingClientRect().top-document.querySelector('.masthead').getBoundingClientRect().height)<4);
@@ -54,7 +54,7 @@ for(const engine of modes) {
       await p.goto(origin+prefix+'#invoice');
       await p.locator('.invoice-scene header a').click();
       await p.waitForFunction(()=>Math.abs(document.querySelector('#price').getBoundingClientRect().top-document.querySelector('.masthead').getBoundingClientRect().height)<4);
-      console.log(engine,prefix||'fi','4 widths × 6 chapters, keyboard, portrait, tour, calculator passed');
+      console.log(engine,prefix||'fi','4 widths × 4 chapters, keyboard, portrait, tour, calculator passed');
       await p.close();
     }
     assert.deepEqual(errors,[]);

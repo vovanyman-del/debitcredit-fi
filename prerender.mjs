@@ -116,7 +116,7 @@ for (const url of urls) {
 {
   const appHtml = await render('/__not-found__');
   const headData = get404Head();
-  const html = injectHead(template, headData).replace(ROOT_MARKER, `<div id="root">${appHtml}</div>`);
+  const html = injectHead(template, headData).replace(ROOT_MARKER, `<div id="root" data-missing>${appHtml}</div>`);
   writeFileSync(join('dist', '404.html'), html);
   console.log('  wrote dist/404.html  (noindex)');
 }

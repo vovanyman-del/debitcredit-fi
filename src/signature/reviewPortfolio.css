@@ -17,8 +17,7 @@
 .rv-case {
   width:74%;height:46cqw;left:13%;bottom:16%;
   transform-style:preserve-3d;transform-origin:50% 80%;
-  transform:translateY(-1.5cqw) rotateX(calc(10deg + var(--pitch,0deg))) rotateY(calc(10deg + var(--yaw,0deg))) rotateZ(-7.5deg);
-  transition:transform .68s cubic-bezier(.16,.66,.29,1);
+  transform:translateY(-1.5cqw) translateZ(calc(var(--dip,0) * -7cqw)) rotateX(calc(10deg + var(--pitch,0deg))) rotateY(calc(10deg + var(--yaw,0deg))) rotateZ(-7.5deg);
 }
 .rv-liner {
   inset:0;border-radius:1cqw;
@@ -51,6 +50,9 @@
   filter:drop-shadow(-.34cqw .25cqw .28cqw #351e0c65) drop-shadow(-.93cqw 1.3cqw 1.6cqw #140d0852);
   transition:transform .6s cubic-bezier(.19,.62,.19,1);
 }
+.rv-insert-0 {rotate:var(--swing-0,0deg);}
+.rv-insert-1 {rotate:var(--swing-1,0deg);}
+.rv-insert-2 {rotate:var(--swing-2,0deg);}
 .rv-insert canvas {height:100%;width:100%;display:block;}
 .rv-insert:not(.rv-insert-0)::before {
   content:"";position:absolute;inset:1.6% .5% 4%;z-index:-1;

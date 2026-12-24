@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { printFace, printHeads, printWidth } from './stationery';
+import { weigh } from './weight';
 import './reviewPortfolio.css';
 
 // Use the very same specimen headers as the paper fan. The part inside the
@@ -97,20 +98,21 @@ function Papers() {
 export default function ReviewPortfolio({choose,label,hint,dragging,busy}:{
   choose:()=>void;label:string;hint:string;dragging?:boolean;busy?:boolean;
 }){
-  return <button type="button" className="rv-stage" onClick={choose} aria-label={label} data-open={dragging||undefined}
+  const stage=useRef<HTMLButtonElement>(null);
+  // A leather case with loose sheets: slow to move, and the paper trails it.
+  useEffect(()=>weigh(stage.current!,{pitch:['--pitch',4],yaw:['--yaw',5.5],pace:7.4,damping:.46,sheets:3,press:true,scroll:true}),[]);
+  return <button type="button" className="rv-stage" ref={stage} onClick={choose} aria-label={label} data-open={dragging||undefined}
     data-reading={busy||undefined} onPointerMove={event=>{
       if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       const el=event.currentTarget, rect=el.getBoundingClientRect();
-      const x=(event.clientX-rect.left)/rect.width-.5, y=(event.clientY-rect.top)/rect.height-.5;
-      el.style.setProperty('--pitch',(-y*7)+'deg');
+      const x=(event.clientX-rect.left)/rect.width-.5;
       for (const [i,kind] of [2, 1, 0].entries()) {
         const near = Math.max(0, 1 - Math.abs(x - (i-1)*.27) * 3);
         el.style.setProperty('--skim-'+kind, (-3.35*near*near)+'cqw');
       }
-      el.style.setProperty('--yaw',(x*9)+'deg');
       el.style.setProperty('--glint', (50+x*70)+'%');
     }} onPointerLeave={({currentTarget:el})=>{
-      for(const prop of ['--pitch','--yaw','--glint','--skim-0','--skim-1','--skim-2']) el.style.removeProperty(prop);
+      for(const prop of ['--glint','--skim-0','--skim-1','--skim-2']) el.style.removeProperty(prop);
     }}>
     <span className="rv-set" aria-hidden="true">
       <span className="rv-shadow"/>

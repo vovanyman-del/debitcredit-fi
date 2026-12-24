@@ -3,7 +3,7 @@
   position:relative; isolation:isolate; color:var(--paper); background:#151c19;
   scroll-margin-top:var(--bar);
 }
-.invoice-route[data-follow]::after {content:""; display:block; height:126svh;}
+.invoice-route[data-follow]::after {content:""; display:block; height:74svh;}
 .invoice-scene {
   position:sticky; top:var(--bar);
   background:radial-gradient(ellipse at 76% 34%,#484436 0%,#2c3028 21%,#1e2621 42%,#151c19 72%);
@@ -21,7 +21,7 @@
 }
 .invoice-scene header h2::before {content:"";width:3.4rem; height:1px; background:currentColor;}
 .invoice-scene header a {display:flex; align-items:center; gap:1rem; color:#e4e6df; font-size:.94rem; min-height:44px;}
-.invoice-scene header a svg {transform:rotate(90deg); width:17px;}
+.invoice-scene header a svg {transform:rotate(-90deg); width:17px;}
 .invoice-scene :focus-visible {outline-color:var(--gold); outline-offset:3px;}
 .invoice-scene header a:hover {color:var(--gold);}
 .invoice-story {
@@ -72,7 +72,7 @@
 .invoice-actions button:first-child {width:50px;flex-shrink:0; transform:rotate(180deg); border:1px solid #ffffff80; color:var(--paper); background:transparent;}
 .invoice-actions button:disabled {opacity:.33;cursor:default;}
 .invoice-actions :is(a,button:enabled):hover {background:var(--gold); color:#191c17;}
-.invoice-steps {display:grid; grid-template-columns:repeat(6,1fr); gap:1.8%; align-items:start;}
+.invoice-steps {display:grid; grid-template-columns:repeat(4,1fr); gap:1.8%; align-items:start;}
 .invoice-steps button {
   position:relative; min-height:46px; display:flex; gap:clamp(.45rem,.78vw,.95rem); align-items:baseline;
   text-align:left; font-size:clamp(.87rem,1.04vw,1.06rem); letter-spacing:-.016em;
@@ -98,7 +98,7 @@
 }
 @media (max-width:760px) {
   .invoice-scene {background:radial-gradient(ellipse 75% 42% at 58% 25%,#49493a,#27302a 60%,#151c19 100%);}
-  .invoice-route[data-follow]::after {height:112svh;}
+  .invoice-route[data-follow]::after {height:64svh;}
   .invoice-scene>.wrap {gap:.85rem; padding-block:1.35rem 1.1rem; min-height:0;}
   .invoice-route[data-follow] .invoice-scene>.wrap { min-height:calc(100svh - var(--bar)); }
   .invoice-route[data-follow] .invoice-art {flex:1 0 auto; max-height:27rem;}

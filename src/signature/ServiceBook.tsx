@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/context';
 import { printFace } from './stationery';
 import { turnPage } from './pageCurl';
 import { useServiceDirectory } from './serviceDirectory';
+import { weigh } from './weight';
 import './serviceBook.css';
 
 type Props={
@@ -40,6 +41,7 @@ export default function ServiceBook({titles,items,selected,select}:Props){
   const anchor = useRef<number | null>(null);
   const book = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
+  useEffect(() => weigh(book.current!, { pitch: ['--tilt', 1.6], yaw: ['--pan', 2], pace: 7, damping: .5 }), []);
   const finishDirectory = useServiceDirectory(book);
   function choose(index: number) {
     if (index < 0 || index >= titles.length) return;
@@ -79,20 +81,6 @@ export default function ServiceBook({titles,items,selected,select}:Props){
       const dx=event.clientX-touch.current.x, dy=event.clientY-touch.current.y;
       touch.current=null;
       if(Math.abs(dx)>Math.max(32, Math.abs(dy)*1.6)) choose(selected + (dx<0 ? 1 : -1));
-    }}
-    onPointerMove={event=>{
-      if(event.pointerType==='touch'||(!event.movementX&&!event.movementY)||(event.target as Element).closest('.dc-folder-sections')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      const el=event.currentTarget;
-      const box=el.getBoundingClientRect();
-      // A captured swipe can travel past the paper. Keep tilt within its
-      // physical limits, including when the pointer leaves either edge.
-      const unit = (value:number) => Math.min(1, Math.max(0,value));
-      el.style.setProperty('--tilt', (1.4-2.8*unit((event.clientY-box.top)/box.height))+'deg');
-      el.style.setProperty('--pan', (3*unit((event.clientX-box.left)/box.width)-1.5)+'deg');
-    }}
-    onPointerLeave={({currentTarget:el})=>{
-      el.style.removeProperty('--tilt');
-      el.style.removeProperty('--pan');
     }}>
     <div className="dc-folder-desk">
       <div className="dc-folder-sections">

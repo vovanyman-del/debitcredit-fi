@@ -10,6 +10,7 @@ import ReadingPosition from './components/ReadingPosition';
 import { pointerLight } from './signature/pointerLight';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ContactDock from './components/ContactDock';
 
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
@@ -152,6 +153,7 @@ function Layout() {
           {policy && <ContactPrivacy />}
         </main>
         <Footer rememberContact={rememberContact} />
+        <ContactDock />
       </div>
     </I18nProvider>
   );

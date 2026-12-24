@@ -14,7 +14,6 @@
 .dc-folder-desk {
   position:relative;transform-style:preserve-3d;
   transform:perspective(216cqw) translate(-3%,0) rotateX(calc(7deg + var(--tilt,0deg))) rotateY(calc(9deg + var(--pan,0deg))) rotateZ(-6.5deg);
-  transition:transform .65s cubic-bezier(.15,.55,.3,1);
   width:67%;aspect-ratio:.76;
   background:var(--fibre),linear-gradient(90deg,#30433d,#182722 1.5%,#2d453e 5%,#101e17 9%,#20372f 18%,#32483f);
   border:.15cqw solid #5b6860;border-radius:1cqw;

@@ -18,7 +18,8 @@ const app = (
 
 // Pre-rendered HTML (production build) → hydrate it in place.
 // Empty container (dev server) → mount fresh.
-if (root.hasChildNodes()) {
+// The one 404 page serves every address, whatever its language: replace it.
+if (root.hasChildNodes() && !root.hasAttribute('data-missing')) {
   hydrateRoot(root, app);
 } else {
   createRoot(root).render(app);

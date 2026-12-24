@@ -15,6 +15,7 @@ import CtaBand from '../components/CtaBand';
 import { useI18n } from '../i18n/context';
 import { getGuide } from '../data/guideCards';
 import { copy } from '../signature/copy';
+import { countReach } from '../pageReach';
 
 function Services() {
   const { t, locale, localePath } = useI18n();
@@ -129,6 +130,7 @@ function Library() {
 
 export default function HomePage() {
   const host=useRef<HTMLDivElement>(null);
+  useEffect(()=>countReach(host.current!),[]);
   useEffect(()=>{
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     const targets=host.current!.querySelectorAll('.profile-desk, .figures, .directory, .article-line, .profile .principal, .testimonial blockquote, .platform-intro');
@@ -149,14 +151,14 @@ export default function HomePage() {
   return (
     <div className="signature" ref={host}>
       <Hero />
-      <Services />
-      <InvoiceJourney />
-      <PriceFinder />
-      <HomeCheckDrop />
-      <Products />
-      <Office />
-      <Library />
-      <CtaBand compact />
+      <div data-reach="services"><Services /></div>
+      <div data-reach="people"><Office /></div>
+      <div data-reach="price"><PriceFinder /></div>
+      <div data-reach="invoice"><InvoiceJourney /></div>
+      <div data-reach="check"><HomeCheckDrop /></div>
+      <div data-reach="vaavo"><Products /></div>
+      <div data-reach="guides"><Library /></div>
+      <div data-reach="contact"><CtaBand compact /></div>
     </div>
   );
 }

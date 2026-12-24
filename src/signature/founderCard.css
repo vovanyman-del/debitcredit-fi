@@ -24,6 +24,11 @@
 }
 .desk-folder span { display:block; font-size:1.85cqw; letter-spacing:.12em; text-transform:uppercase; }
 .desk-folder svg { width:11.2cqw; margin:6.4cqw 0 0 -2.35cqw; filter:drop-shadow(.2cqw .4cqw .22cqw #141e18); }
+/* The card tips over its own middle. Its shadow opens on the raised side. */
+.desk-card {
+  position:absolute; inset:0; transform-origin:54% 52%;
+  transform:perspective(150cqw) translateZ(calc(var(--dip,0) * -4cqw)) rotateX(var(--tip,0deg)) rotateY(var(--lean,0deg));
+}
 .desk-letter {
   --slant:6deg;
   top:min(36%,calc(81% - 42cqw)); left:17%; width:77cqw;
@@ -32,7 +37,8 @@
   color:#243b31;
   background:linear-gradient(149deg,#f6efdf,#fffbf1 46%,#e4dcca);
   box-shadow:inset 0 1px #fff9,.05cqw .12cqw 0 #ffe09a,.13cqw .28cqw 0 #c98f34,.19cqw .4cqw .1cqw #7d5417,
-    .4cqw .7cqw .74cqw #18160555,.95cqw 1.8cqw 2.1cqw #0e170fb0,1.8cqw 4cqw 5.2cqw #0004;
+    .4cqw .7cqw .74cqw #18160555,calc(.95cqw - var(--shift-x,0) * .8cqw) calc(1.8cqw + var(--shift-y,0) * .9cqw) calc(2.1cqw - var(--dip,0) * .9cqw) #0e170fb0,
+    calc(1.8cqw - var(--shift-x,0) * 1.9cqw) calc(4cqw + var(--shift-y,0) * 2cqw) 5.2cqw #0004;
   transform:rotate(var(--slant)); transform-origin:30% 66%;
 }
 .desk-identity {min-width:0;}

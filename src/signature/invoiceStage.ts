@@ -8,11 +8,9 @@ import { printSheet } from './print';
 type Pose = [number,number,number,number,number,number,number,number];
 const scenes:Pose[][]=[
   [[0,0,.814,-.151,-.27,.13,.136,1]],
-  [[0,0,.871,.045,.086,-.14,.058,1]],
   [[0,0,.848,.122,.28,.036,.089,1]],
   [[-.35,.042,.72,.166,.22,.11,.082,1],[.345,-.035,.737,-.144,-.26,.105,.067,1]],
   [[-.46,.048,.654,.23,.22,.15,.077,1],[.46,.04,.65,-.231,-.2,.1,.074,1],[0,-.021,.808,-.042,-.13,.14,.054,1]],
-  [[-.163,.019,.754,.16,.09,.13,.053,1],[.153,.016,.765,-.148,-.08,.1,.055,1],[0,0,.87,.018,.036,.01,.024,1]],
 ];
 function pose(step:number,index:number):Pose {
   return scenes[step][index]??[index===1?.83:-.74,-.32,.56,index===1?-.61:.44,.36,.25,.19,0];
@@ -147,7 +145,7 @@ function renderer(canvas:HTMLCanvasElement,locale:Locale) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       poses.forEach(([x,y,size,roll,yaw,pitch,bend,alpha],i)=>{
         if(alpha<.001)return;
-        const id=i===0?Number(step>=3):i+1;
+        const id=i===0?Number(step>=2):i+1;
         gl.bindTexture(gl.TEXTURE_2D,stock.get(id)??paper(id));
         gl.uniform4f(page,x,y,size,roll);
         gl.uniform4f(fold,yaw,pitch,bend,alpha);
@@ -156,7 +154,7 @@ function renderer(canvas:HTMLCanvasElement,locale:Locale) {
           if(poses[j][7]>.74)shadows.splice((j-i-1)*4,4,...poses[j].slice(0,4));
         }
         gl.uniform4fv(shade,shadows);
-        gl.uniform2f(highlight,step===1?1.26*Math.min(time/1.85,1)-.13:-1,step===2?Math.min(time*3,1):0);
+        gl.uniform2f(highlight,step===1?1.26*Math.min(time/1.5,1)-.13:-1,step===1?Math.min(Math.max(time-1.05,0)*3,1):0);
         gl.drawElements(gl.TRIANGLES,triangles.length,gl.UNSIGNED_SHORT,0);
       });
       canvas.dataset.active='true';
@@ -190,7 +188,7 @@ export function mountStage(canvas:HTMLCanvasElement,still:HTMLCanvasElement,loca
     const sheet=document.createElement('canvas');
     ctx.translate(still.width/2,size/2);
     scenes[step].forEach(([x,y,h,angle],i)=>{
-      printSheet(sheet,i===1?2:1,i===2?2:step>=3?1:0,locale);
+      printSheet(sheet,i===1?2:1,i===2?2:step>=2?1:0,locale);
       ctx.save();
       ctx.translate(x*size/2,-y*size/2);
       ctx.rotate(-angle);
@@ -211,10 +209,9 @@ export function mountStage(canvas:HTMLCanvasElement,still:HTMLCanvasElement,loca
       ctx.shadowColor='transparent';
       ctx.fillStyle=light;
       ctx.fillRect(0,0,sheet.width,sheet.height);
-      if(step===1||step===2){
-        ctx.fillStyle=step===1?'rgba(54,128,112,.18)':'rgba(217,154,47,.27)';
-        if(step===1)ctx.fillRect(433,126,287,156);
-        else ctx.fillRect(378,499,342,47);
+      if(step===1){
+        ctx.fillStyle='rgba(217,154,47,.27)';
+        ctx.fillRect(378,499,342,47);
       }
       ctx.restore();
     });
@@ -245,7 +242,7 @@ export function mountStage(canvas:HTMLCanvasElement,still:HTMLCanvasElement,loca
       return p;
     });
     live.render(poses,step,motion.matches?3:time);
-    if(!motion.matches&&(moving||time<4.6||(step===1&&time<1.92)||(step===2&&time<.36)))request();
+    if(!motion.matches&&(moving||time<4.6))request();
   }
   function request(){
     if(!frame&&live&&visible&&!document.hidden)frame=requestAnimationFrame(draw);
