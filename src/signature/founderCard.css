@@ -31,7 +31,7 @@
   padding:4cqw 4cqw 3.5cqw 4.5cqw;
   color:#243b31;
   background:linear-gradient(149deg,#f6efdf,#fffbf1 46%,#e4dcca);
-  box-shadow:inset 0 1px #fff9,0 .14cqw .1cqw #a79375,.16cqw .34cqw .16cqw #d9cdb5,
+  box-shadow:inset 0 1px #fff9,.05cqw .12cqw 0 #ffe09a,.13cqw .28cqw 0 #c98f34,.19cqw .4cqw .1cqw #7d5417,
     .4cqw .7cqw .74cqw #18160555,.95cqw 1.8cqw 2.1cqw #0e170fb0,1.8cqw 4cqw 5.2cqw #0004;
   transform:rotate(var(--slant)); transform-origin:30% 66%;
 }

@@ -36,7 +36,10 @@
   transform-origin:30% 96%;
   transform:translateZ(calc(.105cqw * var(--n))) translateY(calc((var(--n) - 6)*.11cqw)) rotate(calc((var(--n) - 3)*.35deg));
   background:linear-gradient(98deg,#a59171,#f3e8ce 1.8%,#fdf8e8 68%,#dbd0b8 99%);
-  box-shadow:0 -.06cqw .075cqw #fffdf5,0 -.19cqw .22cqw #47332199;
+  /* Gilded cut, the same as on the paper fan. */
+  border-top:.13cqw solid #d9a544;
+  border-image:linear-gradient(96deg,#9a6a22,#ffe3a0 calc(var(--glint,48%) - 14%),#fff3cd var(--glint,48%),#d59a35 calc(var(--glint,48%) + 16%),#8d5f1f) 1;
+  box-shadow:0 -.19cqw .22cqw #47332199;
 }
 .rv-papers {inset:0;transform-style:preserve-3d;}
 /* Static ink for the interval before the interactive reader hydrates. */

@@ -38,9 +38,10 @@
 .dc-folder-packet>i {
   transform:translate3d(calc((14 - var(--leaf)) * .106cqw),calc((var(--leaf) - 7) * -.174cqw),calc(1.05cqw + var(--leaf) * .09cqw)) rotate(var(--skew));
   background:linear-gradient(112deg,#c7bcac,#f9f2e3 42%,#eadfcd 84%,#fffdf4);
-  box-shadow:.04cqw .09cqw .06cqw #6b563964,.1cqw .13cqw .12cqw #2b231c30;
+  /* Gilded fore-edge and foot of the block. */
+  box-shadow:.09cqw .05cqw 0 #e2b04f,.03cqw .13cqw 0 #b98431,.14cqw .2cqw .12cqw #2b231c55;
 }
-.dc-folder-packet>i:first-child {box-shadow:-.47cqw .89cqw 1.35cqw #0e0f0acc;}
+.dc-folder-packet>i:first-child {box-shadow:.09cqw .05cqw 0 #e2b04f,-.47cqw .89cqw 1.35cqw #0e0f0acc;}
 .dc-folder-packet>i:nth-child(5n+2){background:#dfcfb4;}
 .dc-filed-document {
   transform:translate3d(.18cqw,-1.2cqw,2.52cqw) rotate(-.54deg);

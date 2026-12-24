@@ -25,10 +25,9 @@ uniform vec4 fold;
 uniform vec2 device;
 out vec2 uv;
 out vec3 local;
+out vec3 facing;
 mat2 rot(float a){float c=cos(a), s=sin(a);return mat2(c,s,-s,c);}
-void main(){
-  uv=point*vec2(.5,-.5)+.5;
-  float x=point.x,y=point.y;
+vec3 sheet(float x,float y){
   // Cylindrical bow, with a shallower opposing twist at the unsupported lip.
   float curve=fold.z*(1.12*x*x+.33*y*y+x*y*.54+.32*sin(3.1*x+.66*y));
   curve+=.036*pow(max(0.,x-y-1.),3.);
@@ -36,7 +35,12 @@ void main(){
   p.yz=rot(fold.y)*p.yz;
   p.xz=rot(fold.x)*p.xz;
   p.xy=rot(paper.w)*p.xy;
-  local=p*paper.z;
+  return p*paper.z;
+}
+void main(){
+  uv=point*vec2(.5,-.5)+.5;
+  local=sheet(point.x,point.y);
+  facing=cross(sheet(point.x+.01,point.y)-local,sheet(point.x,point.y+.01)-local);
   local.xy+=paper.xy;
   float w=1.-local.z*.219;
   gl_Position=vec4(local.xy*device,0.,w);
@@ -50,34 +54,52 @@ uniform vec4 casting[2];
 uniform vec2 highlight;
 in vec2 uv;
 in vec3 local;
+in vec3 facing;
 out vec4 color;
 float grain(vec2 q) { return fract(52.982*fract(dot(q,vec2(.06711056,.00583715))))-.5; }
 float shadow(vec4 p) {
-  vec2 q=local.xy-p.xy-vec2(.038,-.049);
+  vec2 q=local.xy-p.xy-vec2(.042,-.056);
   float ca=cos(p.w),sa=sin(p.w);
   vec2 delta=abs(mat2(ca,-sa,sa,ca)*q)-p.z*vec2(.682,.978);
-  return 1.-smoothstep(-.032,.083,max(delta.x,delta.y));
+  // A corner that lifts away from the page below throws a wider penumbra.
+  float soft=.055+.10*clamp(.5-q.y/max(p.z,.1)*.5,0.,1.);
+  float reach=length(max(delta,0.))+min(max(delta.x,delta.y),0.);
+  return 1.-smoothstep(-soft*.4,soft,reach);
 }
 float box(vec2 center,vec2 extent){
   vec2 d=abs(uv-center)-extent;
   return 1.-smoothstep(.0,.004,max(d.x,d.y));
 }
 void main(){
-  vec3 n=normalize(cross(dFdx(local),dFdy(local)));
-  float diffuse=dot(n,normalize(vec3(-.72,.62,.9)));
-  float key=.704+.358*diffuse+.083*uv.y;
-  float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
-  float rim=1.-smoothstep(.0,.007,edge);
+  // The same two lamps, stock and gilt as in paperLight.ts.
+  vec3 n=normalize(facing);
+  vec3 v=normalize(vec3(0.,0.,4.57)-local);
+  const vec3 lamp=vec3(-.498,.664,.557763), amber=vec3(.80,-.40,.447);
+  const vec3 lampColor=vec3(1.,.87,.70)*3.1;
+  float shade=(1.-.74*shadow(casting[0]))*(1.-.66*shadow(casting[1]));
   float foldLine=uv.y+.002*sin(6.*uv.x)-.650;
-  float crease=.024*sign(foldLine)*exp(-abs(foldLine)*140.);
-  vec3 printColor=texture(face,uv,-.38).rgb;
-  vec3 base=printColor*vec3(1.,.972,.902)*(key+rim*.09+crease);
-  base+=.028*grain(floor(uv*vec2(1511.,1949.)))+.012*grain(gl_FragCoord.xy);
-  base*=1.-.33*shadow(casting[0])-.27*shadow(casting[1]);
+  float crease=.05*sign(foldLine)*exp(-abs(foldLine)*140.);
+  vec3 light=lampColor*max(dot(n,lamp)+crease,0.)*shade;
+  light+=vec3(.60,.66,.70)*.36*(.8+.3*n.y)*(.45+.55*shade);
+  light+=vec3(1.,.63,.28)*.30*max(dot(n,amber),0.);
+  vec3 print=pow(texture(face,uv,-.38).rgb,vec3(2.2));
+  vec3 stock=vec3(.86,.835,.785)*(1.+.045*grain(floor(uv*vec2(1511.,1949.))));
+  float sheen=pow(max(dot(n,normalize(lamp+v)),0.),26.)*.07*shade;
+  vec3 base=stock*print*light+lampColor*sheen;
   float scan=uv.y-highlight.x;
-  base*=1.-vec3(.39,.14,.18)*exp(-abs(scan)*48.);
+  base*=1.-vec3(.55,.20,.26)*exp(-abs(scan)*48.);
   float mark=box(vec2(.716,.479),vec2(.223,.023));
-  base=mix(base,base*vec3(.98,.826,.478),mark*highlight.y);
+  base=mix(base,base*vec3(.96,.66,.19),mark*highlight.y);
+  vec2 rimSize=fwidth(uv)*1.5;
+  vec2 border=min(uv,1.-uv)/max(rimSize,vec2(.0042,.003));
+  float foil=1.-smoothstep(.45,1.,min(border.x,border.y));
+  vec3 outward=vec3(border.x<border.y?sign(uv.x-.5):0.,border.x<border.y?0.:sign(.5-uv.y),.45);
+  vec3 mirror=reflect(-v,normalize(outward+n*.4));
+  float gleam=pow(max(dot(mirror,lamp),0.),4.)*2.4*shade+pow(max(dot(mirror,amber),0.),3.)*1.2;
+  base=mix(base,vec3(1.,.56,.135)*(.24+.3*uv.y+gleam),foil*.85);
+  base*=.74;
+  base=base*(2.51*base+.03)/(base*(2.43*base+.59)+.14);
+  base=pow(clamp(base,0.,1.),vec3(1./2.2))+.012*grain(gl_FragCoord.xy);
   color=vec4(base*fold.w,fold.w);
 }`;
 
@@ -208,6 +230,13 @@ export function mountStage(canvas:HTMLCanvasElement,still:HTMLCanvasElement,loca
       const goal=[...pose(step,i)];
       goal[4]+=tx*.16;
       goal[5]-=ty*.13;
+      // Paper that has just been put down flutters, then comes to rest.
+      if(!motion.matches){
+        const rest=Math.exp(-time*1.05)*Math.min(1,time*5);
+        goal[6]+=rest*.055*Math.sin(time*6.1+i*1.7);
+        goal[4]+=rest*.030*Math.sin(time*4.3+i*2.1);
+        goal[5]+=rest*.022*Math.sin(time*5.2+i);
+      }
       const speed=motion.matches?1:1-Math.exp(-dt*(9-i*.93));
       for(let j=0;j<p.length;j++){
         p[j]+=(goal[j]-p[j])*speed;
@@ -216,7 +245,7 @@ export function mountStage(canvas:HTMLCanvasElement,still:HTMLCanvasElement,loca
       return p;
     });
     live.render(poses,step,motion.matches?3:time);
-    if(!motion.matches&&(moving||(step===1&&time<1.92)||(step===2&&time<.36)))request();
+    if(!motion.matches&&(moving||time<4.6||(step===1&&time<1.92)||(step===2&&time<.36)))request();
   }
   function request(){
     if(!frame&&live&&visible&&!document.hidden)frame=requestAnimationFrame(draw);

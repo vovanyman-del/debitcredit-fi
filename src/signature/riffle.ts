@@ -13,11 +13,49 @@ export class Riffle {
   private direction=1;
   private velocity=0;
   readonly pose=new Float32Array(4);
+  // A draught turns through the stack now and then. It is the only sign of
+  // life on a phone, where nothing hovers. An open document keeps it calm.
+  calm=false;
+  private layers=0;
+  private idle=0;
+  private wait=5;
+  private gust=-1;
+  private yielding=false;
 
-  get active(){return this.pending||this.time>0||this.pose[1]>0;}
+  get active(){return this.pending||this.time>0||this.pose[1]>0||this.gust>=0;}
+
+  private draught(dt:number){
+    if(this.calm||this.pending||this.activeHit||(this.gust<0&&this.pose[1]>0)||!this.layers){this.idle=0;return false;}
+    if(this.gust<0){
+      this.idle+=dt;
+      if(this.idle<this.wait)return false;
+      this.gust=0;
+      this.direction=Math.random()<.5?-1:1;
+      this.pose[2]=Math.random()<.5?-1:1;
+      this.pose[3]=Math.random()*1.2-.6;
+    }
+    this.gust+=dt/3.4;
+    if(this.gust>=1){
+      this.gust=-1;
+      this.idle=0;
+      this.wait=8+Math.random()*6;
+      this.pose[1]=0;
+      return true;
+    }
+    const g=this.gust, travel=g*g*(3-2*g);
+    this.pose[0]=(this.layers-1)*(.5+this.direction*(travel-.5)*.86);
+    this.pose[1]=.72*Math.sin(Math.PI*g)**.8;
+    return true;
+  }
+  private hush(){
+    // Let the pages fall back before the cursor lifts its own.
+    if(this.gust>=0){this.gust=-1;this.velocity=0;this.yielding=true;}
+    this.idle=0;
+  }
 
   move(x:number,y:number){
     if(Math.hypot(x-this.x,y-this.y)<.003)return;
+    this.hush();
     this.x=x;this.y=y;this.pending=true;
   }
   release(){
@@ -28,10 +66,16 @@ export class Riffle {
   reset(){
     this.release();
     this.pose.fill(0);
+    this.gust=-1;
+    this.idle=0;
+    this.yielding=false;
     this.velocity=0;
   }
   sample(read:(x:number,y:number)=>Uint8Array,layers:number,closed:boolean){
+    this.layers=layers;
     if(!this.pending)return;
+    if(this.yielding&&this.pose[1]>.03)return;
+    this.yielding=false;
     this.pending=false;
     const [leaf,u,v]=read(this.x,this.y);
     if(!leaf){this.time=0;this.activeHit=false;return;}
@@ -61,7 +105,7 @@ export class Riffle {
   }
   step(dt:number){
     const p=this.pose;
-    if(!this.active)return;
+    if(this.draught(dt)||!this.active)return;
     this.age+=dt;
     this.time=Math.max(0,this.time-dt);
     // A slight sweep on entry also makes a single, stationary hover legible.

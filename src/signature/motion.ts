@@ -1,3 +1,4 @@
+import { Pace } from './pace';
 import { Riffle } from './riffle';
 import { createDocuments } from './documents';
 
@@ -17,7 +18,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   let frame=0,last=0,clock=1,page=0,chapter=0,offset=0,targetOffset=0;
   let turn=0, goal=0, orbit=0, tilt=0, targetOrbit=0, targetTilt=0;
   let phase=-1,kind=0,pull=0,scan=0,flip=0;
-  const riffle=new Riffle();
+  const riffle=new Riffle(), pace=new Pace();
   let pendingTap=false, picked=false, attempted=false;
   let width=0, height=0;
   let drag:{id:number;left:number;top:number;base:number;travel:number}|null=null;
@@ -43,7 +44,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(!renderer)return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2180000/(w*h)));
+    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2180000/(w*h)))*pace.scale;
     width=Math.round(dpr*w);
     height=Math.round(dpr*h);
     schedule();
@@ -78,6 +79,8 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   function loop(now:number){
     frame=0;
     if(!renderer||!visible||document.hidden)return;
+    if(pace.tick(now))resize();
+    riffle.calm=phase>=0||!!drag;
     const delta=Math.min((now-last)/1000,.065);
     const illuminate=phase>=0?1:0;
     const moving=Math.abs(illuminate-light)+Math.abs(goal-turn)+Math.abs((phase>=0?1:0)-pull)+Math.abs(page-chapter)

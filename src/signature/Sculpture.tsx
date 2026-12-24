@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/context';
+import { Pace } from './pace';
 import { Riffle } from './riffle';
 import { createDocuments } from './documents';
 import { copy } from './copy';
-import { type Shape } from './sculptures';
+import { heldSheet, heldWidth, type Shape } from './sculptures';
+import { leafCopy } from './leafCopy';
+import PrintDialog from './PrintDialog';
 
 // IntersectionObserver owns the render loop. A long document can include
 // several pieces without keeping them all drawing while the reader scrolls.
@@ -23,6 +26,10 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
   const redraw = useRef<() => void>(()=>{});
   const [available,setAvailable] = useState(false);
   const [paused,setPaused] = useState(false);
+  // The sheet that was picked from the piece, and its enlarged print.
+  const [held,hold] = useState<number|null>(null);
+  const [reading,read] = useState(false);
+  const putBack = useRef<() => void>(()=>{});
 
   useEffect(()=>{
     target.current=Math.min(1,Math.max(0,signal));
@@ -36,7 +43,8 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     let renderer:ReturnType<typeof createDocuments>;
     let active=false, frame=0, last=0, ended=false, clock=1, drag=0, x=0, y=0, goalX=0, goalY=0;
     let input=0, scroll=0, travel=0, width=0, height=0;
-    const riffle=new Riffle();
+    const riffle=new Riffle(), pace=new Pace();
+    let up=false, pull=0, travelled=0, zoomTimer=0;
     let pointer:{id:number;start:number;rotation:number}|null=null;
     const context=host.closest('.page-sky, .guide-intro, .testimonial') || host;
     function request() {
@@ -45,7 +53,11 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     function dispose(){
       riffle.reset();
       cancelAnimationFrame(frame);
+      clearTimeout(zoomTimer);
       frame=0;
+      up=false;
+      pull=0;
+      hold(null);
       renderer?.dispose();
       renderer=undefined;
       delete el.dataset.rendered;
@@ -53,7 +65,7 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     function size(){
       const w=host.clientWidth,h=host.clientHeight;
       if(!w||!h) return;
-      const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(1340000/(w*h)));
+      const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(1340000/(w*h)))*pace.scale;
       width=Math.round(w*scale);
       height=Math.round(h*scale);
       request();
@@ -65,9 +77,11 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     function loop(now:number){
       frame=0;
       if(!active||ended||document.hidden||media.matches)return;
+      if(pace.tick(now))size();
+      riffle.calm=up||pull>.01||!!pointer;
       const dt=Math.max(.001,Math.min(.055,(now-last)/1000));
       const continuous = !host.hasAttribute('data-paused')&&!still;
-      const moving = riffle.active || !!pointer || Math.abs(drag+goalX-x)+Math.abs(goalY-y)+Math.abs(input-target.current)+Math.abs(scroll-travel)>.002;
+      const moving = riffle.active || !!pointer || Math.abs(drag+goalX-x)+Math.abs(goalY-y)+Math.abs(input-target.current)+Math.abs(scroll-travel)+Math.abs(Number(up)-pull)>.002;
       if(renderer && !moving && continuous && now-last < 31) { request(); return; }
       last=now;
       try{
@@ -88,7 +102,9 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
         y+=f*(goalY-y);
         input+=f*(target.current-input);
         scroll+=f*(travel-scroll);
-        renderer.render(clock, x+.85*scroll, y+.21*scroll, input,0,0,0,false,0,-1,0,0,0,riffle);
+        pull+=(1-Math.exp(-dt*6))*(Number(up)-pull);
+        if(Math.abs(Number(up)-pull)<.001)pull=Number(up);
+        renderer.render(clock, x+.85*scroll, y+.21*scroll, input,0,pull,0,false,0,-1,0,0,0,riffle);
       }catch{unavailable();return;}
       if(continuous||moving)request();
     }
@@ -114,9 +130,10 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
       if(!active || media.matches || !renderer)return;
       const underPointer=event.target===el&&event.pointerType!=='touch';
       const box=host.getBoundingClientRect();
-      if(underPointer&&!pointer&&!still&&!host.hasAttribute('data-paused')&&event.buttons===0){
+      if(pointer?.id===event.pointerId)travelled=Math.max(travelled,Math.abs(event.clientX-pointer.start));
+      if(underPointer&&!up&&!pointer&&!still&&!host.hasAttribute('data-paused')&&event.buttons===0){
         riffle.move((event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
-      }else riffle.release();
+      }else if(!pointer||travelled>5)riffle.release();
       if(pointer?.id===event.pointerId){
         drag=pointer.rotation+(event.clientX-pointer.start)*4.8/Math.min(800,box.width);
       } else if(!host.hasAttribute('data-paused')&&event.pointerType!=='touch'){
@@ -127,13 +144,40 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     }
     function begin(event:PointerEvent){
       if(!renderer||!event.isPrimary||event.button!==0)return;
-      riffle.release();
+      travelled=0;
       pointer={id:event.pointerId,start:event.clientX,rotation:drag+goalX};
       goalX=0;
       el.setPointerCapture(event.pointerId);
     }
     function end(){
       pointer=null;request();
+    }
+    function lower(){
+      up=false;
+      clearTimeout(zoomTimer);
+      hold(null);
+      request();
+    }
+    // A click takes out the very sheet that lies under it. A second click
+    // opens its full-size print. Anywhere else puts the sheet back.
+    function click(event:MouseEvent){
+      if(!renderer||travelled>5)return;
+      const box=el.getBoundingClientRect();
+      const u=(event.clientX-box.left)/box.width, v=(event.clientY-box.top)/box.height;
+      if(up)return lower();
+      const leaf=renderer.at(u,v);
+      riffle.release();
+      if(leaf<0)return;
+      renderer.lift(leaf);
+      pull=0;
+      up=true;
+      hold(leaf%3);
+      // On a phone the piece is small. Go on to the readable print.
+      if(matchMedia('(pointer:coarse)').matches)zoomTimer=window.setTimeout(()=>read(true),620);
+      request();
+    }
+    function escape(event:KeyboardEvent){
+      if(event.key==='Escape'&&up&&!document.querySelector('dialog[open]'))lower();
     }
     function leave(){
       riffle.release();
@@ -142,7 +186,7 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     }
     const observer=new IntersectionObserver(([entry])=>{
       active=entry.isIntersecting;
-      if(!active)riffle.reset();
+      if(!active){riffle.reset();if(up)lower();}
       if(active){size();position();request();}
     });
     const resize=new ResizeObserver(size);
@@ -153,6 +197,9 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     el.addEventListener('webglcontextrestored',restore);
     el.addEventListener('pointerdown',begin);
     el.addEventListener('lostpointercapture',end);
+    el.addEventListener('click',click);
+    document.addEventListener('keydown',escape);
+    putBack.current=lower;
     context.addEventListener('pointermove',move as EventListener);
     context.addEventListener('pointerleave',leave);
     window.addEventListener('scroll',position,{passive:true});
@@ -167,6 +214,8 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
       el.removeEventListener('webglcontextrestored',restore);
       el.removeEventListener('pointerdown',begin);
       el.removeEventListener('lostpointercapture',end);
+      el.removeEventListener('click',click);
+      document.removeEventListener('keydown',escape);
       context.removeEventListener('pointermove',move as EventListener);
       context.removeEventListener('pointerleave',leave);
       window.removeEventListener('scroll',position);
@@ -179,6 +228,15 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
   return <div className={'sculpture'+(compact?' compact':'')} data-shape={shape} data-paused={paused?'':undefined}>
     <img alt="" draggable="false" src={`/images/form-${shape}.webp`} loading={imageLoading}/>
     <canvas ref={canvas} aria-hidden="true"/>
+    {held!==null && <button className="sculpture-sheet" type="button" aria-label={leafCopy[locale].inspect[held]} title={leafCopy[locale].zoom}
+      onClick={()=>read(true)} style={{
+        left:(50+heldSheet.x*50)+'%', top:(50-heldSheet.y*50)+'%',
+        height:heldSheet.height*100+'%', aspectRatio:heldWidth(held)/heldSheet.height,
+      }}/>}
+    {held!==null && <PrintDialog kind={held} phase={0} open={reading} onClose={()=>{
+      read(false);
+      if(matchMedia('(pointer:coarse)').matches)putBack.current();
+    }}/>}
     {available && !still && <button className="sculpture-pause" type="button" aria-label={paused?c.play:c.pause}
       title={paused?c.play:c.pause} onClick={()=>setPaused(v=>!v)}>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

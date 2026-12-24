@@ -124,6 +124,11 @@ export const byPage: Record<string,Shape> = {
 
 export const closedSpine = (name:Shape)=>['crown','iris','dial'].includes(name);
 
+// Where a sheet is held up to the reader, in the coordinates of the canvas.
+// The header covers the top, and a receipt is narrower than A4.
+export const heldSheet={x:.13,y:-.17,height:.735};
+export const heldWidth=(kind:number)=>heldSheet.height*(kind===0?512:768)/1088;
+
 export function vertexFor(name: Shape) {
   const close=closedSpine(name);
   return `#version 300 es
@@ -131,6 +136,8 @@ precision highp float;
 layout(location=0) in vec4 shape;
 uniform vec4 view;
 uniform vec4 flow;
+uniform float reveal;
+uniform float drawn;
 ${close?"#define LOOP_SPINE":""}
 ${riffleGLSL}
 flat out vec2 printInfo;
@@ -169,14 +176,29 @@ void main() {
   sheetUV=shape.xy;
   separation=sheetDistance();
   uvw=vec3(shape.y,-shape.x,${close?'.04+.92*k':'k'});
-  printInfo=vec2(mod(float(gl_InstanceID),3.),0.);
+  float kind=mod(float(gl_InstanceID),3.);
+  float held=float(gl_InstanceID==int(drawn+.5));
+  printInfo=vec2(kind,held);
   p+=normal*shape.z*halfSheet.z;
   pos=p;
   float w=1.-p.z*.17;
   float scale=${({crown:'.524',rhythm:'.536',pulse:'.473',iris:'.467',binding:'.53',dial:'.478',bridge:'.535',spring:'.555'})[name]}*clamp(view.x,1.,1.83);
   vec2 perspective=(p.xy+vec2(.142,-.045)*w)*scale/vec2(view.x,1.);
-  gl_Position=vec4(perspective,-p.z*.24,w);
-  frame=vec2(0.);
-  opened=vec4(0.);
+  vec4 base=vec4(perspective,-p.z*.24,w);
+  // The sheet that was picked straightens and comes up to the reader.
+  float lift=held*reveal;
+  vec2 st=uvw.xy;
+  vec2 size=vec2(kind<.5?${heldWidth(0).toFixed(4)}:${heldWidth(1).toFixed(4)},${heldSheet.height});
+  vec2 target=vec2(${heldSheet.x},${heldSheet.y});
+  vec3 page=vec3(st.x*size.x,-st.y*size.y,.02*sin(st.x*3.+view.y*.5)+.03*st.x*st.x+.018*st.x*st.y);
+  page.xz=turn(-.035+view.z*.13)*page.xz;
+  page.xy=turn(-.03)*page.xy;
+  float depth=1.-page.z*.17;
+  vec4 front=vec4(target*depth+page.xy*vec2(1./view.x,1.),-.8*depth,depth);
+  pos=mix(p,page,lift);
+  gl_Position=mix(base,front,lift);
+  gl_Position.z=mix(base.z/base.w,front.z/front.w,min(1.,lift*6.))*gl_Position.w;
+  frame=gl_Position.xy/gl_Position.w;
+  opened=vec4(target,size/vec2(view.x,1.));
 }`;
 }
