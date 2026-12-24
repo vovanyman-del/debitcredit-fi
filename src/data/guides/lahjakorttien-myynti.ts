@@ -40,7 +40,10 @@ import type { Guide } from './types';
 //   jäljempänä toisin säädetä."; "Meno ja tulo saadaan kirjata perustuen myös veloitukseen (laskuperuste) tai
 //   maksuun (maksuperuste)."; 3 luku 4 § (Lasku- ja maksuperusteisuuden oikaiseminen): "Vähäisiä kirjauksia, jotka on
 //   tehty laskuperusteisesti tai maksuperusteisesti, ei ole tarpeen oikaista ja täydentää suoriteperusteen
-//   mukaisiksi ennen tilinpäätöksen laatimista, ellei niiden yhteisvaikutus ole olennainen."
+//   mukaisiksi ennen tilinpäätöksen laatimista, ellei niiden yhteisvaikutus ole olennainen."; 1 luku 1 a § 3 mom.:
+//   "Ammatin- ja liikkeenharjoittaja on velvollinen laatimaan tilinpäätöksen, jos sekä päättyneellä että sitä
+//   välittömästi edeltäneellä tilikaudella on ylittynyt vähintään kaksi 4 b §:ssä säädetyistä rajoista." (So the
+//   3:4 § year-end adjustment binds a toiminimi only when it must prepare a tilinpäätös; the note says so.)
 // - Kirjanpitoasetus 1339/1997 balance sheet schema contains the item "Saadut ennakot" (liability).
 // - Own reasoning, not quoted from a source: an unused card stays a liability until it is redeemed; once it has
 //   expired and nothing is owed any more, the advance is moved to income. Not stated: whether VAT paid on an expired
@@ -84,7 +87,7 @@ export const lahjakorttienMyynti: Guide = {
           'многоцелевая карта: при продаже — вся сумма в полученный аванс, без ALV; при использовании — аванс переносится в выручку по ставкам купленного, ALV начисляется в этот момент;',
           'карта истекла и фирма клиенту больше ничего не должна — остаток аванса переносится в доходы; с многоцелевой карты ALV при этом не начисляется.',
         ] },
-        { t: 'note', x: 'Toiminimi может в течение года записывать продажи по поступлению денег (maksuperuste, KPL 2:3 §), но к закрытию года такие записи приводятся к suoriteperuste, если их общий эффект существенен: неиспользованные карты на конец года — это аванс, а не выручка. Правила ALV одинаковы для toiminimi и Oy.' },
+        { t: 'note', x: 'В течение года продажи можно записывать и по поступлению денег (maksuperuste, KPL 2:3 §), но при составлении tilinpäätös такие записи приводятся к suoriteperuste; не исправлять можно только мелкие записи, если их общий эффект несущественен (KPL 3:4 §). Неиспользованные карты на конец года — это аванс, а не выручка. Toiminimi обязан составлять tilinpäätös, только если превышает пределы размера микропредприятия (KPL 1:1 a §). Правила ALV одинаковы для toiminimi и Oy.' },
         { t: 'h2', x: 'Пример' },
         { t: 'p', x: 'Салон продаёт подарочную карту на 100 € только на свои услуги и средства для волос (25,5 %). Это одноцелевая карта: при продаже 79,68 € — аванс, 20,32 € — ALV за период продажи. Когда клиент стрижётся по карте, 79,68 € переносятся в выручку, нового ALV нет. Ресторан продаёт карту на 50 €, которую можно потратить на еду и напитки, в том числе алкоголь. При продаже 50 € — аванс без ALV. Клиент ест на 40 € и заказывает бокал вина за 10 €: еда — 35,24 € выручки и 4,76 € ALV (13,5 %), вино — 7,97 € выручки и 2,03 € ALV (25,5 %), в периоде ужина. Если бы карта истекла неиспользованной, 50 € перешли бы в доходы без ALV.' },
         { t: 'h2', x: 'Частые ошибки' },
@@ -98,7 +101,7 @@ export const lahjakorttienMyynti: Guide = {
         { t: 'links', items: [
           { label: 'Vero: Arvoseteleiden arvonlisäverotuksesta', href: SRC.vouchers },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 15, 18 e, 18 f, 84 ja 85 §', href: SRC.avl },
-          { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
+          { label: 'Finlex: Kirjanpitolaki 1336/1997, 1 luku 1 a §, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
         ] },
         { t: 'h2', x: 'Обычные вопросы — без доплаты' },
         { t: 'p', x: 'Для клиентов Debit Credit обычные вопросы по бухгалтерии и налогам — например, одноцелевая у вас карта или многоцелевая и как записать неиспользованные карты — входят в обслуживание без доплаты, на русском или финском. Поручения, требующие отдельного изучения, оплачиваются как дополнительная работа.' },
@@ -131,7 +134,7 @@ export const lahjakorttienMyynti: Guide = {
           'monikäyttöarvoseteli: myytäessä koko summa saaduksi ennakoksi ilman veroa; käytettäessä ennakko siirretään myynniksi ostettujen tuotteiden verokannoilla, ja vero kirjataan silloin;',
           'kortti vanheni, eikä yritys ole asiakkaalle enää mitään velkaa: jäljellä oleva ennakko siirretään tuotoksi; monikäyttöarvosetelistä ei tällöin kirjata veroa.',
         ] },
-        { t: 'note', x: 'Toiminimi voi kirjata myynnit tilikauden aikana maksuperusteisesti (KPL 2:3 §), mutta tilinpäätöksessä kirjaukset oikaistaan suoriteperusteisiksi, ellei niiden yhteisvaikutus ole vähäinen: vuoden lopussa käyttämättömät kortit ovat saatuja ennakoita, eivät myyntiä. Arvonlisäverosäännöt ovat samat toiminimelle ja osakeyhtiölle.' },
+        { t: 'note', x: 'Myynnit saa kirjata tilikauden aikana myös maksuperusteisesti (KPL 2:3 §), mutta tilinpäätöstä laadittaessa kirjaukset oikaistaan suoriteperusteisiksi; vain vähäiset kirjaukset saa jättää oikaisematta, ellei niiden yhteisvaikutus ole olennainen (KPL 3:4 §). Tilikauden lopussa käyttämättömät kortit ovat saatuja ennakoita, eivät myyntiä. Toiminimen on laadittava tilinpäätös vain, jos mikroyrityksen kokorajat ylittyvät (KPL 1:1 a §). Arvonlisäverosäännöt ovat samat toiminimelle ja osakeyhtiölle.' },
         { t: 'h2', x: 'Esimerkki' },
         { t: 'p', x: 'Kampaamo myy 100 €:n lahjakortin, jolla saa vain sen omia palveluja ja hiustenhoitotuotteita (25,5 %). Kortti on yksikäyttöarvoseteli: myytäessä 79,68 € kirjataan saaduksi ennakoksi ja 20,32 € myyntikauden arvonlisäveroksi. Kun asiakas käyttää kortin, 79,68 € siirretään myynniksi ilman uutta veroa. Ravintola myy 50 €:n lahjakortin, jonka voi käyttää ruokaan ja juomiin, myös alkoholiin. Myytäessä 50 € kirjataan saaduksi ennakoksi ilman veroa. Asiakas syö 40 eurolla ja tilaa lasin viiniä 10 eurolla: ruoka on 35,24 € myyntiä ja 4,76 € veroa (13,5 %), viini 7,97 € myyntiä ja 2,03 € veroa (25,5 %) illallisen verokaudelta. Jos kortti olisi vanhentunut käyttämättä, 50 € olisi siirretty tuotoksi ilman arvonlisäveroa.' },
         { t: 'h2', x: 'Yleiset virheet' },
@@ -145,7 +148,7 @@ export const lahjakorttienMyynti: Guide = {
         { t: 'links', items: [
           { label: 'Vero: Arvoseteleiden arvonlisäverotuksesta', href: SRC.vouchers },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 15, 18 e, 18 f, 84 ja 85 §', href: SRC.avl },
-          { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
+          { label: 'Finlex: Kirjanpitolaki 1336/1997, 1 luku 1 a §, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
         ] },
         { t: 'h2', x: 'Tavanomaiset kysymykset ilman lisämaksua' },
         { t: 'p', x: 'Debit Creditin asiakkaiden tavanomaiset kirjanpito- ja verokysymykset, kuten onko lahjakortti yksikäyttö- vai monikäyttöarvoseteli ja miten käyttämättömät kortit kirjataan, sisältyvät palveluun ilman lisämaksua suomeksi tai venäjäksi. Erillistä perehtymistä vaativat toimeksiannot veloitetaan lisätöinä.' },
@@ -178,7 +181,7 @@ export const lahjakorttienMyynti: Guide = {
           'multi-purpose voucher: on sale, the whole amount to advances received with no VAT; on redemption, move the advance to sales at the rates of what was bought and book the VAT then;',
           'the card has expired and nothing is owed any more: move the remaining advance to income; no VAT is booked on a multi-purpose voucher at that point.',
         ] },
-        { t: 'note', x: 'A sole trader (toiminimi) may book sales on a cash basis during the year (Accounting Act chapter 2, section 3), but in the financial statements the entries are adjusted to the accrual basis unless their combined effect is minor: cards unused at year-end are advances, not sales. The VAT rules are the same for a toiminimi and a limited company.' },
+        { t: 'note', x: 'Sales may also be booked on a cash basis during the year (Accounting Act chapter 2, section 3), but when financial statements are prepared the entries are adjusted to the accrual basis; only minor entries may be left unadjusted, unless their combined effect is material (chapter 3, section 4). Cards unused at year-end are advances, not sales. A sole trader (toiminimi) must prepare financial statements only if it exceeds the micro-company size limits (chapter 1, section 1 a). The VAT rules are the same for a toiminimi and a limited company.' },
         { t: 'h2', x: 'Example' },
         { t: 'p', x: 'A salon sells a €100 gift card that only buys its own services and hair-care products (25.5 %). It is a single-purpose voucher: on sale, €79.68 is booked as an advance and €20.32 as VAT for the period of sale. When the customer uses the card, €79.68 is moved to sales with no new VAT. A restaurant sells a €50 gift card that can be spent on food and drinks, alcohol included. On sale, €50 is booked as an advance with no VAT. The customer eats for €40 and orders a glass of wine for €10: the food is €35.24 sales and €4.76 VAT (13.5 %), the wine €7.97 sales and €2.03 VAT (25.5 %), in the period of the dinner. Had the card expired unused, the €50 would have gone to income with no VAT.' },
         { t: 'h2', x: 'Common mistakes' },
@@ -193,7 +196,7 @@ export const lahjakorttienMyynti: Guide = {
           { label: 'Vero: Arvoseteleiden arvonlisäverotuksesta (in Finnish)', href: SRC.vouchers },
           { label: 'Vero: Om mervärdesbeskattning av vouchrar (in Swedish)', href: SRC.vouchersSv },
           { label: 'Finlex: VAT Act 1501/1993, sections 15, 18 e, 18 f, 84, 85 (in Finnish)', href: SRC.avl },
-          { label: 'Finlex: Accounting Act 1336/1997, chapter 2 section 3, chapter 3 section 4 (in Finnish)', href: SRC.kpl },
+          { label: 'Finlex: Accounting Act 1336/1997, chapter 1 section 1 a, chapter 2 section 3, chapter 3 section 4 (in Finnish)', href: SRC.kpl },
         ] },
         { t: 'h2', x: 'Usual questions at no extra cost' },
         { t: 'p', x: 'Debit Credit clients’ usual accounting and tax questions, such as whether a gift card is a single- or multi-purpose voucher and how unused cards are booked, are answered at no extra cost; assignments requiring separate research are charged as additional work. Our accountant works in Finnish and Russian.' },
@@ -226,7 +229,7 @@ export const lahjakorttienMyynti: Guide = {
           'mitmeotstarbeline vautšer: müümisel kogu summa saadud ettemaksuks ilma maksuta; kasutamisel kantakse ettemaks müügiks ostetu maksumääradega ja maks kirjendatakse siis;',
           'kaart aegus ja ettevõte ei võlgne kliendile enam midagi: allesjäänud ettemaks kantakse tuluks; mitmeotstarbeliselt vautšerilt sel hetkel käibemaksu ei kirjendata.',
         ] },
-        { t: 'note', x: 'FIE (toiminimi) võib majandusaasta jooksul kirjendada müüki laekumise alusel (KPL 2:3 §), kuid aastaaruandes korrigeeritakse kanded tekkepõhiseks, kui nende koosmõju ei ole väheoluline: aasta lõpus kasutamata kaardid on saadud ettemaksed, mitte müük. Käibemaksureeglid on FIE-le ja osaühingule samad.' },
+        { t: 'note', x: 'Majandusaasta jooksul võib müüki kirjendada ka laekumise alusel (KPL 2:3 §), kuid aastaaruande (tilinpäätös) koostamisel korrigeeritakse kanded tekkepõhiseks; korrigeerimata võib jätta ainult väheolulised kanded, kui nende koosmõju ei ole oluline (KPL 3:4 §). Aasta lõpus kasutamata kaardid on saadud ettemaksed, mitte müük. FIE (toiminimi) peab aastaaruande koostama ainult siis, kui ta ületab mikroettevõtja suuruspiirid (KPL 1:1 a §). Käibemaksureeglid on FIE-le ja osaühingule samad.' },
         { t: 'h2', x: 'Näide' },
         { t: 'p', x: 'Juuksur müüb 100 € kinkekaardi, millega saab ainult tema teenuseid ja juuksehooldustooteid (25,5 %). See on üheotstarbeline vautšer: müümisel kirjendatakse 79,68 € saadud ettemaksuks ja 20,32 € müügiperioodi käibemaksuks. Kui klient kaarti kasutab, kantakse 79,68 € müügiks ilma uue maksuta. Restoran müüb 50 € kinkekaardi, mida saab kasutada toidule ja jookidele, ka alkoholile. Müümisel kirjendatakse 50 € saadud ettemaksuks ilma maksuta. Klient sööb 40 euro eest ja tellib klaasi veini 10 euro eest: toit on 35,24 € müüki ja 4,76 € maksu (13,5 %), vein 7,97 € müüki ja 2,03 € maksu (25,5 %) õhtusöögi maksuperioodil. Kui kaart oleks aegunud kasutamata, oleks 50 € kantud tuluks ilma käibemaksuta.' },
         { t: 'h2', x: 'Sagedased vead' },
@@ -240,7 +243,7 @@ export const lahjakorttienMyynti: Guide = {
         { t: 'links', items: [
           { label: 'Vero: Arvoseteleiden arvonlisäverotuksesta', href: SRC.vouchers },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 15, 18 e, 18 f, 84 ja 85 §', href: SRC.avl },
-          { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
+          { label: 'Finlex: Kirjanpitolaki 1336/1997, 1 luku 1 a §, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
         ] },
         { t: 'h2', x: 'Tavapärased küsimused ilma lisatasuta' },
         { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks kas kinkekaart on ühe- või mitmeotstarbeline vautšer ja kuidas kasutamata kaarte kirjendada, kuuluvad teenuse sisse lisatasuta; eraldi uurimist vajavad ülesanded on tasulised lisatööd. Raamatupidaja suhtleb soome ja vene keeles.' },
@@ -273,7 +276,7 @@ export const lahjakorttienMyynti: Guide = {
           'багатоцільова картка: під час продажу — уся сума в отриманий аванс, без ALV; під час використання — аванс переносять у виручку за ставками купленого, ALV нараховують у цей момент;',
           'картка спливла і фірма клієнтові більше нічого не винна — залишок авансу переносять у доходи; з багатоцільової картки ALV при цьому не нараховують.',
         ] },
-        { t: 'note', x: 'Toiminimi може протягом року записувати продажі за надходженням грошей (maksuperuste, KPL 2:3 §), але до закриття року такі записи приводять до suoriteperuste, якщо їхній загальний вплив суттєвий: невикористані картки на кінець року — це аванс, а не виручка. Правила ALV однакові для toiminimi та Oy.' },
+        { t: 'note', x: 'Протягом року продажі можна записувати й за надходженням грошей (maksuperuste, KPL 2:3 §), але під час складання tilinpäätös такі записи приводять до suoriteperuste; не виправляти можна лише дрібні записи, якщо їхній загальний вплив несуттєвий (KPL 3:4 §). Невикористані картки на кінець року — це аванс, а не виручка. Toiminimi зобов’язаний складати tilinpäätös, лише якщо перевищує межі розміру мікропідприємства (KPL 1:1 a §). Правила ALV однакові для toiminimi та Oy.' },
         { t: 'h2', x: 'Приклад' },
         { t: 'p', x: 'Салон продає подарункову картку на 100 € лише на свої послуги й засоби для волосся (25,5 %). Це одноцільова картка: під час продажу 79,68 € — аванс, 20,32 € — ALV за період продажу. Коли клієнт стрижеться за карткою, 79,68 € переносять у виручку, нового ALV немає. Ресторан продає картку на 50 €, яку можна витратити на їжу й напої, зокрема алкоголь. Під час продажу 50 € — аванс без ALV. Клієнт їсть на 40 € і замовляє келих вина за 10 €: їжа — 35,24 € виручки і 4,76 € ALV (13,5 %), вино — 7,97 € виручки і 2,03 € ALV (25,5 %), у періоді вечері. Якби картка спливла невикористаною, 50 € перейшли б у доходи без ALV.' },
         { t: 'h2', x: 'Часті помилки' },
@@ -287,7 +290,7 @@ export const lahjakorttienMyynti: Guide = {
         { t: 'links', items: [
           { label: 'Vero: Arvoseteleiden arvonlisäverotuksesta', href: SRC.vouchers },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 15, 18 e, 18 f, 84 ja 85 §', href: SRC.avl },
-          { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
+          { label: 'Finlex: Kirjanpitolaki 1336/1997, 1 luku 1 a §, 2 luku 3 § ja 3 luku 4 §', href: SRC.kpl },
         ] },
         { t: 'h2', x: 'Поточні питання — без доплати' },
         { t: 'p', x: 'Для клієнтів Debit Credit поточні питання з бухгалтерії та податків — наприклад, одноцільова у вас картка чи багатоцільова і як записати невикористані картки — входять в обслуговування без доплати, фінською або російською. Завдання, що потребують окремого вивчення, оплачуються як додаткова робота.' },

@@ -17,7 +17,10 @@ import type { Guide } from './types';
 // - Suomi.fi, Pankkitilin avaaminen yritykselle: "Yksityisenä elinkeinonharjoittajana pystyt käyttämään yrityksesi
 //   rahoja melko vapaasti. Sinun kannattaa kuitenkin avata toiminimellesi oma, henkilökohtaisesta tilistäsi erillinen
 //   pankkitili. Näin sinun on helpompi hahmottaa, mitkä maksut kuuluvat yksityiselämääsi ja mitkä yrityksesi
-//   kirjanpitoon."; "Pankeilla ei ole velvollisuutta avata yritykselle tiliä."
+//   kirjanpitoon."; "Voit yleensä avata toiminimellesi joko tavallisen käyttötilin tai monipuolisemman yritystilin.";
+//   "Pankeilla ei ole velvollisuutta avata yritykselle tiliä."; documents usually required: "korkeintaan kolme kuukautta
+//   vanha kaupparekisteriote", "selvitys yrityksesi toiminnan laadusta", "arvio siitä, kuinka paljon ja kuinka suuria
+//   maksuja yritykselläsi tulee olemaan", "henkilöllisyystodistuksesi".
 // - Vero, syventävä ohje Tulolähdesiirrot, yksityiskäyttöönotot ja yksityissijoitukset luonnollisten henkilöiden ja
 //   henkilöyhtiöiden verotuksessa (A83/200/2018, 25.11.2019 – toistaiseksi): 3.2.2 "Elinkeinonharjoittajan
 //   yksityisliike (toiminimi) ei ole omistajastaan erillinen oikeushenkilö. Elinkeinonharjoittaja ei voi maksaa
@@ -36,8 +39,12 @@ import type { Guide } from './types';
 //   13 luku 1 §: "Yhtiön varoja voidaan jakaa osakkeenomistajille vain sen mukaan kuin tässä laissa säädetään";
 //   "Muu liiketapahtuma, joka vähentää yhtiön varoja tai lisää sen velkoja ilman liiketaloudellista perustetta, on
 //   laitonta varojenjakoa."
-// - Not used: any bank-specific terms for business use of a personal account (only mentioned in general terms);
-//   any claim about how Verohallinto audits treat mixed accounts.
+// - OYL 13:1 lists the forms of distribution (voitonjako etc.); salary and a loan are NOT distribution forms but
+//   ordinary transactions, so the page no longer lists them as "the ways the law allows". OYL does not require an Oy
+//   to have a bank account; "an Oy needs its own account" is our practical conclusion, worded as such.
+// - Not used: bank terms on business use of a personal account (no source; removed 2026-12-24); any claim about how
+//   Verohallinto audits treat mixed accounts. The KPL does not literally require business and private items to be
+//   "separated"; the lead now says only what 2:1 § and 2:5 § require.
 // - Worked example (own arithmetic): 125,50 € incl. VAT 25,5 % = 100,00 € + 25,50 € VAT.
 const VERO = 'https://www.vero.fi';
 
@@ -58,10 +65,10 @@ export const toiminimenOmaPankkitili: Guide = {
     ru: {
       title: 'Нужен ли toiminimi отдельный банковский счёт, или можно пользоваться личным?',
       description: 'Отдельный счёт для toiminimi: что требует закон о бухучёте, как записать личные снятия и вложения (yksityisotto, yksityissijoitus) и чем отличается Oy.',
-      lead: 'Закон не требует от toiminimi отдельного банковского счёта: закон о бухгалтерском учёте требует записывать все деловые операции по документам и отделять их от личных. Но Suomi.fi прямо советует открыть отдельный счёт — так проще понять, какие платежи относятся к бизнесу, а какие к личной жизни.',
+      lead: 'Закон не требует от toiminimi отдельного банковского счёта: закон о бухгалтерском учёте требует записывать расходы, доходы и финансовые операции бизнеса по датированным документам. Но Suomi.fi прямо советует открыть отдельный счёт — так проще понять, какие платежи относятся к бизнесу, а какие к личной жизни.',
       body: [
         { t: 'h2', x: 'Что требует закон — и чего не требует' },
-        { t: 'p', x: 'Частный предприниматель обязан вести бухгалтерию по своей предпринимательской деятельности (KPL 1:1 a §). В бухгалтерию записывают расходы, доходы и финансовые операции (KPL 2:1 §), каждая запись опирается на датированный и пронумерованный документ (tosite), а связь между операцией, документом и записью должна легко прослеживаться (KPL 2:5 §). Небольшой предприниматель в пределах установленных размеров может не вести двойную запись, но и тогда записи должны позволять в любой момент выяснить долги поставщикам и долги клиентов и дать данные для налогов. Требования об отдельном банковском счёте в законе о бухгалтерском учёте нет.' },
+        { t: 'p', x: 'Физическое лицо (кроме занятых сельским хозяйством и рыболовством) обязано вести бухгалтерию по своей предпринимательской и профессиональной деятельности (KPL 1:1 a §). В бухгалтерию записывают расходы, доходы и финансовые операции (KPL 2:1 §), каждая запись опирается на датированный и пронумерованный документ (tosite), а связь между операцией, документом и записью должна легко прослеживаться (KPL 2:5 §). Небольшой предприниматель в пределах установленных размеров может не вести двойную запись, но и тогда записи должны позволять в любой момент выяснить долги поставщикам и долги клиентов и дать данные для налогов. Требования об отдельном банковском счёте в законе о бухгалтерском учёте нет.' },
         { t: 'h2', x: 'Как записывают личные снятия и вложения' },
         { t: 'p', x: 'Toiminimi — не отдельное юридическое лицо: владелец не может платить себе зарплату или заключать договоры со своей фирмой. Поэтому деньги между бизнесом и личным хозяйством не «расход» и не «доход», а изменение собственного капитала:' },
         { t: 'ul', items: [
@@ -75,10 +82,10 @@ export const toiminimenOmaPankkitili: Guide = {
           'Ясность: выписка по счёту бизнеса — это почти готовый список операций, а не смесь продуктов, аренды квартиры и счетов клиентов.',
           'Меньше работы бухгалтеру: каждую личную строку на общем счёте приходится разбирать отдельно, и это время.',
           'Проверка и запросы налоговой администрации (Vero): деловые поступления и расходы на отдельном счёте проще показать и объяснить.',
-          'Условия банка: у банков есть свои условия о том, можно ли пользоваться личным счётом для предпринимательства; уточните их в своём банке. Обязанности открыть счёт фирме у банка нет, поэтому лучше начать заранее.',
+          'Открытие счёта: по Suomi.fi, для toiminimi обычно можно открыть обычный расчётный счёт или более функциональный счёт для бизнеса; банк обычно просит выписку из торгового реестра не старше трёх месяцев, описание деятельности, оценку объёма платежей и удостоверение личности. Обязанности открыть счёт фирме у банка нет, поэтому лучше начать заранее.',
         ] },
         { t: 'h2', x: 'Osakeyhtiö: деньги фирмы — не деньги владельца' },
-        { t: 'p', x: 'Osakeyhtiö — отдельное от акционеров юридическое лицо (OYL 1:2 §). Средства компании можно передавать акционерам только так, как предусматривает закон об акционерных обществах: например, дивиденды, зарплата за работу или займ по договору. Иная операция, которая уменьшает средства компании без делового основания, — незаконное распределение средств (OYL 13:1 §). Поэтому у Oy нужен свой счёт, а «просто взять деньги себе», как в toiminimi, нельзя.' },
+        { t: 'p', x: 'Osakeyhtiö — отдельное от акционеров юридическое лицо (OYL 1:2 §). Распределять средства компании акционерам можно только способами, предусмотренными законом об акционерных обществах (например, дивиденды), а иная операция, которая уменьшает средства компании без делового основания, — незаконное распределение средств (OYL 13:1 §). Зарплата за работу или заём по договору — обычные сделки, и у них должно быть деловое основание. Поэтому на практике у Oy свой счёт, а «просто взять деньги себе», как в toiminimi, нельзя.' },
         { t: 'h2', x: 'Частые ошибки' },
         { t: 'ul', items: [
           'Записывать личные снятия в расходы фирмы — они не уменьшают прибыль.',
@@ -99,14 +106,14 @@ export const toiminimenOmaPankkitili: Guide = {
       ],
       faq: [
         { q: 'Обязан ли toiminimi иметь отдельный банковский счёт?', a: 'Нет, закон о бухгалтерском учёте этого не требует. Он требует записывать все деловые операции по документам. Suomi.fi советует всё же открыть отдельный счёт.' },
-        { q: 'Я перевёл себе деньги со счёта фирмы. Это расход?', a: 'Нет. Это личное снятие (yksityisotto): оно не уменьшает прибыль и не облагается отдельно, налог считается с прибыли бизнеса.' },
-        { q: 'Можно ли у Oy пользоваться личным счётом владельца?', a: 'Не стоит: Oy — отдельное юридическое лицо, его деньги не принадлежат владельцу. Средства компании передают владельцу только по закону — дивидендами, зарплатой или займом по договору.' },
+        { q: 'Я перевёл себе деньги со счёта фирмы. Это расход?', a: 'Нет. Это личное снятие (yksityisotto): оно не уменьшает прибыль, налог считается с прибыли бизнеса. Но проценты по займу, которым из-за снятий пришлось покрыть отрицательный собственный капитал, не вычитаются.' },
+        { q: 'Можно ли у Oy пользоваться личным счётом владельца?', a: 'Не стоит: Oy — отдельное юридическое лицо, его деньги не принадлежат владельцу. Владелец получает их только как распределение по закону (например, дивиденды) или по сделке с деловым основанием, например зарплату за работу.' },
       ],
     },
     fi: {
       title: 'Pitääkö toiminimellä olla oma pankkitili, vai voinko käyttää henkilökohtaista tiliä?',
       description: 'Toiminimen oma pankkitili: mitä kirjanpitolaki vaatii, miten yksityisotot ja -sijoitukset kirjataan ja miksi osakeyhtiössä tilanne on toinen.',
-      lead: 'Laki ei vaadi toiminimeltä erillistä pankkitiliä: kirjanpitolaki vaatii, että kaikki liiketapahtumat kirjataan tositteiden perusteella ja erotetaan yksityistaloudesta. Suomi.fi kuitenkin neuvoo avaamaan oman tilin, koska silloin on helpompi hahmottaa, mitkä maksut kuuluvat yritykselle ja mitkä yksityiselämään.',
+      lead: 'Laki ei vaadi toiminimeltä erillistä pankkitiliä: kirjanpitolaki vaatii, että liiketoiminnan menot, tulot ja rahoitustapahtumat kirjataan päivättyjen tositteiden perusteella. Suomi.fi kuitenkin neuvoo avaamaan oman tilin, koska silloin on helpompi hahmottaa, mitkä maksut kuuluvat yritykselle ja mitkä yksityiselämään.',
       body: [
         { t: 'h2', x: 'Mitä laki vaatii – ja mitä ei' },
         { t: 'p', x: 'Luonnollinen henkilö on kirjanpitovelvollinen harjoittamastaan liike- ja ammattitoiminnasta (KPL 1:1 a §). Kirjanpitoon merkitään menot, tulot ja rahoitustapahtumat (KPL 2:1 §), jokaisen kirjauksen on perustuttava päivättyyn ja numeroituun tositteeseen, ja liiketapahtuman, tositteen ja kirjauksen yhteyden on oltava vaikeuksitta todettavissa (KPL 2:5 §). Pieni ammatin- tai liikkeenharjoittaja voi kokorajojen puitteissa jättää kahdenkertaisen kirjanpidon pitämättä, mutta silloinkin merkinnöistä on voitava jatkuvasti selvittää ostovelat ja myyntisaamiset ja saada verotukseen tarvittavat tiedot. Erillistä pankkitiliä kirjanpitolaki ei vaadi.' },
@@ -123,10 +130,10 @@ export const toiminimenOmaPankkitili: Guide = {
           'Selkeys: yritystilin tiliote on lähes valmis luettelo liiketapahtumista, ei sekoitus ruokaostoksia, asunnon vuokraa ja asiakkaiden suorituksia.',
           'Vähemmän työtä kirjanpitäjälle: jokainen yhteisen tilin yksityinen rivi on käytävä läpi erikseen, ja se vie aikaa.',
           'Verohallinnon tarkastukset ja selvityspyynnöt: omalla tilillä olevat yrityksen tulot ja menot on helpompi osoittaa ja selittää.',
-          'Pankin ehdot: pankeilla on omat ehtonsa henkilökohtaisen tilin käytöstä yritystoimintaan, joten tarkista oman pankkisi ehdot. Pankilla ei ole velvollisuutta avata yritykselle tiliä, joten tili kannattaa hakea ajoissa.',
+          'Tilin avaaminen: Suomi.fi:n mukaan toiminimelle voi yleensä avata tavallisen käyttötilin tai monipuolisemman yritystilin, ja pankki pyytää yleensä enintään kolme kuukautta vanhan kaupparekisteriotteen, selvityksen toiminnasta, arvion maksuliikenteestä ja henkilöllisyystodistuksen. Pankilla ei ole velvollisuutta avata yritykselle tiliä, joten tili kannattaa hakea ajoissa.',
         ] },
         { t: 'h2', x: 'Osakeyhtiö: yhtiön rahat eivät ole omistajan' },
-        { t: 'p', x: 'Osakeyhtiö on osakkeenomistajistaan erillinen oikeushenkilö (OYL 1:2 §). Yhtiön varoja voidaan jakaa osakkeenomistajille vain osakeyhtiölain mukaan, ja muu liiketapahtuma, joka vähentää yhtiön varoja ilman liiketaloudellista perustetta, on laitonta varojenjakoa (OYL 13:1 §). Rahaa saa omistajalle esimerkiksi osinkona, palkkana työstä tai sopimukseen perustuvana lainana. Siksi osakeyhtiöllä on oltava oma tili, eikä rahaa voi ”vain nostaa” kuten toiminimessä.' },
+        { t: 'p', x: 'Osakeyhtiö on osakkeenomistajistaan erillinen oikeushenkilö (OYL 1:2 §). Yhtiön varoja voidaan jakaa osakkeenomistajille vain osakeyhtiölain mukaan, ja muu liiketapahtuma, joka vähentää yhtiön varoja ilman liiketaloudellista perustetta, on laitonta varojenjakoa (OYL 13:1 §). Varojenjakoa on esimerkiksi osinko; palkka tehdystä työstä tai sopimukseen perustuva laina ovat tavallisia liiketapahtumia, joilla on oltava liiketaloudellinen peruste. Siksi osakeyhtiöllä on käytännössä oma tili, eikä rahaa voi ”vain nostaa” kuten toiminimessä.' },
         { t: 'h2', x: 'Yleiset virheet' },
         { t: 'ul', items: [
           'Yksityisotot kirjataan yrityksen kuluiksi – ne eivät pienennä tulosta.',
@@ -147,14 +154,14 @@ export const toiminimenOmaPankkitili: Guide = {
       ],
       faq: [
         { q: 'Onko toiminimellä pakko olla oma pankkitili?', a: 'Ei. Kirjanpitolaki ei vaadi erillistä tiliä, vaan että kaikki liiketapahtumat kirjataan tositteiden perusteella. Suomi.fi kuitenkin suosittelee omaa tiliä.' },
-        { q: 'Siirsin rahaa yrityksen tililtä itselleni. Onko se kulu?', a: 'Ei. Se on yksityisotto: se ei pienennä tulosta eikä sitä veroteta erikseen, vaan vero lasketaan yrityksen tuloksesta.' },
-        { q: 'Voiko osakeyhtiö käyttää omistajan henkilökohtaista tiliä?', a: 'Ei kannata: osakeyhtiö on erillinen oikeushenkilö, eivätkä sen rahat ole omistajan. Varoja siirretään omistajalle vain lain mukaan, esimerkiksi osinkona, palkkana tai sopimukseen perustuvana lainana.' },
+        { q: 'Siirsin rahaa yrityksen tililtä itselleni. Onko se kulu?', a: 'Ei. Se on yksityisotto: se ei pienennä tulosta, vaan vero lasketaan yrityksen tuloksesta. Jos yksityisotot tekevät omasta pääomasta negatiivisen ja niitä rahoitetaan lainalla, sen korkoja ei voi vähentää.' },
+        { q: 'Voiko osakeyhtiö käyttää omistajan henkilökohtaista tiliä?', a: 'Ei kannata: osakeyhtiö on erillinen oikeushenkilö, eivätkä sen rahat ole omistajan. Omistaja saa niitä vain lain mukaisena varojenjakona, kuten osinkona, tai liiketapahtumana, jolla on liiketaloudellinen peruste, kuten palkkana työstä.' },
       ],
     },
     en: {
       title: 'Does a sole trader (toiminimi) need a separate bank account, or can I use my personal one?',
       description: 'Separate bank account for a Finnish sole trader: what the Accounting Act requires, how private withdrawals and deposits are booked, and how an Oy differs.',
-      lead: 'The law does not require a sole trader to have a separate bank account: the Accounting Act requires every business transaction to be recorded on the basis of a voucher and kept apart from private items. Suomi.fi nevertheless advises opening a separate account, because it makes it easier to see which payments belong to the business and which to your private life.',
+      lead: 'The law does not require a sole trader to have a separate bank account: the Accounting Act requires the business’s expenses, income and financing transactions to be recorded on the basis of dated vouchers. Suomi.fi nevertheless advises opening a separate account, because it makes it easier to see which payments belong to the business and which to your private life.',
       body: [
         { t: 'h2', x: 'What the law requires – and what it does not' },
         { t: 'p', x: 'A natural person must keep accounts of their business and professional activity (KPL 1:1 a §). Expenses, income and financing transactions are recorded (KPL 2:1 §), each entry must be based on a dated and numbered voucher, and the link between the transaction, the voucher and the entry must be easy to trace (KPL 2:5 §). A small trader within the size limits may skip double-entry bookkeeping, but the records must still show trade payables and receivables at any time and give the information needed for taxation. The Accounting Act does not require a separate bank account.' },
@@ -171,10 +178,10 @@ export const toiminimenOmaPankkitili: Guide = {
           'Clarity: the business account statement is almost a ready list of business transactions, not a mix of groceries, home rent and customer payments.',
           'Less work for your accountant: every private line on a shared account has to be sorted out separately, and that takes time.',
           'Tax audits and requests from the Finnish Tax Administration (Vero): business income and expenses on their own account are easier to show and explain.',
-          'Bank terms: banks have their own terms on using a personal account for business, so check your bank\'s terms. A bank is not obliged to open an account for a business, so apply in good time.',
+          'Opening the account: according to Suomi.fi, a toiminimi can usually open either an ordinary current account or a fuller business account, and the bank usually asks for a trade register extract no older than three months, a description of the business, an estimate of its payments and your ID. A bank is not obliged to open an account for a business, so apply in good time.',
         ] },
         { t: 'h2', x: 'Limited company (Oy): company money is not the owner\'s' },
-        { t: 'p', x: 'A limited company is a legal person separate from its shareholders (OYL 1:2 §). Company funds may be distributed to shareholders only as the Limited Liability Companies Act provides, and any other transaction that reduces the company\'s assets without a business reason is an unlawful distribution of funds (OYL 13:1 §). Money reaches the owner, for example, as a dividend, as pay for work or as a loan under a written agreement. An Oy therefore needs its own account, and you cannot simply withdraw money as in a toiminimi.' },
+        { t: 'p', x: 'A limited company is a legal person separate from its shareholders (OYL 1:2 §). Company funds may be distributed to shareholders only as the Limited Liability Companies Act provides, and any other transaction that reduces the company\'s assets without a business reason is an unlawful distribution of funds (OYL 13:1 §). A dividend is one such distribution; pay for work done or a loan under an agreement are ordinary transactions that need a business reason. In practice an Oy therefore has its own account, and you cannot simply withdraw money as in a toiminimi.' },
         { t: 'h2', x: 'Common mistakes' },
         { t: 'ul', items: [
           'Booking private withdrawals as business expenses – they do not reduce the profit.',
@@ -195,14 +202,14 @@ export const toiminimenOmaPankkitili: Guide = {
       ],
       faq: [
         { q: 'Must a sole trader have a separate bank account?', a: 'No. The Accounting Act does not require one; it requires every business transaction to be recorded on the basis of a voucher. Suomi.fi still recommends a separate account.' },
-        { q: 'I moved money from the business account to myself. Is it an expense?', a: 'No. It is a private withdrawal (yksityisotto): it does not reduce the profit and is not taxed separately – tax is calculated on the business profit.' },
-        { q: 'Can a limited company use the owner\'s personal account?', a: 'It should not: an Oy is a separate legal person and its money does not belong to the owner. Funds pass to the owner only as the law allows – as a dividend, salary or a loan under an agreement.' },
+        { q: 'I moved money from the business account to myself. Is it an expense?', a: 'No. It is a private withdrawal (yksityisotto): it does not reduce the profit, and tax is calculated on the business profit. But if withdrawals make equity negative and are financed with a loan, that loan’s interest is not deductible.' },
+        { q: 'Can a limited company use the owner\'s personal account?', a: 'It should not: an Oy is a separate legal person and its money does not belong to the owner. The owner receives it only as a lawful distribution, such as a dividend, or through a transaction with a business reason, such as pay for work.' },
       ],
     },
     et: {
       title: 'Kas toiminimil peab olema eraldi pangakonto või võin kasutada isiklikku kontot?',
       description: 'Eraldi pangakonto Soome FIE-le (toiminimi): mida nõuab raamatupidamisseadus, kuidas kirjendada eraväljavõtted ja -sissemaksed ning miks osaühingus on teisiti.',
-      lead: 'Seadus ei nõua toiminimilt eraldi pangakontot: raamatupidamisseadus nõuab, et kõik äritehingud kirjendataks dokumentide alusel ja hoitaks eraeluga seotust lahus. Suomi.fi soovitab siiski avada eraldi konto, sest siis on lihtsam aru saada, millised maksed kuuluvad ettevõttele ja millised eraellu.',
+      lead: 'Seadus ei nõua toiminimilt eraldi pangakontot: raamatupidamisseadus nõuab, et ettevõtte kulud, tulud ja finantstehingud kirjendataks dateeritud dokumentide alusel. Suomi.fi soovitab siiski avada eraldi konto, sest siis on lihtsam aru saada, millised maksed kuuluvad ettevõttele ja millised eraellu.',
       body: [
         { t: 'h2', x: 'Mida seadus nõuab – ja mida mitte' },
         { t: 'p', x: 'Füüsiline isik on raamatupidamiskohustuslane oma äri- ja kutsetegevuse osas (KPL 1:1 a §). Raamatupidamisse kantakse kulud, tulud ja finantstehingud (KPL 2:1 §), iga kirje peab põhinema dateeritud ja nummerdatud dokumendil ning tehingu, dokumendi ja kirje seos peab olema hõlpsasti tuvastatav (KPL 2:5 §). Väike ettevõtja võib suuruspiiride piires jätta kahekordse raamatupidamise pidamata, kuid ka siis peab kirjetest saama igal ajal teada võlad tarnijatele ja nõuded klientidele ning maksustamiseks vajalikud andmed. Eraldi pangakontot raamatupidamisseadus ei nõua.' },
@@ -219,10 +226,10 @@ export const toiminimenOmaPankkitili: Guide = {
           'Selgus: ettevõtte konto väljavõte on peaaegu valmis äritehingute nimekiri, mitte segu toidupoest, korteri üürist ja klientide maksetest.',
           'Vähem tööd raamatupidajale: ühise konto iga isiklik rida tuleb eraldi läbi vaadata ja see võtab aega.',
           'Soome maksuameti (Vero) kontrollid ja päringud: eraldi kontol olevaid ettevõtte tulusid ja kulusid on lihtsam näidata ja selgitada.',
-          'Panga tingimused: pankadel on omad tingimused isikliku konto kasutamiseks ettevõtluses, seega kontrolli oma panga tingimusi. Pangal ei ole kohustust ettevõttele kontot avada, nii et taotle seda aegsasti.',
+          'Konto avamine: Suomi.fi järgi saab toiminimile tavaliselt avada kas tavalise arvelduskonto või mitmekülgsema ettevõttekonto ning pank küsib tavaliselt kuni kolm kuud vana äriregistri väljavõtet, tegevuse kirjeldust, maksete mahu hinnangut ja isikut tõendavat dokumenti. Pangal ei ole kohustust ettevõttele kontot avada, nii et taotle seda aegsasti.',
         ] },
         { t: 'h2', x: 'Osaühing (Oy): ettevõtte raha ei ole omaniku raha' },
-        { t: 'p', x: 'Osaühing on aktsionäridest eraldi juriidiline isik (OYL 1:2 §). Ühingu vara võib aktsionäridele jaotada ainult osaühinguseaduse kohaselt ning muu tehing, mis vähendab ühingu vara ilma ärilise põhjuseta, on ebaseaduslik vara jaotamine (OYL 13:1 §). Omanik saab raha näiteks dividendina, töötasuna või lepingu alusel laenuna. Seetõttu on Oy-l vaja oma kontot ning raha ei saa lihtsalt välja võtta nagu toiminimis.' },
+        { t: 'p', x: 'Osaühing on aktsionäridest eraldi juriidiline isik (OYL 1:2 §). Ühingu vara võib aktsionäridele jaotada ainult osaühinguseaduse kohaselt ning muu tehing, mis vähendab ühingu vara ilma ärilise põhjuseta, on ebaseaduslik vara jaotamine (OYL 13:1 §). Vara jaotamine on näiteks dividend; töötasu tehtud töö eest või lepingu alusel laen on tavalised tehingud, millel peab olema äriline põhjus. Seetõttu on Oy-l praktikas oma konto ning raha ei saa lihtsalt välja võtta nagu toiminimis.' },
         { t: 'h2', x: 'Sagedased vead' },
         { t: 'ul', items: [
           'Eraväljavõtete kirjendamine ettevõtte kuludeks – need ei vähenda kasumit.',
@@ -243,17 +250,17 @@ export const toiminimenOmaPankkitili: Guide = {
       ],
       faq: [
         { q: 'Kas toiminimil peab olema eraldi pangakonto?', a: 'Ei. Raamatupidamisseadus seda ei nõua; see nõuab, et kõik äritehingud kirjendataks dokumentide alusel. Suomi.fi soovitab siiski eraldi kontot.' },
-        { q: 'Kandsin ettevõtte kontolt raha endale. Kas see on kulu?', a: 'Ei. See on eraväljavõte (yksityisotto): see ei vähenda kasumit ja seda ei maksustata eraldi – maks arvutatakse ettevõtte kasumilt.' },
-        { q: 'Kas osaühing võib kasutada omaniku isiklikku kontot?', a: 'Ei tasu: Oy on eraldi juriidiline isik ja tema raha ei kuulu omanikule. Vara antakse omanikule üle ainult seaduse kohaselt – dividendina, töötasuna või lepingu alusel laenuna.' },
+        { q: 'Kandsin ettevõtte kontolt raha endale. Kas see on kulu?', a: 'Ei. See on eraväljavõte (yksityisotto): see ei vähenda kasumit ja maks arvutatakse ettevõtte kasumilt. Kui eraväljavõtted muudavad omakapitali negatiivseks ja neid rahastatakse laenuga, ei saa selle laenu intresse maha arvata.' },
+        { q: 'Kas osaühing võib kasutada omaniku isiklikku kontot?', a: 'Ei tasu: Oy on eraldi juriidiline isik ja tema raha ei kuulu omanikule. Omanik saab seda ainult seadusliku vara jaotamisena, näiteks dividendina, või ärilise põhjusega tehingu kaudu, näiteks töötasuna.' },
       ],
     },
     uk: {
       title: 'Чи потрібен toiminimi окремий банківський рахунок, чи можна користуватися особистим?',
       description: 'Окремий рахунок для toiminimi: що вимагає закон про бухоблік, як записати особисті зняття та вкладення (yksityisotto, yksityissijoitus) і чим відрізняється Oy.',
-      lead: 'Закон не вимагає від toiminimi окремого банківського рахунку: закон про бухгалтерський облік вимагає записувати всі ділові операції за документами й відокремлювати їх від особистих. Але Suomi.fi прямо радить відкрити окремий рахунок — так простіше зрозуміти, які платежі стосуються бізнесу, а які особистого життя.',
+      lead: 'Закон не вимагає від toiminimi окремого банківського рахунку: закон про бухгалтерський облік вимагає записувати витрати, доходи й фінансові операції бізнесу за датованими документами. Але Suomi.fi прямо радить відкрити окремий рахунок — так простіше зрозуміти, які платежі стосуються бізнесу, а які особистого життя.',
       body: [
         { t: 'h2', x: 'Що вимагає закон — і чого не вимагає' },
-        { t: 'p', x: 'Приватний підприємець зобов’язаний вести облік своєї підприємницької діяльності (KPL 1:1 a §). В облік записують витрати, доходи й фінансові операції (KPL 2:1 §), кожен запис ґрунтується на датованому й пронумерованому документі (tosite), а зв’язок між операцією, документом і записом має легко простежуватися (KPL 2:5 §). Невеликий підприємець у встановлених межах розміру може не вести подвійного запису, але й тоді записи мають у будь-який момент показувати борги постачальникам і борги клієнтів та давати дані для податків. Вимоги про окремий банківський рахунок у законі про бухгалтерський облік немає.' },
+        { t: 'p', x: 'Фізична особа (крім тих, хто займається сільським господарством і рибальством) зобов’язана вести облік своєї підприємницької та професійної діяльності (KPL 1:1 a §). В облік записують витрати, доходи й фінансові операції (KPL 2:1 §), кожен запис ґрунтується на датованому й пронумерованому документі (tosite), а зв’язок між операцією, документом і записом має легко простежуватися (KPL 2:5 §). Невеликий підприємець у встановлених межах розміру може не вести подвійного запису, але й тоді записи мають у будь-який момент показувати борги постачальникам і борги клієнтів та давати дані для податків. Вимоги про окремий банківський рахунок у законі про бухгалтерський облік немає.' },
         { t: 'h2', x: 'Як записують особисті зняття та вкладення' },
         { t: 'p', x: 'Toiminimi — не окрема юридична особа: власник не може платити собі зарплату чи укладати договори зі своєю фірмою. Тому гроші між бізнесом і особистим господарством — не «витрата» і не «дохід», а зміна власного капіталу:' },
         { t: 'ul', items: [
@@ -267,10 +274,10 @@ export const toiminimenOmaPankkitili: Guide = {
           'Ясність: виписка з рахунку бізнесу — це майже готовий перелік операцій, а не суміш продуктів, оренди квартири й платежів клієнтів.',
           'Менше роботи бухгалтеру: кожен особистий рядок на спільному рахунку доводиться розбирати окремо, і це час.',
           'Перевірки й запити Податкової адміністрації (Vero): ділові надходження й витрати на окремому рахунку простіше показати й пояснити.',
-          'Умови банку: банки мають власні умови щодо використання особистого рахунку для підприємництва; уточніть їх у своєму банку. Обов’язку відкрити рахунок фірмі банк не має, тож краще почати заздалегідь.',
+          'Відкриття рахунку: за Suomi.fi, для toiminimi зазвичай можна відкрити звичайний поточний рахунок або функціональніший рахунок для бізнесу; банк зазвичай просить виписку з торговельного реєстру не старшу за три місяці, опис діяльності, оцінку обсягу платежів і посвідчення особи. Обов’язку відкрити рахунок фірмі банк не має, тож краще почати заздалегідь.',
         ] },
         { t: 'h2', x: 'Osakeyhtiö: гроші фірми — не гроші власника' },
-        { t: 'p', x: 'Osakeyhtiö — окрема від акціонерів юридична особа (OYL 1:2 §). Кошти компанії можна передавати акціонерам лише так, як передбачає закон про акціонерні товариства, а інша операція, що зменшує кошти компанії без ділової підстави, — незаконний розподіл коштів (OYL 13:1 §). Власник отримує гроші, наприклад, як дивіденди, зарплату за роботу або позику за договором. Тому Oy потрібен свій рахунок, а «просто взяти гроші собі», як у toiminimi, не можна.' },
+        { t: 'p', x: 'Osakeyhtiö — окрема від акціонерів юридична особа (OYL 1:2 §). Розподіляти кошти компанії акціонерам можна лише способами, передбаченими законом про акціонерні товариства (наприклад, дивіденди), а інша операція, що зменшує кошти компанії без ділової підстави, — незаконний розподіл коштів (OYL 13:1 §). Зарплата за роботу або позика за договором — звичайні операції, і вони мають мати ділову підставу. Тому на практиці Oy має свій рахунок, а «просто взяти гроші собі», як у toiminimi, не можна.' },
         { t: 'h2', x: 'Часті помилки' },
         { t: 'ul', items: [
           'Записувати особисті зняття у витрати фірми — вони не зменшують прибуток.',
@@ -291,8 +298,8 @@ export const toiminimenOmaPankkitili: Guide = {
       ],
       faq: [
         { q: 'Чи зобов’язаний toiminimi мати окремий банківський рахунок?', a: 'Ні, закон про бухгалтерський облік цього не вимагає. Він вимагає записувати всі ділові операції за документами. Suomi.fi радить усе ж відкрити окремий рахунок.' },
-        { q: 'Я переказав собі гроші з рахунку фірми. Це витрата?', a: 'Ні. Це особисте зняття (yksityisotto): воно не зменшує прибуток і окремо не оподатковується, податок рахують із прибутку бізнесу.' },
-        { q: 'Чи може Oy користуватися особистим рахунком власника?', a: 'Не варто: Oy — окрема юридична особа, її гроші не належать власнику. Кошти компанії передають власнику лише за законом — дивідендами, зарплатою або позикою за договором.' },
+        { q: 'Я переказав собі гроші з рахунку фірми. Це витрата?', a: 'Ні. Це особисте зняття (yksityisotto): воно не зменшує прибуток, податок рахують із прибутку бізнесу. Але відсотки за позикою, якою через зняття довелося покрити від’ємний власний капітал, не віднімаються.' },
+        { q: 'Чи може Oy користуватися особистим рахунком власника?', a: 'Не варто: Oy — окрема юридична особа, її гроші не належать власнику. Власник отримує їх лише як розподіл за законом (наприклад, дивіденди) або через операцію з діловою підставою, наприклад зарплату за роботу.' },
       ],
     },
   },
