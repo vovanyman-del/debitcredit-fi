@@ -18,11 +18,16 @@ async function open(options) {
 }
 const leaf = page => page.locator('canvas.scene').evaluate(el => Number(el.dataset.leaf ?? 0));
 const face = (page, kind) => page.locator('.folio-hero[data-face="' + kind + '"]').waitFor();
-const settled = page => page.waitForFunction(async () => {
-  const el = document.querySelector('canvas.scene'), before = el.dataset.leaf;
-  await new Promise(done => setTimeout(done, 160));
-  return before === el.dataset.leaf && Math.abs(before - Math.round(before)) < .002;
-});
+async function settled(page) {
+  // The same whole leaf, read five times in a row.
+  for (let same = 0, before = NaN, tries = 0; same < 5; tries++) {
+    assert(tries < 200, 'The book never comes to rest');
+    const now = await leaf(page);
+    same = now === before && Number.isInteger(now) ? same + 1 : 0;
+    before = now;
+    await page.waitForTimeout(60);
+  }
+}
 const ink = page => page.locator('canvas.scene').evaluate(el => {
   const { data } = el.getContext('2d').getImageData(el.width * .2, el.height * .3, el.width * .3, el.height * .3);
   let sum = 0;
@@ -43,7 +48,7 @@ async function mouse() {
   await page.mouse.move(...at(.86, .5));
   await page.mouse.move(...at(.71, .5), { steps: 12 });
   await face(page, 1);
-  await page.mouse.move(...at(.3, .5), { steps: 3 });
+  await page.mouse.move(...at(.3, .5));
   await settled(page);
   pages.push(await ink(page));
   assert.notEqual(pages[0], pages[1], 'A new document lies open');
@@ -106,6 +111,8 @@ async function reduced() {
   console.log('reduced motion OK');
 }
 try {
-  await Promise.all([mouse(), touch(), reduced()]);
+  await mouse();
+  await touch();
+  await reduced();
   assert.deepEqual(errors, []);
 } finally { await browser.close(); }

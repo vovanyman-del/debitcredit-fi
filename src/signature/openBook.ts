@@ -22,6 +22,7 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   const ctx = canvas.getContext('2d')!;
   const pictures = new Map<number, HTMLImageElement>();
   let running = !calm.matches, ready = false, loading = false, ended = false, visible = false, touched = false;
+  let painted = false;  // until then the still underneath shows the first document
   // Where the book is open, counted in leaves; where it is going; how far the next leaf leans.
   let leaf = 0, goal = 0, speed = 0, lean = 0;
   let kind = 0, phase = -1, frame = 0, last = 0, over = false, tapped = false;
@@ -36,6 +37,7 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
     pictures.set(index, image);
   }
   function paint(image: HTMLImageElement, alpha = 1) {
+    painted = true;
     ctx.globalAlpha = alpha;
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = 1;
@@ -48,7 +50,7 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
       if (image) {
         if (canvas.width !== image.naturalWidth) { canvas.width = image.naturalWidth; canvas.height = image.naturalHeight; }
         paint(image);
-      } else fetchPicture(rest).then(() => { if (!ended) draw(); }, () => {});
+      } else if (rest || painted) fetchPicture(rest).then(() => { if (!ended) draw(); }, () => {});
       return;
     }
     const low = Math.floor(at / stride) * stride, rest = (at - low) / stride;
