@@ -116,6 +116,9 @@ import type { Guide } from './types';
 //   219,00 € and unemployment 26,70 €.
 //
 // Updated for 2027 (verified 2026-12-24); the 2026 rates quoted above are history:
+// - Act 412/2026 (in force 1.6.2026; https://www.finlex.fi/fi/lainsaadanto/2001/55): TSL 1:3 § 3 mom. "määräaikaisuus ei
+//   kuitenkaan edellytä perusteltua syytä, jos kysymys on ensimmäisestä työsuhteesta ... viiden vuoden aikana"; max "yksi
+//   vuosi"; 2:4 § 3 kohta "määräaikaisuuden peruste tai ilmoitus siitä, että kysymys on ... ilman perusteltua syytä".
 // - Vero, Sosiaalivakuutusmaksut (updated 11.12.2026; EN 12/11/2026), columns "2027 / 2026":
 //   "Työnantajan sairausvakuutusmaksu 1,87 % 1,91 %"; "Työntekijän eläkevakuutusmaksu 7,30 % 7,30 %";
 //   "Sopimustyönantajan eläkemaksu keskimäärin ... 17,10 % 17,10 %"; "Työnantajan osuus 0,26 %, jos
@@ -180,7 +183,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Selvityksestä on käytävä ilmi ainakin nämä tiedot:' },
         { t: 'ul', items: [
           'työnantaja ja työntekijä sekä heidän koti- tai liikepaikkansa',
-          'työnteon alkamisajankohta ja määräaikaisessa työsopimuksessa päättymisaika sekä määräaikaisuuden peruste',
+          'työnteon alkamisajankohta ja määräaikaisessa työsopimuksessa päättymisaika sekä määräaikaisuuden peruste tai ilmoitus siitä, että sopimus on tehty ilman perusteltua syytä (1.6.2026 alkaen mahdollista, kun kyse on ensimmäisestä työsuhteesta samaan työnantajaan viiteen vuoteen, enintään vuodeksi)',
           'työntekopaikka ja pääasialliset työtehtävät',
           'palkan ja muun vastikkeen määräytymisen perusteet sekä palkanmaksukausi',
           'noudatettava työaika',
@@ -296,7 +299,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'В описании должны быть как минимум:' },
         { t: 'ul', items: [
           'работодатель и работник, их место жительства или место деятельности',
-          'дата начала работы, а для срочного договора — дата окончания и основание срочности',
+          'дата начала работы, а для срочного договора — дата окончания и основание срочности или указание, что договор заключён без обоснованной причины (с 1.6.2026 это возможно, если работник впервые за пять лет нанимается к этому работодателю, не более чем на год)',
           'место работы и основные обязанности',
           'основания расчёта зарплаты и других вознаграждений, период выплаты зарплаты',
           'рабочее время',
@@ -412,7 +415,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'The statement must include at least:' },
         { t: 'ul', items: [
           'the employer and the employee and their domicile or place of business',
-          'the start date and, for a fixed-term contract, the end date and the reason for the fixed term',
+          'the start date and, for a fixed-term contract, the end date and the reason for the fixed term, or a statement that it was made without a justified reason (possible since 1 June 2026 for the first employment with the same employer in five years, for at most one year)',
           'the place of work and the main duties',
           'the basis for pay and other remuneration and the pay period',
           'the working time',
@@ -528,7 +531,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Ülevaates peavad olema vähemalt:' },
         { t: 'ul', items: [
           'tööandja ja töötaja ning nende elu- või tegevuskoht',
-          'töö alguse aeg ning tähtajalise lepingu korral lõppaeg ja tähtajalisuse põhjus',
+          'töö alguse aeg ning tähtajalise lepingu korral lõppaeg ja tähtajalisuse põhjus või teade, et leping on sõlmitud põhjendatud põhjuseta (alates 1.6.2026 võimalik, kui tegu on viie aasta jooksul esimese töösuhtega sama tööandja juures, kuni üheks aastaks)',
           'töökoht ja peamised tööülesanded',
           'palga ja muu tasu määramise alused ning palgaperiood',
           'kehtiv tööaeg',
@@ -644,7 +647,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'В описі мають бути щонайменше:' },
         { t: 'ul', items: [
           'роботодавець і працівник, їхнє місце проживання або діяльності',
-          'дата початку роботи, а для строкового договору — дата закінчення і підстава строковості',
+          'дата початку роботи, а для строкового договору — дата закінчення і підстава строковості або зазначення, що договір укладено без обґрунтованої причини (з 1.6.2026 це можливо, якщо працівник уперше за п’ять років наймається до цього роботодавця, не більш як на рік)',
           'місце роботи та основні обовʼязки',
           'підстави розрахунку зарплати й інших винагород, період виплати зарплати',
           'робочий час',

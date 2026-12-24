@@ -6,9 +6,10 @@ import type { Guide } from './types';
 // Y-tunnus usually within a few business days. Audit not mandatory for a small company
 // (must exceed at most one of: turnover 200 000 €, balance 100 000 €, avg 3
 // employees, in two consecutive years).
-// Updated for 2027 (verified 2026-12-24): PRH fees for 2027 are not published. The 2026 decree (1216/2025) covers
-//   2026 only; for 2027 only a draft exists: "luonnos Patentti- ja rekisterihallituksen maksullisista suoritteista
-//   vuonna 2027 annettavaksi asetukseksi (VN/33390/2026)" (yrittajat.fi, 26.11.2026). 300 € / 400 € stay as 2026 fees.
+// Updated for 2027 (verified 2026-12-24): PRH, "Muutoksia PRH:n maksuihin 1.1.2027 alkaen" (8.12.2026,
+//   prh.fi/fi/tietoa_prhsta/uutislistaus/tiedotteet/2026/muutoksia-hintoihin-2027-8.12.2026.html): "Alla on luettelo maksuista, joihin
+//   esitetään muutoksia" — in Kaupparekisteriasiat only two new services (ennakkotarkastus 5 000 €, palauttaminen 510 €), so 300 € / 400 € are
+//   not proposed to change. The decree itself was not in Finlex on 2026-12-24; "Uudet hinnastot julkaistaan ... 1.1.2027".
 export const osakeyhtionPerustaminen: Guide = {
   slug: 'osakeyhtion-perustaminen',
   datePublished: '2026-06-21',
@@ -44,7 +45,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Kirjanpito: kuukausimaksu (alkaen muutamia kymmeniä euroja).',
           'Mahdollinen tilintarkastus (ei pakollinen pienelle yhtiölle).',
         ] },
-        { t: 'note', x: 'PRH:n käsittelymaksut ovat vuoden 2026 maksuja; vuoden 2027 maksuja ei ole vielä vahvistettu. Ohjattu paketti edellyttää 0 €:n osakepääomaa, vakiomuotoista yhtiöjärjestystä ja että kaikilla osakkailla on suomalainen henkilötunnus. Varmista ajantasaiset maksut PRH:lta. Lähde: prh.fi (06/2026).' },
+        { t: 'note', x: 'PRH:n käsittelymaksut ovat vuoden 2026 maksuja; PRH ei ole esittänyt niihin muutoksia vuodelle 2027. Ohjattu paketti edellyttää 0 €:n osakepääomaa, vakiomuotoista yhtiöjärjestystä ja että kaikilla osakkailla on suomalainen henkilötunnus. Varmista ajantasaiset maksut PRH:lta. Lähde: prh.fi (12/2026).' },
         { t: 'h2', x: 'Tarvitseeko osakeyhtiö tilintarkastajan?' },
         { t: 'p', x: 'Pieni osakeyhtiö ei tarvitse tilintarkastajaa, jos enintään yksi seuraavista raja-arvoista ylittyy kahtena peräkkäisenä tilikautena: liikevaihto 200 000 €, taseen loppusumma 100 000 € tai keskimäärin kolme työntekijää. Useimmat aloittavat yhtiöt jäävät rajojen alle.' },
         { t: 'h2', x: 'Perustamisen jälkeen' },
@@ -94,7 +95,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Бухгалтерия: месячная плата (от нескольких десятков евро).',
           'Возможный аудит (не обязателен для небольшой компании).',
         ] },
-        { t: 'note', x: 'Сборы PRH указаны за 2026 год; сборы на 2027 год ещё не утверждены. Управляемый пакет требует капитала 0 €, стандартного устава и наличия финского henkilötunnus у всех участников. Уточняйте актуальные сборы в PRH. Источник: prh.fi (06/2026).' },
+        { t: 'note', x: 'Сборы PRH указаны за 2026 год; на 2027 год PRH их изменений не предложило. Управляемый пакет требует капитала 0 €, стандартного устава и наличия финского henkilötunnus у всех участников. Уточняйте актуальные сборы в PRH. Источник: prh.fi (12/2026).' },
         { t: 'h2', x: 'Нужен ли osakeyhtiö аудитор?' },
         { t: 'p', x: 'Небольшой osakeyhtiö не нуждается в аудиторе, если за два отчётных года подряд превышено не более одного из порогов: оборот 200 000 €, баланс 100 000 € или в среднем три работника. Большинство начинающих компаний остаются ниже порогов.' },
         { t: 'h2', x: 'После регистрации' },
@@ -144,7 +145,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Bookkeeping: a monthly fee (from a few dozen euros).',
           'A possible audit (not mandatory for a small company).',
         ] },
-        { t: 'note', x: 'The PRH handling fees are those for 2026; the 2027 fees have not been confirmed yet. The guided package requires €0 share capital, standard articles of association and that all shareholders have a Finnish personal ID. Confirm the current fees with PRH. Source: prh.fi (06/2026).' },
+        { t: 'note', x: 'The PRH handling fees are those for 2026; PRH has not proposed any change to them for 2027. The guided package requires €0 share capital, standard articles of association and that all shareholders have a Finnish personal ID. Confirm the current fees with PRH. Source: prh.fi (12/2026).' },
         { t: 'h2', x: 'Does an Oy need an auditor?' },
         { t: 'p', x: 'A small limited company does not need an auditor if at most one of these limits is exceeded in two consecutive financial years: turnover €200,000, balance-sheet total €100,000, or an average of three employees. Most new companies stay below the limits.' },
         { t: 'h2', x: 'After founding' },
@@ -194,7 +195,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Raamatupidamine: kuutasu (alates mõnekümnest eurost).',
           'Võimalik audit (väikesele ettevõttele pole kohustuslik).',
         ] },
-        { t: 'note', x: 'PRH menetlustasud on 2026. aasta tasud; 2027. aasta tasud ei ole veel kinnitatud. Juhitud pakett eeldab 0 € osakapitali, standardpõhikirja ja seda, et kõigil osanikel on Soome isikukood. Kontrolli ajakohased tasud PRH-st. Allikas: prh.fi (06/2026).' },
+        { t: 'note', x: 'PRH menetlustasud on 2026. aasta tasud; PRH ei ole neile 2027. aastaks muudatusi esitanud. Juhitud pakett eeldab 0 € osakapitali, standardpõhikirja ja seda, et kõigil osanikel on Soome isikukood. Kontrolli ajakohased tasud PRH-st. Allikas: prh.fi (12/2026).' },
         { t: 'h2', x: 'Kas osaühing vajab audiitorit?' },
         { t: 'p', x: 'Väike osaühing ei vaja audiitorit, kui kahel järjestikusel majandusaastal ületatakse kõige rohkem üks järgmistest: käive 200 000 €, bilansimaht 100 000 € või keskmiselt kolm töötajat. Enamik alustavaid ettevõtteid jääb piiridest allapoole.' },
         { t: 'h2', x: 'Pärast asutamist' },
@@ -244,7 +245,7 @@ export const osakeyhtionPerustaminen: Guide = {
           'Бухгалтерія: місячна плата (від кількох десятків євро).',
           'Можливий аудит (не обовʼязковий для невеликої компанії).',
         ] },
-        { t: 'note', x: 'Збори PRH наведено за 2026 рік; збори на 2027 рік ще не затверджено. Керований пакет вимагає капіталу 0 €, стандартного статуту і наявності фінського henkilötunnus у всіх учасників. Уточнюйте актуальні збори в PRH. Джерело: prh.fi (06/2026).' },
+        { t: 'note', x: 'Збори PRH наведено за 2026 рік; на 2027 рік PRH їх змін не запропонувало. Керований пакет вимагає капіталу 0 €, стандартного статуту і наявності фінського henkilötunnus у всіх учасників. Уточнюйте актуальні збори в PRH. Джерело: prh.fi (12/2026).' },
         { t: 'h2', x: 'Чи потрібен osakeyhtiö аудитор?' },
         { t: 'p', x: 'Невеликий osakeyhtiö не потребує аудитора, якщо за два звітні роки поспіль перевищено не більше одного з порогів: оборот 200 000 €, баланс 100 000 € або в середньому три працівники. Більшість компаній-початківців залишаються нижче порогів.' },
         { t: 'h2', x: 'Після реєстрації' },

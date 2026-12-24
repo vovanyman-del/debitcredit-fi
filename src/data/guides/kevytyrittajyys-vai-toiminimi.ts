@@ -7,7 +7,10 @@ import type { Guide } from './types';
 // - YEL 2027: lower limit 9 758,84 €/yr (pension insurer's 2027 table; = 5 504,14 € × wage coefficient 1,773, asetus
 //   926/2026). Rate, STM asetus 1055/2026 (finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1055): "työeläkevakuutus-
 //   maksuprosentti on 24,40 vuonna 2027". New-entrepreneur discount 22 % unchanged.
-// - PRH fees for 2027 were not published on 2026-12-24 (decree 1216/2025 covers 2026 only) → 2026 fee kept, labelled.
+// - PRH, "Muutoksia PRH:n maksuihin 1.1.2027 alkaen" (8.12.2026,
+//   prh.fi/fi/tietoa_prhsta/uutislistaus/tiedotteet/2026/muutoksia-hintoihin-2027-8.12.2026.html): "Alla on luettelo maksuista, joihin
+//   esitetään muutoksia" — in Kaupparekisteriasiat only two new services (ennakkotarkastus 5 000 €, palauttaminen 510 €), so the 75 € fee is
+//   not proposed to change. The decree itself was not in Finlex on 2026-12-24; "Uudet hinnastot julkaistaan ... 1.1.2027".
 export const kevytyrittajyysVaiToiminimi: Guide = {
   slug: 'kevytyrittajyys-vai-toiminimi',
   datePublished: '2026-06-21',
@@ -25,7 +28,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'p', x: 'Toiminimi on oma yritys, jolla on Y-tunnus. Saat täydet vähennykset, hoidat (tai ulkoistat) kirjanpidon ja ALV:n itse, ja sinulla on enemmän hallintaa ja usein verotehokkaampi tilanne. Vastuuta on hieman enemmän.' },
         { t: 'h2', x: 'Tärkeimmät erot' },
         { t: 'ul', items: [
-          'Perustaminen: kevytyrittäjä ei perusta mitään; toiminimi rekisteröidään (perustamisilmoitus 75 € vuonna 2026; vuoden 2027 maksua ei ole vielä vahvistettu).',
+          'Perustaminen: kevytyrittäjä ei perusta mitään; toiminimi rekisteröidään (perustamisilmoitus 75 € vuonna 2026; PRH ei ole esittänyt siihen muutosta vuodelle 2027).',
           'Kulut: kevytyrittäjä maksaa palvelumaksun jokaisesta laskusta; toiminimellä kulut ovat kiinteämmät (esim. kirjanpito).',
           'Vähennykset: toiminimellä laajemmat; kevytyrittäjällä rajatummat.',
           'ALV: toiminimi hoitaa itse (yli 20 000 € liikevaihdolla); laskutuspalvelu voi hoitaa ALV:n puolestasi.',
@@ -56,7 +59,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'p', x: 'Toiminimi — собственная фирма с Y-tunnus. Вы получаете полные вычеты, ведёте (или передаёте на аутсорс) учёт и НДС (ALV) сами, у вас больше контроля и часто более выгодное налогообложение. Ответственности немного больше.' },
         { t: 'h2', x: 'Ключевые отличия' },
         { t: 'ul', items: [
-          'Регистрация: пользователь сервиса ничего не открывает; toiminimi регистрируется (заявление о регистрации в PRH — 75 € в 2026 году; тариф 2027 года ещё не утверждён).',
+          'Регистрация: пользователь сервиса ничего не открывает; toiminimi регистрируется (заявление о регистрации в PRH — 75 € в 2026 году; на 2027 год PRH изменений не предложило).',
           'Расходы: пользователь сервиса платит комиссию с каждого счёта; у toiminimi расходы более постоянные (напр. бухгалтерия).',
           'Вычеты: у toiminimi шире; у пользователя сервиса ограниченнее.',
           'ALV: toiminimi ведёт сам (при обороте свыше 20 000 € за календарный год); сервис может вести ALV за вас.',
@@ -87,7 +90,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'p', x: 'A toiminimi is your own business with a Business ID. You get full deductions, you handle (or outsource) the bookkeeping and VAT yourself, and you have more control and often a more tax-efficient position. There is a little more responsibility.' },
         { t: 'h2', x: 'The key differences' },
         { t: 'ul', items: [
-          'Setup: a light entrepreneur founds nothing; a toiminimi is registered (start-up notification €75 in 2026; the 2027 fee has not been confirmed yet).',
+          'Setup: a light entrepreneur founds nothing; a toiminimi is registered (start-up notification €75 in 2026; PRH has not proposed a change for 2027).',
           'Costs: a light entrepreneur pays a fee on every invoice; a toiminimi has more fixed costs (e.g. bookkeeping).',
           'Deductions: broader for a toiminimi; more limited for a light entrepreneur.',
           'VAT: a toiminimi handles it itself (over €20,000 turnover in a calendar year); an invoicing service can handle VAT for you.',
@@ -118,7 +121,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'p', x: 'Toiminimi on oma ettevõte Y-tunnusega. Saad kasutada kõiki mahaarvamisi, korraldad (või tellid) raamatupidamise ja käibemaksu (ALV) ise ning sul on rohkem kontrolli ja sageli maksutõhusam olukord. Vastutust on veidi rohkem.' },
         { t: 'h2', x: 'Peamised erinevused' },
         { t: 'ul', items: [
-          'Asutamine: kergettevõtja ei asuta midagi; toiminimi registreeritakse (asutamisteade 75 € 2026. aastal; 2027. aasta tasu ei ole veel kinnitatud).',
+          'Asutamine: kergettevõtja ei asuta midagi; toiminimi registreeritakse (asutamisteade 75 € 2026. aastal; PRH ei ole 2027. aastaks muudatust esitanud).',
           'Kulud: kergettevõtja maksab tasu igalt arvelt; toiminimel on püsivamad kulud (nt raamatupidamine).',
           'Mahaarvamised: toiminimel laiemad, kergettevõtjal piiratumad.',
           'ALV: toiminimi korraldab ise (üle 20 000 € käibe puhul kalendriaastas); arveldusteenus võib ALV sinu eest korraldada.',
@@ -149,7 +152,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'p', x: 'Toiminimi — власна фірма з Y-tunnus. Ви отримуєте повні вирахування, ведете (або передаєте на аутсорс) облік і ПДВ (ALV) самі, у вас більше контролю і часто вигідніше оподаткування. Відповідальності трохи більше.' },
         { t: 'h2', x: 'Ключові відмінності' },
         { t: 'ul', items: [
-          'Реєстрація: легкий підприємець нічого не відкриває; toiminimi реєструється (заява про реєстрацію — 75 € у 2026 році; тариф 2027 року ще не затверджено).',
+          'Реєстрація: легкий підприємець нічого не відкриває; toiminimi реєструється (заява про реєстрацію — 75 € у 2026 році; на 2027 рік PRH змін не запропонувало).',
           'Витрати: легкий підприємець платить комісію з кожного рахунку; у toiminimi витрати сталіші (напр. бухгалтерія).',
           'Вирахування: у toiminimi ширші; у легкого підприємця обмеженіші.',
           'ALV: toiminimi веде сам (якщо оборот перевищує 20 000 € за календарний рік); сервіс може вести ALV за вас.',

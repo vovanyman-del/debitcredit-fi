@@ -37,8 +37,10 @@ import type { Guide } from './types';
 //   is given in the YTJ service, "You cannot grant the authorisations in the Suomi.fi e-Authorizations service."
 // - Not claimed (not verified): when the registered address starts to appear in other authorities' systems, and the
 //   exact registration date of a kotipaikka change.
-// Updated for 2027 (verified 2026-12-24): PRH fees for 2027 are not published; only a draft decree exists
-//   (VN/33390/2026, yrittajat.fi 26.11.2026). 300 € / 55 € (fees page, re-checked) stay, labelled as 2026 fees.
+// Updated for 2027 (verified 2026-12-24): PRH, "Muutoksia PRH:n maksuihin 1.1.2027 alkaen" (8.12.2026,
+//   prh.fi/fi/tietoa_prhsta/uutislistaus/tiedotteet/2026/muutoksia-hintoihin-2027-8.12.2026.html): "Alla on luettelo maksuista, joihin
+//   esitetään muutoksia" — in Kaupparekisteriasiat only two new services (ennakkotarkastus 5 000 €, palauttaminen 510 €), so 300 € / 55 € are
+//   not proposed to change. The decree itself was not in Finlex on 2026-12-24; "Uudet hinnastot julkaistaan ... 1.1.2027".
 const PRH = 'https://www.prh.fi';
 
 const SRC = {
@@ -75,7 +77,7 @@ export const yrityksenOsoitteenMuutos: Guide = {
         { t: 'h2', x: 'Электронно или на бумаге' },
         { t: 'p', x: 'Для oy с 1.1.2026 бумажные формы больше не принимаются — только YTJ. Toiminimi ещё может подать бумажную форму Y6 (подписывает предприниматель или его уполномоченный), но электронное уведомление обрабатывается быстрее.' },
         { t: 'h2', x: 'Адрес — бесплатно, kotipaikka — нет' },
-        { t: 'p', x: 'Смена адреса и контактов бесплатна для всех форм фирмы. Kotipaikka — другое: это муниципалитет Финляндии, который по закону (OYL 2:3 §) указан в уставе oy. Переезд в другой город kotipaikka сам по себе не меняет. Чтобы её сменить, общее собрание акционеров изменяет устав, а в YTJ подают изменение устава с копией или выпиской из протокола общего собрания, заверенной одним лицом; сбор PRH — 300 € (2026). Если деятельность toiminimi переносится в другой муниципалитет, предприниматель сообщает о смене kotipaikka в YTJ; сбор — 55 € (2026). Сборы на 2027 год ещё не утверждены.' },
+        { t: 'p', x: 'Смена адреса и контактов бесплатна для всех форм фирмы. Kotipaikka — другое: это муниципалитет Финляндии, который по закону (OYL 2:3 §) указан в уставе oy. Переезд в другой город kotipaikka сам по себе не меняет. Чтобы её сменить, общее собрание акционеров изменяет устав, а в YTJ подают изменение устава с копией или выпиской из протокола общего собрания, заверенной одним лицом; сбор PRH — 300 € (2026). Если деятельность toiminimi переносится в другой муниципалитет, предприниматель сообщает о смене kotipaikka в YTJ; сбор — 55 € (2026). На 2027 год PRH изменений этих сборов не предложило.' },
         { t: 'h2', x: 'Что обновить самому' },
         { t: 'ul', items: [
           'Шаблон счёта: в счёте должен быть адрес продавца (AVL 209 e §), поэтому со дня переезда выставляйте счета с новым адресом.',
@@ -119,7 +121,7 @@ export const yrityksenOsoitteenMuutos: Guide = {
         { t: 'h2', x: 'Sähköisesti vai paperilla' },
         { t: 'p', x: 'Osakeyhtiö ei voi 1.1.2026 alkaen ilmoittaa paperilomakkeilla, vaan vain YTJ-palvelussa. Toiminimi voi vielä käyttää paperista Y6-lomaketta (allekirjoittaa yrittäjä tai hänen valtuuttamansa), mutta sähköinen ilmoitus käsitellään nopeammin.' },
         { t: 'h2', x: 'Osoite on maksuton, kotipaikka ei' },
-        { t: 'p', x: 'Osoite- ja yhteystietojen muutos on maksuton kaikissa yritysmuodoissa. Kotipaikka on eri asia: se on Suomen kunta, joka osakeyhtiölain (2:3 §) mukaan on mainittava yhtiöjärjestyksessä. Muutto toiselle paikkakunnalle ei itsessään muuta kotipaikkaa. Sen muuttamiseksi yhtiökokous muuttaa yhtiöjärjestystä, ja YTJ:ssä tehdään yhtiöjärjestyksen muutos, liitteenä yhtiökokouksen pöytäkirjan kopio tai ote yhden henkilön oikeaksi todistamana; PRH:n käsittelymaksu on 300 € (2026). Jos toiminimen toiminta siirtyy toiseen kuntaan, yrittäjä ilmoittaa kotipaikan muutoksen YTJ:ssä; maksu on 55 € (2026). Vuoden 2027 maksuja ei ole vielä vahvistettu.' },
+        { t: 'p', x: 'Osoite- ja yhteystietojen muutos on maksuton kaikissa yritysmuodoissa. Kotipaikka on eri asia: se on Suomen kunta, joka osakeyhtiölain (2:3 §) mukaan on mainittava yhtiöjärjestyksessä. Muutto toiselle paikkakunnalle ei itsessään muuta kotipaikkaa. Sen muuttamiseksi yhtiökokous muuttaa yhtiöjärjestystä, ja YTJ:ssä tehdään yhtiöjärjestyksen muutos, liitteenä yhtiökokouksen pöytäkirjan kopio tai ote yhden henkilön oikeaksi todistamana; PRH:n käsittelymaksu on 300 € (2026). Jos toiminimen toiminta siirtyy toiseen kuntaan, yrittäjä ilmoittaa kotipaikan muutoksen YTJ:ssä; maksu on 55 € (2026). PRH ei ole esittänyt näihin maksuihin muutoksia vuodelle 2027.' },
         { t: 'h2', x: 'Päivitä itse myös nämä' },
         { t: 'ul', items: [
           'Laskupohja: laskussa on oltava myyjän osoite (AVL 209 e §), joten käytä muuttopäivästä alkaen laskuissa uutta osoitetta.',
@@ -163,7 +165,7 @@ export const yrityksenOsoitteenMuutos: Guide = {
         { t: 'h2', x: 'Online or on paper' },
         { t: 'p', x: 'Since 1 January 2026 a limited company can no longer file on paper — only in YTJ. A sole trader can still use paper form Y6 (signed by the entrepreneur or their authorised person), but an online notice is processed faster.' },
         { t: 'h2', x: 'The address is free, the domicile is not' },
-        { t: 'p', x: 'Changing the address and contact details is free for every company form. The registered domicile is different: it is the Finnish municipality that the Limited Liability Companies Act (2:3 §) requires in the articles of association. Moving to another town does not change it by itself. To change it, the general meeting amends the articles and you file an articles amendment in YTJ with a copy or extract of the general meeting minutes certified by one person; the PRH fee is €300 (2026). A sole trader whose business moves to another municipality reports the change of domicile in YTJ; the fee is €55 (2026). The 2027 fees have not been confirmed yet.' },
+        { t: 'p', x: 'Changing the address and contact details is free for every company form. The registered domicile is different: it is the Finnish municipality that the Limited Liability Companies Act (2:3 §) requires in the articles of association. Moving to another town does not change it by itself. To change it, the general meeting amends the articles and you file an articles amendment in YTJ with a copy or extract of the general meeting minutes certified by one person; the PRH fee is €300 (2026). A sole trader whose business moves to another municipality reports the change of domicile in YTJ; the fee is €55 (2026). PRH has not proposed any change to these fees for 2027.' },
         { t: 'h2', x: 'What to update yourself' },
         { t: 'ul', items: [
           'Invoice template: an invoice must show the seller’s address (VAT Act 209 e §), so use the new address on invoices from the moving date.',
@@ -207,7 +209,7 @@ export const yrityksenOsoitteenMuutos: Guide = {
         { t: 'h2', x: 'Elektrooniliselt või paberil' },
         { t: 'p', x: 'Osaühing ei saa alates 1.1.2026 enam paberil teatada – ainult YTJ-s. FIE võib veel kasutada paberist vormi Y6 (allkirjastab ettevõtja või tema volitatud isik), kuid e-teade menetletakse kiiremini.' },
         { t: 'h2', x: 'Aadress on tasuta, asukoht mitte' },
-        { t: 'p', x: 'Aadressi ja kontaktandmete muutmine on tasuta kõigil ettevõtlusvormidel. Asukoht on midagi muud: see on Soome omavalitsus, mis osaühinguseaduse (2:3 §) järgi on märgitud põhikirja. Kolimine teise linna seda iseenesest ei muuda. Muutmiseks muudab üldkoosolek põhikirja ja YTJ-s esitatakse põhikirja muudatus koos üldkoosoleku protokolli koopia või väljavõttega, mille õigsust on tõendanud üks isik; PRH menetlustasu on 300 € (2026). Kui FIE tegevus kolib teise omavalitsusse, teatab ettevõtja asukoha muutusest YTJ-s; tasu on 55 € (2026). 2027. aasta tasud ei ole veel kinnitatud.' },
+        { t: 'p', x: 'Aadressi ja kontaktandmete muutmine on tasuta kõigil ettevõtlusvormidel. Asukoht on midagi muud: see on Soome omavalitsus, mis osaühinguseaduse (2:3 §) järgi on märgitud põhikirja. Kolimine teise linna seda iseenesest ei muuda. Muutmiseks muudab üldkoosolek põhikirja ja YTJ-s esitatakse põhikirja muudatus koos üldkoosoleku protokolli koopia või väljavõttega, mille õigsust on tõendanud üks isik; PRH menetlustasu on 300 € (2026). Kui FIE tegevus kolib teise omavalitsusse, teatab ettevõtja asukoha muutusest YTJ-s; tasu on 55 € (2026). PRH ei ole neile tasudele 2027. aastaks muudatusi esitanud.' },
         { t: 'h2', x: 'Mida ise uuendada' },
         { t: 'ul', items: [
           'Arve nõuded: arvel peab olema müüja aadress (käibemaksuseaduse AVL 209 e §), seega kasuta kolimispäevast alates arvetel uut aadressi.',
@@ -251,7 +253,7 @@ export const yrityksenOsoitteenMuutos: Guide = {
         { t: 'h2', x: 'Електронно чи на папері' },
         { t: 'p', x: 'Для oy з 1.1.2026 паперові форми більше не приймаються — лише YTJ. Toiminimi ще може подати паперову форму Y6 (підписує підприємець або його уповноважений), але електронне повідомлення обробляється швидше.' },
         { t: 'h2', x: 'Адреса — безкоштовно, kotipaikka — ні' },
-        { t: 'p', x: 'Зміна адреси й контактів безкоштовна для всіх форм фірми. Kotipaikka — інше: це муніципалітет Фінляндії, який за законом (OYL 2:3 §) зазначено в статуті oy. Переїзд до іншого міста сам по собі kotipaikka не змінює. Щоб її змінити, загальні збори акціонерів змінюють статут, а в YTJ подають зміну статуту з копією або витягом із протоколу загальних зборів, засвідченими однією особою; збір PRH — 300 € (2026). Якщо справа toiminimi переїжджає до іншого муніципалітету, підприємець повідомляє про зміну kotipaikka в YTJ; збір — 55 € (2026). Збори на 2027 рік ще не затверджено.' },
+        { t: 'p', x: 'Зміна адреси й контактів безкоштовна для всіх форм фірми. Kotipaikka — інше: це муніципалітет Фінляндії, який за законом (OYL 2:3 §) зазначено в статуті oy. Переїзд до іншого міста сам по собі kotipaikka не змінює. Щоб її змінити, загальні збори акціонерів змінюють статут, а в YTJ подають зміну статуту з копією або витягом із протоколу загальних зборів, засвідченими однією особою; збір PRH — 300 € (2026). Якщо справа toiminimi переїжджає до іншого муніципалітету, підприємець повідомляє про зміну kotipaikka в YTJ; збір — 55 € (2026). На 2027 рік PRH змін цих зборів не запропонувало.' },
         { t: 'h2', x: 'Що оновити самому' },
         { t: 'ul', items: [
           'Шаблон рахунку: у рахунку має бути адреса продавця (AVL 209 e §), тож від дня переїзду виставляйте рахунки з новою адресою.',

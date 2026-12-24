@@ -99,7 +99,12 @@ const SRC = {
 //   verotettavaan tuloon sovelletaan samaa 18 prosentin verokantaa kuin kotimaisiin yhteisöihin."
 // - EMTA dividend page: "Alates 1. jaanuarist 2025 maksustatakse dividend üksnes tulumaksumääraga 22/78."; the 2027
 //   changes page (emta.ee/uudised/maksumuudatused-2027-aastal, 11.12.2026) lists no change to it.
-// - PRH fees for 2027 were not published on 2026-12-24 (decree 1216/2025 covers 2026 only) → 2026 fee kept, labelled.
+// - PRH, "Muutoksia PRH:n maksuihin 1.1.2027 alkaen" (8.12.2026,
+//   prh.fi/fi/tietoa_prhsta/uutislistaus/tiedotteet/2026/muutoksia-hintoihin-2027-8.12.2026.html): "Alla on luettelo maksuista, joihin
+//   esitetään muutoksia" — in Kaupparekisteriasiat only two new services (ennakkotarkastus 5 000 €, palauttaminen 510 €), so the 400 € branch fee is
+//   not proposed to change. The decree itself was not in Finlex on 2026-12-24; "Uudet hinnastot julkaistaan ... 1.1.2027".
+// - TyEL: ETK, työeläkemaksut 2027: "Yksityisten alojen palkansaajat/TyEL 24,4 7,3" (total / employee share); replaces the rounded
+//   "noin 20 %" of the vero.fi page, which contradicted the ensimmainen-tyontekija guide.
 export const virolainenOuSuomessa: Guide = {
   slug: 'virolainen-ou-suomessa',
   datePublished: '2026-10-06',
@@ -119,7 +124,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'Sivuliikkeen nimessä on oltava ulkomaisen yhtiön nimi, esimerkiksi "Esimerkki OÜ, Suomen sivuliike".',
           'Sivuliikkeellä on oltava edustaja, jonka asuinpaikka on Euroopan talousalueella.',
-          'Perustamisilmoitus maksaa PRH:ssa 400 € (vuoden 2026 maksu; vuoden 2027 maksua ei ole vielä vahvistettu), ja ulkomaisista asiakirjoista tarvitaan PRH:lle suomen- tai ruotsinkielinen käännös.',
+          'Perustamisilmoitus maksaa PRH:ssa 400 € (vuoden 2026 maksu; PRH ei ole esittänyt siihen muutosta vuodelle 2027), ja ulkomaisista asiakirjoista tarvitaan PRH:lle suomen- tai ruotsinkielinen käännös.',
           'Ulkomaisen yhtiön tilinpäätös on ilmoitettava kaupparekisteriin kuuden kuukauden kuluessa tilikauden päättymisestä.',
         ] },
         { t: 'h2', x: 'Arvonlisävero: käännetty verovelvollisuus vai oma ALV-rekisteröinti' },
@@ -136,7 +141,7 @@ export const virolainenOuSuomessa: Guide = {
           'Verohallinto ratkaisee kiinteän toimipaikan olemassaolon vasta ensimmäisen vuoden verotuspäätöksen yhteydessä. Ennen sitä tilanne kannattaa arvioida itse.',
         ] },
         { t: 'h2', x: 'Työntekijät Suomessa: A1, ilmoitukset ja verot' },
-        { t: 'p', x: 'Kun virolainen OÜ lähettää työntekijän tilapäisesti Suomeen, Viron sosiaalivakuutusvirasto (Sotsiaalkindlustusamet) myöntää A1-todistuksen enintään 2 vuodeksi. A1 osoittaa, että työntekijä kuuluu Viron sosiaaliturvaan, ja sosiaalivakuutusmaksut maksetaan Viroon. A1 haetaan jokaiselle lähetettävälle työntekijälle. Edellytyksenä on, että työnantaja toimii tavallisesti Virossa eikä työntekijää lähetetä korvaamaan toista työntekijää; yhtiö, joka toimii käytännössä vain Suomessa, ei voi tukeutua A1:een. Jos työntekijä ei ole vakuutettu Virossa, työnantajan on otettava hänelle suomalainen TyEL-eläkevakuutus, jonka maksu on noin 20 % palkasta, ja lisäksi voidaan tarvita tapaturma-, työttömyys- ja ryhmähenkivakuutus.' },
+        { t: 'p', x: 'Kun virolainen OÜ lähettää työntekijän tilapäisesti Suomeen, Viron sosiaalivakuutusvirasto (Sotsiaalkindlustusamet) myöntää A1-todistuksen enintään 2 vuodeksi. A1 osoittaa, että työntekijä kuuluu Viron sosiaaliturvaan, ja sosiaalivakuutusmaksut maksetaan Viroon. A1 haetaan jokaiselle lähetettävälle työntekijälle. Edellytyksenä on, että työnantaja toimii tavallisesti Virossa eikä työntekijää lähetetä korvaamaan toista työntekijää; yhtiö, joka toimii käytännössä vain Suomessa, ei voi tukeutua A1:een. Jos työntekijä ei ole vakuutettu Virossa, työnantajan on otettava hänelle suomalainen TyEL-eläkevakuutus, jonka maksu on vuonna 2027 keskimäärin 24,4 % palkasta (siitä työntekijän osuus 7,3 %), ja lisäksi voidaan tarvita tapaturma-, työttömyys- ja ryhmähenkivakuutus.' },
         { t: 'ul', items: [
           'Työntekijöiden lähettämisestä ilmoitetaan työsuojeluviranomaiselle ennen kuin työ Suomessa alkaa. Rakennusalalla ilmoitus tehdään aina.',
           'Yhtiöllä on oltava Suomessa edustaja, käytännössä osoite Suomessa. Edustajaa ei tarvita, jos lähetys kestää enintään kymmenen päivää; aikaan lasketaan mukaan myös edeltävän neljän kuukauden lähetykset.',
@@ -190,7 +195,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'В названии филиала должно быть название иностранной компании, например «Esimerkki OÜ, Suomen sivuliike».',
           'У филиала должен быть представитель, проживающий в Европейской экономической зоне.',
-          'Регистрация филиала в PRH стоит 400 € (тариф 2026 года; тариф 2027 года ещё не утверждён); для PRH иностранные документы переводят на финский или шведский.',
+          'Регистрация филиала в PRH стоит 400 € (тариф 2026 года; на 2027 год PRH изменений не предложило); для PRH иностранные документы переводят на финский или шведский.',
           'Годовой отчёт иностранной компании подают в торговый реестр в течение шести месяцев после окончания финансового года.',
         ] },
         { t: 'h2', x: 'НДС: обратное начисление или своя регистрация в ALV' },
@@ -207,7 +212,7 @@ export const virolainenOuSuomessa: Guide = {
           'Есть ли постоянное представительство, налоговая решает только при налогообложении за первый год. До этого ситуацию стоит оценить самим.',
         ] },
         { t: 'h2', x: 'Работники в Финляндии: A1, уведомления и налоги' },
-        { t: 'p', x: 'Если эстонская OÜ временно командирует работника в Финляндию, Департамент социального страхования Эстонии (Sotsiaalkindlustusamet) выдаёт справку A1 максимум на 2 года. A1 подтверждает, что работник остаётся в эстонской системе социального страхования, и взносы платятся в Эстонию. Справку оформляют на каждого командируемого. Условие — работодатель обычно ведёт деятельность в Эстонии, а работника не направляют на замену другому работнику; компания, которая фактически работает только в Финляндии, на A1 опираться не может. Если работник не застрахован в Эстонии, работодатель должен оформить ему финское пенсионное страхование TyEL — это около 20 % от зарплаты, а также может понадобиться страхование от несчастных случаев, от безработицы и групповое страхование жизни.' },
+        { t: 'p', x: 'Если эстонская OÜ временно командирует работника в Финляндию, Департамент социального страхования Эстонии (Sotsiaalkindlustusamet) выдаёт справку A1 максимум на 2 года. A1 подтверждает, что работник остаётся в эстонской системе социального страхования, и взносы платятся в Эстонию. Справку оформляют на каждого командируемого. Условие — работодатель обычно ведёт деятельность в Эстонии, а работника не направляют на замену другому работнику; компания, которая фактически работает только в Финляндии, на A1 опираться не может. Если работник не застрахован в Эстонии, работодатель должен оформить ему финское пенсионное страхование TyEL — в 2027 году это в среднем 24,4 % от зарплаты (из них доля работника — 7,3 %), а также может понадобиться страхование от несчастных случаев, от безработицы и групповое страхование жизни.' },
         { t: 'ul', items: [
           'О командировании работников уведомляют финскую инспекцию охраны труда (työsuojeluviranomainen) до начала работы в Финляндии. В строительстве уведомление нужно всегда.',
           'У компании должен быть представитель в Финляндии — по сути, адрес в Финляндии. Он не нужен, если командировка длится не больше десяти дней; в этот срок засчитываются и командировки за предыдущие четыре месяца.',
@@ -258,7 +263,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'The branch name must contain the foreign company’s name, e.g. "Esimerkki OÜ, Suomen sivuliike".',
           'The branch must have a representative resident in the European Economic Area.',
-          'The branch notification costs €400 at the Finnish Patent and Registration Office, PRH (2026 fee; the 2027 fee has not been confirmed yet), and PRH needs foreign documents translated into Finnish or Swedish.',
+          'The branch notification costs €400 at the Finnish Patent and Registration Office, PRH (2026 fee; PRH has not proposed a change for 2027), and PRH needs foreign documents translated into Finnish or Swedish.',
           'The foreign company’s financial statements must be filed with the Trade Register within six months of the end of the financial year.',
         ] },
         { t: 'h2', x: 'VAT: reverse charge or your own Finnish VAT registration' },
@@ -275,7 +280,7 @@ export const virolainenOuSuomessa: Guide = {
           'The Tax Administration decides whether a permanent establishment exists only when it assesses the first year. Until then, assess the situation yourself.',
         ] },
         { t: 'h2', x: 'Employees in Finland: A1, notifications and tax' },
-        { t: 'p', x: 'When an Estonian OÜ temporarily posts an employee to Finland, the Estonian Social Insurance Board (Sotsiaalkindlustusamet) issues an A1 certificate for up to 2 years. A1 shows that the employee stays covered by Estonian social security, and contributions are paid to Estonia. A1 is applied for each posted employee. The employer must normally operate in Estonia, and the employee must not be sent to replace another worker; a company that in practice works only in Finland cannot rely on A1. If the employee is not insured in Estonia, the employer must take out Finnish TyEL pension insurance for them, which costs about 20% of the salary, and accident, unemployment and group life insurance may also be required.' },
+        { t: 'p', x: 'When an Estonian OÜ temporarily posts an employee to Finland, the Estonian Social Insurance Board (Sotsiaalkindlustusamet) issues an A1 certificate for up to 2 years. A1 shows that the employee stays covered by Estonian social security, and contributions are paid to Estonia. A1 is applied for each posted employee. The employer must normally operate in Estonia, and the employee must not be sent to replace another worker; a company that in practice works only in Finland cannot rely on A1. If the employee is not insured in Estonia, the employer must take out Finnish TyEL pension insurance for them, which in 2027 costs 24.4% of the salary on average (including the employee’s 7.3% share), and accident, unemployment and group life insurance may also be required.' },
         { t: 'ul', items: [
           'The posting of workers is notified to the Finnish occupational safety authority before work in Finland begins. In construction, the notification is always required.',
           'The company must have a representative in Finland — in practice an address in Finland. None is needed if the posting lasts no more than ten days; postings during the previous four months are counted in.',
@@ -325,7 +330,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'Filiaali nimes peab olema välismaa ettevõtte nimi, näiteks „Esimerkki OÜ, Suomen sivuliike“.',
           'Filiaalil peab olema esindaja, kelle elukoht on Euroopa Majanduspiirkonnas.',
-          'Filiaali registreerimine maksab Soome patendi- ja registriametis (PRH) 400 € (2026. aasta tasu; 2027. aasta tasu ei ole veel kinnitatud); PRH-le tuleb välisdokumendid tõlkida soome või rootsi keelde.',
+          'Filiaali registreerimine maksab Soome patendi- ja registriametis (PRH) 400 € (2026. aasta tasu; PRH ei ole 2027. aastaks muudatust esitanud); PRH-le tuleb välisdokumendid tõlkida soome või rootsi keelde.',
           'Välismaa ettevõtte majandusaasta aruanne tuleb esitada Soome äriregistrile kuue kuu jooksul pärast majandusaasta lõppu.',
         ] },
         { t: 'h2', x: 'Käibemaks: pöördmaksustamine või oma registreerimine Soomes' },
@@ -342,7 +347,7 @@ export const virolainenOuSuomessa: Guide = {
           'Soome maksuamet otsustab püsiva tegevuskoha olemasolu alles esimese aasta maksustamisel. Seni tasub olukorda ise hinnata.',
         ] },
         { t: 'h2', x: 'Töötajad Soomes: A1, teatised ja maksud' },
-        { t: 'p', x: 'Kui Eesti OÜ lähetab töötaja ajutiselt Soome, väljastab Sotsiaalkindlustusamet A1-tõendi kuni 2 aastaks. A1 näitab, et töötaja jääb Eesti sotsiaalkindlustuse alla, ja sotsiaalmaksed makstakse Eestisse. A1 tuleb taotleda igale lähetatavale töötajale. Tingimus on, et tööandja tegutseb tavaliselt Eestis ja töötajat ei lähetata teist töötajat asendama; ettevõte, mis tegelikult töötab ainult Soomes, ei saa A1-le tugineda. Kui töötaja ei ole Eestis kindlustatud, peab tööandja tegema talle Soome TyEL-pensionikindlustuse, mille makse on umbes 20 % palgast, ning vaja võib olla ka õnnetusjuhtumi-, töötus- ja grupielukindlustust.' },
+        { t: 'p', x: 'Kui Eesti OÜ lähetab töötaja ajutiselt Soome, väljastab Sotsiaalkindlustusamet A1-tõendi kuni 2 aastaks. A1 näitab, et töötaja jääb Eesti sotsiaalkindlustuse alla, ja sotsiaalmaksed makstakse Eestisse. A1 tuleb taotleda igale lähetatavale töötajale. Tingimus on, et tööandja tegutseb tavaliselt Eestis ja töötajat ei lähetata teist töötajat asendama; ettevõte, mis tegelikult töötab ainult Soomes, ei saa A1-le tugineda. Kui töötaja ei ole Eestis kindlustatud, peab tööandja tegema talle Soome TyEL-pensionikindlustuse, mille makse on 2027. aastal keskmiselt 24,4 % palgast (sellest töötaja osa 7,3 %), ning vaja võib olla ka õnnetusjuhtumi-, töötus- ja grupielukindlustust.' },
         { t: 'ul', items: [
           'Töötajate lähetamisest teatatakse Soome tööinspektsioonile (työsuojeluviranomainen) enne, kui töö Soomes algab. Ehituses tuleb teatis esitada alati.',
           'Ettevõttel peab olema Soomes esindaja, praktikas aadress Soomes. Esindajat ei ole vaja, kui lähetus kestab kuni kümme päeva; aja sisse arvestatakse ka eelneva nelja kuu lähetused.',
@@ -391,7 +396,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'У назві філії має бути назва іноземної компанії, наприклад «Esimerkki OÜ, Suomen sivuliike».',
           'Філія повинна мати представника, який проживає в Європейській економічній зоні.',
-          'Реєстрація філії в PRH коштує 400 € (тариф 2026 року; тариф 2027 року ще не затверджено); для PRH іноземні документи перекладають фінською або шведською.',
+          'Реєстрація філії в PRH коштує 400 € (тариф 2026 року; на 2027 рік PRH змін не запропонувало); для PRH іноземні документи перекладають фінською або шведською.',
           'Річний звіт іноземної компанії подають до торгового реєстру протягом шести місяців після закінчення фінансового року.',
         ] },
         { t: 'h2', x: 'ПДВ: зворотне нарахування чи власна реєстрація в ALV' },
@@ -408,7 +413,7 @@ export const virolainenOuSuomessa: Guide = {
           'Чи є постійне представництво, податкова вирішує лише під час оподаткування за перший рік. До того ситуацію варто оцінити самостійно.',
         ] },
         { t: 'h2', x: 'Працівники у Фінляндії: A1, повідомлення й податки' },
-        { t: 'p', x: 'Якщо естонська OÜ тимчасово відряджає працівника до Фінляндії, Департамент соціального страхування Естонії (Sotsiaalkindlustusamet) видає довідку A1 максимум на 2 роки. A1 підтверджує, що працівник залишається в естонській системі соціального страхування, а внески сплачуються в Естонію. Довідку оформлюють на кожного відрядженого. Умова — роботодавець зазвичай веде діяльність в Естонії, а працівника не направляють на заміну іншому працівникові; компанія, яка фактично працює лише у Фінляндії, не може спиратися на A1. Якщо працівник не застрахований в Естонії, роботодавець мусить оформити йому фінське пенсійне страхування TyEL — це близько 20 % від зарплати, а також може знадобитися страхування від нещасних випадків, від безробіття та групове страхування життя.' },
+        { t: 'p', x: 'Якщо естонська OÜ тимчасово відряджає працівника до Фінляндії, Департамент соціального страхування Естонії (Sotsiaalkindlustusamet) видає довідку A1 максимум на 2 роки. A1 підтверджує, що працівник залишається в естонській системі соціального страхування, а внески сплачуються в Естонію. Довідку оформлюють на кожного відрядженого. Умова — роботодавець зазвичай веде діяльність в Естонії, а працівника не направляють на заміну іншому працівникові; компанія, яка фактично працює лише у Фінляндії, не може спиратися на A1. Якщо працівник не застрахований в Естонії, роботодавець мусить оформити йому фінське пенсійне страхування TyEL — у 2027 році це в середньому 24,4 % від зарплати (з них частка працівника — 7,3 %), а також може знадобитися страхування від нещасних випадків, від безробіття та групове страхування життя.' },
         { t: 'ul', items: [
           'Про відрядження працівників повідомляють фінську інспекцію охорони праці (työsuojeluviranomainen) до початку роботи у Фінляндії. У будівництві повідомлення потрібне завжди.',
           'Компанія повинна мати представника у Фінляндії — по суті, адресу у Фінляндії. Він не потрібен, якщо відрядження триває не більше десяти днів; до строку зараховуються й відрядження за попередні чотири місяці.',

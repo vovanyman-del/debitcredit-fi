@@ -1,6 +1,9 @@
 import type { Guide } from './types';
 
 // Updated for 2027 (verified 2026-12-24). New figures, verbatim:
+// - Kela, https://www.kela.fi/tyomarkkinatuki: "Yleistuki on korvannut Kelan työmarkkinatuen ja peruspäivärahan
+//   toukokuussa 2026" → yleistuki in the text. YEL 4 §: the 68-year limit covers only those born "vuonna 1957 tai
+//   sitä ennen" (all past it by 2027) → limits 69 / 70 in the text.
 // - YEL limits 9 758,84 € and 16 033 € (unemployment fund), contribution 24,40 %: Varma, "Sosiaalivakuutusmaksut ja rajamäärät
 //   2027" (https://www.varma.fi/globalassets/tyonantaja/sosiaalivakuutusmaksut-ja-rajamaarat.pdf), Ilmarinen "YEL key figures"
 //   and STM decree 1055/2026 — quotes in yel-vakuutus.ts.
@@ -112,14 +115,14 @@ export const vakuutuksetIlmanYelia: Guide = {
       lead: 'Даже если YEL не обязателен, можно по заявлению оформить добровольный YEL с доходом ниже 9 758,84 € в год — только он копит трудовую пенсию и определяет пособия Kela по доходу предпринимателя. Без YEL — если вы в категории YEL (toiminimi или акционер oy с долей больше 30 % / 50 %) — Kela не учитывает доход от бизнеса, а законную страховку предпринимателя от несчастных случаев оформить нельзя; остаются частные страховки и добровольные пенсионные накопления.',
       body: [
         { t: 'h2', x: 'Когда YEL не обязателен' },
-        { t: 'p', x: 'YEL обязателен с 18 лет до 68, 69 или 70 лет (по году рождения), если деятельность длится не меньше четырёх месяцев, а трудовой доход (työtulo) — не меньше 9 758,84 € в год (2027). На пенсии по старости YEL добровольный. Акционер oy — YEL-предприниматель, только если он в руководстве и владеет один больше 30 % или с семьёй больше 50 % акций или голосов; при меньшей доле его страхуют с зарплаты по TyEL как работника. Подробнее — в нашем руководстве «YEL-vakuutus 2027».' },
+        { t: 'p', x: 'YEL обязателен с 18 лет до 69 или 70 лет (по году рождения), если деятельность длится не меньше четырёх месяцев, а трудовой доход (työtulo) — не меньше 9 758,84 € в год (2027). На пенсии по старости YEL добровольный. Акционер oy — YEL-предприниматель, только если он в руководстве и владеет один больше 30 % или с семьёй больше 50 % акций или голосов; при меньшей доле его страхуют с зарплаты по TyEL как работника. Подробнее — в нашем руководстве «YEL-vakuutus 2027».' },
         { t: 'h2', x: 'Добровольный YEL при маленьком доходе' },
         { t: 'p', x: 'По закону (YEL 113 §) предприниматель с доходом ниже порога, который в остальном отвечает условиям, вправе получить YEL по заявлению; то же для того, кто продолжает бизнес на пенсии. Задним числом полис не выдают — подавайте заявление в пенсионную компанию заранее. Взнос — 24,4 % от утверждённого дохода, он вычитается из налогов так же, как обязательный YEL. Добровольный YEL копит пенсию (1,5 % дохода в год), и Kela считает пособия от этого дохода. Но для пособия по безработице предпринимателя доход YEL должен быть не меньше 16 033 € (2027).' },
         { t: 'h2', x: 'Что теряется без YEL' },
         { t: 'ul', items: [
           'Больничное и родительское пособие Kela: из доходов предпринимателя учитывается только доход YEL за время действия полиса. Если вы в категории YEL (toiminimi или акционер oy с долей больше 30 % / 50 %), без YEL прибыль фирмы и зарплата из своей фирмы не считаются, и без других доходов вы получите лишь минимум — 31,99 € за рабочий день (пн–сб) в 2027 году. Акционер с меньшей долей застрахован по TyEL, и его зарплата учитывается.',
           'Срок ожидания: обычно больничное не платят за день начала болезни и 9 следующих рабочих дней; при действующем YEL — только за первый день.',
-          'Дневное пособие по безработице для предпринимателя — без YEL его нет (нужен доход YEL не меньше 16 033 € в 2027 году); пособие Kela по рынку труда (työmarkkinatuki) от YEL не зависит.',
+          'Дневное пособие по безработице для предпринимателя — без YEL его нет (нужен доход YEL не меньше 16 033 € в 2027 году); общее пособие Kela для безработных (yleistuki) от YEL не зависит.',
           'Трудовая пенсия, включая пенсию по нетрудоспособности и пенсию семье, за предпринимательскую работу не копится; остаются лишь народная и гарантированная пенсия.',
         ] },
         { t: 'h2', x: 'Пример' },
@@ -153,14 +156,14 @@ export const vakuutuksetIlmanYelia: Guide = {
       lead: 'Vaikka YEL ei olisi pakollinen, voit hakea vapaaehtoisen YEL-vakuutuksen myös alle 9 758,84 euron vuosityötulolla – vain se kerryttää työeläkettä ja määrää Kelan päivärahat yrittäjätulosi perusteella. Jos kuulut YEL:n piiriin (toiminimi tai yli 30 % / 50 % omistava osakeyhtiön osakas), ilman YEL:iä Kela ei laske yritystoiminnasta mitään tuloa, eikä yrittäjän lakisääteistä tapaturmavakuutusta voi ottaa; jäljelle jäävät yksityiset henkilövakuutukset ja vapaaehtoinen eläkesäästäminen.',
       body: [
         { t: 'h2', x: 'Milloin YEL ei ole pakollinen' },
-        { t: 'p', x: 'YEL on pakollinen 18 vuoden iästä 68, 69 tai 70 vuoden ikään (syntymävuoden mukaan), kun yritystoiminta on jatkunut vähintään neljä kuukautta ja työtulo on vähintään 9 758,84 euroa vuodessa (2027). Vanhuuseläkkeellä YEL on vapaaehtoinen. Osakeyhtiön osakas on YEL-yrittäjä vain, jos hän on johtavassa asemassa ja omistaa yksin yli 30 % tai perheensä kanssa yli 50 % osakkeista tai äänistä; pienemmällä omistuksella hänet vakuutetaan palkastaan TyEL:n mukaan kuten työntekijä. Tarkemmin oppaassamme «YEL-vakuutus 2027».' },
+        { t: 'p', x: 'YEL on pakollinen 18 vuoden iästä 69 tai 70 vuoden ikään (syntymävuoden mukaan), kun yritystoiminta on jatkunut vähintään neljä kuukautta ja työtulo on vähintään 9 758,84 euroa vuodessa (2027). Vanhuuseläkkeellä YEL on vapaaehtoinen. Osakeyhtiön osakas on YEL-yrittäjä vain, jos hän on johtavassa asemassa ja omistaa yksin yli 30 % tai perheensä kanssa yli 50 % osakkeista tai äänistä; pienemmällä omistuksella hänet vakuutetaan palkastaan TyEL:n mukaan kuten työntekijä. Tarkemmin oppaassamme «YEL-vakuutus 2027».' },
         { t: 'h2', x: 'Vapaaehtoinen YEL pienelläkin työtulolla' },
         { t: 'p', x: 'YEL 113 §:n mukaan yrittäjällä, jonka työtulo jää alarajan alle mutta joka muuten täyttää edellytykset, on oikeus saada YEL-vakuutus hakemuksesta; sama koskee vanhuuseläkkeellä jatkavaa yrittäjää. Vakuutusta ei myönnetä takautuvasti, joten hae se työeläkeyhtiöstä ennen kuin tarvitset sitä. Maksu on 24,4 % vahvistetusta työtulosta, ja sen voi vähentää verotuksessa kuten pakollisen YEL-maksun. Vapaaehtoinen YEL kerryttää eläkettä 1,5 % työtulosta vuodessa, ja Kela laskee päivärahat tästä työtulosta. Yrittäjän työttömyyspäivärahaan YEL-työtulon on kuitenkin oltava vähintään 16 033 euroa (2027).' },
         { t: 'h2', x: 'Mitä menetät ilman YEL:iä' },
         { t: 'ul', items: [
           'Kelan sairaus- ja vanhempainpäiväraha: yrittäjätulona huomioidaan vain YEL-työtulo ajalta, jona vakuutus on ollut voimassa. Jos kuulut YEL:n piiriin (toiminimi tai yli 30 % / 50 % omistava osakas), ilman YEL:iä yrityksen tulosta tai omasta yrityksestä nostetusta palkasta ei lasketa mitään, ja ilman muita tuloja saat vain vähimmäispäivärahan, 31,99 € arkipäivältä (ma–la) vuonna 2027. Pienempi osakas on TyEL:n piirissä, ja hänen palkkansa lasketaan.',
           'Omavastuuaika: sairauspäivärahaa ei yleensä makseta sairastumispäivältä eikä 9 seuraavalta arkipäivältä; kun YEL on voimassa, omavastuu on vain sairastumispäivä.',
-          'Yrittäjän työttömyyspäiväraha – ilman YEL:iä sitä ei ole (YEL-työtulon on oltava vähintään 16 033 euroa vuonna 2027); Kelan työmarkkinatuki ei riipu YEL:stä.',
+          'Yrittäjän työttömyyspäiväraha – ilman YEL:iä sitä ei ole (YEL-työtulon on oltava vähintään 16 033 euroa vuonna 2027); Kelan yleistuki työttömälle ei riipu YEL:stä.',
           'Työeläke, myös työkyvyttömyyseläke ja perhe-eläke, ei kerry yrittäjätyöstä; jäljelle jää vain kansaneläke ja takuueläke.',
         ] },
         { t: 'h2', x: 'Esimerkki' },
@@ -194,14 +197,14 @@ export const vakuutuksetIlmanYelia: Guide = {
       lead: 'Even if YEL is not compulsory, you can apply for voluntary YEL insurance with a work income below €9,758.84 a year – it is the only cover that builds an earnings-related pension and sets Kela’s daily allowances on your entrepreneur income. If you belong to the YEL category (a sole trader, or an oy shareholder above 30 % / 50 %), without YEL Kela counts no income at all from your business, and you cannot take the statutory accident insurance for entrepreneurs; what remains is private personal insurance and voluntary pension saving.',
       body: [
         { t: 'h2', x: 'When YEL is not compulsory' },
-        { t: 'p', x: 'YEL is compulsory from age 18 up to 68, 69 or 70 (depending on year of birth) once the business has lasted at least four months and the work income is at least €9,758.84 a year (2027). On an old-age pension, YEL is voluntary. A shareholder of an oy is a YEL entrepreneur only if they hold a managing position and own alone more than 30 %, or with their family more than 50 %, of the shares or votes; with a smaller stake they are insured on their salary under TyEL like an employee. More in our guide «YEL-vakuutus 2027».' },
+        { t: 'p', x: 'YEL is compulsory from age 18 up to 69 or 70 (depending on year of birth) once the business has lasted at least four months and the work income is at least €9,758.84 a year (2027). On an old-age pension, YEL is voluntary. A shareholder of an oy is a YEL entrepreneur only if they hold a managing position and own alone more than 30 %, or with their family more than 50 %, of the shares or votes; with a smaller stake they are insured on their salary under TyEL like an employee. More in our guide «YEL-vakuutus 2027».' },
         { t: 'h2', x: 'Voluntary YEL even on a small work income' },
         { t: 'p', x: 'Under YEL section 113, an entrepreneur whose work income is below the threshold but who otherwise meets the conditions is entitled to YEL insurance on application; the same applies to someone continuing in business on an old-age pension. The insurance is not granted retroactively, so apply to a pension company before you need it. The contribution is 24.4 % of the confirmed work income and is tax-deductible like compulsory YEL. Voluntary YEL builds a pension of 1.5 % of the work income a year, and Kela calculates daily allowances from that income. For the entrepreneur’s unemployment daily allowance, however, the YEL work income must be at least €16,033 (2027).' },
         { t: 'h2', x: 'What you lose without YEL' },
         { t: 'ul', items: [
           'Kela sickness and parental allowance: the only entrepreneur income counted is YEL work income for the time the policy was in force. If you belong to the YEL category (a sole trader, or an oy shareholder above 30 % / 50 %), without YEL neither the business profit nor salary from your own company counts, and with no other income you get only the minimum: €31.99 per working day (Mon–Sat) in 2027. A smaller shareholder is insured under TyEL, and their salary counts.',
           'Waiting period: sickness allowance is normally not paid for the day the illness starts and the next 9 working days; with YEL in force, only the first day is unpaid.',
-          'No entrepreneur unemployment daily allowance without YEL (it requires YEL work income of at least €16,033 in 2027); Kela’s labour market subsidy does not depend on YEL.',
+          'No entrepreneur unemployment daily allowance without YEL (it requires YEL work income of at least €16,033 in 2027); Kela’s general support (yleistuki) for the unemployed does not depend on YEL.',
           'Earnings-related pension, including disability and survivors’ pension, does not accrue from your entrepreneur work; only the national pension and guarantee pension remain.',
         ] },
         { t: 'h2', x: 'Example' },
@@ -235,14 +238,14 @@ export const vakuutuksetIlmanYelia: Guide = {
       lead: 'Isegi kui YEL ei ole kohustuslik, võid taotleda vabatahtlikku YEL-kindlustust ka alla 9 758,84 € aastase töötuluga – ainult see kogub tööpensioni ja määrab Kela päevarahad sinu ettevõtjatulu järgi. Kui kuulud YEL-i alla (FIE või üle 30 % / 50 % omav osaühingu osanik), ei arvesta Kela ilma YEL-ita ettevõtlusest mingit tulu ja ettevõtja seadusjärgset õnnetusjuhtumikindlustust võtta ei saa; alles jäävad erakindlustused ja vabatahtlik pensionisääst.',
       body: [
         { t: 'h2', x: 'Millal YEL ei ole kohustuslik' },
-        { t: 'p', x: 'YEL on kohustuslik 18. eluaastast kuni 68, 69 või 70 aastani (sünniaasta järgi), kui tegevus on kestnud vähemalt neli kuud ja töötulu (työtulo) on vähemalt 9 758,84 € aastas (2027). Vanaduspensionil on YEL vabatahtlik. Osaühingu (oy) osanik on YEL-ettevõtja ainult siis, kui ta on juhtival kohal ja omab üksi üle 30 % või koos perega üle 50 % aktsiatest või häältest; väiksema osaluse korral kindlustatakse ta palgalt TyEL-i järgi nagu töötaja. Täpsemalt meie juhendis «YEL-vakuutus 2027».' },
+        { t: 'p', x: 'YEL on kohustuslik 18. eluaastast kuni 69 või 70 aastani (sünniaasta järgi), kui tegevus on kestnud vähemalt neli kuud ja töötulu (työtulo) on vähemalt 9 758,84 € aastas (2027). Vanaduspensionil on YEL vabatahtlik. Osaühingu (oy) osanik on YEL-ettevõtja ainult siis, kui ta on juhtival kohal ja omab üksi üle 30 % või koos perega üle 50 % aktsiatest või häältest; väiksema osaluse korral kindlustatakse ta palgalt TyEL-i järgi nagu töötaja. Täpsemalt meie juhendis «YEL-vakuutus 2027».' },
         { t: 'h2', x: 'Vabatahtlik YEL ka väikese töötulu korral' },
         { t: 'p', x: 'YEL 113 § järgi on ettevõtjal, kelle töötulu jääb alla piiri, kuid kes muidu tingimustele vastab, õigus saada YEL-kindlustus taotluse alusel; sama kehtib pensionil tegevust jätkavale ettevõtjale. Tagasiulatuvalt kindlustust ei anta, seega taotle seda pensionifirmalt enne, kui seda vajad. Makse on 24,4 % kinnitatud töötulust ja see on maksuarvestuses mahaarvatav nagu kohustuslik YEL. Vabatahtlik YEL kogub pensioni 1,5 % töötulust aastas ja Kela arvutab päevarahad sellest töötulust. Ettevõtja töötuspäevarahaks peab YEL-töötulu aga olema vähemalt 16 033 € (2027).' },
         { t: 'h2', x: 'Mida kaotad ilma YEL-ita' },
         { t: 'ul', items: [
           'Kela haigus- ja vanemapäevaraha: ettevõtjatuluna arvestatakse ainult YEL-töötulu ajast, mil kindlustus kehtis. Kui kuulud YEL-i alla (FIE või üle 30 % / 50 % omav osanik), ei arvestata ilma YEL-ita ei ettevõtte kasumit ega oma ettevõttest saadud palka ning muude tuludeta saad ainult miinimumi – 31,99 € tööpäeva kohta (E–L) 2027. aastal. Väiksema osalusega osanik on TyEL-i all ja tema palka arvestatakse.',
           'Ooteaeg: haiguspäevaraha ei maksta tavaliselt haigestumise päeva ja 9 järgmise tööpäeva eest; kehtiva YEL-i korral jääb maksmata ainult esimene päev.',
-          'Ettevõtja töötuspäevaraha – ilma YEL-ita seda ei ole (YEL-töötulu peab olema vähemalt 16 033 € aastal 2027); Kela tööturutoetus (työmarkkinatuki) YEL-ist ei sõltu.',
+          'Ettevõtja töötuspäevaraha – ilma YEL-ita seda ei ole (YEL-töötulu peab olema vähemalt 16 033 € aastal 2027); Kela üldtoetus töötutele (yleistuki) YEL-ist ei sõltu.',
           'Tööpension, sh töövõimetus- ja toitjakaotuspension, ettevõtjatööst ei kogune; alles jäävad vaid rahvapension ja garantiipension.',
         ] },
         { t: 'h2', x: 'Näide' },
@@ -276,14 +279,14 @@ export const vakuutuksetIlmanYelia: Guide = {
       lead: 'Навіть якщо YEL не обов’язковий, можна за заявою оформити добровільний YEL із доходом нижче 9 758,84 € на рік — лише він накопичує трудову пенсію і визначає допомоги Kela за доходом підприємця. Без YEL — якщо ви в категорії YEL (toiminimi або акціонер oy із часткою понад 30 % / 50 %) — Kela не враховує дохід від бізнесу, а законне страхування підприємця від нещасних випадків оформити не можна; залишаються приватні страховки та добровільні пенсійні заощадження.',
       body: [
         { t: 'h2', x: 'Коли YEL не обов’язковий' },
-        { t: 'p', x: 'YEL обов’язковий з 18 років до 68, 69 або 70 років (за роком народження), якщо діяльність триває щонайменше чотири місяці, а трудовий дохід (työtulo) — не менше 9 758,84 € на рік (2027). На пенсії за віком YEL добровільний. Акціонер oy — YEL-підприємець, лише якщо він у керівництві й володіє сам понад 30 % або з родиною понад 50 % акцій чи голосів; за меншої частки його страхують із зарплати за TyEL як працівника. Докладніше — у нашому посібнику «YEL-vakuutus 2027».' },
+        { t: 'p', x: 'YEL обов’язковий з 18 років до 69 або 70 років (за роком народження), якщо діяльність триває щонайменше чотири місяці, а трудовий дохід (työtulo) — не менше 9 758,84 € на рік (2027). На пенсії за віком YEL добровільний. Акціонер oy — YEL-підприємець, лише якщо він у керівництві й володіє сам понад 30 % або з родиною понад 50 % акцій чи голосів; за меншої частки його страхують із зарплати за TyEL як працівника. Докладніше — у нашому посібнику «YEL-vakuutus 2027».' },
         { t: 'h2', x: 'Добровільний YEL навіть за малого доходу' },
         { t: 'p', x: 'За законом (YEL 113 §) підприємець із доходом нижче порогу, який в іншому відповідає умовам, має право отримати YEL за заявою; те саме для того, хто продовжує бізнес на пенсії. Заднім числом поліс не видають — подавайте заяву до пенсійної компанії заздалегідь. Внесок — 24,4 % від затвердженого доходу, він відраховується з податків так само, як обов’язковий YEL. Добровільний YEL накопичує пенсію (1,5 % доходу на рік), і Kela рахує допомоги від цього доходу. Але для денної допомоги підприємцю з безробіття дохід YEL має бути не менше 16 033 € (2027).' },
         { t: 'h2', x: 'Що втрачається без YEL' },
         { t: 'ul', items: [
           'Лікарняна і батьківська допомога Kela: з доходів підприємця враховується лише дохід YEL за час дії поліса. Якщо ви в категорії YEL (toiminimi або акціонер oy із часткою понад 30 % / 50 %), без YEL прибуток фірми й зарплата з власної фірми не рахуються, і без інших доходів ви отримаєте лише мінімум — 31,99 € за робочий день (пн–сб) у 2027 році. Акціонер із меншою часткою застрахований за TyEL, і його зарплата враховується.',
           'Період очікування: зазвичай лікарняну не платять за день початку хвороби та 9 наступних робочих днів; за чинного YEL — лише за перший день.',
-          'Денна допомога підприємцю з безробіття — без YEL її немає (потрібен дохід YEL не менше 16 033 € у 2027 році); допомога Kela на ринку праці (työmarkkinatuki) від YEL не залежить.',
+          'Денна допомога підприємцю з безробіття — без YEL її немає (потрібен дохід YEL не менше 16 033 € у 2027 році); загальна допомога Kela для безробітних (yleistuki) від YEL не залежить.',
           'Трудова пенсія, зокрема пенсія через непрацездатність і пенсія родині, за підприємницьку роботу не накопичується; залишаються лише народна й гарантована пенсія.',
         ] },
         { t: 'h2', x: 'Приклад' },

@@ -45,7 +45,8 @@ const SRC = {
   reliefFi: `${VERO_FI}/alarajahuojennus/`,
   reliefEn: `${VERO_EN}/vat-relief-scheme/`,
 };
-
+// - Tax period limits: OVML 768/2016 "enintään 100 000 euroa" / "enintään 30 000 euroa" (the vero.fi page says "alle"); aligned with the
+//   statute and the verotili guide on 2026-12-24.
 export const alvOpas: Guide = {
   slug: 'alv-opas',
   datePublished: '2026-06-21',
@@ -73,7 +74,7 @@ export const alvOpas: Guide = {
         { t: 'h2', x: 'Kannattaako rekisteröityä vapaaehtoisesti?' },
         { t: 'p', x: 'Jos asiakkaasi ovat yrityksiä tai teet alkuvaiheessa isoja hankintoja, vapaaehtoinen rekisteröinti kannattaa usein: saat vähentää ostojesi ALV:n. Jos myyt suoraan kuluttajille, ALV nostaa hintojasi — punnitse hyödyt tapauskohtaisesti.' },
         { t: 'h2', x: 'Miten ALV ilmoitetaan?' },
-        { t: 'p', x: 'ALV ilmoitetaan ja maksetaan OmaVerossa. Verokausi on yleensä kalenterikuukausi. Jos liikevaihto on pieni, voit hakea pidempää verokautta: neljännesvuotta, kun liikevaihto on alle 100 000 €, tai vuotta, kun se on alle 30 000 €. Verokauden on oltava sama vähintään vuoden ajan; jos pidemmän verokauden liikevaihtoraja kuitenkin ylittyy, ilmoita siitä Verohallintoon viipymättä. Ilmoitus annetaan jokaiselta verokaudelta, myös silloin, kun arvonlisäverollista toimintaa ei ole ollut.' },
+        { t: 'p', x: 'ALV ilmoitetaan ja maksetaan OmaVerossa. Verokausi on yleensä kalenterikuukausi. Jos liikevaihto on pieni, voit hakea pidempää verokautta: neljännesvuotta, kun liikevaihto on enintään 100 000 €, tai vuotta, kun se on enintään 30 000 €. Verokauden on oltava sama vähintään vuoden ajan; jos pidemmän verokauden liikevaihtoraja kuitenkin ylittyy, ilmoita siitä Verohallintoon viipymättä. Ilmoitus annetaan jokaiselta verokaudelta, myös silloin, kun arvonlisäverollista toimintaa ei ole ollut.' },
         { t: 'p', x: 'Määräpäivä on yleensä kuukauden 12. päivä: kuukausikaudella toisen kuukauden 12. päivä verokauden päättymisen jälkeen (esimerkiksi maaliskuun ALV viimeistään 12.5.), neljännesvuosikaudella 12.5., 12.8., 12.11. ja 12.2. ja vuosikaudella seuraavan vuoden helmikuun viimeinen päivä. Jos määräpäivä on lauantai tai pyhäpäivä, se siirtyy seuraavaan arkipäivään. Ilmoituksen antamiseen ei voi saada lisäaikaa.' },
         { t: 'h2', x: 'Yleisimmät virheet' },
         { t: 'ul', items: [
@@ -96,7 +97,7 @@ export const alvOpas: Guide = {
       faq: [
         { q: 'Pitääkö minun rekisteröityä ALV-velvolliseksi?', a: 'Kyllä, jos liikevaihto ylittää 20 000 € kuluvana tai edellisenä kalenterivuonna. Jos raja ylittyy kesken vuoden, ALV-velvollisuus alkaa ylityshetkestä. Jos liikevaihto on molempina vuosina enintään 20 000 €, rekisteröinti on vapaaehtoista.' },
         { q: 'Mikä ALV-kanta minua koskee?', a: 'Useimpia palveluita ja tavaroita koskee 25,5 %. Alennettuja kantoja sovelletaan mm. elintarvikkeisiin, ravintolapalveluihin, kirjoihin ja majoitukseen (13,5 %) sekä sanoma- ja aikakauslehtiin (10 %).' },
-        { q: 'Kuinka usein ALV ilmoitetaan?', a: 'Yleensä kuukausittain, viimeistään verokautta seuraavan toisen kuukauden 12. päivänä. Neljännesvuoden verokautta voi hakea, jos liikevaihto on alle 100 000 €, ja vuoden verokautta, jos se on alle 30 000 €.' },
+        { q: 'Kuinka usein ALV ilmoitetaan?', a: 'Yleensä kuukausittain, viimeistään verokautta seuraavan toisen kuukauden 12. päivänä. Neljännesvuoden verokautta voi hakea, jos liikevaihto on enintään 100 000 €, ja vuoden verokautta, jos se on enintään 30 000 €.' },
         { q: 'Voinko vähentää ostojen ALV:n?', a: 'Kyllä, kun olet ALV-rekisterissä ja ostot liittyvät verolliseen liiketoimintaan. Säilytä kuitit ja laskut.' },
       ],
     },
@@ -122,7 +123,7 @@ export const alvOpas: Guide = {
         { t: 'h2', x: 'Стоит ли регистрироваться добровольно?' },
         { t: 'p', x: 'Если ваши клиенты — компании или на старте вы делаете крупные закупки, добровольная регистрация часто выгодна: вы сможете вычесть ALV покупок. Если продаёте напрямую потребителям, ALV повышает ваши цены — взвешивайте плюсы и минусы в каждом конкретном случае.' },
         { t: 'h2', x: 'Как подаётся декларация ALV?' },
-        { t: 'p', x: 'ALV декларируется и платится в OmaVero. Налоговый период (verokausi) обычно — календарный месяц. При небольшом обороте можно подать заявку на более длинный период: квартал, если оборот меньше 100 000 €, или год, если меньше 30 000 €. Выбранный период нужно сохранять не меньше года; но если оборот превысит порог для более длинного периода, сразу сообщите об этом в Vero. Декларацию подают за каждый период, даже если облагаемой ALV деятельности не было.' },
+        { t: 'p', x: 'ALV декларируется и платится в OmaVero. Налоговый период (verokausi) обычно — календарный месяц. При небольшом обороте можно подать заявку на более длинный период: квартал, если оборот не больше 100 000 €, или год, если не больше 30 000 €. Выбранный период нужно сохранять не меньше года; но если оборот превысит порог для более длинного периода, сразу сообщите об этом в Vero. Декларацию подают за каждый период, даже если облагаемой ALV деятельности не было.' },
         { t: 'p', x: 'Срок обычно — 12-е число: при месячном периоде — 12-е число второго месяца после окончания периода (например, ALV за март — не позднее 12 мая), при квартальном — 12 мая, 12 августа, 12 ноября и 12 февраля, при годовом — последний день февраля следующего года. Если срок выпадает на выходной или праздничный день, он переносится на следующий рабочий день. Продлить срок подачи декларации нельзя.' },
         { t: 'h2', x: 'Частые ошибки' },
         { t: 'ul', items: [
@@ -145,7 +146,7 @@ export const alvOpas: Guide = {
       faq: [
         { q: 'Нужно ли мне регистрироваться плательщиком ALV?', a: 'Да, если оборот превышает 20 000 € в текущем или в предыдущем календарном году. Если порог превышен в течение года, обязанность платить ALV возникает с даты превышения. Если в обоих годах оборот не выше 20 000 €, регистрация добровольная.' },
         { q: 'Какая ставка ALV меня касается?', a: 'Большинство услуг и товаров — 25,5 %. Пониженные ставки применяются, напр., к продуктам питания, услугам ресторанов, книгам и проживанию (13,5 %) и к газетам и журналам (10 %).' },
-        { q: 'Как часто подаётся декларация по ALV?', a: 'Обычно ежемесячно, не позднее 12-го числа второго месяца после окончания периода. Квартальный период можно запросить при обороте меньше 100 000 €, годовой — при обороте меньше 30 000 €.' },
+        { q: 'Как часто подаётся декларация по ALV?', a: 'Обычно ежемесячно, не позднее 12-го числа второго месяца после окончания периода. Квартальный период можно запросить при обороте не больше 100 000 €, годовой — при обороте не больше 30 000 €.' },
         { q: 'Могу ли я вычесть ALV покупок?', a: 'Да, если вы в реестре ALV и покупки связаны с облагаемой деятельностью. Храните чеки и счета.' },
       ],
     },
@@ -171,7 +172,7 @@ export const alvOpas: Guide = {
         { t: 'h2', x: 'Is voluntary registration worth it?' },
         { t: 'p', x: 'If your clients are businesses or you make large purchases early on, voluntary registration is often worthwhile: you can deduct the VAT on your purchases. If you sell directly to consumers, VAT raises your prices — weigh the benefits case by case.' },
         { t: 'h2', x: 'How is VAT reported?' },
-        { t: 'p', x: 'VAT is reported and paid in MyTax (OmaVero). The tax period is usually a calendar month. If your turnover is small, you can apply for a longer period: a quarter if turnover is under €100,000, or a year if it is under €30,000. You must keep the chosen period for at least a year, but if your turnover exceeds the limit for the longer period, notify the Tax Administration without delay. A return is filed for every period, even when there has been no VAT-liable activity.' },
+        { t: 'p', x: 'VAT is reported and paid in MyTax (OmaVero). The tax period is usually a calendar month. If your turnover is small, you can apply for a longer period: a quarter if turnover is at most €100,000, or a year if it is at most €30,000. You must keep the chosen period for at least a year, but if your turnover exceeds the limit for the longer period, notify the Tax Administration without delay. A return is filed for every period, even when there has been no VAT-liable activity.' },
         { t: 'p', x: 'The due date is usually the 12th: for a monthly period, the 12th of the second month after the period ends (e.g. March VAT by 12 May); for quarterly periods, 12 May, 12 August, 12 November and 12 February; for an annual period, the last day of February of the following year. If the due date falls on a weekend or public holiday, it moves to the next working day. No extension is available for filing the return.' },
         { t: 'h2', x: 'The most common mistakes' },
         { t: 'ul', items: [
@@ -194,7 +195,7 @@ export const alvOpas: Guide = {
       faq: [
         { q: 'Do I have to register for VAT?', a: 'Yes, if your turnover exceeds €20,000 in the current or the previous calendar year. If you exceed the threshold during the year, VAT liability starts from the date you exceed it. If your turnover is no more than €20,000 in both years, registration is voluntary.' },
         { q: 'Which VAT rate applies to me?', a: 'Most services and goods are 25.5%. Reduced rates apply e.g. to groceries, restaurant services, books and accommodation (13.5%) and to newspapers and magazines (10%).' },
-        { q: 'How often is VAT reported?', a: 'Usually monthly, by the 12th of the second month after the period. You can apply for a quarterly period if turnover is under €100,000 and an annual period if it is under €30,000.' },
+        { q: 'How often is VAT reported?', a: 'Usually monthly, by the 12th of the second month after the period. You can apply for a quarterly period if turnover is at most €100,000 and an annual period if it is at most €30,000.' },
         { q: 'Can I deduct VAT on purchases?', a: 'Yes, when you are in the VAT register and the purchases relate to taxable business. Keep your receipts and invoices.' },
       ],
     },
@@ -220,7 +221,7 @@ export const alvOpas: Guide = {
         { t: 'h2', x: 'Kas vabatahtlik registreerimine tasub end ära?' },
         { t: 'p', x: 'Kui su kliendid on ettevõtted või teed alguses suuri oste, on vabatahtlik registreerimine sageli kasulik: saad maha arvata ostude ALV. Kui müüd otse tarbijatele, tõstab ALV su hindu — kaalu kasu juhtumipõhiselt.' },
         { t: 'h2', x: 'Kuidas ALV deklareeritakse?' },
-        { t: 'p', x: 'ALV deklareeritakse ja makstakse OmaVeros. Maksustamisperiood (verokausi) on tavaliselt kalendrikuu. Väikese käibe korral saad taotleda pikemat perioodi: kvartalit, kui käive on alla 100 000 €, või aastat, kui see on alla 30 000 €. Valitud maksustamisperioodi tuleb kasutada vähemalt aasta, kuid kui käive ületab pikema perioodi piiri, teavita sellest viivitamata Verohallintot. Deklaratsioon esitatakse iga maksustamisperioodi kohta, ka siis, kui käibemaksustatavat tegevust ei olnud.' },
+        { t: 'p', x: 'ALV deklareeritakse ja makstakse OmaVeros. Maksustamisperiood (verokausi) on tavaliselt kalendrikuu. Väikese käibe korral saad taotleda pikemat perioodi: kvartalit, kui käive on kuni 100 000 €, või aastat, kui see on kuni 30 000 €. Valitud maksustamisperioodi tuleb kasutada vähemalt aasta, kuid kui käive ületab pikema perioodi piiri, teavita sellest viivitamata Verohallintot. Deklaratsioon esitatakse iga maksustamisperioodi kohta, ka siis, kui käibemaksustatavat tegevust ei olnud.' },
         { t: 'p', x: 'Tähtaeg on tavaliselt kuu 12. kuupäev: ühekuulise maksustamisperioodi puhul perioodi lõpule järgneva teise kuu 12. kuupäev (nt märtsi ALV hiljemalt 12.5), kvartaliperioodi puhul 12.5, 12.8, 12.11 ja 12.2 ning aastaperioodi puhul järgmise aasta veebruari viimane päev. Kui tähtaeg langeb nädalavahetusele või pühale, lükkub see järgmisele tööpäevale. Deklaratsiooni esitamiseks pikendust ei saa.' },
         { t: 'h2', x: 'Levinumad vead' },
         { t: 'ul', items: [
@@ -243,7 +244,7 @@ export const alvOpas: Guide = {
       faq: [
         { q: 'Kas pean registreeruma ALV-kohustuslaseks?', a: 'Jah, kui käive ületab 20 000 € jooksval või eelmisel kalendriaastal. Kui piir ületatakse aasta jooksul, tekib ALV-kohustus alates ületamise kuupäevast. Kui käive on mõlemal aastal kuni 20 000 €, on registreerimine vabatahtlik.' },
         { q: 'Milline ALV-määr mind puudutab?', a: 'Enamikule kaupadele ja teenustele kehtib 25,5%. Vähendatud määrasid kohaldatakse nt toidule, restoraniteenustele, raamatutele ja majutusele (13,5%) ning ajalehtedele ja ajakirjadele (10%).' },
-        { q: 'Kui sageli ALV deklareeritakse?', a: 'Tavaliselt igakuiselt, perioodi lõpule järgneva teise kuu 12. kuupäevaks. Kvartaliperioodi saab taotleda, kui käive on alla 100 000 €, ja aastaperioodi, kui see on alla 30 000 €.' },
+        { q: 'Kui sageli ALV deklareeritakse?', a: 'Tavaliselt igakuiselt, perioodi lõpule järgneva teise kuu 12. kuupäevaks. Kvartaliperioodi saab taotleda, kui käive on kuni 100 000 €, ja aastaperioodi, kui see on kuni 30 000 €.' },
         { q: 'Kas saan ostude ALV maha arvata?', a: 'Jah, kui oled ALV-registris ja ostud on seotud maksustatava äritegevusega. Säilita kviitungid ja arved.' },
       ],
     },
@@ -269,7 +270,7 @@ export const alvOpas: Guide = {
         { t: 'h2', x: 'Чи варто реєструватися добровільно?' },
         { t: 'p', x: 'Якщо ваші клієнти — компанії або на старті ви робите великі закупівлі, добровільна реєстрація часто вигідна: ви зможете вирахувати ALV покупок. Якщо продаєте напряму споживачам, ALV підвищує ваші ціни — зважуйте переваги й недоліки в кожному конкретному випадку.' },
         { t: 'h2', x: 'Як подається декларація ALV?' },
-        { t: 'p', x: 'ALV декларується і сплачується в OmaVero. Податковий період (verokausi) зазвичай — календарний місяць. За невеликого обороту можна подати заявку на довший період: квартал, якщо оборот менший за 100 000 €, або рік, якщо менший за 30 000 €. Обраний період треба зберігати щонайменше рік, але якщо оборот перевищить поріг для довшого періоду, негайно повідомте про це Vero. Декларацію подають за кожен період, навіть якщо діяльності, що оподатковується ALV, не було.' },
+        { t: 'p', x: 'ALV декларується і сплачується в OmaVero. Податковий період (verokausi) зазвичай — календарний місяць. За невеликого обороту можна подати заявку на довший період: квартал, якщо оборот не більший за 100 000 €, або рік, якщо не більший за 30 000 €. Обраний період треба зберігати щонайменше рік, але якщо оборот перевищить поріг для довшого періоду, негайно повідомте про це Vero. Декларацію подають за кожен період, навіть якщо діяльності, що оподатковується ALV, не було.' },
         { t: 'p', x: 'Строк зазвичай — 12-те число: за місячного періоду — 12-те число другого місяця після закінчення періоду (наприклад, ALV за березень — не пізніше 12 травня), за квартального — 12 травня, 12 серпня, 12 листопада і 12 лютого, за річного — останній день лютого наступного року. Якщо строк припадає на вихідний або святковий день, він переноситься на наступний робочий день. Продовжити строк подання декларації не можна.' },
         { t: 'h2', x: 'Найпоширеніші помилки' },
         { t: 'ul', items: [
@@ -292,7 +293,7 @@ export const alvOpas: Guide = {
       faq: [
         { q: 'Чи потрібно мені реєструватися платником ALV?', a: 'Так, якщо оборот перевищує 20 000 € у поточному або в попередньому календарному році. Якщо поріг перевищено протягом року, обовʼязок сплачувати ALV виникає з дати перевищення. Якщо в обох роках оборот не перевищує 20 000 €, реєстрація добровільна.' },
         { q: 'Яка ставка ALV мене стосується?', a: 'Більшість послуг і товарів — 25,5 %. Знижені ставки застосовуються, напр., до продуктів харчування, послуг ресторанів, книг і проживання (13,5 %) та до газет і журналів (10 %).' },
-        { q: 'Як часто подається декларація з ALV?', a: 'Зазвичай щомісяця, не пізніше 12-го числа другого місяця після закінчення періоду. Квартальний період можна отримати за заявкою, якщо оборот менший за 100 000 €, річний — якщо менший за 30 000 €.' },
+        { q: 'Як часто подається декларація з ALV?', a: 'Зазвичай щомісяця, не пізніше 12-го числа другого місяця після закінчення періоду. Квартальний період можна отримати за заявкою, якщо оборот не більший за 100 000 €, річний — якщо не більший за 30 000 €.' },
         { q: 'Чи можу я вирахувати ALV покупок?', a: 'Так, якщо ви в реєстрі ALV і покупки повʼязані з оподатковуваною діяльністю. Зберігайте чеки та рахунки.' },
       ],
     },
