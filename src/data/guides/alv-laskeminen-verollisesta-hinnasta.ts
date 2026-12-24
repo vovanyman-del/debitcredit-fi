@@ -69,7 +69,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
       faq: [
         { q: 'Сколько налога в 100 € при ставке 13,5 %?', a: '11,89 €: 100 × 13,5 ÷ 113,5 = 11,894… → 11,89 €. Без налога — 88,11 €.' },
         { q: 'Какую ставку писать в счёте 2026 года за работу, сделанную в декабре 2025?', a: 'Ставку, которая действовала на дату поставки или оказания услуги. Для пониженной ставки это 14 %, а не 13,5 %.' },
-        { q: 'Можно ли округлять налог в каждой строке счёта?', a: 'По инструкции Vero налог округляют от итоговой суммы счёта, до цента: 5 и больше вверх.' },
+        { q: 'Можно ли округлять налог в каждой строке счёта?', a: 'По инструкции Vero налог округляют от итоговой суммы счёта, до цента: 5 и больше — вверх.' },
       ],
     },
     fi: {
@@ -111,33 +111,33 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
       ],
     },
     en: {
-      title: 'Price includes 13.5 % VAT: what is the amount without VAT?',
+      title: 'Price includes 13.5% VAT: what is the amount without VAT?',
       description: 'Net price from a VAT-inclusive price in Finland: divide by 1.135, 1.255 or 1.10. 2026 VAT rates, where the extra cent comes from and how to round.',
-      lead: 'To get the amount without VAT, divide the VAT-inclusive price by 1.135 at the 13.5 % rate, by 1.255 at 25.5 % or by 1.10 at 10 %. For example, €100.00 including 13.5 % VAT is €88.11 without VAT and €11.89 VAT.',
+      lead: 'To get the amount without VAT, divide the VAT-inclusive price by 1.135 at the 13.5% rate, by 1.255 at 25.5% or by 1.10 at 10%. For example, €100.00 including 13.5% VAT is €88.11 without VAT and €11.89 VAT.',
       body: [
         { t: 'ul', items: [
-          '2026 rates: 25.5 % general; 13.5 % food, restaurants, passenger transport, accommodation, sports services, admissions, medicines, books (replaced 14 % on 1 Jan 2026); 10 % only newspapers and magazines.',
-          'The rate is set by the date of supply, so supplies made in 2025 still carry 14 %.',
-          'VAT = price × 13.5 ÷ 113.5 (about 11.89 % of the price). Subtracting 13.5 % from the price is wrong.',
+          '2026 rates: 25.5% general; 13.5% food, restaurants, passenger transport, accommodation, sports services, admissions, medicines, books (replaced 14% on 1 Jan 2026); 10% only newspapers and magazines.',
+          'The rate is set by the date of supply, so supplies made in 2025 still carry 14%.',
+          'VAT = price × 13.5 ÷ 113.5 (about 11.89% of the price). Subtracting 13.5% from the price is wrong.',
           'VAT is stated to the cent, 5 and above rounded up, and rounding is done on the invoice total, not line by line.',
         ] },
         { t: 'links', items: [
           { label: 'Vero: VAT invoice requirements', href: SRC.invoicingEn },
-          { label: 'Vero: Arvonlisäverovelvollisen opas (2026)', href: SRC.vatGuide },
+          { label: 'Vero: Arvonlisäverovelvollisen opas (2026, in Finnish)', href: SRC.vatGuide },
         ] },
         { t: 'p', x: 'Debit Credit clients get answers to questions like this at no extra cost; our accountant works in Finnish and Russian.' },
       ],
       faq: [
-        { q: 'How much VAT is in €100 at 13.5 %?', a: '€11.89 (100 × 13.5 ÷ 113.5); the net amount is €88.11.' },
+        { q: 'How much VAT is in €100 at 13.5%?', a: '€11.89 (100 × 13.5 ÷ 113.5); the net amount is €88.11.' },
       ],
     },
     et: {
-      title: 'Hind sisaldab 13,5 % käibemaksu: milline on summa ilma maksuta?',
+      title: 'Hind sisaldab 13,5% käibemaksu: milline on summa ilma maksuta?',
       description: 'Maksuta summa käibemaksuga hinnast Soomes: jaga 1,135, 1,255 või 1,10-ga. 2026. aasta määrad ja ümardamine.',
-      lead: 'Maksuta summa saamiseks jaga käibemaksuga hind 13,5 % määra korral 1,135-ga, 25,5 % korral 1,255-ga ja 10 % korral 1,10-ga. Näiteks 100,00 € koos 13,5 % käibemaksuga on 88,11 € ilma maksuta ja 11,89 € käibemaksu.',
+      lead: 'Maksuta summa saamiseks jaga käibemaksuga hind 13,5% määra korral 1,135-ga, 25,5% korral 1,255-ga ja 10% korral 1,10-ga. Näiteks 100,00 € koos 13,5% käibemaksuga on 88,11 € ilma maksuta ja 11,89 € käibemaksu.',
       body: [
         { t: 'ul', items: [
-          '2026: 25,5 % üldmäär; 13,5 % toit, restoranid, sõitjatevedu, majutus, ravimid, raamatud jm (asendas 1.1.2026 määra 14 %); 10 % ainult ajalehed ja ajakirjad.',
+          '2026: 25,5% üldmäär; 13,5% toit, restoranid, sõitjatevedu, majutus, ravimid, raamatud jm (asendas 1.1.2026 määra 14%); 10% ainult ajalehed ja ajakirjad.',
           'Käibemaks märgitakse sendi täpsusega ja ümardatakse arve kogusummast, mitte rida-realt.',
         ] },
         { t: 'links', items: [
@@ -146,7 +146,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
         { t: 'p', x: 'Debit Crediti kliendid saavad sellistele küsimustele vastuse ilma lisatasuta; raamatupidaja suhtleb soome ja vene keeles.' },
       ],
       faq: [
-        { q: 'Kui palju käibemaksu on 100 eurost 13,5 % määra korral?', a: '11,89 € (100 × 13,5 ÷ 113,5); maksuta summa on 88,11 €.' },
+        { q: 'Kui palju käibemaksu on 100 eurost 13,5% määra korral?', a: '11,89 € (100 × 13,5 ÷ 113,5); maksuta summa on 88,11 €.' },
       ],
     },
     uk: {

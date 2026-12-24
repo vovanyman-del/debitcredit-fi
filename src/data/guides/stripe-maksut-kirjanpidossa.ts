@@ -111,7 +111,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
       ],
     },
     fi: {
-      title: 'Asiakas maksoi laskun Stripen kautta ja tilille tuli vähemmän. Miten tämä kirjataan?',
+      title: 'Asiakas maksoi laskun Stripen kautta, ja tilille tuli vähemmän. Miten tämä kirjataan?',
       description: 'Stripe-maksu kirjanpidossa: myynti ja ALV laskun koko summasta, Stripen palkkio erillisenä kuluna. Euroesimerkki, tilitysraportti ja käännetty verovelvollisuus.',
       lead: 'Myynti kirjataan laskun koko summalla, ja arvonlisävero lasketaan koko hinnasta, ei Stripen tilittämästä summasta. Stripen palkkio on yrityksen erillinen kulu, ja laskun ja tilityksen eron selvittää Stripen tilitysraportti.',
       body: [
@@ -128,7 +128,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
         ] },
         { t: 'h2', x: 'Onko Stripen palkkiossa arvonlisäveroa?' },
         { t: 'p', x: 'Stripe myy eurooppalaisille asiakkailleen palvelunsa Irlannista eikä veloita palkkioista arvonlisäveroa. Käännetyn verovelvollisuuden arvioinnin se jättää asiakkaalle ja tämän kirjanpitäjälle. Suomessa vastaus riippuu siitä, mistä palkkio maksetaan. Maksuliikepalvelu, jossa varojen omistus tai hallinta todella siirtyy taholta toiselle, on arvonlisäveroton (AVL 42 §). KHO 2017:18 katsoi, ettei ulkomailta ostetusta korttimaksujen kauppiashankintapalvelusta suoriteta veroa käännetyn verovelvollisuuden perusteella. EU-tuomioistuin kuitenkin katsoi asiassa C-607/14 Bookit, ettei korttimaksujen käsittelypalvelu ollut verotonta maksuliikettä. Esimerkiksi keskusverolautakunnan ennakkoratkaisussa (KVL:2015/20) maksupäätteiden vuokra ja hallinnointipalvelut olivat verollisia. Verohallinnon mukaan asiaa on arvioitava tapauskohtaisesti ja kokonaisuus huomioon ottaen.' },
-        { t: 'p', x: 'Jos palkkio on verollinen palvelu, alv-rekisteröity yritys laskee veron itse: 20,00 € palkkiosta 20,00 × 25,5 % = 5,10 €. Ilmoitukselle merkitään 5,10 € kohtaan «Vero palveluostoista muista EU-maista», 20,00 € kohtaan «Palveluostot muista EU-maista» ja 5,10 € vähennettäviin veroihin, kun osto on verollista toimintaa varten. Maksettavaa ei jää, mutta osto on silti ilmoitettava. Jos palkkio taas on veroton, sitä ei ilmoiteta kohdassa «Palveluostot muista EU-maista».' },
+        { t: 'p', x: 'Jos palkkio on verollinen palvelu, alv-rekisteröity yritys laskee veron itse: 20,00 € palkkiosta 20,00 × 25,5 % = 5,10 €. Ilmoitukselle merkitään 5,10 € kohtaan ”Vero palveluostoista muista EU-maista”, 20,00 € kohtaan ”Palveluostot muista EU-maista” ja 5,10 € vähennettäviin veroihin, kun osto on verollista toimintaa varten. Maksettavaa ei jää, mutta osto on silti ilmoitettava. Jos palkkio taas on veroton, sitä ei ilmoiteta kohdassa ”Palveluostot muista EU-maista”.' },
         { t: 'h2', x: 'Yksi tilitys, monta maksua' },
         { t: 'p', x: 'Stripe tilittää yleensä usean päivän maksut kerralla palkkioilla ja palautuksilla vähennettynä. Siksi automaattisissa tilityksissä tositteena käytetään Stripen tilitysraporttia (Payout reconciliation), jonka eritelty versio näyttää jokaisen tilitykseen kuuluvan maksun, palautuksen ja palkkion. Manuaalisissa tilityksissä käytetään saldoraporttia (Balance report). Stripen kuukausittainen verolasku palkkioista on Documents-osiossa seuraavan kuun 10. päivään mennessä. Toimisto käyttää Vaavoa, joka koostaa Stripen kuukauden tapahtumat yhdeksi tositteeksi kirjanpitäjän vahvistettavaksi.' },
         { t: 'links', items: [
@@ -144,7 +144,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
       faq: [
         { q: 'Voiko myynnin kirjata pankkiin tulleella summalla?', a: 'Ei. Arvonlisävero lasketaan asiakkaan maksamasta hinnasta, esimerkissä 1 255,00 eurosta. Stripen palkkio kirjataan erikseen kuluksi.' },
         { q: 'Pitääkö Stripen palkkiosta maksaa arvonlisäveroa?', a: 'Riippuu palvelusta, ja asia arvioidaan tapauskohtaisesti. Veroton on vain maksuliikepalvelu, joka todella siirtää varoja. Jos palkkio on verollinen palvelu, yritys laskee veron itse ja vähentää sen, joten maksettavaa ei yleensä jää.' },
-        { q: 'Yritykseni ei ole alv-rekisterissä. Koskeeko tämä minua?', a: 'Jos ostat toisesta EU-maasta verollisen palvelun käännetyllä verovelvollisuudella, sinun on rekisteröidyttävä roolilla «ostoista tai omasta käytöstä» – alarajaa ei ole. Silloin veroa ei saa vähentää.' },
+        { q: 'Yritykseni ei ole alv-rekisterissä. Koskeeko tämä minua?', a: 'Jos ostat toisesta EU-maasta verollisen palvelun käännetyllä verovelvollisuudella, sinun on rekisteröidyttävä roolilla ”ostoista tai omasta käytöstä” – alarajaa ei ole. Silloin veroa ei saa vähentää.' },
       ],
     },
     en: {
@@ -156,7 +156,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
         { t: 'p', x: 'Stripe is a way of paying, not the buyer. The VAT base of a sale is the consideration the seller charges the buyer, excluding VAT. A fee the payment service withholds from you does not reduce that price; it is your own cost. Vero’s guidance even counts a card fee charged to the buyer as part of the VAT base of the sale.' },
         { t: 'p', x: 'Under the accrual rule (suoriteperuste), VAT belongs to the month in which the goods were delivered or the service was completed, not the month the money arrived. A business using the invoicing basis (laskutusperuste) reports it for the invoice month. A small business with turnover of up to €500,000 may use the payment basis (maksuperuste), and VAT then follows the payment.' },
         { t: 'h2', x: 'Worked example' },
-        { t: 'p', x: 'Invoice €1,255.00: €1,000.00 + VAT 25.5 % €255.00. Stripe withheld a fee of, say, €20.00 (a hypothetical figure, not Stripe’s price list), and €1,235.00 reached the bank account. A separate Stripe clearing account keeps it clear:' },
+        { t: 'p', x: 'Invoice €1,255.00: €1,000.00 + VAT 25.5% €255.00. Stripe withheld a fee of, say, €20.00 (a hypothetical figure, not Stripe’s price list), and €1,235.00 reached the bank account. A separate Stripe clearing account keeps it clear:' },
         { t: 'ol', items: [
           'Sales invoice: debit trade receivables 1,255.00; credit sales 1,000.00 and VAT payable 255.00.',
           'Customer pays via Stripe: debit Stripe clearing 1,255.00; credit trade receivables 1,255.00.',
@@ -165,14 +165,14 @@ export const stripeMaksutKirjanpidossa: Guide = {
         ] },
         { t: 'h2', x: 'Is there VAT on the Stripe fee?' },
         { t: 'p', x: 'Stripe supplies European account holders from Ireland and does not charge VAT on its fees; whether to self-account (reverse charge) it leaves to the customer and their accountant. In Finland the answer depends on what the fee pays for. A payment service that actually transfers ownership or control of funds is VAT-exempt (VAT Act section 42). In KHO 2017:18 the Supreme Administrative Court held that no reverse-charge VAT was due on card acquiring bought from a foreign company. However, in C-607/14 Bookit the EU Court of Justice held that a card-payment processing service was not exempt payment traffic. For example, in a Central Tax Board advance ruling (KVL:2015/20) terminal rental and administrative services were taxable. Vero stresses that each case is assessed on its own facts, taking the whole into account.' },
-        { t: 'p', x: 'If the fee is for a taxable service, a VAT-registered business calculates the VAT itself: on €20.00 that is 20.00 × 25.5 % = €5.10. On the return: €5.10 under “Tax on services purchased from other EU Member States”, €20.00 under “Purchases of services from other EU Member States”, and €5.10 as deductible tax when the purchase serves taxable business. Nothing is left to pay, but the purchase must still be reported. If the fee is exempt, it is not reported under “Purchases of services from other EU Member States”.' },
+        { t: 'p', x: 'If the fee is for a taxable service, a VAT-registered business calculates the VAT itself: on €20.00 that is 20.00 × 25.5% = €5.10. On the return: €5.10 under “Tax on services purchased from other EU Member States”, €20.00 under “Purchases of services from other EU Member States”, and €5.10 as deductible tax when the purchase serves taxable business. Nothing is left to pay, but the purchase must still be reported. If the fee is exempt, it is not reported under “Purchases of services from other EU Member States”.' },
         { t: 'h2', x: 'One payout, many payments' },
         { t: 'p', x: 'Stripe usually pays out several days of payments at once, net of fees and refunds. With automatic payouts the voucher is therefore Stripe’s Payout reconciliation report; its itemised version lists every payment, refund and fee included in each payout. With manual payouts, use the Balance report. Stripe’s monthly tax invoice for its fees appears under Documents by the 10th of the following month. Our firm uses Vaavo, which prepares a Stripe month as one voucher for the accountant to confirm.' },
         { t: 'links', items: [
-          { label: 'Vero: Instructions for filing VAT – purchases of services from other EU Member States', href: SRC.vatReturnEn },
-          { label: 'Vero: Arvonlisäverovelvollisen opas (2026) – VAT base, reverse charge', href: SRC.vatGuide },
+          { label: 'Vero: Instructions for filing VAT — purchases of services from other EU Member States', href: SRC.vatReturnEn },
+          { label: 'Vero: Arvonlisäverovelvollisen opas (2026, in Finnish) – VAT base, reverse charge', href: SRC.vatGuide },
           { label: 'Vero: Rahoituspalvelut arvonlisäverotuksessa – payment services', href: SRC.financial },
-          { label: 'Vero: KVL:2015/20 – advance ruling (in Finnish)', href: SRC.kvl },
+          { label: 'Vero: KVL:2015/20 — advance ruling (in Finnish)', href: SRC.kvl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993', href: SRC.avl },
         ] },
         { t: 'p', x: 'Debit Credit clients’ usual accounting and tax questions, such as how to book a Stripe payout and what goes on the VAT return, are answered at no extra cost; separate research into the VAT treatment of a particular fee is charged as additional work. Our accountant works in Finnish and Russian.' },
@@ -192,7 +192,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
         { t: 'p', x: 'Stripe on makseviis, mitte ostja. Müügi maksustatav väärtus on tasu, mille müüja ostjalt võtab, ilma käibemaksuta. Tasu, mille makseteenus sinult kinni peab, seda hinda ei vähenda – see on sinu kulu. Soome maksuameti (Vero) juhise järgi kuulub müügi maksustatavasse väärtusse isegi ostjalt võetud kaardimakse tasu.' },
         { t: 'p', x: 'Tekkepõhiselt (suoriteperuste) kuulub käibemaks kuusse, mil kaup üle anti või teenus osutati, mitte kuusse, mil raha laekus. Kui ettevõte kasutab arvepõhist meetodit (laskutusperuste), kuulub maks arve kuusse. Väikeettevõte, mille käive on kuni 500 000 €, võib kasutada kassapõhist meetodit (maksuperuste) – siis kuulub käibemaks makse laekumise kuusse.' },
         { t: 'h2', x: 'Näide eurodes' },
-        { t: 'p', x: 'Arve 1 255,00 €: 1 000,00 € + käibemaks 25,5 % 255,00 €. Stripe pidas tasuks kinni näiteks 20,00 € (väljamõeldud summa, mitte Stripe’i hinnakiri) ja pangakontole laekus 1 235,00 €. Kõige selgem on kasutada eraldi Stripe’i vahekontot:' },
+        { t: 'p', x: 'Arve 1 255,00 €: 1 000,00 € + käibemaks 25,5% 255,00 €. Stripe pidas tasuks kinni näiteks 20,00 € (väljamõeldud summa, mitte Stripe’i hinnakiri) ja pangakontole laekus 1 235,00 €. Kõige selgem on kasutada eraldi Stripe’i vahekontot:' },
         { t: 'ol', items: [
           'Müügiarve: deebet nõuded ostjate vastu 1 255,00; kreedit müük 1 000,00 ja käibemaksuvõlg 255,00.',
           'Klient maksab Stripe’i kaudu: deebet Stripe’i vahekonto 1 255,00; kreedit nõuded ostjate vastu 1 255,00.',
@@ -201,7 +201,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
         ] },
         { t: 'h2', x: 'Kas Stripe’i tasus on käibemaksu?' },
         { t: 'p', x: 'Stripe osutab Euroopa klientidele teenust Iirimaalt ega lisa tasudele käibemaksu; pöördmaksustamise otsuse jätab ta kliendile ja tema raamatupidajale. Soomes sõltub vastus sellest, mille eest tasu makstakse. Makseteenus, mis tõesti kannab raha omandi või valduse ühelt poolelt teisele, on käibemaksuvaba (AVL 42 §). Soome kõrgeim halduskohus (KHO 2017:18) leidis, et välismaalt ostetud kaardimaksete vastuvõtuteenuselt pöördmaksu ei tasuta. Euroopa Kohus leidis aga kohtuasjas C-607/14 Bookit, et kaardimaksete töötlemise teenus ei olnud maksuvaba makseteenus. Näiteks Soome keskmaksunõukogu eelotsuses (KVL:2015/20) olid makseterminalide rent ja haldusteenused maksustatavad. Vero rõhutab, et iga juhtumit hinnatakse eraldi ja tervikuna.' },
-        { t: 'p', x: 'Kui tasu on maksustatava teenuse eest, arvutab Soome käibemaksukohustuslane maksu ise: 20,00 € tasult 20,00 × 25,5 % = 5,10 €. Deklaratsioonil: 5,10 € lahtrisse „Vero palveluostoista muista EU-maista“, 20,00 € lahtrisse „Palveluostot muista EU-maista“ ja 5,10 € mahaarvatava maksu hulka, kui ost on maksustatava tegevuse jaoks. Tasuda ei jää midagi, kuid ost tuleb siiski deklareerida. Kui tasu on maksuvaba, seda lahtris „Palveluostot muista EU-maista“ ei deklareerita.' },
+        { t: 'p', x: 'Kui tasu on maksustatava teenuse eest, arvutab Soome käibemaksukohustuslane maksu ise: 20,00 € tasult 20,00 × 25,5% = 5,10 €. Deklaratsioonil: 5,10 € lahtrisse „Vero palveluostoista muista EU-maista“, 20,00 € lahtrisse „Palveluostot muista EU-maista“ ja 5,10 € mahaarvatava maksu hulka, kui ost on maksustatava tegevuse jaoks. Tasuda ei jää midagi, kuid ost tuleb siiski deklareerida. Kui tasu on maksuvaba, seda lahtris „Palveluostot muista EU-maista“ ei deklareerita.' },
         { t: 'h2', x: 'Üks väljamakse, palju makseid' },
         { t: 'p', x: 'Stripe maksab tavaliselt mitme päeva maksed välja korraga, tasude ja tagastuste võrra vähendatuna. Seepärast on automaatsete väljamaksete puhul kirjendamise alusdokument Stripe’i väljamakseraport (Payout reconciliation), mille detailne versioon näitab iga väljamaksesse kuuluvat makset, tagastust ja tasu. Käsitsi väljamaksete puhul kasutatakse saldoaruannet (Balance report). Stripe’i igakuine maksuarve tasude kohta on Documents-osas järgmise kuu 10. kuupäevaks. Büroo kasutab Vaavot, mis valmistab Stripe’i kuu ette ühe dokumendina, mille raamatupidaja kinnitab.' },
         { t: 'links', items: [
@@ -211,7 +211,7 @@ export const stripeMaksutKirjanpidossa: Guide = {
           { label: 'Vero: KVL:2015/20 – eelotsus (soome keeles)', href: SRC.kvl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993', href: SRC.avl },
         ] },
-        { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks kuidas Stripe’i väljamakset kirjendada ja mida käibemaksudeklaratsioonile märkida, kuuluvad teenuse sisse lisatasuta; konkreetse tasu maksustamise eraldi uurimine on tasuline lisatöö. Raamatupidaja suhtleb soome ja vene keeles.' },
+        { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks kuidas Stripe’i väljamakset kirjendada ja mida käibemaksudeklaratsioonile märkida, sisalduvad teenuses lisatasuta; konkreetse tasu maksustamise eraldi uurimine on tasuline lisatöö. Raamatupidaja suhtleb soome ja vene keeles.' },
       ],
       faq: [
         { q: 'Kas müügi võib kirjendada panka laekunud summas?', a: 'Ei. Käibemaks arvutatakse hinnalt, mille klient maksis, näites 1 255,00 eurolt. Stripe’i tasu kirjendatakse eraldi kuluna.' },

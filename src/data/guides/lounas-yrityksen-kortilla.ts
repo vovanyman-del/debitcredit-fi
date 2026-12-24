@@ -117,12 +117,12 @@ export const lounasYrityksenKortilla: Guide = {
     },
     en: {
       title: 'Can I pay for my lunch with the company card?',
-      description: 'Lunch paid by the company in Finland 2026: meal benefit €8.80, lunch vouchers and cards at 75 %, client lunches (50 %, no VAT deduction) and sole traders.',
-      lead: 'An ordinary lunch for yourself paid by the company is either a taxable meal benefit for an employee or a private expense that does not reduce tax. A lunch with a client for business relations is entertainment: only 50 % is deductible in income tax and the VAT is not deductible at all.',
+      description: 'Lunch paid by the company in Finland 2026: meal benefit €8.80, lunch vouchers and cards at 75%, client lunches (50%, no VAT deduction) and sole traders.',
+      lead: 'An ordinary lunch for yourself paid by the company is either a taxable meal benefit for an employee or a private expense that does not reduce tax. A lunch with a client for business relations is entertainment: only 50% is deductible in income tax and the VAT is not deductible at all.',
       body: [
         { t: 'ul', items: [
           'Sole trader (toiminimi): you cannot pay yourself wages, so your own lunch is a private withdrawal, not a business expense.',
-          'Limited company: a meal arranged by the employer is valued at €8.80 in 2026 if its cost incl. VAT is €8.80–14.00; lunch vouchers and cards up to €14.00 at 75 % of the value, at least €8.80. The value is added to taxable pay.',
+          'Limited company: a meal arranged by the employer is valued at €8.80 in 2026 if its cost incl. VAT is €8.80–14.00; lunch vouchers and cards up to €14.00 at 75% of the value, at least €8.80. The value is added to taxable pay.',
           'If the employee pays and the company reimburses against a receipt, the full amount is ordinary cash pay.',
           'From 2027 the meal benefit is €9.00 and the upper limit €14.40.',
         ] },
@@ -133,17 +133,17 @@ export const lounasYrityksenKortilla: Guide = {
         { t: 'p', x: 'Debit Credit clients get answers to questions like this at no extra cost; our accountant works in Finnish and Russian.' },
       ],
       faq: [
-        { q: 'How is a lunch card taxed in 2026?', a: '75 % of the amount credited per working day, at least €8.80. The employer credits €8.80–14.00 per meal.' },
+        { q: 'How is a lunch card taxed in 2026?', a: '75% of the amount credited per working day, at least €8.80. The employer credits €8.80–14.00 per meal.' },
       ],
     },
     et: {
       title: 'Kas lõunasööki võib maksta ettevõtte kaardiga?',
-      description: 'Ettevõtte makstud lõuna Soomes 2026: toidusoodustus 8,80 €, lõunatšekid ja -kaardid 75 %, kliendilõuna (50 %, käibemaksu ei arvata maha) ja FIE.',
-      lead: 'Tavaline enda lõuna ettevõtte rahaga on kas töötaja maksustatav toidusoodustus (ravintoetu) või isiklik kulu, mis maksu ei vähenda. Kliendiga ärisuhte pärast söödud lõuna on esinduskulu: tulumaksus arvatakse maha 50 % ja käibemaksu ei arvata maha.',
+      description: 'Ettevõtte makstud lõuna Soomes 2026: toidusoodustus 8,80 €, lõunatšekid ja -kaardid 75%, kliendilõuna (50%, käibemaksu ei arvata maha) ja FIE.',
+      lead: 'Tavaline enda lõuna ettevõtte rahaga on kas töötaja maksustatav toidusoodustus (ravintoetu) või isiklik kulu, mis maksu ei vähenda. Kliendiga ärisuhte pärast söödud lõuna on esinduskulu: tulumaksus arvatakse maha 50% ja käibemaksu ei arvata maha.',
       body: [
         { t: 'ul', items: [
           'FIE (toiminimi): endale palka maksta ei saa, seega oma lõuna on eraväljavõte (yksityisotto), mitte ettevõtte kulu.',
-          'Osaühing: tööandja korraldatud lõuna väärtus 2026. aastal on 8,80 €, kui kulu koos käibemaksuga on 8,80–14,00 €; lõunatšekid ja -kaardid kuni 14,00 € väärtusega 75 %, vähemalt 8,80 €.',
+          'Osaühing: tööandja korraldatud lõuna väärtus 2026. aastal on 8,80 €, kui kulu koos käibemaksuga on 8,80–14,00 €; lõunatšekid ja -kaardid kuni 14,00 € väärtusega 75%, vähemalt 8,80 €.',
           'Alates 2027. aastast on väärtus 9,00 € ja ülempiir 14,40 €.',
         ] },
         { t: 'links', items: [

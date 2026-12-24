@@ -53,7 +53,7 @@ export const palkkaItselleTosite: Guide = {
         { t: 'h2', x: 'Toiminimi: yksityisotto' },
         { t: 'p', x: 'Владелец toiminimi не может платить зарплату себе, супругу или детям младше 14 лет. Деньги со счёта фирмы на личные нужды — yksityisotto. Его не записывают в расходы и не подают в Tulorekisteri: налог платится с прибыли фирмы, а не со снятых сумм.' },
         { t: 'h2', x: 'Пример' },
-        { t: 'p', x: 'Владелец Oy начислил себе 3 000 € до налогов, процент по налоговой карточке — 20 %. Удержано 600 € налога, без учёта других удержаний на счёт приходит 2 400 €. В бухгалтерии — расчётный листок на 3 000 € и выписка банка о переводе 2 400 €, 600 € налога фирма платит до 12-го числа следующего месяца вместе со взносом работодателя. Если владелец toiminimi снял со счёта фирмы 2 400 €, это yksityisotto: без расчётного листка и без Tulorekisteri.' },
+        { t: 'p', x: 'Владелец Oy начислил себе 3 000 € до налогов, процент по налоговой карточке — 20 %. Удержано 600 € налога, без учёта других удержаний на счёт приходит 2 400 €. В бухгалтерии — расчётный листок на 3 000 € и выписка банка о переводе 2 400 €; 600 € налога фирма платит до 12-го числа следующего месяца вместе со взносом работодателя. Если владелец toiminimi снял со счёта фирмы 2 400 €, это yksityisotto: без расчётного листка и без Tulorekisteri.' },
         { t: 'links', items: [
           { label: 'Tulorekisteri: Yrittäjä maksaa palkkaa', href: SRC.ownerWages },
           { label: 'Vero: Rahan nostot ja sijoitukset rahana (toiminimi)', href: SRC.withdrawals },
@@ -72,7 +72,7 @@ export const palkkaItselleTosite: Guide = {
     },
     fi: {
       title: 'Tarvitaanko kuitti, kun maksoin palkkaa itselleni?',
-      description: 'Osakkaan palkan tosite on palkkalaskelma ja palkka ilmoitetaan tulorekisteriin – kuittia ei tarvita. Palkan, osingon, osakaslainan ja toiminimen yksityisoton erot.',
+      description: 'Osakkaan palkan tosite on palkkalaskelma, ja palkka ilmoitetaan tulorekisteriin – kuittia ei tarvita. Palkan, osingon, osakaslainan ja toiminimen yksityisoton erot.',
       lead: 'Kuittia ei tarvita. Kirjanpidon tosite on palkkalaskelma, ja osakeyhtiön omistajan palkka ilmoitetaan muiden palkkojen tapaan tulorekisteriin 5 päivän kuluessa maksupäivästä. Toiminimiyrittäjä ei maksa itselleen palkkaa lainkaan: yrityksen tililtä nostettu raha on yksityisotto.',
       body: [
         { t: 'h2', x: 'Osakeyhtiö: osakkaan palkka' },
@@ -109,7 +109,7 @@ export const palkkaItselleTosite: Guide = {
       body: [
         { t: 'ul', items: [
           'Dividends are decided by the general meeting (or the board under its authorisation); the voucher is the minutes. Dividends are reported on an annual information return, not to the Incomes Register.',
-          'Money simply transferred to the owner is usually booked as a shareholder loan. If the owner and family hold at least 10 % of the shares, the part not repaid by year end is taxed as capital income.',
+          'Money simply transferred to the owner is usually booked as a shareholder loan. If the owner and family hold at least 10% of the shares, the part not repaid by year end is taxed as capital income.',
           'Sole trader withdrawals are not expenses and are not reported to the Incomes Register.',
         ] },
         { t: 'links', items: [

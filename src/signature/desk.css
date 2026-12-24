@@ -44,4 +44,4 @@ span.desk-sheet { cursor:default; }
   .page-sky:has(.desk) .page-intro { margin-top:.86rem; text-wrap:pretty; }
 }
 @media (prefers-reduced-motion:reduce) { .desk-plate { transition:none; transform:translateY(-47%); } }
-@media (min-width:681px) { :is(.page-sky:has(.desk),.guide-intro) .wrap>div:first-child { text-shadow:0 0 1.1rem #120d09a6,0 0 .3rem #120d0966; } .page-sky:has(.desk) :is(.pill,.inside-pill,input,label) { text-shadow:none; } }
+@media (min-width:681px) { :is(.page-sky:has(.desk),.guide-intro) .wrap>div:first-child { text-shadow:0 0 1.1rem #120d09a6,0 0 .3rem #120d0966; } .page-sky:has(.desk) :is(.pill,.inside-pill,.journal-search) { text-shadow:none; } }

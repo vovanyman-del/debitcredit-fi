@@ -14,7 +14,7 @@ export const starttiraha: Guide = {
     fi: {
       title: 'Starttiraha 2026: kuka saa, kuinka paljon ja miten haet',
       description:
-        'Starttiraha 2026: noin 800 €/kk enintään 12 kuukautta uudelle yrittäjälle. Kuka voi saada, mitkä ovat ehdot ja miten haet — selkeä opas.',
+        'Starttiraha 2026: noin 800 €/kk enintään 12 kuukautta uudelle yrittäjälle. Kuka voi saada, mitkä ovat ehdot ja miten haet – selkeä opas.',
       lead: 'Starttiraha turvaa toimeentulosi yrityksen alkuvaiheessa, kun ryhdyt päätoimiseksi yrittäjäksi. Käymme läpi summan, keston, ehdot ja hakemisen vuonna 2026.',
       body: [
         { t: 'h2', x: 'Mikä on starttiraha?' },
@@ -30,7 +30,7 @@ export const starttiraha: Guide = {
           'Sinulla on riittävät valmiudet yritystoimintaan.',
           'Yritystoiminta arvioidaan kannattavaksi.',
           'Et ole aloittanut päätoimista yritystoimintaa ennen starttirahan hakemista.',
-          'Et saa samalle ajalle muuta tukea, kuten opintotukea tai palkkaa.',
+          'Et saa samalle ajalle muuta tukea, kuten opintotukea, tai palkkaa.',
         ] },
         { t: 'h2', x: 'Miten starttirahaa haetaan?' },
         { t: 'ol', items: [
@@ -42,7 +42,7 @@ export const starttiraha: Guide = {
         { t: 'h2', x: 'Vinkki: hyvä liiketoimintasuunnitelma ratkaisee' },
         { t: 'p', x: 'Päätös tehdään liiketoimintasuunnitelman ja kannattavuuslaskelman perusteella. Huolellinen, realistinen suunnitelma parantaa mahdollisuuksiasi merkittävästi. Autamme suunnitelman ja laskelman laatimisessa.' },
         { t: 'h2', x: 'Apua starttirahan hakemiseen' },
-        { t: 'p', x: 'Autamme liiketoimintasuunnitelmassa, kannattavuuslaskelmassa ja yrityksen rekisteröinnissä — suomeksi tai venäjäksi. Näin haet starttirahan oikein ja oikeaan aikaan.' },
+        { t: 'p', x: 'Autamme liiketoimintasuunnitelmassa, kannattavuuslaskelmassa ja yrityksen rekisteröinnissä – suomeksi tai venäjäksi. Näin haet starttirahan oikein ja oikeaan aikaan.' },
       ],
       faq: [
         { q: 'Kuinka paljon starttiraha on?', a: 'Starttiraha on peruspäivärahan suuruinen, noin 37 €/päivä eli noin 800 €/kk vuonna 2026. Se on veronalaista tuloa.' },
@@ -59,7 +59,7 @@ export const starttiraha: Guide = {
       body: [
         { t: 'h2', x: 'Что такое starttiraha?' },
         { t: 'p', x: 'Starttiraha — дискреционное пособие (выдаётся по усмотрению), которое помогает с доходом, когда вы начинаете предпринимательство на полную занятость. Его теперь выдаёт ваш työllisyysalue (служба занятости региона), то есть службы занятости муниципалитета (функции TE-toimisto перешли муниципалитетам в реформе TE 2025 года).' },
-        { t: 'h2', x: 'Сколько составляет starttiraha в 2026?' },
+        { t: 'h2', x: 'Сколько составляет starttiraha в 2026 году?' },
         { t: 'p', x: 'Starttiraha равна базовому пособию по безработице (peruspäiväraha) — около 37 €/день, то есть примерно 800 €/мес в 2026 году. Выплачивается за пять дней в неделю и является налогооблагаемым доходом, с которого удерживается налог авансом (ennakonpidätys).' },
         { t: 'h2', x: 'Как долго платят starttiraha?' },
         { t: 'p', x: 'Starttiraha назначается максимум на 12 месяцев. Первый период — до шести месяцев, после чего можно подать на продление на второй шестимесячный период, если условия по-прежнему выполняются.' },
@@ -92,7 +92,7 @@ export const starttiraha: Guide = {
       ],
     },
     en: {
-      title: 'Startup grant (starttiraha) 2026: who gets it, how much and how to apply',
+      title: 'Start-up grant (starttiraha) 2026: who gets it, how much and how to apply',
       description:
         'Starttiraha 2026: about €800/month for up to 12 months for a new entrepreneur. Who can get it, the conditions and how to apply — a clear guide.',
       lead: 'The startup grant (starttiraha) secures your income at the start when you become a full-time entrepreneur. We go through the amount, duration, conditions and how to apply in 2026.',
@@ -134,13 +134,13 @@ export const starttiraha: Guide = {
     et: {
       title: 'Stardiraha (starttiraha) 2026: kes saab, kui palju ja kuidas taotleda',
       description:
-        'Starttiraha 2026: umbes 800 €/kuus kuni 12 kuud uuele ettevõtjale. Kes saab, millised on tingimused ja kuidas taotleda — selge juhend.',
+        'Starttiraha 2026: umbes 800 € kuus kuni 12 kuud uuele ettevõtjale. Kes saab, millised on tingimused ja kuidas taotleda – selge juhend.',
       lead: 'Stardiraha (starttiraha) tagab sissetuleku alguses, kui hakkad täiskohaga ettevõtjaks. Vaatame läbi summa, kestuse, tingimused ja taotlemise 2026. aastal.',
       body: [
         { t: 'h2', x: 'Mis on stardiraha?' },
         { t: 'p', x: 'Starttiraha on kaalutlusõiguslik toetus, mis tagab sissetuleku, kui alustad täiskohaga ettevõtlust. Seda annab nüüd sinu tööhõivepiirkond (työllisyysalue) ehk omavalitsuse tööhõiveteenused (TE-büroo ülesanded läksid omavalitsustele 2025. aasta TE-reformis).' },
         { t: 'h2', x: 'Kui suur on stardiraha 2026?' },
-        { t: 'p', x: 'Starttiraha võrdub töötu põhipäevarahaga (peruspäiväraha) — umbes 37 €/päev ehk umbes 800 €/kuus 2026. aastal. Seda makstakse viie päeva eest nädalas ja see on maksustatav tulu, millelt peetakse kinni tulumaksu ettemaks (ennakonpidätys).' },
+        { t: 'p', x: 'Starttiraha võrdub töötu põhipäevarahaga (peruspäiväraha) – umbes 37 €/päev ehk umbes 800 € kuus 2026. aastal. Seda makstakse viie päeva eest nädalas ja see on maksustatav tulu, millelt peetakse kinni tulumaksu ettemaks (ennakonpidätys).' },
         { t: 'h2', x: 'Kui kaua stardiraha makstakse?' },
         { t: 'p', x: 'Starttiraha antakse kuni 12 kuuks. Esimene periood on kuni kuus kuud, mille järel saad taotleda jätku teiseks kuuekuuliseks perioodiks, kui tingimused on endiselt täidetud.' },
         { t: 'note', x: 'Summad ja tavad võivad muutuda ning andmine on kaalutlusõiguslik. Allikas: Työmarkkinatori (kontrollitud 6/2026). Kontrolli ajakohased andmed oma tööhõivepiirkonnast.' },
@@ -150,7 +150,7 @@ export const starttiraha: Guide = {
           'Sul on piisavad oskused ettevõtte juhtimiseks.',
           'Ettevõtlus hinnatakse elujõuliseks.',
           'Sa pole täiskohaga ettevõtlust alustanud enne starttiraha taotlemist.',
-          'Sa ei saa samal ajal muud toetust, nagu õppetoetust või palka.',
+          'Sa ei saa samal ajal muud toetust (nt õppetoetust) ega palka.',
         ] },
         { t: 'h2', x: 'Kuidas stardiraha taotleda?' },
         { t: 'ol', items: [
@@ -162,10 +162,10 @@ export const starttiraha: Guide = {
         { t: 'h2', x: 'Nõuanne: hea äriplaan on otsustav' },
         { t: 'p', x: 'Otsus tehakse äriplaani ja tasuvusarvutuse alusel. Hoolikas, realistlik plaan parandab oluliselt sinu võimalusi. Aitame plaani ja arvutuse koostamisel.' },
         { t: 'h2', x: 'Abi stardiraha taotlemisel' },
-        { t: 'p', x: 'Aitame äriplaani, tasuvusarvutuse ja ettevõtte registreerimisega — soome või vene keeles. Nii taotled starttiraha õigesti ja õigel ajal.' },
+        { t: 'p', x: 'Aitame äriplaani, tasuvusarvutuse ja ettevõtte registreerimisega – soome või vene keeles. Nii taotled starttiraha õigesti ja õigel ajal.' },
       ],
       faq: [
-        { q: 'Kui suur on stardiraha?', a: 'Starttiraha võrdub töötu põhipäevarahaga (peruspäiväraha) — umbes 37 €/päev ehk umbes 800 €/kuus 2026. aastal. See on maksustatav tulu.' },
+        { q: 'Kui suur on stardiraha?', a: 'Starttiraha võrdub töötu põhipäevarahaga (peruspäiväraha) – umbes 37 €/päev ehk umbes 800 € kuus 2026. aastal. See on maksustatav tulu.' },
         { q: 'Kui kaua stardiraha makstakse?', a: 'Kuni 12 kuud: esmalt kuni 6-kuuline periood, seejärel võimalik jätk teiseks 6-kuuliseks perioodiks.' },
         { q: 'Kas saan stardiraha, kui olen juba alustanud?', a: 'Starttiraha tuleb taotleda enne täiskohaga ettevõtluse alustamist; seda ei maksta tagasiulatuvalt juba alustatud tegevuse eest. Seega taotle aegsasti.' },
         { q: 'Kes annab stardiraha?', a: 'Sinu tööhõivepiirkond ehk omavalitsuse tööhõiveteenused. Taotlus esitatakse Työmarkkinatori kaudu.' },
@@ -179,7 +179,7 @@ export const starttiraha: Guide = {
       body: [
         { t: 'h2', x: 'Що таке starttiraha?' },
         { t: 'p', x: 'Starttiraha — дискреційна допомога (надається на розсуд), яка підтримує дохід, коли ви починаєте підприємництво на повну зайнятість. Її тепер видає ваш työllisyysalue (служба зайнятості регіону), тобто служби зайнятості муніципалітету (функції TE-toimisto перейшли муніципалітетам у реформі TE 2025 року).' },
-        { t: 'h2', x: 'Скільки становить starttiraha у 2026?' },
+        { t: 'h2', x: 'Скільки становить starttiraha у 2026 році?' },
         { t: 'p', x: 'Starttiraha дорівнює базовій допомозі по безробіттю (peruspäiväraha) — близько 37 €/день, тобто приблизно 800 €/міс у 2026 році. Виплачується за п’ять днів на тиждень і є оподатковуваним доходом, з якого утримується податок авансом (ennakonpidätys).' },
         { t: 'h2', x: 'Як довго платять starttiraha?' },
         { t: 'p', x: 'Starttiraha надається максимум на 12 місяців. Перший період — до шести місяців, після чого можна подати заявку на продовження на другий шестимісячний період, якщо умови досі виконуються.' },
@@ -192,7 +192,7 @@ export const starttiraha: Guide = {
           'Ви не почали підприємницьку діяльність на повну зайнятість до подання заявки на starttiraha.',
           'Ви не отримуєте на той самий період іншу підтримку — навчальну допомогу чи зарплату.',
         ] },
-        { t: 'h2', x: 'Як подати на starttiraha?' },
+        { t: 'h2', x: 'Як подати заявку на starttiraha?' },
         { t: 'ol', items: [
           'Складіть бізнес-план і розрахунок рентабельності.',
           'Подайте заявку на starttiraha через Työmarkkinatori у свій työllisyysalue ДО початку діяльності.',
@@ -207,7 +207,7 @@ export const starttiraha: Guide = {
       faq: [
         { q: 'Скільки становить starttiraha?', a: 'Starttiraha дорівнює базовій допомозі по безробіттю (peruspäiväraha) — близько 37 €/день, тобто приблизно 800 €/міс у 2026 році. Це оподатковуваний дохід.' },
         { q: 'Як довго платять starttiraha?', a: 'Максимум 12 місяців: спочатку період до 6 місяців, потім можливе продовження на другий 6-місячний період.' },
-        { q: 'Чи можна отримати starttiraha, якщо я вже почав?', a: 'На starttiraha потрібно подати до початку основної діяльності; заднім числом за вже початий бізнес її не виплачують. Тож подавайте завчасно.' },
+        { q: 'Чи можна отримати starttiraha, якщо я вже почав?', a: 'Заявку на starttiraha потрібно подати до початку основної діяльності; заднім числом за вже початий бізнес її не виплачують. Тож подавайте її завчасно.' },
         { q: 'Хто видає starttiraha?', a: 'Ваш työllisyysalue, тобто служби зайнятості муніципалітету. Заявка подається через Työmarkkinatori.' },
       ],
     },

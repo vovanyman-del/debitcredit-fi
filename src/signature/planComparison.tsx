@@ -170,7 +170,7 @@ export default function PlanComparison() {
             <h3 id="yksilollinen">{p.v3.custom.title}</h3>
           </div>
           <div>
-            <p>{p.v3.custom.lead}</p>
+            <p>{p.v3.custom.lead}:</p>
             <ul>{p.v3.custom.items.map(feature => <li key={feature}>{text(feature)}</li>)}</ul>
           </div>
           <Link className="inside-link" to={month ? localePath('/yhteystiedot?source=hinnasto#message')

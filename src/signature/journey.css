@@ -172,6 +172,7 @@
 .journey-contact h2 { font-size: clamp(1.9rem, 3.15vw, 3.4rem); }
 .journey-contact a { flex: none; }
 .journey-contact + .journey-topics { margin-top: 0; border-top: 0; }
+.journey-topics > .inside-link { justify-self: start; }
 .journey-topics dl > div + div { margin-top: 1.9rem; }
 .journey-topics dt { font-size: clamp(1.42rem, 2.16vw, 2.28rem); }
 .journey-topics dd { margin-top: .48rem; color: var(--journey-muted); }

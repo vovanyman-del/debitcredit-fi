@@ -35,7 +35,7 @@ export function percent(x: number, locale: Locale): string {
 }
 
 export function formatRate(permille: number, locale: Locale): string {
-  return formatPercent(permille / 10, locale, NBSP);
+  return formatPercent(permille / 10, locale, locale === 'et' ? '' : NBSP);
 }
 
 function formatPercent(value: number, locale: Locale, space: string): string {
@@ -47,7 +47,7 @@ export function formatDate(isoDate: string, locale: Locale): string {
   const [year, month, day] = isoDate.split('-');
   return locale === 'en'
     ? `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`
-    : `${day}.${month}.${year}`;
+    : `${Number(day)}.${Number(month)}.${year}`;
 }
 
 /** Fills `{name}` placeholders of a translation; unknown placeholders stay as they are. */

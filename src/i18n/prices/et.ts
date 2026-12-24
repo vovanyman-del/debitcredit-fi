@@ -32,9 +32,9 @@ export const pricing = {
       'One-time tax report': 'Ühekordne maksudeklaratsioon',
       'Other accounting work': 'Muu raamatupidamistöö',
       'Explanatory work': "Eraldi uurimine ja teabe kogumine",
-      'Annual report — Toiminimi': 'Majandusaasta aruanne — Toiminimi (FIE)',
-      'Annual report — Oy': 'Majandusaasta aruanne — Oy (osaühing)',
-      'Annual report — Ry/Ky/Osuuskunta': 'Majandusaasta aruanne — Ry/Ky/Osuuskunta',
+      'Annual report — Toiminimi': 'Majandusaasta aruanne – Toiminimi (FIE)',
+      'Annual report — Oy': 'Majandusaasta aruanne – Oy (osaühing)',
+      'Annual report — Ry/Ky/Osuuskunta': 'Majandusaasta aruanne – Ry/Ky/Osuuskunta',
       'Register Toiminimi (sole trader)': 'Toiminimi (FIE) registreerimine',
       'Register Oy (limited company)': 'Oy (osaühing) registreerimine',
       'Register Ry/Ky/Osuuskunta': 'Ry/Ky/Osuuskunta registreerimine',
@@ -77,7 +77,7 @@ export const pricing = {
       hero: {
         eyebrow: 'Hinnad',
         title: 'Raamatupidaja, programm ja rakendus ühe kuuhinnaga',
-        textA: 'Vali pakett ja näed hinda kohe — pakkumist pole vaja küsida. Sinu raamatupidamise eest vastutab sinu oma raamatupidaja. Arveid, kviitungeid, panka, palku ja makse haldad Vaavos, telefonis või arvutis.',
+        textA: 'Vali pakett ja näed hinda kohe – pakkumist pole vaja küsida. Sinu raamatupidamise eest vastutab sinu oma raamatupidaja. Arveid, kviitungeid, panka, palku ja makse haldad Vaavos, telefonis või arvutis.',
         textB: 'Vali pakett, näed hinda kohe ja hakkad kliendiks veebis. Sinu raamatupidamise eest vastutab sinu oma raamatupidaja. Arveid, kviitungeid, panka, palku ja makse haldad Vaavos, telefonis või arvutis.',
         ctaCalc: 'Arvuta oma hind',
         ctaPlans: 'Vaata pakette',
@@ -123,8 +123,8 @@ export const pricing = {
           priceNoPayroll: '',
           pricePayroll: '',
           lines: [
-            'Arve telefonist, kas või dikteerides — kohale e-kirja või e-arvena',
-            'Pildista kviitung — see on kohe sinu raamatupidaja juures',
+            'Arve telefonist, kas või dikteerides – kohale e-kirja või e-arvena',
+            'Pildista kviitung – see on kohe sinu raamatupidaja juures',
             'Sõidupäevik telefonis: kilometraažihüvitis maksuvabalt ja põhjendatult',
             'Käibemaksu piir ja tasumisele kuuluvad maksud on avalehel',
           ],
@@ -143,11 +143,11 @@ export const pricing = {
         },
         basic: {
           name: 'Basic',
-          forWhom: 'Kui maksad palka — endale või esimesele töötajale',
+          forWhom: 'Kui maksad palka – endale või esimesele töötajale',
           priceNoPayroll: '',
           pricePayroll: '',
           lines: [
-            'Tööleping valmis põhjast — töötaja allkirjastab telefonis',
+            'Tööleping valmis põhjast – töötaja allkirjastab telefonis',
             'Teatad palgad sõnumiga, dikteerides või tööajatabeli pildiga',
             'Tulude registri, TyEL-i ja muud tööandja aruanded teeme meie',
             'Palgatõend lasteaiale, pangale või üürileandjale otse portaalist',
@@ -160,7 +160,7 @@ export const pricing = {
           pricePayroll: '{payroll} palgalehega',
           lines: [
             'E-poe ja kaardimaksete müük kirjendatakse automaatselt: Stripe ja Shopify',
-            'Korduvad arved lähevad graafiku järgi — kas või tervele kliendirühmale',
+            'Korduvad arved lähevad graafiku järgi – kas või tervele kliendirühmale',
             'Ostuarved tulevad e-arvetena portaali: kinnita ja märgi makstuks',
             'Lähetused ja päevarahad telefonist, hüvitised koos palgaga',
           ],
@@ -197,7 +197,7 @@ export const pricing = {
         annualTmiValue: '{flat}, kui käive on kuni {limit}; muidu {rate} / h',
       },
       vaavo: {
-        title: 'Mida saad Vaavos — igas paketis',
+        title: 'Mida saad Vaavos – igas paketis',
         intro: 'Portaal ja rakendus on kõigis pakettides samad. Paketid erinevad ainult dokumentide ja palgalehtede arvu poolest.',
         tiles: [
           {
@@ -221,7 +221,7 @@ export const pricing = {
             note: '',
           },
           {
-            title: 'Kviitung pildina, arve e-kirjast — ilma kaustadeta',
+            title: 'Kviitung pildina, arve e-kirjast – ilma kaustadeta',
             items: [
               'Pildista telefoniga, lohista fail aknasse või edasta e-kiri oma ettevõtte aadressile',
               'Ostuarved tulevad e-arvetena otse portaali',
@@ -243,7 +243,7 @@ export const pricing = {
             items: [
               'Käibemaks ja tööandja maksed avalehel koos tähtaegadega',
               'Makseandmed valmis: viitenumber ja vöötkood',
-              'Maksuameti kirjad ja maksukonto portaalis — kui Suomi.fi volitus on antud',
+              'Maksuameti kirjad ja maksude saldo portaalis – kui Suomi.fi volitus on antud',
               'Käibemaksu piiri jälgimine väikeettevõttele',
             ],
             note: '',
@@ -258,7 +258,7 @@ export const pricing = {
             note: '',
           },
           {
-            title: 'Küsi oma numbrite kohta — vastus kohe',
+            title: 'Küsi oma numbrite kohta – vastus kohe',
             items: [
               'Apuri vastab sinu ettevõtte numbrite põhjal: kes pole maksnud, mida tasuda, kus kviitung puudub',
               'Aruanded lihtsas keeles: tulud ja kulud, vara ja võlad, kuhu raha läheb',
@@ -286,11 +286,11 @@ export const pricing = {
         tierRange: 'kuu {from}.–{to}. dokument',
         toiminimiDoc: 'Toiminimi paketis alati',
         payrollTitle: 'Iga täiendav palgaarvestus',
-        payrollText: 'Basic, Medium ja Large: iga täiendav palgaarvestus {price}. Toiminimi: {price} palgalehe eest, pakett jääb samaks. Start: palk aeg-ajalt {startPrice} palgalehe eest — kui Basic tuleb soodsam, arveldame Basicu järgi. Iga palgaarvestuse juurde kuulub kogu tööandja töö: tulude register (Tulorekisteri), TyEL ja muud aruanded ametiasutustele.',
+        payrollText: 'Basic, Medium ja Large: iga täiendav palgaarvestus {price}. Toiminimi: {price} palgalehe eest, pakett jääb samaks. Start: palk aeg-ajalt {startPrice} palgalehe eest – kui Basic tuleb soodsam, arveldame Basicu järgi. Iga palgaarvestuse juurde kuulub kogu tööandja töö: tulude register (Tulorekisteri), TyEL ja muud aruanded ametiasutustele.',
         eInvoiceTitle: 'E-arve',
         eInvoiceText: 'saatmine või vastuvõtmine',
         annualTitle: 'Majandusaasta aruanne (tilinpäätös)',
-        annualText: 'FIE, käive kuni {limit} aastas: {flat}. Teised: {rate} / h — väike osaühing {smallHours} h, keskmine {mediumHours} h, suur {largeHours} h.',
+        annualText: 'FIE, käive kuni {limit} aastas: {flat}. Teised: {rate} / h – väike osaühing {smallHours} h, keskmine {mediumHours} h, suur {largeHours} h.',
         over200Title: 'Üle {maxDocs} dokumendi kuus',
         over200Text: 'pakkumise alusel',
         perPiece: '/ tk',
@@ -373,7 +373,7 @@ export const pricing = {
         quoteTitle: 'Üle {maxDocs} dokumendi kuus',
         quoteText: 'Sellise mahu jaoks teeme pakkumise sinu ettevõtte arvude põhjal.',
         quoteCta: 'Küsi individuaalset pakkumist',
-        caption: 'Hind tuleb hinnakirjast — pakkumist pole vaja küsida. Kuu arve arvestatakse tegeliku dokumentide arvu järgi, alati sulle soodsaimal viisil.',
+        caption: 'Hind tuleb hinnakirjast – pakkumist pole vaja küsida. Kuu arve arvestatakse tegeliku dokumentide arvu järgi, alati sulle soodsaimal viisil.',
       },
       faq: {
         title: 'Küsimused ja vastused',
@@ -385,7 +385,7 @@ export const pricing = {
           },
           { q: 'Mis siis, kui mõnel kuul on rohkem dokumente?', a: 'Maksad ainult paketti ületavate dokumentide eest, tükihinnaga. Arvestame igal kuul sulle soodsaima variandi: pakett koos lisadokumentidega või suurem pakett.', aB: '' },
           { q: 'Kas programm sisaldub hinnas?', a: 'Sisaldub. Vaavo portaali ja rakenduse eest eraldi arvet ei tule. E-arve saatmine või vastuvõtmine on {eInvoice} / tk.', aB: '' },
-          { q: 'Kas majandusaasta aruanne sisaldub kuuhinnas?', a: 'Ei. Majandusaasta aruanne arveldatakse kord aastas. FIE, mille käive on kuni {turnoverLimit}: {annualFlat}. Teised: {annualRate} / h — väike osaühing {smallHours} tundi, keskmine {mediumHours}, suur {largeHours}. Kalkulaator näitab seda eraldi real.', aB: '' },
+          { q: 'Kas majandusaasta aruanne sisaldub kuuhinnas?', a: 'Ei. Majandusaasta aruanne arveldatakse kord aastas. FIE, mille käive on kuni {turnoverLimit}: {annualFlat}. Teised: {annualRate} / h – väike osaühing {smallHours} tundi, keskmine {mediumHours}, suur {largeHours}. Kalkulaator näitab seda eraldi real.', aB: '' },
           { q: 'Kas sõlmin tähtajalise lepingu?', a: 'Ei. Leping kehtib tähtajatult ja selle saab lõpetada ühekuise etteteatamisega.', aB: '' },
           { q: 'Kuidas vahetan raamatupidamisbürood keset aastat?', a: 'Nimeta meile eelmine büroo või programm. Raamatupidamise üleviimise eest me uuelt kliendilt tasu ei võta.', aB: '' },
           { q: 'Kas praeguse kliendi hind muutub?', a: 'Ei. Uus hinnakiri kehtib uutele lepingutele.', aB: '' },
@@ -425,7 +425,7 @@ export const pricing = {
     },
     consultationTitle: "Teenuses sisalduv nõustamine",
     consultationIncluded: "Meie klientide tavapärased raamatupidamis- ja maksuküsimused sisalduvad paketi hinnas. Eraldi uurimist, teabe kogumist või ametiasutustesse helistamist vajavad ülesanded on tasulised lisatööd.",
-    portalIncluded: 'Iga pakett sisaldab arvete koostamist, dokumentide saatmist, pangaühendust, sõidupäevikut ja abilist Apuri. Portaali ja rakenduse jaoks pole eraldi tellimust vaja. Raamatupidamise lisatööde eest tasud hinnakirja järgi.',
+    portalIncluded: 'Iga pakett sisaldab arvete koostamist, dokumentide saatmist, pangaühendust, sõidupäevikut ja abilist Apurit. Portaali ja rakenduse jaoks pole eraldi tellimust vaja. Raamatupidamise lisatööde eest tasud hinnakirja järgi.',
     referralTitle: "Soovita meid – saad 100 € soodustust",
     referralText: "Kui sinu soovitatud ettevõte või ühing sõlmib meiega raamatupidamislepingu ja tasub oma esimese arve, saad ühekordse 100 € soodustuse oma järgmiselt arvelt. Raamatupidamise üleviimise eest eelmiselt büroolt me uuelt kliendilt tasu ei võta. Soodustust rahas välja ei maksta. Uus klient võiks pöördumisel soovitaja nime mainida.",
     referralCta: "Võta ühendust",

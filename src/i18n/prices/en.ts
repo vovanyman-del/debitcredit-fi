@@ -82,7 +82,7 @@ export const pricing = {
         ctaCalc: 'Work out your price',
         ctaPlans: 'See the packages',
         factFrom: 'From {price} / mo + VAT',
-        facts: ['Software and app included in the price', "One month's notice", 'Software and app in five languages'],
+        facts: ['Software and app included in the price', "One month’s notice", 'Software and app in five languages'],
       },
       quick: {
         title: 'Your price',
@@ -171,7 +171,7 @@ export const pricing = {
           priceNoPayroll: 'Without payroll',
           pricePayroll: 'With {payroll} payslips',
           lines: [
-            "The whole team's wages from one timesheet: Excel, PDF or a photo",
+            "The whole team’s wages from one timesheet: Excel, PDF or a photo",
             'Overnight site stays and trips abroad: the right per diem for everyone',
             'Drill down from any figure in a report to the source document',
             'Several companies under one login',
@@ -214,7 +214,7 @@ export const pricing = {
           {
             title: 'Bank connected: every payment next to its receipt',
             items: [
-              "You connect the bank yourself; you sign in on the bank's own page",
+              "You connect the bank yourself; you sign in on the bank’s own page",
               'Transactions arrive by themselves, no statements to send',
               'You see at once which payment lacks a receipt and attach it right there',
             ],
@@ -223,7 +223,7 @@ export const pricing = {
           {
             title: 'Receipt as a photo, invoice from email — no folders',
             items: [
-              "Snap with your phone, drag a file into the window or forward an email to your company's own address",
+              "Snap with your phone, drag a file into the window or forward an email to your company’s own address",
               'Purchase invoices arrive in the portal as e-invoices',
               'Each document shows its status: received, in progress, booked',
             ],
@@ -241,9 +241,9 @@ export const pricing = {
           {
             title: 'You always know what to pay the Tax Administration and when',
             items: [
-              "VAT and employer's contributions on the front page with due dates",
+              "VAT and employer’s contributions on the front page with due dates",
               'Payment details ready: reference number and barcode',
-              'Letters from the Tax Administration and the tax account in the portal — once a Suomi.fi mandate is given',
+              'Letters from the Tax Administration and your tax balance in the portal — once a Suomi.fi mandate is given',
               'VAT threshold tracking for a small business',
             ],
             note: '',
@@ -260,7 +260,7 @@ export const pricing = {
           {
             title: 'Ask about your own figures — get the answer at once',
             items: [
-              "Apuri answers from your company's figures: who hasn't paid, what to pay, which receipt is missing",
+              "Apuri answers from your company’s figures: who hasn’t paid, what to pay, which receipt is missing",
               'Reports in plain words: income and costs, assets and debts, where the money goes',
               'You write to your accountant straight from the portal',
             ],
@@ -371,7 +371,7 @@ export const pricing = {
         profileOy: 'Oy',
         profileNoPayroll: 'no payroll',
         quoteTitle: 'More than {maxDocs} documents a month',
-        quoteText: "For this volume we make an offer based on your company's figures.",
+        quoteText: "For this volume we make an offer based on your company’s figures.",
         quoteCta: 'Ask for a tailored offer',
         caption: 'The price comes from the price list — no need to ask for a quote. Each month is billed from the documents actually received, always in the way that costs you less.',
       },
@@ -386,10 +386,10 @@ export const pricing = {
           { q: 'What if one month has more documents?', a: 'You pay only for the documents above the package, per document. Every month we bill whichever option costs you less: the package plus additional documents, or a larger package.', aB: '' },
           { q: 'Is the software included in the price?', a: 'Yes. There is no separate bill for the Vaavo portal and app. Sending or receiving an e-invoice is {eInvoice} each.', aB: '' },
           { q: 'Are the annual accounts included in the monthly price?', a: 'No. The annual accounts are billed once a year. A sole trader with turnover up to {turnoverLimit}: {annualFlat}. Others: {annualRate} per hour — small Oy {smallHours} hours, medium {mediumHours}, large {largeHours}. The calculator shows them on their own line.', aB: '' },
-          { q: 'Am I tied to a fixed term?', a: "No. The contract runs until further notice and can be terminated with one month's notice.", aB: '' },
+          { q: 'Am I tied to a fixed term?', a: "No. The contract runs until further notice and can be terminated with one month’s notice.", aB: '' },
           { q: 'How do I switch accounting firms mid-year?', a: 'Tell us which accounting firm or software you used before. We do not charge new clients for moving the bookkeeping over.', aB: '' },
           { q: 'Does the price change for current clients?', a: 'No. The new price list applies to new contracts.', aB: '' },
-          { q: 'Where is my data?', a: "Sign-in can be protected with two-step verification. You sign in to your bank on the bank's own page. All subprocessors are listed in the privacy policy.", aB: '' },
+          { q: 'Where is my data?', a: "Sign-in can be protected with two-step verification. You sign in to your bank on the bank’s own page. All subprocessors are listed in the privacy policy.", aB: '' },
           { q: 'What if no package fits?', a: 'Ask for a tailored offer if you have more than {maxDocs} documents a month, several companies, an association, limited partnership or cooperative, or bookkeeping for earlier periods still to be done.', aB: '' },
         ],
       },

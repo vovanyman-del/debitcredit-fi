@@ -25,7 +25,7 @@ export const reviewPolicy: Record<Locale, ReviewPolicy> = {
   },
   fi: {
     title: 'Kertatilaus: kirjanpitäjän tarkistus', draft: 'Tilausehdot',
-    scope: 'Välttämättä tarvitaan saman jakson pääkirja, tase ja tuloslaskelma kirjanpito-ohjelmasta. Tarkempaa täsmäytystä varten kannattaa liittää myös saman jakson tiliotteet, OmaVeron verotilin tapahtumat, avoimet myynti- ja ostolaskut sekä edellinen tilinpäätös. Jos maksat palkkoja, liitä myös Tulorekisterin yhteenveto. Yksittäisiä kuitteja ja laskuja ei tarvitse lähettää.',
+    scope: 'Välttämättä tarvitaan saman jakson pääkirja, tase ja tuloslaskelma kirjanpito-ohjelmasta. Tarkempaa täsmäytystä varten kannattaa liittää myös saman jakson tiliotteet, OmaVeron tapahtumaote, avoimet myynti- ja ostolaskut sekä edellinen tilinpäätös. Jos maksat palkkoja, liitä myös Tulorekisterin yhteenveto. Yksittäisiä kuitteja ja laskuja ei tarvitse lähettää.',
     limit: 'Yksi yritys, yksi enintään 12 kuukauden tilikausi ja enintään 500 vientiä. Kuitteja ei tarkasteta. Korjauksista ja niiden hinnasta sovitaan erikseen.',
     delivery: 'Saat kolmen arkipäivän kuluessa aineiston vastaanottamisesta yhden sivun yhteenvedon, jossa on kirjanpitäjän nimi. Hän kertoo, mikä täsmää, mitä kannattaa korjata ja paljonko siihen kuluisi aikaa. Hintaan sisältyy 15 minuutin puhelu suomeksi tai venäjäksi.',
     priceQuestion: 'Mitä kirjanpitäjän tarkistus maksaa ja miten hinta hyvitetään?',
@@ -52,7 +52,7 @@ export const reviewPolicy: Record<Locale, ReviewPolicy> = {
   et: {
     title: 'Ühekordne raamatupidaja kontroll', draft: 'Tellimuse tingimused',
     scope: 'Kohustuslik: sama perioodi pearaamat (pääkirja), bilanss (tase) ja kasumiaruanne (tuloslaskelma) sinu raamatupidamisprogrammist. Täpsemaks võrdluseks soovitame lisada sama perioodi pangaväljavõtted, OmaVero maksukonto väljavõtte, tasumata müügi- ja ostuarvete nimekirjad ning eelmise aasta aruande (tilinpäätös). Kui maksad palka, lisa ka Tulorekisteri kokkuvõte. Üksikuid tšekke ja arveid saata ei ole vaja.',
-    limit: 'Üks ettevõte, üks kuni 12-kuuline majandusaasta ja kuni 500 kannet. Tšekke ei kontrollita. Parandused ja nende hind lepime kokku eraldi.',
+    limit: 'Üks ettevõte, üks kuni 12-kuuline majandusaasta ja kuni 500 kannet. Tšekke ei kontrollita. Parandustes ja nende hinnas lepime kokku eraldi.',
     delivery: 'Kolme tööpäeva jooksul alates materjalide saamisest saad üheleheküljelise kokkuvõtte koos raamatupidaja nimega. Ta selgitab, mis klapib, mida parandada ja kui kaua see võtaks. Hinna sees on 15-minutiline kõne soome või vene keeles.',
     priceQuestion: 'Kui palju maksab raamatupidaja kontroll ja kuidas tasu arvel arvestatakse?',
     credit: 'Kui sõlmid meiega raamatupidamislepingu 30 päeva jooksul kokkuvõtte saatmisest, arvame kogu kontrollitasu esimesest tasulisest arvest maha.',

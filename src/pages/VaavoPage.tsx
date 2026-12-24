@@ -3,6 +3,7 @@ import { copy as studioCopy } from '../signature/copy';
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
+import { euros } from '../i18n/format';
 import PageHeader from '../components/PageHeader';
 import VaavoDemo from '../components/VaavoDemo';
 import { portalCopy } from '../signature/portalCopy';
@@ -157,9 +158,9 @@ export default function VaavoPage() {
             <PortalTrend />
             <div className="pr-stats">
               {[
-                ['48 920 €', t.home.heroCard.turnover],
-                ['12 840 €', t.home.heroCard.vat],
-                ['1 248 €', t.home.heroCard.result],
+                [euros(48920, locale), t.home.heroCard.turnover],
+                [euros(1245, locale), t.home.heroCard.vat],
+                [euros(12840, locale), t.home.heroCard.result],
               ].map(([v, l], i) => (
                 <div key={i} className="pr-stat">
                   <div className="pr-label">{l}</div>

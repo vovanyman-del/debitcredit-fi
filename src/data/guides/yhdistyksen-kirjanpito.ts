@@ -157,7 +157,7 @@ export const yhdistyksenKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Tarvitseeko pieni yhdistys tilintarkastajan?', a: 'Ei yleensä. Tilintarkastajan saa jättää valitsematta, jos kummallakin kahdella viimeisellä tilikaudella on täyttynyt enintään yksi rajoista: tase yli 100 000 €, liikevaihto tai tuotot yli 200 000 €, keskimäärin yli kolme työntekijää. Silloin yhdistys valitsee toiminnantarkastajan, ellei säännöissä määrätä tilintarkastuksesta.' },
+        { q: 'Tarvitseeko pieni yhdistys tilintarkastajan?', a: 'Ei yleensä. Tilintarkastajan saa jättää valitsematta, jos kummallakin kahdesta viimeisestä tilikaudesta on täyttynyt enintään yksi rajoista: tase yli 100 000 €, liikevaihto tai tuotot yli 200 000 €, keskimäärin yli kolme työntekijää. Silloin yhdistys valitsee toiminnantarkastajan, ellei säännöissä määrätä tilintarkastuksesta.' },
         { q: 'Voiko pieni yhdistys pitää kevyempää kirjanpitoa?', a: 'Voi, jos avustukset ja muut tulot ovat olleet enintään 30 000 € sekä päättyneellä että edeltäneellä tilikaudella, yhdistys ei harjoita liiketoimintaa ja kevennetystä tilinpidosta on määrätty säännöissä tai päätetty yhdistyksen kokouksessa. Silloin tapahtumat kirjataan kassaperusteisesti, eikä kirjanpitolain mukaista tilinpäätöstä tarvitse laatia.' },
         { q: 'Pitääkö yhdistyksen antaa veroilmoitus joka vuosi?', a: 'Ei aina. Ilmoitus annetaan, jos yhdistyksellä on veronalaista tuloa, se on myynyt tai ostanut kiinteistön, se on saanut myönteisen veronhuojennuspäätöksen tai yleishyödyllisen yhdistyksen toiminta tai varainhankinta on muuttunut olennaisesti. Lisäksi ilmoitus annetaan aina, jos Verohallinto pyytää.' },
         { q: 'Ovatko jäsenmaksut yhdistyksen veronalaista tuloa?', a: 'Eivät yleishyödyllisellä yhdistyksellä. Jäsenmaksut, lahjoitukset ja yleishyödylliseen toimintaan saadut avustukset ovat sille verovapaata tuloa.' },
@@ -198,9 +198,9 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'h2', x: 'Когда ассоциация подаёт налоговую декларацию?' },
         { t: 'p', x: 'Декларацию (форма 6C) подают в OmaVero не позднее 4 месяцев после окончания финансового года, если ассоциация:' },
         { t: 'ul', items: [
-          'получила в налоговом году облагаемый доход',
-          'в течение финансового года продала или купила недвижимость',
-          'получила положительное решение о налоговой льготе (veronhuojennus)',
+          'получила в налоговом году облагаемый доход;',
+          'в течение финансового года продала или купила недвижимость;',
+          'получила положительное решение о налоговой льготе (veronhuojennus);',
           'общественно полезна, и её деятельность или сбор средств существенно изменились по сравнению с прошлым налоговым годом.',
         ] },
         { t: 'p', x: 'Кроме того, декларацию подают всегда, если её запросила налоговая (Vero). К декларации всегда прилагают отчёт о деятельности (toimintakertomus) или другое описание деятельности ассоциации в свободной форме.' },
@@ -210,9 +210,9 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'p', x: 'Зарплаты, вознаграждения и компенсации, которые платит ассоциация, — например, вознаграждения за участие в заседаниях и выплаты членам правления — сообщают в реестр доходов (Tulorekisteri) отчётом о выплате (palkkatietoilmoitus) с Y-tunnus ассоциации, как правило, в течение 5 дней после дня выплаты. Разовые выплаты до 200 € сообщают раз в месяц, не позднее 5-го числа следующего месяца. Если ассоциация платила зарплату, за этот месяц подают и отдельный отчёт работодателя (työnantajan erillisilmoitus). Вознаграждение за работу (työkorvaus) сообщают, только если получатель не внесён в реестр предоплаты налогов (ennakkoperintärekisteri). С облагаемых выплат ассоциация выполняет обязанности плательщика, например удерживает налог (ennakonpidätys).' },
         { t: 'p', x: 'Волонтёру, который действует по поручению общественно полезной ассоциации и не получает за эту работу ни зарплаты, ни вознаграждения, можно без налога выплачивать:' },
         { t: 'ul', items: [
-          'суточные — не более чем за 20 дней в календарном году',
-          'компенсацию расходов на проживание',
-          'расходы на проезд общественным транспортом по документам — без ограничения суммы',
+          'суточные — не более чем за 20 дней в календарном году;',
+          'компенсацию расходов на проживание;',
+          'расходы на проезд общественным транспортом по документам — без ограничения суммы;',
           'компенсацию за километры — не более 3 000 € в календарном году.',
         ] },
         { t: 'p', x: 'На поездки всегда составляют отчёт о расходах (matkalasku), а в остальном условия освобождения от налога такие же, как для работников. Суточные и компенсацию за километры сообщают в Tulorekisteri не позднее 5-го числа месяца, следующего за месяцем выплаты, хотя они и не облагаются; компенсации по документу перевозчика, например по билету на поезд, не сообщают. Если член ассоциации что-то покупает для ассоциации и получает возмещение по чеку, такое возмещение не облагается и в Tulorekisteri не сообщается.' },
@@ -268,7 +268,7 @@ export const yhdistyksenKirjanpito: Guide = {
         ] },
         { t: 'h2', x: 'Income tax of a non-profit association' },
         { t: 'p', x: 'A non-profit association (yleishyödyllinen yhdistys) pays income tax only on business income and on income from real estate if the property has been used for purposes other than general or public benefit. An association that does not qualify as non-profit is taxed on all its income. The tax rate on business income is 20%.' },
-        { t: 'p', x: 'Tax-exempt income includes membership fees, donations and grants received for non-profit activities. Income from the association’s own events – such as raffles, bazaars and sports competitions – is in principle also tax-exempt if it is raised to fund non-profit activities and the activity does not have the characteristics of a business. If the association, for example, regularly provides catering at other organisers’ events, that is usually business.' },
+        { t: 'p', x: 'Tax-exempt income includes membership fees, donations and grants received for non-profit activities. Income from the association’s own events — such as raffles, bazaars and sports competitions — is in principle also tax-exempt if it is raised to fund non-profit activities and the activity does not have the characteristics of a business. If the association, for example, regularly provides catering at other organisers’ events, that is usually business.' },
         { t: 'note', x: 'The key point for bookkeeping: income and expenses from non-profit activities, fundraising (varainhankinta), business and real estate must be kept separate both in the books and in the tax return. When this is done document by document throughout the year, the financial statements and the tax return are ready without after-the-fact detective work.' },
         { t: 'h2', x: 'When must an association file a tax return?' },
         { t: 'p', x: 'The tax return (form 6C) is filed in MyTax (OmaVero) no later than 4 months after the end of the financial year if the association:' },
@@ -282,7 +282,7 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'h2', x: 'VAT in an association' },
         { t: 'p', x: 'A non-profit association is liable for VAT only on sales made as a business. Small-scale activity stays outside VAT: if the turnover of the business activity is at most €20,000 in both the current and the preceding calendar year, the association does not need to register for VAT because of its sales. Only sales treated as business in income taxation count towards the threshold. If the threshold is exceeded during the year, VAT is payable from the moment it is exceeded. For goods and services bought from abroad, however, the association may have to pay VAT in Finland as the buyer.' },
         { t: 'h2', x: 'When the association pays wages, fees or compensation' },
-        { t: 'p', x: 'Wages, fees and compensation paid by the association – for example meeting fees and fees to board members – are reported to the Incomes Register (Tulorekisteri) with an earnings payment report under the association’s Business ID (Y-tunnus), as a rule within 5 days of the payment date. One-off payments of up to €200 are reported monthly, by the 5th day of the following calendar month. If the association has paid wages, it also files an employer’s separate report for that month. Compensation for work (työkorvaus) is reported only if the recipient is not in the prepayment register (ennakkoperintärekisteri). For taxable payments, the association fulfils the payer’s obligations, such as tax withholding (ennakonpidätys).' },
+        { t: 'p', x: 'Wages, fees and compensation paid by the association — for example meeting fees and fees to board members — are reported to the Incomes Register (Tulorekisteri) with an earnings payment report under the association’s Business ID (Y-tunnus), as a rule within 5 days of the payment date. One-off payments of up to €200 are reported monthly, by the 5th day of the following calendar month. If the association has paid wages, it also files an employer’s separate report for that month. Compensation for work (työkorvaus) is reported only if the recipient is not in the prepayment register (ennakkoperintärekisteri). For taxable payments, the association fulfils the payer’s obligations, such as tax withholding (ennakonpidätys).' },
         { t: 'p', x: 'A volunteer who acts on the instructions of a non-profit association and receives no wages or fees for the work can receive, tax-free:' },
         { t: 'ul', items: [
           'a daily allowance for at most 20 days per calendar year',
@@ -295,9 +295,9 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'p', x: 'We keep associations’ books or simplified accounts so that the different activities stay separated throughout the year. We prepare the financial statements or the annual statement for the meeting and, when needed, the tax return and the Incomes Register reports. Our accountants serve you in Finnish or Russian.' },
         { t: 'h2', x: 'Official sources' },
         { t: 'links', items: [
-          { label: 'Finlex: Associations Act – yhdistyslaki (in Finnish)', href: SRC.yhdistyslaki },
-          { label: 'Finlex: Accounting Act – kirjanpitolaki (in Finnish)', href: SRC.kirjanpitolaki },
-          { label: 'Finlex: Auditing Act – tilintarkastuslaki (in Finnish)', href: SRC.tilintarkastuslaki },
+          { label: 'Finlex: Associations Act — yhdistyslaki (in Finnish)', href: SRC.yhdistyslaki },
+          { label: 'Finlex: Accounting Act — kirjanpitolaki (in Finnish)', href: SRC.kirjanpitolaki },
+          { label: 'Finlex: Auditing Act — tilintarkastuslaki (in Finnish)', href: SRC.tilintarkastuslaki },
           { label: 'Vero: income taxation of non-profit organisations', href: SRC.incomeTaxEn },
           { label: 'Vero: tax return of an association (in Finnish)', href: SRC.taxReturnFi },
           { label: 'Vero: VAT of non-profit organisations (in Finnish)', href: SRC.vatFi },
@@ -309,7 +309,7 @@ export const yhdistyksenKirjanpito: Guide = {
       faq: [
         { q: 'Does a small association need an auditor?', a: 'Usually not. An auditor need not be elected if, in each of the last two financial years, no more than one of these was met: a balance sheet total over €100,000, turnover or income over €200,000, more than three employees on average. The association then elects an operations auditor (toiminnantarkastaja), unless its rules require an audit.' },
         { q: 'Can a small association keep simpler accounts?', a: 'Yes, if its grants and other income were at most €30,000 in both the financial year just ended and the one before it, it carries on no business, and simplified accounts are provided for in the rules or decided by the general meeting. Transactions are then recorded on a cash basis, and no financial statements under the Accounting Act are needed.' },
-        { q: 'Does an association have to file a tax return every year?', a: 'Not always. A return is filed if the association has taxable income, has sold or bought real estate, has received a positive tax relief decision or, as a non-profit, has substantially changed its activities or fundraising – and always if the Tax Administration asks for one.' },
+        { q: 'Does an association have to file a tax return every year?', a: 'Not always. A return is filed if the association has taxable income, has sold or bought real estate, has received a positive tax relief decision or, as a non-profit, has substantially changed its activities or fundraising — and always if the Tax Administration asks for one.' },
         { q: 'Are membership fees taxable income?', a: 'Not for a non-profit association. Membership fees, donations and grants received for non-profit activities are tax-exempt income for it.' },
         { q: 'Can we keep the association’s books ourselves?', a: 'Yes. The law does not require an accounting firm, but the board is responsible for lawful bookkeeping. The operations auditor reviews the association’s finances and administration, or an auditor carries out an audit.' },
       ],
@@ -390,13 +390,13 @@ export const yhdistyksenKirjanpito: Guide = {
       ],
     },
     uk: {
-      title: 'Бухгалтерія асоціації (ry) у Фінляндії: що обовʼязково за законом (2026)',
+      title: 'Бухгалтерія асоціації (ry) у Фінляндії: що обов’язково за законом (2026)',
       description:
         'Бухгалтерія асоціації (ry): спрощений облік, річний звіт, ревізор чи аудитор, декларація 6C, ПДВ і Tulorekisteri — з посиланнями на закон.',
-      lead: 'Зареєстрована асоціація (ry), як правило, зобовʼязана вести бухгалтерію так само, як компанія, але в неї свої правила: спрощений облік для малих асоціацій, ревізія діяльності, загальні збори й оподаткування суспільно корисної організації. Зібрали, чого вимагає закон і про що варто памʼятати правлінню.',
+      lead: 'Зареєстрована асоціація (ry), як правило, зобов’язана вести бухгалтерію так само, як компанія, але в неї свої правила: спрощений облік для малих асоціацій, ревізія діяльності, загальні збори й оподаткування суспільно корисної організації. Зібрали, чого вимагає закон і про що варто пам’ятати правлінню.',
       body: [
         { t: 'h2', x: 'Хто відповідає за бухгалтерію асоціації?' },
-        { t: 'p', x: 'За законом про бухгалтерський облік (kirjanpitolaki) асоціація зобовʼязана вести бухгалтерію, а за законом про асоціації (yhdistyslaki) її річний звіт складають відповідно до закону про бухгалтерський облік. Правління має стежити, щоб бухгалтерія велася за законом, а коштами управляли надійно. Закон не вимагає залучати бухгалтерську фірму: бухгалтерію може вести й скарбник асоціації (rahastonhoitaja). Але відповідає за неї завжди правління.' },
+        { t: 'p', x: 'За законом про бухгалтерський облік (kirjanpitolaki) асоціація зобов’язана вести бухгалтерію, а за законом про асоціації (yhdistyslaki) її річний звіт складають відповідно до закону про бухгалтерський облік. Правління має стежити, щоб бухгалтерія велася за законом, а коштами управляли надійно. Закон не вимагає залучати бухгалтерську фірму: бухгалтерію може вести й скарбник асоціації (rahastonhoitaja). Але відповідає за неї завжди правління.' },
         { t: 'h2', x: 'Мала асоціація: спрощений облік' },
         { t: 'p', x: 'Якщо гранти та інші доходи асоціації разом не перевищували 30 000 € ні в минулому, ні в попередньому фінансовому році (tilikausi) і асоціація не веде комерційної діяльності, вона може вести спрощений облік (kevennetty tilinpito) і не складати річний звіт за законом про бухгалтерський облік. Спрощений облік передбачають у статуті, або загальні збори можуть вирішити це без зміни статуту — тією ж більшістю і з тим самим порядком скликання, що потрібні для зміни статуту. Асоціація, зареєстрована менше ніж два роки тому, вважається такою, що не перевищує поріг, якщо не очевидно, що його буде перевищено.' },
         { t: 'ul', items: [
@@ -419,7 +419,7 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'h2', x: 'Податок на прибуток суспільно корисної асоціації' },
         { t: 'p', x: 'Суспільно корисна асоціація (yleishyödyllinen yhdistys) сплачує податок на прибуток лише з доходу від підприємницької діяльності (elinkeinotoiminta) та з доходу від нерухомості, якщо її використовували не для загальних або суспільно корисних цілей. Асоціація, яка не вважається суспільно корисною, сплачує податок з усіх доходів. Ставка податку на підприємницький дохід — 20 %.' },
         { t: 'p', x: 'Не оподатковуються, зокрема, членські внески, пожертви та гранти на суспільно корисну діяльність. Доходи від власних заходів асоціації — лотерей, ярмарків, спортивних змагань — у принципі теж не оподатковуються, якщо їх отримують для фінансування суспільно корисної діяльності й діяльність не має ознак підприємницької. Але якщо асоціація, наприклад, регулярно організовує харчування на чужих заходах, це зазвичай уже підприємницька діяльність.' },
-        { t: 'note', x: 'Головне для бухгалтерії: доходи й витрати суспільно корисної діяльності, збору коштів (varainhankinta), підприємницької діяльності та нерухомості треба розділяти — і в бухгалтерії, і в податковій декларації. Якщо розносити їх за документами весь рік, річний звіт і декларація готуються без зʼясувань заднім числом.' },
+        { t: 'note', x: 'Головне для бухгалтерії: доходи й витрати суспільно корисної діяльності, збору коштів (varainhankinta), підприємницької діяльності та нерухомості треба розділяти — і в бухгалтерії, і в податковій декларації. Якщо розносити їх за документами весь рік, річний звіт і декларація готуються без з’ясувань заднім числом.' },
         { t: 'h2', x: 'Коли асоціація подає податкову декларацію?' },
         { t: 'p', x: 'Декларацію (форма 6C) подають в OmaVero не пізніше ніж через 4 місяці після закінчення фінансового року, якщо асоціація:' },
         { t: 'ul', items: [
@@ -432,7 +432,7 @@ export const yhdistyksenKirjanpito: Guide = {
         { t: 'h2', x: 'ПДВ в асоціації' },
         { t: 'p', x: 'Суспільно корисна асоціація сплачує ПДВ (ALV) лише з продажів у межах підприємницької діяльності. Діяльність невеликого обсягу ПДВ не оподатковується: якщо оборот підприємницької діяльності не перевищує 20 000 € ні в поточному, ні в попередньому календарному році, реєструватися платником ПДВ через продажі не потрібно. До розрахунку порогу входять лише продажі, які в оподаткуванні прибутку вважаються підприємницькими. Якщо поріг перевищено протягом року, податок сплачують з моменту перевищення. Але за товари й послуги, куплені за кордоном, асоціації як покупцеві може знадобитися сплатити ПДВ у Фінляндії.' },
         { t: 'h2', x: 'Якщо асоціація виплачує зарплати, винагороди чи компенсації' },
-        { t: 'p', x: 'Зарплати, винагороди та компенсації, які виплачує асоціація, — наприклад, винагороди за засідання та членам правління — подають до реєстру доходів (Tulorekisteri) звітом про виплату (palkkatietoilmoitus) із зазначенням Y-tunnus асоціації, як правило, протягом 5 днів від дня виплати. Разові виплати до 200 € подають щомісяця, не пізніше 5-го числа наступного місяця. Якщо асоціація виплачувала зарплату, за цей місяць подають і окремий звіт роботодавця (työnantajan erillisilmoitus). Винагороду за роботу (työkorvaus) подають, лише якщо отримувач не внесений до реєстру передоплати податків (ennakkoperintärekisteri). З оподатковуваних виплат асоціація виконує обовʼязки платника, наприклад утримує податок (ennakonpidätys).' },
+        { t: 'p', x: 'Зарплати, винагороди та компенсації, які виплачує асоціація, — наприклад, винагороди за засідання та членам правління — подають до реєстру доходів (Tulorekisteri) звітом про виплату (palkkatietoilmoitus) із зазначенням Y-tunnus асоціації, як правило, протягом 5 днів від дня виплати. Разові виплати до 200 € подають щомісяця, не пізніше 5-го числа наступного місяця. Якщо асоціація виплачувала зарплату, за цей місяць подають і окремий звіт роботодавця (työnantajan erillisilmoitus). Винагороду за роботу (työkorvaus) подають, лише якщо отримувач не внесений до реєстру передоплати податків (ennakkoperintärekisteri). З оподатковуваних виплат асоціація виконує обов’язки платника, наприклад утримує податок (ennakonpidätys).' },
         { t: 'p', x: 'Волонтерові, який діє за дорученням суспільно корисної асоціації та не отримує за цю роботу ні зарплати, ні винагороди, можна без податку виплачувати:' },
         { t: 'ul', items: [
           'добові — не більше ніж за 20 днів на календарний рік',
@@ -442,7 +442,7 @@ export const yhdistyksenKirjanpito: Guide = {
         ] },
         { t: 'p', x: 'Для поїздок завжди складають звіт про витрати (matkalasku), а в іншому умови звільнення від податку такі самі, як для працівників. Добові й компенсацію за кілометри подають до Tulorekisteri не пізніше 5-го числа місяця, що настає за місяцем виплати, хоча вони й не оподатковуються; компенсації за документом перевізника, наприклад за квитком на потяг, не подають. Якщо член асоціації щось купує для асоціації й отримує відшкодування за чеком, таке відшкодування не оподатковується і до Tulorekisteri не подається.' },
         { t: 'h2', x: 'Допомога з бухгалтерією асоціації' },
-        { t: 'p', x: 'Ведемо бухгалтерію або спрощений облік асоціацій так, щоб види діяльності були розділені весь рік. Готуємо річний звіт або річний розрахунок до зборів, а за потреби — податкову декларацію та звіти до Tulorekisteri. Наші бухгалтери обслуговують фінською або російською мовою.' },
+        { t: 'p', x: 'Ведемо бухгалтерію або спрощений облік асоціацій так, щоб види діяльності були розділені весь рік. Готуємо річний звіт або річний розрахунок до зборів, а за потреби — податкову декларацію та звіти до Tulorekisteri. Наші бухгалтери обслуговують клієнтів фінською або російською мовою.' },
         { t: 'h2', x: 'Офіційні джерела' },
         { t: 'links', items: [
           { label: 'Finlex: закон про асоціації — yhdistyslaki (фінською)', href: SRC.yhdistyslaki },

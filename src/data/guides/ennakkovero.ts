@@ -26,7 +26,7 @@ export const ennakkovero: Guide = {
         { t: 'h2', x: 'Lisäennakko ja jäännösvero' },
         { t: 'p', x: 'Jos tulos oli arvioitua suurempi, voit maksaa puuttuvan osan lisäennakkona. Maksamalla lisäennakon ajoissa tilikauden päättymisen jälkeen vältät koron tai pienennät sitä. Jos veroa jää maksamatta, syntyy jäännösvero, jolle lasketaan korkoa.' },
         { t: 'h2', x: 'Apua ennakkoveroon' },
-        { t: 'p', x: 'Autamme arvioimaan tuloksesi realistisesti ja pitämään ennakkoveron ajan tasalla, jotta vältät ikäviä yllätyksiä — suomeksi tai venäjäksi. Näet tilanteesi Vaavon asiakasportaalissa.' },
+        { t: 'p', x: 'Autamme arvioimaan tuloksesi realistisesti ja pitämään ennakkoveron ajan tasalla, jotta vältät ikäviä yllätyksiä – suomeksi tai venäjäksi. Näet tilanteesi Vaavon asiakasportaalissa.' },
       ],
       faq: [
         { q: 'Mikä on ennakkovero?', a: 'Tuloveroa, jonka maksat etukäteen arvioidun yritystuloksen perusteella ennakkoveroerinä OmaVerossa.' },
@@ -56,8 +56,8 @@ export const ennakkovero: Guide = {
       faq: [
         { q: 'Что такое авансовый налог?', a: 'Подоходный налог, который вы платите заранее по расчётной прибыли бизнеса частями в OmaVero.' },
         { q: 'Как считается авансовый налог?', a: 'По оценке прибыли налогового года. Начинающий предприниматель даёт оценку сам, далее налоговая использует данные прошлых лет.' },
-        { q: 'Что если доходы меняются в течение года?', a: 'Измените авансовый налог в OmaVero, чтобы избежать доплаты или слишком больших платежей.' },
-        { q: 'Что если я заплатил слишком мало аванса?', a: 'Возникает доплата (jäännösvero) с процентами. Чтобы избежать процентов, можно вовремя заплатить дополнительный аванс после окончания года.' },
+        { q: 'Что, если доходы меняются в течение года?', a: 'Измените авансовый налог в OmaVero, чтобы избежать доплаты или слишком больших платежей.' },
+        { q: 'Что, если я заплатил слишком мало аванса?', a: 'Возникает доплата (jäännösvero) с процентами. Чтобы избежать процентов, можно вовремя заплатить дополнительный аванс после окончания года.' },
       ],
     },
     en: {
@@ -101,7 +101,7 @@ export const ennakkovero: Guide = {
         { t: 'h2', x: 'Lisaettemaks ja juurdemaks' },
         { t: 'p', x: 'Kui kasum oli hinnangust suurem, saad puuduva osa maksta lisaettemaksuna (lisäennakko). Makstes selle õigel ajal pärast majandusaasta lõppu, väldid või vähendad intressi. Kui maks jääb maksmata, tekib juurdemaks (jäännösvero), millelt arvestatakse intressi.' },
         { t: 'h2', x: 'Abi ettemaksuga' },
-        { t: 'p', x: 'Aitame su kasumit realistlikult hinnata ja hoida ettemaksu ajakohasena, et väldiksid ebameeldivaid üllatusi — soome või vene keeles. Oma olukorda näed Vaavo kliendiportaalis.' },
+        { t: 'p', x: 'Aitame su kasumit realistlikult hinnata ja hoida ettemaksu ajakohasena, et väldiksid ebameeldivaid üllatusi – soome või vene keeles. Oma olukorda näed Vaavo kliendiportaalis.' },
       ],
       faq: [
         { q: 'Mis on ettemaks?', a: 'Tulumaks, mille maksad ette hinnangulise ärikasumi alusel osamaksetena OmaVeros.' },
@@ -117,7 +117,7 @@ export const ennakkovero: Guide = {
       lead: 'Підприємець платить прибутковий податок переважно заздалегідь, за розрахунковим прибутком. Пояснюємо, як визначається авансовий податок, як його змінювати і як уникнути доплати.',
       body: [
         { t: 'h2', x: 'Що таке авансовий податок?' },
-        { t: 'p', x: 'Авансовий податок (ennakkovero) — це прибутковий податок, який ви платите заздалегідь протягом року за розрахунковим прибутком бізнесу. Податок сплачується частинами в OmaVero. У toiminimi прибуток оподатковується як особистий дохід, у osakeyhtiö — корпоративним податком.' },
+        { t: 'p', x: 'Авансовий податок (ennakkovero) — це прибутковий податок, який ви платите заздалегідь протягом року за розрахунковим прибутком бізнесу. Податок сплачується частинами в OmaVero. У toiminimi прибуток оподатковується як особистий дохід, в osakeyhtiö — корпоративним податком.' },
         { t: 'h2', x: 'Як визначається авансовий податок?' },
         { t: 'p', x: 'Авансовий податок ґрунтується на оцінці прибутку податкового року. Початківець дає оцінку сам; надалі податкова використовує дані попередніх років. Кількість частин залежить від розміру податку.' },
         { t: 'h2', x: 'Змінюйте аванс, якщо доходи змінюються' },

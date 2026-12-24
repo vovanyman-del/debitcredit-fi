@@ -17,7 +17,7 @@ const withBrand = (title: string) => {
 // description in pageMeta() for these routes only.
 const SEO_DESC: Record<Locale, Partial<Record<string, string>>> = {
   fi: {
-    '/yhteystiedot': 'Ota yhteyttä Debit Credittiin. Kirjanpitäjämme palvelevat suomeksi ja venäjäksi, Vaavo-portaali viidellä kielellä. Puhelin, sähköposti ja WhatsApp.',
+    '/yhteystiedot': 'Ota yhteyttä Debit Creditiin. Kirjanpitäjämme palvelevat suomeksi ja venäjäksi, Vaavo-portaali viidellä kielellä. Puhelin, sähköposti ja WhatsApp.',
     '/yrittajaksi': 'Yrittäjäksi Suomessa: kattava opas yritysmuodon valintaan, rekisteröintiin, verotukseen ja kirjanpitoon. Käytännön askeleet ja yleisimmät virheet.',
     '/vaihda-tilitoimistoa': 'Tilitoimiston vaihtaminen on helppoa: hoidamme irtisanomisen ja aineiston siirron edelliseltä kirjanpitäjältä. Kirjanpitosi jatkuu keskeytyksettä.',
     '/tietosuoja': 'Tietosuojaseloste: miten tilitoimisto Debit Credit kerää, käyttää ja suojaa henkilötietojasi GDPR:n mukaisesti. Oikeutesi ja yhteystiedot.',
@@ -47,7 +47,7 @@ const SEO_DESC: Record<Locale, Partial<Record<string, string>>> = {
   uk: {
     '/yhteystiedot': 'Зв’яжіться з Debit Credit: бухгалтери спілкуються фінською та російською, портал Vaavo працює п’ятьма мовами. Телефон, електронна пошта та WhatsApp.',
     '/yrittajaksi': 'Стати підприємцем у Фінляндії: повний гід з вибору форми бізнесу, реєстрації, податків і бухгалтерії. Практичні кроки та типові помилки.',
-    '/vaihda-tilitoimistoa': 'Змінити бухгалтерію легко: самі оформимо розірвання та перенесення даних від попереднього бухгалтера. Ваш облік триватиме без перерв.',
+    '/vaihda-tilitoimistoa': 'Змінити бухгалтерію легко: самі оформимо розірвання договору та перенесення даних від попереднього бухгалтера. Ваш облік триватиме без перерв.',
     '/tietosuoja': 'Політика конфіденційності: як бухгалтерія Debit Credit збирає, використовує та захищає ваші персональні дані згідно з GDPR. Ваші права та контакти.',
     '/kayttoehdot': 'Умови використання: правила користування послугами бухгалтерії Debit Credit і платформою Vaavo, відповідальність і договірні умови.',
   },

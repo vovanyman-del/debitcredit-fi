@@ -31,7 +31,7 @@ export const en = {
     },
     stats: {
       years: '10 years',
-      yearsLabel: 'on the Finnish market',
+      yearsLabel: 'in the Finnish market',
       launches: '100+',
       launchesLabel: 'businesses launched',
       salaries: '15,000+',
@@ -295,7 +295,7 @@ export const en = {
     subtitle: 'Debit Credit — a reliable partner for managing your business finances.',
     facts: {
       years: '10',
-      yearsLabel: 'years on the Finnish market',
+      yearsLabel: 'years in the Finnish market',
       served: '100+',
       servedLabel: 'businesses launched',
       current: '700+',
@@ -348,7 +348,7 @@ export const en = {
       submit: 'Send message',
       success: 'Thank you for your message! We will get back to you soon.',
       error: 'Failed to send message. Please try again or contact us directly by email.',
-      privacyNotice: 'By sending this form you agree that we process your data to handle your enquiry. See our Privacy Policy for details.',
+      privacyNotice: 'By sending this form you agree that we process your data to handle your enquiry.',
     },
     info: {
       phone: 'Phone',
@@ -404,7 +404,7 @@ export const en = {
         title: 'Taxation',
         intro: 'As an entrepreneur in Finland, you should understand at least these tax types:',
         items: [
-          { title: 'Value Added Tax (VAT)', desc: 'The general VAT rate is 25.5%. VAT returns are filed monthly or quarterly via OmaVero.' },
+          { title: 'Value Added Tax (VAT)', desc: 'The general VAT rate is 25.5%. VAT returns are filed monthly, quarterly or annually via OmaVero.' },
           { title: 'Income Tax', desc: 'Corporate income tax is 20% (Oy). Sole trader income is taxed as the entrepreneur’s personal income.' },
           { title: 'Employer Contributions', desc: 'Social security contributions, TyEL pension insurance, accident insurance and unemployment insurance.' },
         ],
@@ -421,7 +421,7 @@ export const en = {
       },
       starttiraha: {
         title: 'Starttiraha (Start-up Grant)',
-        desc: 'Starttiraha is a grant from TE Services for new entrepreneurs. It is approximately €37.21/day and can be received for up to 12 months. Apply for starttiraha before starting your business. You need a business plan and a profitability calculation.',
+        desc: 'Starttiraha is a grant from your employment region (työllisyysalue) for new entrepreneurs. It is approximately €37.21/day and can be received for up to 12 months. Apply for starttiraha before starting your business. You need a business plan and a profitability calculation.',
       },
       mistakes: {
         title: 'Common Mistakes',
@@ -443,7 +443,7 @@ export const en = {
     steps: {
       title: 'How Switching Works',
       items: [
-        { title: 'Contact us', desc: 'Tell us about your current situation. We\'ll assess your needs and provide a quote.' },
+        { title: 'Contact us', desc: 'Tell us about your current situation. We’ll assess your needs and provide a quote.' },
         { title: 'We terminate the old contract', desc: 'We handle the cancellation and data transfer from the previous accounting firm.' },
         { title: 'Data migration', desc: 'We transfer bookkeeping materials, receipts and historical data into our system.' },
         { title: 'Done!', desc: 'Your bookkeeping continues seamlessly at the new accounting firm.' },
@@ -463,7 +463,7 @@ export const en = {
   },
   privacy: {
     title: 'Privacy Policy',
-    lastUpdated: "Updated 2 November 2026",
+    lastUpdated: "Updated 24 December 2026",
     sections: [
       { title: 'Data Controller', content: 'The data controller is Tilitoimisto Debit Credit (Business ID / Y-tunnus 3512702-8), Haapaniemenkatu 7–9 B, 16th floor, 00530 Helsinki. Data-protection contact: Vladimir Nyman, vladimir@debitcredit.fi.' },
       { title: 'Personal data we collect', content: 'We collect and process: (a) via the contact form — your name, email address, phone number, company name and message; (b) via the Vaavo client portal (our accounting platform) and the accounting service — bookkeeping material, invoices, source documents (tositteet), bank-transaction data and identifying data, processed under the service agreement. You may also tell us how you heard about us; we use this optional answer to assess the sources of enquiries. If you tell us who recommended us, we use that name only to grant the referral benefit.' },
@@ -479,12 +479,12 @@ export const en = {
   },
   terms: {
     title: 'Terms of Service',
-    lastUpdated: 'Updated 6/2026',
+    lastUpdated: 'Updated 12/2026',
     sections: [
       { title: 'Service Provider', content: 'Tilitoimisto Debit Credit (Business ID 3512702-8) provides bookkeeping and financial management services.' },
       { title: 'Service Description', content: 'Our services include bookkeeping, payroll, taxation, company formation and consulting. The Vaavo platform provides clients with access to their financial data. Personal data is processed as described in our Privacy Policy.' },
       { title: 'Pricing', content: 'Monthly packages are billed monthly in advance. Additional services are billed based on usage. All prices are exclusive of VAT (ALV) 25.5%.' },
-      { title: 'Termination', content: 'The service can be terminated with one month\'s notice. After termination, we deliver all bookkeeping materials to the client.' },
+      { title: 'Termination', content: 'The service can be terminated with one month’s notice. After termination, we deliver all bookkeeping materials to the client.' },
       { title: 'Limitation of Liability', content: 'Our liability is limited to the amount of service fees paid. We are not liable for indirect damages.' },
       { title: 'Applicable Law', content: 'These terms are governed by Finnish law. In case of disputes, the competent court is the Helsinki District Court.' },
     ],

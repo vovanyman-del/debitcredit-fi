@@ -50,7 +50,7 @@ export const company = {
   ytunnus: '3512702-8',
   phone: '+358 40 710 9702',
   email: 'vladimir@debitcredit.fi',
-  address: 'Haapaniemenkatu 7-9 B, 16. krs, 00530 Helsinki',
+  address: 'Haapaniemenkatu 7–9 B, 16. krs, 00530 Helsinki',
   founder: 'Vladimir Nyman',
   vaavo: {
     web: 'https://vaavo.fi',

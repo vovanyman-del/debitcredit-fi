@@ -124,7 +124,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
         ] },
         { t: 'links', items: [
           { label: 'Vero: VAT invoice requirements', href: SRC.invoicingEn },
-          { label: 'Vero: Arvonlisäverovelvollisen opas (2026)', href: SRC.vatGuide },
+          { label: 'Vero: Arvonlisäverovelvollisen opas (2026, in Finnish)', href: SRC.vatGuide },
         ] },
         { t: 'p', x: 'Debit Credit clients get answers to questions like this at no extra cost; our accountant works in Finnish and Russian.' },
       ],

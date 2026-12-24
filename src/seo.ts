@@ -121,7 +121,7 @@ export function parseUrl(url: string): { locale: Locale; basePath: string } {
 function postalAddress() {
   return {
     '@type': 'PostalAddress',
-    streetAddress: 'Haapaniemenkatu 7-9 B, 16. krs',
+    streetAddress: 'Haapaniemenkatu 7–9 B, 16. krs',
     postalCode: '00530',
     addressLocality: 'Helsinki',
     addressCountry: 'FI',

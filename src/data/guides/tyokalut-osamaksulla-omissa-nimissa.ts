@@ -121,7 +121,7 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
       ],
     },
     fi: {
-      title: 'Ostin työkalut osamaksulla omissa nimissäni ja yritys maksaa erät – onko se yrityksen kulu?',
+      title: 'Ostin työkalut osamaksulla omissa nimissäni, ja yritys maksaa erät – onko se yrityksen kulu?',
       description: 'Työkalut osamaksulla (esim. Klarna) omalla nimellä: milloin ne ovat toiminimen tai osakeyhtiön kulu, saako ALV:n vähentää ja mitkä tositteet tarvitaan.',
       lead: 'Toiminimessä kyllä: yritys ei ole omistajastaan erillinen, ja työhön hankittu työkalu on yrityksen omaisuutta, vaikka kuitti ja luotto ovat omissa nimissäsi; myös korot ja luoton kulut ovat kuluja. Osakeyhtiössä vain, jos yhtiö ostaa työkalun sinulta kauppakirjalla: se on oikea tapa. Pelkkiä henkilökohtaisen luottosi eriä yhtiö ei voi maksaa: ne ovat yksityismenojasi, ja ilman palkka- tai osakaslainakäsittelyä ne verotetaan peiteltynä osinkona. Osakaslainakaan ei ole veroton: jos omistat perheesi kanssa vähintään 10 % yhtiöstä, verovuoden lopussa maksamatta oleva laina on pääomatuloasi.',
       body: [
@@ -140,7 +140,7 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
         { t: 'p', x: 'Yhtiö ja osakas ovat eri henkilöitä. Niin kauan kuin työkalu on sinun, yhtiö ei voi tehdä siitä poistoja. Oikea tapa on kauppakirja: myyt työkalun yhtiölle käypään hintaan, tavallisesti enintään omaan ostohintaasi. Ylihinta johtaa peiteltyyn osinkoon. Arvonlisäveroa yhtiö ei tällöin vähennä: kuitin ostaja olet sinä, ja yksityishenkilö myy ilman arvonlisäveroa.' },
         { t: 'p', x: 'Jos yhtiö maksaa luottosi eriä ilman kauppakirjaa, ne ovat yksityismenojasi: ne on käsiteltävä palkkana tai osakaslainana, muuten ne verotetaan peiteltynä osinkona. Osakaslaina ei ole verotuksessa neutraali: jos omistat perheesi kanssa vähintään 10 % yhtiön osakkeista, verovuoden päättyessä maksamatta oleva määrä on veronalaista pääomatuloa.' },
         { t: 'h2', x: 'Esimerkki' },
-        { t: 'p', x: 'Työkalut maksavat 1 000,00 € sisältäen ALV:n 25,5 %: veroa 203,19 €, veroton hinta 796,81 €. Osamaksussa on 12 erää à 88,00 € eli 1 056,00 €, joten korkoja ja kuluja on 56,00 €. Arvonlisäverovelvollinen toiminimi vähentää 203,19 €:n ALV:n, kirjaa 796,81 € kerralla pienhankintana ja 56,00 € kuluksi. Osakeyhtiö ostaa työkalut omistajalta 1 000,00 €:lla, ei vähennä ALV:ta ja vähentää myös 1 000,00 € kerralla. Yhtiö maksaa vain nämä 1 000,00 €; 56,00 € omistaja maksaa itse.' },
+        { t: 'p', x: 'Työkalut maksavat 1 000,00 € sisältäen ALV:n 25,5 %: veroa 203,19 €, veroton hinta 796,81 €. Osamaksussa on 12 erää à 88,00 € eli 1 056,00 €, joten korkoja ja kuluja on 56,00 €. Arvonlisäverovelvollinen toiminimi vähentää 203,19 €:n ALV:n, kirjaa 796,81 € kerralla pienhankintana ja 56,00 € kuluksi. Osakeyhtiö ostaa työkalut omistajalta 1 000,00 €:lla, ei vähennä ALV:tä ja vähentää myös 1 000,00 € kerralla. Yhtiö maksaa vain nämä 1 000,00 €; 56,00 € omistaja maksaa itse.' },
         { t: 'h2', x: 'Mitkä tositteet tarvitaan' },
         { t: 'ul', items: [
           'myyjän kuitti tai lasku: päivä, myyjä, tuote, hinta ja ALV;',
@@ -167,13 +167,13 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
       faq: [
         { q: 'Saako arvonlisäveron vähentää, jos kuitti on omalla nimelläni?', a: 'Arvonlisäverovelvollinen toiminimi saa, liiketoimintaa vastaavalta osuudelta. Osakeyhtiö ei saa: kuitin ostaja on omistaja, ja yhtiö ostaa yksityishenkilöltä ilman arvonlisäveroa.' },
         { q: 'Yhtiö on jo maksanut eriä ilman kauppakirjaa. Mitä nyt?', a: 'Maksut on käsiteltävä osakkaan palkkana tai osakaslainana viimeistään tilinpäätöksessä, muuten ne verotetaan peiteltynä osinkona. Jos omistat perheesi kanssa vähintään 10 %, verovuoden lopussa maksamatta oleva osakaslaina on pääomatuloa. Jatkossa tehdään kauppakirja yhtiön kanssa.' },
-        { q: 'Saako työkalusta tehdä poistoja ennen kuin osamaksu on maksettu?', a: 'Saa. Osamaksukaupassa poisto-oikeus on ostajalla luovutushetkestä alkaen, samoin kuin jos koko hinta olisi maksettu kerralla.' },
+        { q: 'Saako työkalusta tehdä poistoja, ennen kuin osamaksu on maksettu?', a: 'Saa. Osamaksukaupassa poisto-oikeus on ostajalla luovutushetkestä alkaen, samoin kuin jos koko hinta olisi maksettu kerralla.' },
       ],
     },
     en: {
       title: 'I bought tools on instalments in my own name and the company pays — is it a business expense?',
       description: 'Tools bought on instalment credit (e.g. Klarna) in your own name: when they are a sole trader’s or a limited company’s expense, VAT and the documents to keep.',
-      lead: 'For a sole trader, yes: the business is not separate from its owner, so a tool used for work is a business asset even if the receipt and credit are in your name; interest and credit fees are expenses too. For a limited company (Oy), only if the company buys the tool from you under a written sale — that is the clean route. The company cannot simply pay your personal credit: those payments are your private expenses and, unless treated as salary or a shareholder loan, they are taxed as a hidden dividend. A shareholder loan is not tax-free either: if you and your family own at least 10 % of the company, the loan still unpaid at the end of the tax year is your capital income.',
+      lead: 'For a sole trader, yes: the business is not separate from its owner, so a tool used for work is a business asset even if the receipt and credit are in your name; interest and credit fees are expenses too. For a limited company (Oy), only if the company buys the tool from you under a written sale — that is the clean route. The company cannot simply pay your personal credit: those payments are your private expenses and, unless treated as salary or a shareholder loan, they are taxed as a hidden dividend. A shareholder loan is not tax-free either: if you and your family own at least 10% of the company, the loan still unpaid at the end of the tax year is your capital income.',
       body: [
         { t: 'h2', x: 'Sole trader: your purchase is the business’s purchase' },
         { t: 'p', x: 'A sole trader (toiminimi) is not a separate legal person and cannot make contracts with their own business, so a receipt and instalment agreement in your name are no obstacle. What counts is use: a tool acquired for work is a business asset. Buying on instalments changes nothing: the buyer may depreciate it as if the whole price had been paid at once. Credit taken for a business purchase is a business debt: instalments paid from the business account reduce it, and interest and fees are deductible.' },
@@ -182,15 +182,15 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
         { t: 'ul', items: [
           'An item costing up to €1,200 (pienhankinta) can be deducted in full in the year it is taken into use, up to €3,600 of such items a year. Items that together form a fixed whole count as one acquisition.',
           'An item with an economic life of up to 3 years can also be deducted at once.',
-          'Other machinery and equipment is depreciated at up to 25 % of the remaining balance a year. The increased 50 % depreciation applied only to tax years 2020–2025.',
+          'Other machinery and equipment is depreciated at up to 25% of the remaining balance a year. The increased 50% depreciation applied only to tax years 2020–2025.',
         ] },
         { t: 'h2', x: 'VAT' },
         { t: 'p', x: 'The deduction requires an invoice or receipt from a VAT-registered seller showing the tax. A VAT-registered sole trader deducts VAT from a receipt in the owner’s name; a shop receipt does not even need the buyer’s name. If the tool is also used privately, only the business share is deductible. Without VAT registration the tax is part of the cost.' },
         { t: 'h2', x: 'Limited company: the company buys from the owner' },
         { t: 'p', x: 'The company and the shareholder are separate persons. While the tool is yours, the company cannot depreciate it. The right way is a written sale: you sell the tool to the company at fair value, normally no more than you paid. An inflated price creates a hidden dividend (peitelty osinko). The company deducts no VAT here: you are the buyer on the receipt, and a private person sells without VAT.' },
-        { t: 'p', x: 'If the company pays your instalments without a sale, they are your private expenses: they must be treated as salary or a shareholder loan (osakaslaina), otherwise they are taxed as a hidden dividend. A shareholder loan is not tax-neutral: if you and your family own at least 10 % of the shares, the amount still unpaid at the end of the tax year is taxable capital income.' },
+        { t: 'p', x: 'If the company pays your instalments without a sale, they are your private expenses: they must be treated as salary or a shareholder loan (osakaslaina), otherwise they are taxed as a hidden dividend. A shareholder loan is not tax-neutral: if you and your family own at least 10% of the shares, the amount still unpaid at the end of the tax year is taxable capital income.' },
         { t: 'h2', x: 'Example' },
-        { t: 'p', x: 'Tools cost €1,000.00 incl. 25.5 % VAT: €203.19 VAT, €796.81 without VAT. The plan is 12 instalments of €88.00 = €1,056.00, so €56.00 is interest and fees. A VAT-registered sole trader deducts €203.19 VAT, expenses €796.81 at once as a small acquisition and €56.00 as costs. A limited company buys the tools from the owner for €1,000.00, deducts no VAT and also expenses €1,000.00 at once. The company pays only that €1,000.00; the owner pays the €56.00 personally.' },
+        { t: 'p', x: 'Tools cost €1,000.00 incl. 25.5% VAT: €203.19 VAT, €796.81 without VAT. The plan is 12 instalments of €88.00 = €1,056.00, so €56.00 is interest and fees. A VAT-registered sole trader deducts €203.19 VAT, expenses €796.81 at once as a small acquisition and €56.00 as costs. A limited company buys the tools from the owner for €1,000.00, deducts no VAT and also expenses €1,000.00 at once. The company pays only that €1,000.00; the owner pays the €56.00 personally.' },
         { t: 'h2', x: 'Documents to keep' },
         { t: 'ul', items: [
           'the seller’s receipt or invoice: date, seller, item, price and VAT;',
@@ -213,31 +213,31 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
       ],
       faq: [
         { q: 'Can I deduct VAT if the receipt is in my name?', a: 'A VAT-registered sole trader can, for the business share. A limited company cannot: the owner is the buyer on the receipt, and the company buys from a private person without VAT.' },
-        { q: 'The company already pays the instalments without a sale agreement. What now?', a: 'The payments must be treated as the shareholder’s salary or a shareholder loan by the time the financial statements are prepared at the latest, otherwise they are taxed as a hidden dividend. With a holding (incl. family) of at least 10 %, a shareholder loan unpaid at the end of the tax year is capital income. Going forward, make a sale agreement.' },
+        { q: 'The company already pays the instalments without a sale agreement. What now?', a: 'The payments must be treated as the shareholder’s salary or a shareholder loan by the time the financial statements are prepared at the latest, otherwise they are taxed as a hidden dividend. With a holding (incl. family) of at least 10%, a shareholder loan unpaid at the end of the tax year is capital income. Going forward, make a sale agreement.' },
         { q: 'Can the tool be depreciated before the instalments are paid?', a: 'Yes. In an instalment sale the right to depreciate belongs to the buyer from delivery, as if the full price had been paid at once.' },
       ],
     },
     et: {
       title: 'Ostsin tööriistad järelmaksuga enda nimele ja ettevõte maksab osamakseid – kas see on ettevõtte kulu?',
       description: 'Tööriistad järelmaksuga (nt Klarna) enda nimele Soomes: millal on see FIE või osaühingu kulu, kas käibemaksu saab maha arvata ja millised dokumendid hoida.',
-      lead: 'FIE-l (toiminimi) jah: ettevõte ei ole omanikust eraldi ning tööks soetatud tööriist on ettevõtte vara, isegi kui kviitung ja laen on teie nimel; ka intressid ja laenukulud on kulud. Osaühingus (Oy) ainult siis, kui ühing ostab tööriista teilt müügilepinguga – see on õige tee. Teie isikliku laenu osamakseid ühing lihtsalt maksta ei saa: need on teie erakulud ja kui neid ei käsitleta palga või osaniku laenuna, maksustatakse need varjatud dividendina. Ka osaniku laen ei ole maksuvaba: kui teile koos perega kuulub vähemalt 10 % ühingust, on maksuaasta lõpuks tagasi maksmata laen teie kapitalitulu.',
+      lead: 'FIE-l (toiminimi) jah: ettevõte ei ole omanikust eraldi ning tööks soetatud tööriist on ettevõtte vara, isegi kui kviitung ja laen on sinu nimel; ka intressid ja laenukulud on kulud. Osaühingus (Oy) ainult siis, kui ühing ostab tööriista teilt müügilepinguga – see on õige tee. Sinu isikliku laenu osamakseid ühing lihtsalt maksta ei saa: need on sinu erakulud ja kui neid ei käsitleta palga või osaniku laenuna, maksustatakse need varjatud dividendina. Ka osaniku laen ei ole maksuvaba: kui sulle koos perega kuulub vähemalt 10% ühingust, on maksuaasta lõpuks tagasi maksmata laen sinu kapitalitulu.',
       body: [
-        { t: 'h2', x: 'FIE: teie ost on ettevõtte ost' },
-        { t: 'p', x: 'FIE ei ole omanikust eraldiseisev juriidiline isik ega saa iseenda ettevõttega lepinguid sõlmida, seega teie nimel olev kviitung ja järelmaksuleping ei sega. Otsustav on kasutus: tööks soetatud tööriist on ettevõtte vara. Järelmaks ei muuda midagi: ostja võib teha kulumit samamoodi, nagu oleks kogu hind kohe makstud. Ettevõtte ostuks võetud laen on ettevõtte võlg: ettevõtte kontolt makstud osamaksed vähendavad võlga ning intressid ja kulud on mahaarvatavad.' },
-        { t: 'p', x: 'Kui tööriist oli algul isiklikus kasutuses ja läks tööle alles hiljem, on see erasissemakse (yksityissijoitus). Soetusmaksumus on algne ostuhind või sellest madalam turuväärtus üleandmise hetkel.' },
+        { t: 'h2', x: 'FIE: sinu ost on ettevõtte ost' },
+        { t: 'p', x: 'FIE ei ole omanikust eraldiseisev juriidiline isik ega saa iseenda ettevõttega lepinguid sõlmida, seega sinu nimel olev kviitung ja järelmaksuleping ei sega. Otsustav on kasutus: tööks soetatud tööriist on ettevõtte vara. Järelmaks ei muuda midagi: ostja võib teha kulumit samamoodi, nagu oleks kogu hind kohe makstud. Ettevõtte ostuks võetud laen on ettevõtte võlg: ettevõtte kontolt makstud osamaksed vähendavad võlga ning intressid ja kulud on mahaarvatavad.' },
+        { t: 'p', x: 'Kui tööriist oli algul isiklikus kasutuses ja läks töökasutusse alles hiljem, on see erasissemakse (yksityissijoitus). Soetusmaksumus on algne ostuhind või sellest madalam turuväärtus üleandmise hetkel.' },
         { t: 'h2', x: 'Kohe kuluks või kulumina' },
         { t: 'ul', items: [
           'Kuni 1 200 € maksva eseme (pienhankinta) võib kasutuselevõtu aastal täies ulatuses maha arvata; selliseid väikesoetusi kokku kuni 3 600 € aastas. Esemed, mis moodustavad koos ühtse terviku, on üks soetus.',
           'Kohe võib maha arvata ka eseme, mille majanduslik kasutusiga on kuni 3 aastat.',
-          'Muudelt masinatelt ja seadmetelt tehakse kulumit kuni 25 % jääkväärtusest aastas. Suurendatud 50 % kulum kehtis ainult maksuaastatel 2020–2025.',
+          'Muudelt masinatelt ja seadmetelt tehakse kulumit kuni 25% jääkväärtusest aastas. Suurendatud 50% kulum kehtis ainult maksuaastatel 2020–2025.',
         ] },
         { t: 'h2', x: 'Käibemaks (ALV)' },
         { t: 'p', x: 'Mahaarvamiseks on vaja käibemaksukohustuslasest müüja arvet või kviitungit, kus maks on näidatud. Käibemaksukohustuslasest FIE arvab maksu maha omaniku nimel olevalt kviitungilt; poe kviitungil ei pea ostja nime üldse olema. Kui tööriista kasutatakse ka isiklikult, arvatakse maha ainult äritegevuse osa. Ilma ALV-registreeringuta on maks osa soetusmaksumusest.' },
         { t: 'h2', x: 'Osaühing: ühing ostab omanikult' },
-        { t: 'p', x: 'Ühing ja osanik on eri isikud. Kuni tööriist kuulub teile, ei saa ühing sellelt kulumit teha. Õige tee on müügileping: müüte tööriista ühingule turuhinnaga, tavaliselt mitte kallimalt, kui ise maksite. Ülehind toob kaasa varjatud dividendi (peitelty osinko). Käibemaksu ühing siin maha ei arva: kviitungi järgi olete ostja teie ja eraisik müüb ilma käibemaksuta.' },
-        { t: 'p', x: 'Kui ühing maksab teie laenuosamakseid ilma müügilepinguta, on need teie erakulud: need tuleb käsitleda palga või osaniku laenuna (osakaslaina), muidu maksustatakse need varjatud dividendina. Osaniku laen ei ole maksuneutraalne: kui teile koos perega kuulub vähemalt 10 % osadest, on maksuaasta lõpus tagasi maksmata summa maksustatav kapitalitulu.' },
+        { t: 'p', x: 'Ühing ja osanik on eri isikud. Kuni tööriist kuulub teile, ei saa ühing sellelt kulumit teha. Õige tee on müügileping: müüd tööriista ühingule turuhinnaga, tavaliselt mitte kallimalt, kui ise maksid. Ülehind toob kaasa varjatud dividendi (peitelty osinko). Käibemaksu ühing siin maha ei arva: kviitungi järgi oled ostja sina ja eraisik müüb ilma käibemaksuta.' },
+        { t: 'p', x: 'Kui ühing maksab sinu laenuosamakseid ilma müügilepinguta, on need sinu erakulud: need tuleb käsitleda palga või osaniku laenuna (osakaslaina), muidu maksustatakse need varjatud dividendina. Osaniku laen ei ole maksuneutraalne: kui sulle koos perega kuulub vähemalt 10% osadest, on maksuaasta lõpus tagasi maksmata summa maksustatav kapitalitulu.' },
         { t: 'h2', x: 'Näide' },
-        { t: 'p', x: 'Tööriistad maksavad 1 000,00 € koos 25,5 % käibemaksuga: maks 203,19 €, maksuta 796,81 €. Järelmaksus on 12 makset à 88,00 € ehk 1 056,00 €, seega 56,00 € on intressid ja kulud. Käibemaksukohustuslasest FIE arvab maha 203,19 € käibemaksu, kannab 796,81 € kohe kuluks väikesoetusena ja 56,00 € kuludesse. Osaühing ostab tööriistad omanikult 1 000,00 € eest, käibemaksu maha ei arva ja kannab samuti 1 000,00 € kohe kuluks. Ühing maksab ainult need 1 000,00 €; 56,00 € maksab omanik ise.' },
+        { t: 'p', x: 'Tööriistad maksavad 1 000,00 € koos 25,5% käibemaksuga: maks 203,19 €, maksuta 796,81 €. Järelmaksus on 12 makset à 88,00 € ehk 1 056,00 €, seega 56,00 € on intressid ja kulud. Käibemaksukohustuslasest FIE arvab maha 203,19 € käibemaksu, kannab 796,81 € kohe kuluks väikesoetusena ja 56,00 € kuludesse. Osaühing ostab tööriistad omanikult 1 000,00 € eest, käibemaksu maha ei arva ja kannab samuti 1 000,00 € kohe kuluks. Ühing maksab ainult need 1 000,00 €; 56,00 € maksab omanik ise.' },
         { t: 'h2', x: 'Millised dokumendid hoida' },
         { t: 'ul', items: [
           'müüja kviitung või arve: kuupäev, müüja, kaup, hind ja käibemaks;',
@@ -260,7 +260,7 @@ export const tyokalutOsamaksullaOmissaNimissa: Guide = {
       ],
       faq: [
         { q: 'Kas käibemaksu saab maha arvata, kui kviitung on minu nimel?', a: 'Käibemaksukohustuslasest FIE saab, äritegevuse osa ulatuses. Osaühing ei saa: kviitungi järgi on ostja omanik ja ühing ostab eraisikult ilma käibemaksuta.' },
-        { q: 'Ühing maksab osamakseid juba ilma müügilepinguta. Mis nüüd?', a: 'Maksed tuleb käsitleda osaniku palga või laenuna hiljemalt majandusaasta aruande koostamisel, muidu maksustatakse need varjatud dividendina. Kui osalus (koos perega) on vähemalt 10 %, on maksuaasta lõpus tagasi maksmata laen kapitalitulu. Edaspidi tuleb sõlmida müügileping.' },
+        { q: 'Ühing maksab osamakseid juba ilma müügilepinguta. Mis nüüd?', a: 'Maksed tuleb käsitleda osaniku palga või laenuna hiljemalt majandusaasta aruande koostamisel, muidu maksustatakse need varjatud dividendina. Kui osalus (koos perega) on vähemalt 10%, on maksuaasta lõpus tagasi maksmata laen kapitalitulu. Edaspidi tuleb sõlmida müügileping.' },
         { q: 'Kas tööriistalt võib kulumit teha enne, kui järelmaks on tasutud?', a: 'Jah. Järelmaksuga ostu puhul on kulumi tegemise õigus ostjal alates üleandmisest, nagu oleks kogu hind kohe makstud.' },
       ],
     },

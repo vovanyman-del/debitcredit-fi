@@ -74,7 +74,7 @@ export const venajankielinenTilitoimisto: Guide = {
         { t: 'h2', x: 'Hinnat' },
         { t: 'p', x: fi.text(`Kuukausihinta alkaa toiminimellä ${fi.soleTrader.price}:sta ja osakeyhtiöllä ${fi.start.price}:sta (+ ALV). Hinta riippuu kuukauden tositteiden ja palkkalaskelmien määrästä. Jos tositteita on yli {maxDocs} kuussa, pyydä tarjous. Kaikki paketit ja lisäpalvelut löytyvät hinnastosta.`) },
         { t: 'h2', x: 'Siirtyminen toisesta tilitoimistosta' },
-        { t: 'p', x: 'Kirjanpidon siirto edelliseltä tilitoimistolta on uusille asiakkaille maksuton. Vaihto on helpointa vuodenvaihteessa: edellinen tilitoimisto päättää kuluvan vuoden ja me aloitamme tammikuusta. Vaihto onnistuu myös kesken vuoden. Mahdollinen rästikirjanpito on erillistä työtä, jonka laajuus ja hinta sovitaan etukäteen.' },
+        { t: 'p', x: 'Kirjanpidon siirto edelliseltä tilitoimistolta on uusille asiakkaille maksuton. Vaihto on helpointa vuodenvaihteessa: edellinen tilitoimisto päättää kuluvan vuoden, ja me aloitamme tammikuusta. Vaihto onnistuu myös kesken vuoden. Mahdollinen rästikirjanpito on erillistä työtä, jonka laajuus ja hinta sovitaan etukäteen.' },
         { t: 'h2', x: 'Yhteydenotto' },
         { t: 'p', x: 'Lähetä viesti WhatsAppissa, soita tai jätä yhteydenottopyyntö. Arkisin vastaamme samana päivänä. Ensimmäinen neuvottelu on maksuton. Palvelemme etänä koko Suomessa.' },
       ],
@@ -138,8 +138,8 @@ export const venajankielinenTilitoimisto: Guide = {
     },
     uk: {
       title: 'Російськомовний бухгалтер у Гельсінкі та по всій Фінляндії',
-      description: `Бухгалтерське бюро Debit Credit обслуговує фінською та російською: toiminimi, Oy та обʼєднання. Ціни від ${uk.soleTrader.price} на місяць, перенесення від попереднього бюро безкоштовне.`,
-      lead: 'Debit Credit — бухгалтерське бюро з Гельсінкі, яке веде бухгалтерію понад 70 фірм і обʼєднань по всій Фінляндії. Наш бухгалтер спілкується фінською та російською. Особистий кабінет Vaavo доступний і українською.',
+      description: `Бухгалтерське бюро Debit Credit обслуговує фінською та російською: toiminimi, Oy та об’єднання. Ціни від ${uk.soleTrader.price} на місяць, перенесення від попереднього бюро безкоштовне.`,
+      lead: 'Debit Credit — бухгалтерське бюро з Гельсінкі, яке веде бухгалтерію понад 70 фірм і об’єднань по всій Фінляндії. Наш бухгалтер спілкується фінською та російською. Особистий кабінет Vaavo доступний і українською.',
       body: [
         { t: 'h2', x: 'Що входить в обслуговування' },
         { t: 'ul', items: [
@@ -147,7 +147,7 @@ export const venajankielinenTilitoimisto: Guide = {
           'Розрахунок зарплати та звіти до реєстру доходів (Tulorekisteri).',
           'Річний звіт (tilinpäätös) і податкова декларація фірми.',
           'Поточні питання з бухгалтерії та податків без доплати.',
-          'Особистий кабінет Vaavo пʼятьма мовами, входить у кожен пакет.',
+          'Особистий кабінет Vaavo п’ятьма мовами входить у кожен пакет.',
         ] },
         { t: 'h2', x: 'Ціни та перехід' },
         { t: 'p', x: uk.text(`Місячна ціна для toiminimi починається від ${uk.soleTrader.price}, для Oy — від ${uk.start.price}, без ПДВ. Ціна залежить від кількості документів і розрахунків зарплати. Якщо документів понад {maxDocs} на місяць, запитайте індивідуальну пропозицію. Перенесення бухгалтерії від попереднього бюро для нових клієнтів безкоштовне. Найзручніше змінювати бухгалтера на межі року: попередній закриває поточний рік, а ми починаємо з січня.`) },

@@ -42,18 +42,21 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = 1;
   }
+  // Turning leaves are stored smaller than the open pages; the canvas always keeps the page size.
+  function fit({ naturalWidth: width, naturalHeight: height }: HTMLImageElement) {
+    if (canvas.width !== width) { canvas.width = width; canvas.height = height; }
+  }
   function draw() {
     const at = wrap(leaf, kinds) * steps;
     canvas.dataset.leaf = leaf.toFixed(2);
     if (!ready || Math.abs(leaf - Math.round(leaf)) < .001) {
       const rest = faceOf(leaf) * steps, image = pictures.get(rest);
-      if (image) {
-        if (canvas.width !== image.naturalWidth) { canvas.width = image.naturalWidth; canvas.height = image.naturalHeight; }
-        paint(image);
-      } else if (rest || painted) fetchPicture(rest).then(() => { if (!ended) draw(); }, () => {});
+      if (image) { fit(image); paint(image); }
+      else if (rest || painted) fetchPicture(rest).then(() => { if (!ended) draw(); }, () => {});
       return;
     }
     const low = Math.floor(at / stride) * stride, rest = (at - low) / stride;
+    fit(pictures.get(0)!); // the first frame shown may already be a leaf in mid-turn
     paint(pictures.get(low)!);
     // A short dissolve reads as the blur of a moving page.
     const next = Math.min(1, Math.max(0, (rest - .2) / .6));

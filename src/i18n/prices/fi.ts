@@ -32,9 +32,9 @@ export const pricing = {
       'One-time tax report': 'Kertaluonteinen veroilmoitus',
       'Other accounting work': 'Muu kirjanpitotyö',
       'Explanatory work': "Erillinen selvitys- ja tiedonhankintatyö",
-      'Annual report — Toiminimi': 'Tilinpäätös — Toiminimi',
-      'Annual report — Oy': 'Tilinpäätös — Oy',
-      'Annual report — Ry/Ky/Osuuskunta': 'Tilinpäätös — Ry/Ky/Osuuskunta',
+      'Annual report — Toiminimi': 'Tilinpäätös – Toiminimi',
+      'Annual report — Oy': 'Tilinpäätös – Oy',
+      'Annual report — Ry/Ky/Osuuskunta': 'Tilinpäätös – Ry/Ky/Osuuskunta',
       'Register Toiminimi (sole trader)': 'Toiminimen perustaminen',
       'Register Oy (limited company)': 'Osakeyhtiön perustaminen',
       'Register Ry/Ky/Osuuskunta': 'Yhdistyksen, Ky:n tai osuuskunnan perustaminen',
@@ -77,7 +77,7 @@ export const pricing = {
       hero: {
         eyebrow: 'Hinnat',
         title: 'Kirjanpitäjä, ohjelma ja sovellus yhdellä kuukausihinnalla',
-        textA: 'Valitse paketti ja näet hinnan heti — tarjousta ei tarvitse pyytää. Kirjanpidostasi vastaa nimetty kirjanpitäjä. Laskut, kuitit, pankin, palkat ja verot hoidat Vaavossa, puhelimella tai tietokoneella.',
+        textA: 'Valitse paketti ja näet hinnan heti – tarjousta ei tarvitse pyytää. Kirjanpidostasi vastaa nimetty kirjanpitäjä. Laskut, kuitit, pankin, palkat ja verot hoidat Vaavossa, puhelimella tai tietokoneella.',
         textB: 'Valitse paketti, näet hinnan heti ja avaat asiakkuuden verkossa. Kirjanpidostasi vastaa nimetty kirjanpitäjä. Laskut, kuitit, pankin, palkat ja verot hoidat Vaavossa, puhelimella tai tietokoneella.',
         ctaCalc: 'Laske hintasi',
         ctaPlans: 'Katso paketit',
@@ -123,8 +123,8 @@ export const pricing = {
           priceNoPayroll: '',
           pricePayroll: '',
           lines: [
-            'Lasku puhelimesta, vaikka sanelemalla — perille sähköpostilla tai verkkolaskuna',
-            'Kuvaa kuitti — se on saman tien kirjanpitäjälläsi',
+            'Lasku puhelimesta, vaikka sanelemalla – perille sähköpostilla tai verkkolaskuna',
+            'Kuvaa kuitti – se on saman tien kirjanpitäjälläsi',
             'Ajopäiväkirja puhelimessa: kilometrikorvaukset verovapaasti ja perustellusti',
             'ALV-raja ja maksettavat verot näkyvät etusivulla',
           ],
@@ -143,11 +143,11 @@ export const pricing = {
         },
         basic: {
           name: 'Basic',
-          forWhom: 'Kun maksat palkkaa — itsellesi tai ensimmäiselle työntekijälle',
+          forWhom: 'Kun maksat palkkaa – itsellesi tai ensimmäiselle työntekijälle',
           priceNoPayroll: '',
           pricePayroll: '',
           lines: [
-            'Työsopimus valmiista pohjasta — työntekijä allekirjoittaa puhelimella',
+            'Työsopimus valmiista pohjasta – työntekijä allekirjoittaa puhelimella',
             'Ilmoitat palkat viestillä, sanelemalla tai tuntilistan kuvalla',
             'Tulorekisteri-, TyEL- ja muut työnantajailmoitukset hoidamme me',
             'Palkkatodistus päiväkotiin, pankkiin tai vuokranantajalle suoraan portaalista',
@@ -160,7 +160,7 @@ export const pricing = {
           pricePayroll: '{payroll} palkkalaskelmalla',
           lines: [
             'Verkkokaupan ja korttimaksujen myynti kirjautuu itsestään: Stripe ja Shopify',
-            'Toistuvat laskut lähtevät aikataulun mukaan — vaikka koko asiakasryhmälle',
+            'Toistuvat laskut lähtevät aikataulun mukaan – vaikka koko asiakasryhmälle',
             'Ostolaskut tulevat verkkolaskuina portaaliin: hyväksy ja merkitse maksetuksi',
             'Työmatkat ja päivärahat puhelimesta, korvaukset palkan mukana',
           ],
@@ -197,7 +197,7 @@ export const pricing = {
         annualTmiValue: '{flat}, kun liikevaihto on enintään {limit}; muuten {rate} / h',
       },
       vaavo: {
-        title: 'Mitä saat Vaavossa — jokaisessa paketissa',
+        title: 'Mitä saat Vaavossa – jokaisessa paketissa',
         intro: 'Portaali ja sovellus ovat samat kaikissa paketeissa. Paketit eroavat vain tositteiden ja palkkalaskelmien määrässä.',
         tiles: [
           {
@@ -221,7 +221,7 @@ export const pricing = {
             note: '',
           },
           {
-            title: 'Kuitti kuvana, lasku sähköpostista — ei kansioita',
+            title: 'Kuitti kuvana, lasku sähköpostista – ei kansioita',
             items: [
               'Kuvaa puhelimella, vedä tiedosto ikkunaan tai välitä sähköposti yrityksesi omaan osoitteeseen',
               'Ostolaskut tulevat verkkolaskuina suoraan portaaliin',
@@ -243,7 +243,7 @@ export const pricing = {
             items: [
               'ALV ja työnantajasuoritukset etusivulla eräpäivineen',
               'Maksutiedot valmiina: viitenumero ja viivakoodi',
-              'Verohallinnon kirjeet ja verotili portaalissa — kun Suomi.fi-valtuus on annettu',
+              'Verohallinnon kirjeet ja verojen saldo portaalissa – kun Suomi.fi-valtuus on annettu',
               'ALV-rajan seuranta pienelle yritykselle',
             ],
             note: '',
@@ -258,7 +258,7 @@ export const pricing = {
             note: '',
           },
           {
-            title: 'Kysy omista luvuistasi — vastaus heti',
+            title: 'Kysy omista luvuistasi – vastaus heti',
             items: [
               'Apuri vastaa yrityksesi luvuilla: kuka ei ole maksanut, mitä pitää maksaa, mistä kuitti puuttuu',
               'Raportit selkokielellä: tulot ja menot, omaisuus ja velat, mihin rahat menevät',
@@ -286,11 +286,11 @@ export const pricing = {
         tierRange: 'kuukauden {from}.–{to}. tosite',
         toiminimiDoc: 'Toiminimi-paketissa aina',
         payrollTitle: 'Jokainen lisäpalkanlaskenta',
-        payrollText: 'Basic, Medium ja Large: jokainen lisäpalkanlaskenta {price}. Toiminimi: {price} / palkkalaskelma, paketti pysyy samana. Start: palkka silloin tällöin {startPrice} / palkkalaskelma — jos Basic tulee edullisemmaksi, laskutamme Basicin. Jokaiseen palkanlaskentaan kuuluu koko työnantajatyö: Tulorekisteri, TyEL ja muut viranomaisilmoitukset.',
+        payrollText: 'Basic, Medium ja Large: jokainen lisäpalkanlaskenta {price}. Toiminimi: {price} / palkkalaskelma, paketti pysyy samana. Start: palkka silloin tällöin {startPrice} / palkkalaskelma – jos Basic tulee edullisemmaksi, laskutamme Basicin. Jokaiseen palkanlaskentaan kuuluu koko työnantajatyö: Tulorekisteri, TyEL ja muut viranomaisilmoitukset.',
         eInvoiceTitle: 'Verkkolasku',
         eInvoiceText: 'lähetys tai vastaanotto',
         annualTitle: 'Tilinpäätös',
-        annualText: 'Toiminimi, liikevaihto enintään {limit} vuodessa: {flat}. Muut: {rate} / h — pieni osakeyhtiö {smallHours} h, keskikokoinen {mediumHours} h, suuri {largeHours} h.',
+        annualText: 'Toiminimi, liikevaihto enintään {limit} vuodessa: {flat}. Muut: {rate} / h – pieni osakeyhtiö {smallHours} h, keskikokoinen {mediumHours} h, suuri {largeHours} h.',
         over200Title: 'Yli {maxDocs} tositetta kuussa',
         over200Text: 'pyydä tarjous',
         perPiece: '/ kpl',
@@ -373,7 +373,7 @@ export const pricing = {
         quoteTitle: 'Yli {maxDocs} tositetta kuussa',
         quoteText: 'Näin suurelle määrälle teemme tarjouksen yrityksesi luvuilla.',
         quoteCta: 'Pyydä yksilöllinen tarjous',
-        caption: 'Hinta tulee hinnastosta — tarjousta ei tarvitse pyytää. Kuukauden lasku lasketaan toteutuneesta tositemäärästä, aina sinulle edullisimmalla tavalla.',
+        caption: 'Hinta tulee hinnastosta – tarjousta ei tarvitse pyytää. Kuukauden lasku lasketaan toteutuneesta tositemäärästä, aina sinulle edullisimmalla tavalla.',
       },
       faq: {
         title: 'Kysymyksiä ja vastauksia',
@@ -385,7 +385,7 @@ export const pricing = {
           },
           { q: 'Mitä jos jossain kuussa on enemmän tositteita?', a: 'Maksat vain ylimenevistä tositteista, kappalehinnalla. Laskemme joka kuukausi sinulle edullisimman vaihtoehdon: paketti ja lisätositteet tai ylempi paketti.', aB: '' },
           { q: 'Kuuluuko ohjelma hintaan?', a: 'Kuuluu. Vaavo-portaalista ja sovelluksesta ei tule erillistä laskua. Verkkolaskun lähetys tai vastaanotto on {eInvoice} / kpl.', aB: '' },
-          { q: 'Kuuluuko tilinpäätös kuukausihintaan?', a: 'Ei. Tilinpäätös laskutetaan kerran vuodessa. Toiminimi, jonka liikevaihto on enintään {turnoverLimit}: {annualFlat}. Muut: {annualRate} / h — pieni osakeyhtiö {smallHours} tuntia, keskikokoinen {mediumHours}, suuri {largeHours}. Laskuri näyttää sen omalla rivillään.', aB: '' },
+          { q: 'Kuuluuko tilinpäätös kuukausihintaan?', a: 'Ei. Tilinpäätös laskutetaan kerran vuodessa. Toiminimi, jonka liikevaihto on enintään {turnoverLimit}: {annualFlat}. Muut: {annualRate} / h – pieni osakeyhtiö {smallHours} tuntia, keskikokoinen {mediumHours}, suuri {largeHours}. Laskuri näyttää sen omalla rivillään.', aB: '' },
           { q: 'Sitoudunko määräajaksi?', a: 'Et. Sopimus on voimassa toistaiseksi, ja sen voi irtisanoa kuukauden irtisanomisajalla.', aB: '' },
           { q: 'Miten vaihdan tilitoimistoa kesken vuoden?', a: 'Kerro meille edellinen tilitoimisto tai ohjelma. Kirjanpidon siirrosta emme veloita uutta asiakasta.', aB: '' },
           { q: 'Muuttuuko nykyisen asiakkaan hinta?', a: 'Ei. Uusi hinnasto koskee uusia sopimuksia.', aB: '' },
@@ -426,7 +426,7 @@ export const pricing = {
     consultationTitle: "Palveluun sisältyvä neuvonta",
     consultationIncluded: "Asiakkaidemme tavanomaiset kirjanpito- ja verokysymykset sisältyvät paketin hintaan. Erillistä perehtymistä, tiedonhankintaa tai viranomaispuheluja vaativat toimeksiannot veloitetaan lisätöinä.",
     portalIncluded: 'Kaikkiin paketteihin kuuluvat laskutus, tositteiden toimitus, pankkiyhteys, ajopäiväkirja ja Apuri. Et tarvitse erillistä tilausta portaaliin tai sovellukseen. Veloitamme kirjanpidon lisätyöt hinnaston mukaan.',
-    referralTitle: "Suosittele meitä – saat 100 € alennuksen",
-    referralText: "Kun suosittelemasi yritys tai yhdistys tekee kanssamme kirjanpitosopimuksen ja maksaa ensimmäisen laskunsa, saat kertaluonteisen 100 € alennuksen seuraavasta laskustasi. Kirjanpidon siirrosta edelliseltä tilitoimistolta emme veloita uutta asiakasta. Alennusta ei makseta rahana. Uuden asiakkaan kannattaa mainita suosittelijan nimi yhteydenotossa.",
+    referralTitle: "Suosittele meitä – saat 100 €:n alennuksen",
+    referralText: "Kun suosittelemasi yritys tai yhdistys tekee kanssamme kirjanpitosopimuksen ja maksaa ensimmäisen laskunsa, saat kertaluonteisen 100 €:n alennuksen seuraavasta laskustasi. Kirjanpidon siirrosta edelliseltä tilitoimistolta emme veloita uutta asiakasta. Alennusta ei makseta rahana. Uuden asiakkaan kannattaa mainita suosittelijan nimi yhteydenotossa.",
     referralCta: "Ota yhteyttä",
   };

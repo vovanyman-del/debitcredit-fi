@@ -43,6 +43,8 @@
 .pc-custom h3 { font-size:clamp(1.8rem,2.64vw,2.8rem); margin-top:.55rem; }
 .pc-custom div+div { color:#565b56; }
 .pc-custom p+p { margin-top:.4rem; }
+.pc-custom li { position:relative; margin-top:.35rem; padding-left:1.35rem; }
+.pc-custom li::before { content:''; position:absolute; top:.72em; left:0; width:.75rem; height:1px; background:var(--color-brand-600); }
 #compare + .inside-content > div:first-child h2,
 #suosittele h2 { font-size:clamp(1.7rem,2.1vw,2.4rem); text-wrap:balance; hyphens:manual; overflow-wrap:anywhere; }
 @media (min-width:960px) {

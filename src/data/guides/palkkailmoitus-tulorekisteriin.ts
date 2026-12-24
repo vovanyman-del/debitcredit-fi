@@ -114,10 +114,10 @@ export const palkkailmoitusTulorekisteriin: Guide = {
         ] },
         { t: 'p', x: 'Example: wages paid on Friday 30 January 2026. Report by Wednesday 4 February, separate report by Thursday 5 February, payment by Thursday 12 February.' },
         { t: 'h2', x: 'Late reports' },
-        { t: 'p', x: 'A late-filing penalty is imposed if the data is reported after the 8th day of the month following the payment date: €3 per day for up to 45 days (max €135), plus 1 % of the late-reported payments if the first report of the month is more than 45 days late.' },
+        { t: 'p', x: 'A late-filing penalty is imposed if the data is reported after the 8th day of the month following the payment date: €3 per day for up to 45 days (max €135), plus 1% of the late-reported payments if the first report of the month is more than 45 days late.' },
         { t: 'links', items: [
           { label: 'Vero: How to report wages and employer’s contributions', href: SRC.reportEn },
-          { label: 'Incomes Register: Reporting income data – penalty fees', href: SRC.penaltyEn },
+          { label: 'Incomes Register: Reporting income data — penalty fees', href: SRC.penaltyEn },
         ] },
         { t: 'p', x: 'Debit Credit clients get answers to questions like this at no extra cost; our accountant works in Finnish and Russian.' },
       ],
@@ -131,7 +131,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       lead: 'Iga makstud palk teatatakse Tulorekisterisse 5 kalendripäeva jooksul maksepäevast. Tööandja eraldi teade (työnantajan erillisilmoitus) esitatakse väljamaksekuule järgneva kuu 5. kuupäevaks ning kinnipeetud maks ja tööandja ravikindlustusmakse tasutakse OmaVeros sama kuu 12. kuupäevaks.',
       body: [
         { t: 'p', x: 'Näide: palk makstakse reedel 30.1.2026. Palgateade kolmapäevaks 4.2., eraldi teade neljapäevaks 5.2. ja maksed neljapäevaks 12.2.' },
-        { t: 'p', x: 'Hilinemistasu määratakse, kui andmed esitatakse pärast maksepäevale järgneva kuu 8. kuupäeva: 3 € päevas kuni 45 päeva (kuni 135 €). Üle 45 päeva hilinemisel lisandub 1 % hilinenult teatatud summast.' },
+        { t: 'p', x: 'Hilinemistasu määratakse, kui andmed esitatakse pärast maksepäevale järgneva kuu 8. kuupäeva: 3 € päevas kuni 45 päeva (kuni 135 €). Üle 45 päeva hilinemisel lisandub 1% hilinenult teatatud summast.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
           { label: 'Tulorekisteri: seuraamusmaksut (2026)', href: SRC.penaltyFi },
@@ -147,7 +147,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       description: 'Звіт про зарплату — протягом 5 днів після виплати, звіт роботодавця — до 5-го числа, податки — до 12-го. Що буде в разі запізнення.',
       lead: 'Відомості про кожну виплачену зарплату подають до реєстру доходів Tulorekisteri протягом 5 календарних днів після дня виплати. Звіт роботодавця (työnantajan erillisilmoitus) подають до 5-го числа наступного місяця, а утриманий податок і внесок роботодавця сплачують в OmaVero до 12-го числа наступного місяця.',
       body: [
-        { t: 'p', x: 'Приклад: зарплату виплатили в пʼятницю 30.1.2026. Звіт про зарплату — до середи 4.2, звіт роботодавця — до четверга 5.2, оплата — до четверга 12.2.' },
+        { t: 'p', x: 'Приклад: зарплату виплатили в п’ятницю 30.1.2026. Звіт про зарплату — до середи 4.2, звіт роботодавця — до четверга 5.2, оплата — до четверга 12.2.' },
         { t: 'p', x: 'Штраф за запізнення призначають, якщо відомості надійшли після 8-го числа місяця, наступного за місяцем виплати: 3 € за день, не більше 45 днів (до 135 €). Якщо запізнення понад 45 днів, додається 1 % від суми, поданої із запізненням.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },

@@ -14,7 +14,7 @@ export const dossier = [
 export const dossierCopy: Record<Locale, [Entry, Entry, Entry]> = {
   fi: [
     { title: 'Palkkalaskelma', note: 'maksetaan tilille', action: 'Palkanlaskenta',
-      text: 'Ilmoitat palkan, ja kirjanpitäjä laskee verot ja maksut. Työntekijä saa laskelman ja tiedot ilmoitetaan tulorekisteriin.' },
+      text: 'Ilmoitat palkan, ja kirjanpitäjä laskee verot ja maksut. Työntekijä saa laskelman, ja tiedot ilmoitetaan tulorekisteriin.' },
     { title: 'Sopimus', note: 'työ alkaa', action: 'Hinnat ja ehdot',
       text: 'Sopimuksessa lukee, mitä kirjanpitäjä tekee, milloin toimitat tositteet ja mitä palvelu maksaa.' },
     { title: 'Lokakuun ALV', note: 'viimeinen maksupäivä', action: 'Veropalvelut',

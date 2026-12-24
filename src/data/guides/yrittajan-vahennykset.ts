@@ -12,11 +12,11 @@ export const yrittajanVahennykset: Guide = {
     fi: {
       title: 'Yrittäjän verovähennykset: mitä kuluja voit vähentää? (2026)',
       description:
-        'Mitä yrittäjä voi vähentää verotuksessa? Toimitila, työvälineet, matkat, työhuone, vakuutukset ja YEL — selkeä lista vähennyksistä toiminimelle ja Oy:lle.',
-      lead: 'Verovähennykset pienentävät verotettavaa tulosta — siksi kannattaa vähentää kaikki liiketoimintaan liittyvät kulut, kun ne täyttävät vähennyksen ehdot. Käymme läpi, mitä yrittäjä voi vähentää.',
+        'Mitä yrittäjä voi vähentää verotuksessa? Toimitila, työvälineet, matkat, työhuone, vakuutukset ja YEL – selkeä lista vähennyksistä toiminimelle ja Oy:lle.',
+      lead: 'Verovähennykset pienentävät verotettavaa tulosta – siksi kannattaa vähentää kaikki liiketoimintaan liittyvät kulut, kun ne täyttävät vähennyksen ehdot. Käymme läpi, mitä yrittäjä voi vähentää.',
       body: [
         { t: 'h2', x: 'Vähennysten perusperiaate' },
-        { t: 'p', x: 'Voit vähentää menot, jotka ovat syntyneet liiketoiminnan tulojen hankkimisesta. Säilytä kuitit ja tositteet — ilman niitä vähennystä ei saa. Yksityismenot eivät ole vähennyskelpoisia.' },
+        { t: 'p', x: 'Voit vähentää menot, jotka ovat syntyneet liiketoiminnan tulojen hankkimisesta. Säilytä kuitit ja tositteet – ilman niitä vähennystä ei saa. Yksityismenot eivät ole vähennyskelpoisia.' },
         { t: 'h2', x: 'Yleisimmät vähennykset' },
         { t: 'ul', items: [
           'Toimitilan vuokra ja kulut.',
@@ -30,17 +30,17 @@ export const yrittajanVahennykset: Guide = {
         ] },
         { t: 'h2', x: 'Matkakulut: kilometrit ja päivärahat' },
         { t: 'p', x: 'Työajot omalla autolla ja työmatkat voi vähentää. Verovapaan kilometrikorvauksen määrä on vuonna 2026 noin 0,55 €/km, ja päivärahat ovat osapäiväraha 25 € (matka 6–10 h) ja kokopäiväraha 54 € (yli 10 h). Toiminimiyrittäjä ei maksa itselleen korvauksia, vaan tekee vähennyksen verotuksessa.' },
-        { t: 'note', x: 'Verohallinto vahvistaa korvausten määrät vuosittain — tarkista vuoden 2026 ajantasaiset luvut. Osa kuluista (esim. edustusmenot) on vain osittain vähennyskelpoisia. Lähde: vero.fi, kesäkuu 2026.' },
+        { t: 'note', x: 'Verohallinto vahvistaa korvausten määrät vuosittain – tarkista vuoden 2026 ajantasaiset luvut. Osa kuluista (esim. edustusmenot) on vain osittain vähennyskelpoisia. Lähde: vero.fi, kesäkuu 2026.' },
         { t: 'h2', x: 'Työhuonevähennys' },
         { t: 'p', x: 'Jos teet työtä kotona, voit vähentää työhuoneen kulut joko todellisten kulujen mukaan tai kaavamaisesti. Toiminimiyrittäjä voi tehdä työhuonevähennyksen omassa verotuksessaan.' },
         { t: 'h2', x: 'Älä jätä vähennyksiä käyttämättä' },
-        { t: 'p', x: 'Hyvä kirjanpitäjä varmistaa, että saat kaikki vähennykset, joihin olet oikeutettu, etkä maksa veroa enempää kuin on tarpeen. Me käymme kulusi läpi ja varmistamme, että vähennät kaiken sallitun — suomeksi tai venäjäksi.' },
+        { t: 'p', x: 'Hyvä kirjanpitäjä varmistaa, että saat kaikki vähennykset, joihin olet oikeutettu, etkä maksa veroa enempää kuin on tarpeen. Me käymme kulusi läpi ja varmistamme, että vähennät kaiken sallitun – suomeksi tai venäjäksi.' },
       ],
       faq: [
         { q: 'Mitä yrittäjä voi vähentää?', a: 'Liiketoimintaan liittyvät menot: toimitila, työvälineet, materiaalit, matkat, puhelin, työhuone, vakuutukset, YEL, koulutus sekä kirjanpito- ja asiantuntijapalvelut.' },
-        { q: 'Voinko vähentää auton kulut?', a: 'Työajot voi vähentää kilometrikorvauksen mukaan tai todellisina kuluina. Yksityisajoja ei voi vähentää — pidä ajopäiväkirjaa.' },
+        { q: 'Voinko vähentää auton kulut?', a: 'Työajot voi vähentää kilometrikorvauksen mukaan tai todellisina kuluina. Yksityisajoja ei voi vähentää – pidä ajopäiväkirjaa.' },
         { q: 'Voinko vähentää kotitoimiston?', a: 'Kyllä, työhuonevähennyksenä joko todellisten kulujen mukaan tai kaavamaisesti.' },
-        { q: 'Tarvitsenko kuitit?', a: 'Kyllä. Säilytä kaikki tositteet ja kuitit — ilman niitä vähennystä ei myönnetä.' },
+        { q: 'Tarvitsenko kuitit?', a: 'Kyllä. Säilytä kaikki tositteet ja kuitit – ilman niitä vähennystä ei myönnetä.' },
       ],
     },
     ru: {
@@ -63,7 +63,7 @@ export const yrittajanVahennykset: Guide = {
           'Бухгалтерские и консультационные услуги.',
         ] },
         { t: 'h2', x: 'Командировочные: километры и суточные' },
-        { t: 'p', x: 'Рабочие поездки на своём авто и командировки можно вычесть. Необлагаемая компенсация за километр в 2026 году — около 0,55 €/км, суточные: неполные 25 € (поездка 6–10 ч) и полные 54 € (свыше 10 ч). Предприниматель-toiminimi не платит себе компенсации, а делает вычет в налогообложении.' },
+        { t: 'p', x: 'Рабочие поездки на своём авто и командировки можно вычесть. Необлагаемая компенсация за километр в 2026 году — 0,55 €/км, суточные: неполные 25 € (поездка 6–10 ч) и полные 54 € (свыше 10 ч). Предприниматель-toiminimi не платит себе компенсации, а делает вычет в налогообложении.' },
         { t: 'note', x: 'Налоговая ежегодно подтверждает суммы компенсаций — уточняйте актуальные цифры 2026 года. Часть расходов (напр. представительские) вычитается лишь частично. Источник: vero.fi, июнь 2026.' },
         { t: 'h2', x: 'Вычет за рабочий кабинет' },
         { t: 'p', x: 'Если вы работаете дома, можно вычесть расходы на рабочий кабинет либо по фактическим затратам, либо по формуле. Предприниматель-toiminimi делает этот вычет в своём налогообложении.' },
@@ -114,11 +114,11 @@ export const yrittajanVahennykset: Guide = {
     et: {
       title: 'Ettevõtja mahaarvamised: milliseid kulusid saad maha arvata? (2026)',
       description:
-        'Mida saab ettevõtja maha arvata? Ruumid, töövahendid, reisid, kodukontor, kindlustused ja YEL — selge nimekiri mahaarvamistest toiminimele ja Oy-le.',
-      lead: 'Mahaarvamised vähendavad maksustatavat kasumit — seega tasub maha arvata kõik äriga seotud kulud, kui need vastavad mahaarvamise tingimustele. Vaatame, mida ettevõtja saab maha arvata.',
+        'Mida saab ettevõtja maha arvata? Ruumid, töövahendid, reisid, kodukontor, kindlustused ja YEL – selge nimekiri mahaarvamistest toiminimele ja Oy-le.',
+      lead: 'Mahaarvamised vähendavad maksustatavat kasumit – seega tasub maha arvata kõik äriga seotud kulud, kui need vastavad mahaarvamise tingimustele. Vaatame, mida ettevõtja saab maha arvata.',
       body: [
         { t: 'h2', x: 'Mahaarvamiste põhiprintsiip' },
-        { t: 'p', x: 'Saad maha arvata kulud, mis on tekkinud äritulu teenimiseks. Säilita kviitungid ja dokumendid — ilma nendeta mahaarvamist ei tehta. Isiklikud kulud ei ole mahaarvatavad.' },
+        { t: 'p', x: 'Saad maha arvata kulud, mis on tekkinud äritulu teenimiseks. Säilita kviitungid ja dokumendid – ilma nendeta mahaarvamist ei tehta. Isiklikud kulud ei ole mahaarvatavad.' },
         { t: 'h2', x: 'Levinumad mahaarvamised' },
         { t: 'ul', items: [
           'Äriruumi üür ja kulud.',
@@ -132,30 +132,30 @@ export const yrittajanVahennykset: Guide = {
         ] },
         { t: 'h2', x: 'Reisikulud: kilomeetrid ja päevarahad' },
         { t: 'p', x: 'Tööreise oma autoga ja töölähetusi saab maha arvata. Maksuvaba kilomeetrihüvitis on 2026. aastal umbes 0,55 €/km ja päevarahad on osapäevaraha 25 € (reis 6–10 h) ja täispäevaraha 54 € (üle 10 h). Toiminimi-ettevõtja ei maksa endale hüvitisi, vaid teeb mahaarvamise maksustamises.' },
-        { t: 'note', x: 'Maksuamet kinnitab hüvitiste summad igal aastal — kontrolli 2026. aasta ajakohaseid numbreid. Osa kuludest (nt esinduskulud) on vaid osaliselt mahaarvatavad. Allikas: vero.fi, juuni 2026.' },
+        { t: 'note', x: 'Maksuamet kinnitab hüvitiste summad igal aastal – kontrolli 2026. aasta ajakohaseid numbreid. Osa kuludest (nt esinduskulud) on vaid osaliselt mahaarvatavad. Allikas: vero.fi, juuni 2026.' },
         { t: 'h2', x: 'Kodukontori mahaarvamine' },
-        { t: 'p', x: 'Kui töötad kodus, saad töötoa kulud maha arvata kas tegelike kulude alusel või valemiga. Toiminimi-ettevõtja teeb kodukontori vähenduse oma maksustamises.' },
+        { t: 'p', x: 'Kui töötad kodus, saad tööruumi kulud maha arvata kas tegelike kulude alusel või valemiga. Toiminimi-ettevõtja teeb kodukontori vähenduse oma maksustamises.' },
         { t: 'h2', x: 'Ära jäta vähendusi kasutamata' },
-        { t: 'p', x: 'Hea raamatupidaja tagab, et saad kõik vähendused, millele sul on õigus, ega maksa rohkem maksu kui vaja. Vaatame su kulud üle ja tagame, et arvad maha kõik lubatu — soome või vene keeles.' },
+        { t: 'p', x: 'Hea raamatupidaja tagab, et saad kõik vähendused, millele sul on õigus, ega maksa rohkem maksu kui vaja. Vaatame su kulud üle ja tagame, et arvad maha kõik lubatu – soome või vene keeles.' },
       ],
       faq: [
-        { q: 'Mida saab ettevõtja maha arvata?', a: 'Äriga seotud kulud: ruumid, töövahendid, materjalid, reisid, telefon, töötuba, kindlustused, YEL, koolitus ning raamatupidamis- ja eksperditeenused.' },
-        { q: 'Kas saan auto kulud maha arvata?', a: 'Tööreise saab maha arvata kilomeetrihüvitise või tegelike kulude alusel. Isiklikke sõite ei saa — pea sõidupäevikut.' },
+        { q: 'Mida saab ettevõtja maha arvata?', a: 'Äriga seotud kulud: ruumid, töövahendid, materjalid, reisid, telefon, tööruum, kindlustused, YEL, koolitus ning raamatupidamis- ja eksperditeenused.' },
+        { q: 'Kas saan auto kulud maha arvata?', a: 'Tööreise saab maha arvata kilomeetrihüvitise või tegelike kulude alusel. Isiklikke sõite ei saa – pea sõidupäevikut.' },
         { q: 'Kas saan kodukontori maha arvata?', a: 'Jah, kodukontori vähendusena, kas tegelike kulude alusel või valemiga.' },
-        { q: 'Kas vajan kviitungeid?', a: 'Jah. Säilita kõik dokumendid ja kviitungid — ilma nendeta mahaarvamist ei tehta.' },
+        { q: 'Kas vajan kviitungeid?', a: 'Jah. Säilita kõik dokumendid ja kviitungid – ilma nendeta mahaarvamist ei tehta.' },
       ],
     },
     uk: {
       title: 'Податкові вирахування підприємця: що можна вирахувати? (2026)',
       description:
         'Що підприємець може вирахувати з податків? Приміщення, інструменти, поїздки, домашній офіс, страховки і YEL — зрозумілий список вирахувань для toiminimi та Oy.',
-      lead: 'Вирахування зменшують оподатковуваний прибуток — тож варто вираховувати всі витрати, повʼязані з бізнесом, якщо вони відповідають умовам вирахування. Розбираємо, що підприємець може вирахувати.',
+      lead: 'Вирахування зменшують оподатковуваний прибуток — тож варто вираховувати всі витрати, пов’язані з бізнесом, якщо вони відповідають умовам вирахування. Розбираємо, що підприємець може вирахувати.',
       body: [
         { t: 'h2', x: 'Базовий принцип вирахувань' },
         { t: 'p', x: 'Ви можете вирахувати витрати, понесені для отримання доходу від бізнесу. Зберігайте чеки й документи — без них вирахування не отримати. Особисті витрати не вираховуються.' },
         { t: 'h2', x: 'Найчастіші вирахування' },
         { t: 'ul', items: [
-          'Оренда приміщення та повʼязані витрати.',
+          'Оренда приміщення та пов’язані витрати.',
           'Інструменти, обладнання та ПЗ (великі покупки — через амортизацію).',
           'Матеріали та витратні матеріали.',
           'Телефон та інтернет у частині робочого використання.',
@@ -173,7 +173,7 @@ export const yrittajanVahennykset: Guide = {
         { t: 'p', x: 'Хороший бухгалтер простежить, щоб ви отримали всі вирахування, на які маєте право, і не переплатили податок. Ми розберемо ваші витрати та перевіримо, що ви вирахували все дозволене — фінською або російською.' },
       ],
       faq: [
-        { q: 'Що підприємець може вирахувати?', a: 'Витрати, повʼязані з бізнесом: приміщення, інструменти, матеріали, поїздки, телефон, робочий кабінет, страховки, YEL, навчання, а також бухгалтерські та консультаційні послуги.' },
+        { q: 'Що підприємець може вирахувати?', a: 'Витрати, пов’язані з бізнесом: приміщення, інструменти, матеріали, поїздки, телефон, робочий кабінет, страховки, YEL, навчання, а також бухгалтерські та консультаційні послуги.' },
         { q: 'Чи можна вирахувати витрати на авто?', a: 'Робочі поїздки можна вирахувати за компенсацією за кілометр або за фактичними витратами. Особисті поїздки — ні; ведіть журнал поїздок.' },
         { q: 'Чи можна вирахувати домашній офіс?', a: 'Так, як вирахування за робочий кабінет — за фактичними витратами або за формулою.' },
         { q: 'Чи потрібні чеки?', a: 'Так. Зберігайте всі документи й чеки — без них вирахування не нададуть.' },

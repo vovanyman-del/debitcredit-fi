@@ -2,7 +2,7 @@ import { pricing } from './prices/et';
 
 export const et = {
   meta: {
-    title: 'Raamatupidamisbüroo Debit Credit — Raamatupidamine Helsingis',
+    title: 'Raamatupidamisbüroo Debit Credit – Raamatupidamine Helsingis',
     description: 'Raamatupidamine, maksundus, palgaarvestus ja ettevõtte asutamine Helsingis. Raamatupidajad räägivad soome ja vene keelt, Vaavo kliendiportaal ja tugi viies keeles.',
   },
   nav: {
@@ -25,7 +25,7 @@ export const et = {
       price: 'Toiminimi alates {tmi}, Oy alates {oy} kuus + käibemaks',
       eyebrow: 'Raamatupidamine Helsingis · raamatupidajad räägivad soome ja vene keelt',
       title: 'Näed alati, kus sa seisad.',
-      subtitle: 'Raamatupidamine, maksud ja aruandlus kontrolli all. Vaavo kliendiportaalis näed pangakontot, makse ja aruandeid internetis alati ajakohasena — enam ei pea paberid ära andma ja ootama.',
+      subtitle: 'Raamatupidamine, maksud ja aruandlus kontrolli all. Vaavo kliendiportaalis näed pangakontot, makse ja aruandeid internetis alati ajakohasena – enam ei pea paberid ära andma ja ootama.',
       cta: 'Tasuta konsultatsioon',
       ctaSecondary: 'Vaata Vaavot',
     },
@@ -51,16 +51,16 @@ export const et = {
       badge: 'ülevaade',
       live: 'LIVE',
       owner: 'Vladimir',
-      ownerNote: 'Valmis maksma — üürikviitung saabunud ja raamatupidajale saadetud',
+      ownerNote: 'Valmis maksma – üürikviitung saabunud ja raamatupidajale saadetud',
       turnover: 'Käive',
       vat: 'KM',
       result: 'Tulem',
-      scan: 'Pildista kviitung — see saadetakse raamatupidajale töötlemiseks.',
+      scan: 'Pildista kviitung – see saadetakse raamatupidajale töötlemiseks.',
     },
     personas: {
       eyebrow: 'Miks meie juurde tullakse',
-      title: 'Kolm põhjust — ja igaühes tunned ära iseenda',
-      opening: { title: 'Asutan ettevõtte', desc: 'Valime koos sobiva vormi, registreerime ettevõtte ja selgitame iga sammu — ilma raamatupidamisžargoonita.', cta: 'Alusta vestlusest' },
+      title: 'Kolm põhjust – ja igaühes tunned ära iseenda',
+      opening: { title: 'Asutan ettevõtte', desc: 'Valime koos sobiva vormi, registreerime ettevõtte ja selgitame iga sammu – ilma raamatupidamisžargoonita.', cta: 'Alusta vestlusest' },
       switching: { title: 'Tahan vahetada raamatupidajat', desc: 'Üleminek on lihtne: võtame asjad eelmiselt raamatupidajalt üle ilma seisakuteta.', cta: 'Vaheta rahulikult' },
       blackbox: { title: 'Must kast tüütab', desc: 'Soovid läbipaistvust. Vaavos näed iga kuu, kuhu raha läheb.', cta: 'Vaata kõike' },
     },
@@ -68,9 +68,9 @@ export const et = {
       eyebrow: 'Mida sa saad',
       title: 'Vaavo lihtsate sõnadega',
       lead: "Saada müügiarveid, võta vastu ostuarveid, jälgi pangatehinguid ja suhtle raamatupidajaga Vaavos. Meie enda arendatud kliendiportaal sisaldub teenuses ilma lisatasuta.",
-      bank: { title: 'Pank, maksud ja aruanded — internetis', desc: 'Igal ajal, ilma aruannet küsimata ja ootamata.' },
-      photo: { title: 'Kviitungi foto telefonist — otse raamatupidajale', desc: 'Pildista kviitung — see saadetakse raamatupidajale töötlemiseks. Kviitungikarpe pole vaja.' },
-      language: { title: 'Küsimus sinu keeles — selge vastus', desc: 'Vaavo töölaual küsid oma keeles (RU, FI, EN, ET, UK) — tehisintellekti assistent mõistab ja vastab samas keeles.' },
+      bank: { title: 'Pank, maksud ja aruanded – internetis', desc: 'Igal ajal, ilma aruannet küsimata ja ootamata.' },
+      photo: { title: 'Kviitungi foto telefonist – otse raamatupidajale', desc: 'Pildista kviitung – see saadetakse raamatupidajale töötlemiseks. Kviitungikarpe pole vaja.' },
+      language: { title: 'Küsimus sinu keeles – selge vastus', desc: 'Vaavo töölaual küsid oma keeles (RU, FI, EN, ET, UK) – tehisintellekti assistent mõistab ja vastab samas keeles.' },
       panelTitle: 'Vaavo · Aruanded',
     },
     services: {
@@ -94,11 +94,11 @@ export const et = {
     },
     howItWorks: {
       eyebrow: 'Alustamine',
-      title: 'Kuidas alustada — kõik algab vestlusest',
+      title: 'Kuidas alustada – kõik algab vestlusest',
       step1: { title: 'Võta ühendust', desc: 'Räägi oma vajadustest ja saa pakkumine samal päeval.' },
       step2: { title: 'Saad hinnangulise kuutasu', desc: 'Räägi meile oma ettevõttest ja arvutame välja raamatupidamise kuutasu.' },
       step3: { title: 'Ühenda pank', desc: 'Vaavo laadib tehingud automaatselt.' },
-      step4: { title: 'Keskendu ettevõtlusele', desc: 'Meie tegeleme raamatupidamisega — sina teed seda, mida oskad kõige paremini.' },
+      step4: { title: 'Keskendu ettevõtlusele', desc: 'Meie tegeleme raamatupidamisega – sina teed seda, mida oskad kõige paremini.' },
     },
     packages: {
       eyebrow: 'Hinnad',
@@ -109,19 +109,19 @@ export const et = {
       vaavoIncluded: 'Vaavo on hinnas',
       choose: 'Vali',
       viewAll: 'Kõik paketid',
-      note: 'Täpse hinna arvutame — võta ühendust.',
+      note: 'Täpse hinna arvutame – võta ühendust.',
     },
     team: {
       eyebrow: 'Meeskond',
       title: 'Päris inimesed, kes tunnevad sinu ettevõtet',
-      subtitle: 'Saad oma kindla raamatupidaja — mitte musta kasti ega juturoboti.',
+      subtitle: 'Saad oma kindla raamatupidaja – mitte musta kasti ega juturoboti.',
       name: 'Vladimir Nyman',
       role: 'Asutaja ja raamatupidaja',
       langs: 'Raamatupidajad räägivad soome ja vene keelt',
       desc: "Raamatupidaja ja Debit Crediti asutaja. Soomes omandatud raamatupidamise kutseharidus ja majandusalane kõrgharidus. Nõustamine soome ja vene keeles.",
     },
     testimonial: {
-      quote: 'Varem andsin paberid ja ootasin — kui palju raha, millised maksud, segane. Nüüd avan Vaavo otse ehitusplatsilt ja näen minutiga kõike: raha, ALV, tähtajad. Ja küsin vene keeles. Rahulik.',
+      quote: 'Varem andsin paberid ja ootasin – kui palju raha, millised maksud, segane. Nüüd avan Vaavo otse ehitusplatsilt ja näen minutiga kõike: raha, ALV, tähtajad. Ja küsin vene keeles. Rahulik.',
       author: 'Nikita',
       company: 'ehitusettevõte Niki Rak',
     },
@@ -139,7 +139,7 @@ export const et = {
     partner: {
       eyebrow: 'Meie arendustiim',
       title: 'Veebilehed ja rakendused',
-      body: 'Lõime Vaavo ja selle kliendiportaali Debit Creditis. Sama meeskond loob ja uuendab ettevõtete veebilehti, arendab rakendusi ning automatiseerib tööprotsesse. Lepime hinna kokku vastavalt ülesandele ja sinu eelarvele.',
+      body: 'Lõime Vaavo ja selle kliendiportaali Debit Creditis. Sama meeskond loob ja uuendab ettevõtete veebilehti, arendab rakendusi ning automatiseerib tööprotsesse. Lepime hinnas kokku vastavalt ülesandele ja sinu eelarvele.',
       cta: 'Tutvu Vaavo arendusteenustega',
     },
     bookkeeping: {
@@ -183,7 +183,7 @@ export const et = {
       title: 'Ettevõtte asutamine',
       items: [
         'Toiminimi (FIE) registreerimine',
-        'Oy (osaühing) asutamine — täispakett',
+        'Oy (osaühing) asutamine – täispakett',
         'Ühistu, usaldusühingu ja mittetulundusühingu asutamine',
         'PRH registreerimine ja maksuameti registrid',
         'Pangadokumendid ja esialgne seadistamine',
@@ -203,12 +203,12 @@ export const et = {
   },
   pricing,
   vaavo: {
-    title: "Vaavo — arved, pank ja raamatupidaja",
+    title: "Vaavo – arved, pank ja raamatupidaja",
     subtitle: "Saada müügiarveid, võta vastu ostuarveid ja jälgi oma ettevõtte rahaasju. Vaavo sisaldub Debit Crediti raamatupidamisteenuses ilma lisatasuta.",
     free: "Sisaldub teenuses ilma lisatasuta",
     techHighlight: "Vaavo on Debit Crediti arendatud platvorm. Kasutame seda ise iga päev ja täiendame pidevalt selle võimalusi. Kliendiportaal sisaldub kõigis meie raamatupidamispakettides: eraldi Vaavo tellimust pole vaja ja portaali kasutamine ei tõsta teenuse hinda.",
     cta: 'Soovid näha Vaavot tegevuses?',
-    techTitle: "Meie arendatud — sinu ettevõtte igapäevatööks",
+    techTitle: "Meie arendatud – sinu ettevõtte igapäevatööks",
     featuresTitle: "Mida saad Vaavos teha",
     productLink: "Tutvu Vaavoga lähemalt veebilehel vaavo.fi",
     features: {
@@ -223,12 +223,12 @@ export const et = {
       mileage: { title: "Elektrooniline sõidupäevik", desc: "Pea Vaavos arvestust töösõitude üle ja säilita sõitude andmed raamatupidamise jaoks." },
     },
     demo: {
-      step1: { title: 'Logi turvaliselt sisse', desc: 'Turvaline sisselogimine — näed ainult oma ettevõtte andmeid' },
+      step1: { title: 'Logi turvaliselt sisse', desc: 'Turvaline sisselogimine – näed ainult oma ettevõtte andmeid' },
       step2: { title: 'Näe kõike ühe pilguga', desc: 'Pangasaldo, käibemaksu seis, raamatupidaja sõnumid' },
-      step3: { title: 'Pildista kviitung', desc: 'Pildista kviitung — see saadetakse raamatupidajale töötlemiseks' },
-      step4: { title: 'Jälgi pangatehinguid', desc: 'PSD2 pangaühendus — tehingud uuenevad automaatselt' },
-      step5: { title: 'Küsi raamatupidajalt', desc: 'Kirjuta otse — pole vaja helistada ega meili saata' },
-      step6: { title: 'Sinu keeles', desc: 'Soome, vene, inglise, eesti, ukraina — vali endale sobiv' },
+      step3: { title: 'Pildista kviitung', desc: 'Pildista kviitung – see saadetakse raamatupidajale töötlemiseks' },
+      step4: { title: 'Jälgi pangatehinguid', desc: 'PSD2 pangaühendus – tehingud uuenevad automaatselt' },
+      step5: { title: 'Küsi raamatupidajalt', desc: 'Kirjuta otse – pole vaja helistada ega meili saata' },
+      step6: { title: 'Sinu keeles', desc: 'Soome, vene, inglise, eesti, ukraina – vali endale sobiv' },
     },
     faq: [
       {
@@ -252,7 +252,7 @@ export const et = {
       title: "Rohkem tähelepanu oma tööle.",
       intro: "Kes on arve maksnud, kas kõik dokumendid on raamatupidajal ja kust saab abi? Lühike tutvus Vaavoga.",
       mainLabel: "Tutvu Vaavoga",
-      moreTitle: "Lähemalt sellest, mis sulle tähtis",
+      moreTitle: "Lähemalt sellest, mis on sulle tähtis",
       moreIntro: "Vaata Vaavo tutvustust või vali üks kolmest lühivideost.",
       disclaimer: "Programmi tegelikud vaated väljamõeldud andmetega. Ettevõtjat kujutav pilt ja hääl on loodud tehisintellekti abil.",
       homeLink: "Veel kolm lühivideot Vaavo lehel",
@@ -280,9 +280,9 @@ export const et = {
         "Soome, vene, inglise, ukraina ja eesti keeles",
       ],
       price: {
-        line: "20\u00a0€/kuus + 3\u00a0€ töötaja kohta kuus (km-ta)",
+        line: "20 € kuus + 3 € töötaja kohta kuus (km-ta)",
         first: "Esimene kuu on tasuta.",
-        usage: "Maksad ainult nende töötajate eest, kellel on kuu jooksul kirjeid. Näiteks 10\u00a0töötajat = 50\u00a0€/kuus.",
+        usage: "Maksad ainult nende töötajate eest, kellel on kuu jooksul kirjeid. Näiteks 10 töötajat = 50 € kuus.",
         yearly: "Aastamaksega 12\u00a0kuud 10\u00a0kuu hinnaga.",
         vat: "Hindadele lisandub käibemaks 25,5%.",
       },
@@ -292,7 +292,7 @@ export const et = {
   },
   about: {
     title: 'Meist',
-    subtitle: 'Debit Credit — usaldusväärne partner sinu ettevõtte finantsjuhtimises.',
+    subtitle: 'Debit Credit – usaldusväärne partner sinu ettevõtte finantsjuhtimises.',
     facts: {
       years: '10',
       yearsLabel: 'aastat Soome turul',
@@ -301,13 +301,13 @@ export const et = {
       current: '700+',
       currentLabel: 'majandusaasta aruannet',
     },
-    lifecycle: 'Oleme sinuga kogu teekonna — asutamisest ja kasvust kuni vajadusel korrektse lõpetamiseni.',
+    lifecycle: 'Oleme sinuga kogu teekonna – asutamisest ja kasvust kuni vajadusel korrektse lõpetamiseni.',
     languages: 'Raamatupidajad räägivad soome ja vene keelt · Vaavo kliendiportaal ja tugi: RU · FI · EN · ET · UK',
     story: {
       title: 'Meie lugu',
       p1: 'Raamatupidamisbüroo Debit Credit asutati Helsingis eesmärgiga pakkuda kaasaegset ja läbipaistvat raamatupidamist, eriti väikestele ja keskmise suurusega ettevõtetele.',
       p2: 'Kümne aasta jooksul oleme asutanud üle 100 ettevõtte, arvestanud üle 15 000 palga ja koostanud sadu majandusaasta aruandeid. Meie kliendid hindavad selget hinnakujundust, kiiret suhtlust ja tehnoloogiat, mis teeb raamatupidamise lihtsaks.',
-      p3: 'Arendasime Vaavo platvormi, kuna soovisime anda klientidele alati ajakohase ülevaate oma rahaasjadest — mitte ainult kuuaruandeid, vaid pidevat ühendust raamatupidamisega.',
+      p3: 'Arendasime Vaavo platvormi, kuna soovisime anda klientidele alati ajakohase ülevaate oma rahaasjadest – mitte ainult kuuaruandeid, vaid pidevat ühendust raamatupidamisega.',
     },
     values: {
       title: 'Meie väärtused',
@@ -324,15 +324,15 @@ export const et = {
     },
     partners: {
       title: 'Partnerid',
-      fennia: 'Fennia — ärikindlustus. Aitame klientidel valida õiget kindlustust ettevõtte kaitseks.',
-      if: 'If — ärikindlustus. Kõikehõlmav kindlustuskaitse sinu ettevõttele koos Soome juhtiva kindlustajaga.',
-      lahitapiola: 'LähiTapiola — kindlustus ja varahaldus. Kohalik ja usaldusväärne partner ettevõtte riskijuhtimiseks.',
-      wamo: 'Wamo — äripangandus. Kaasaegne ärikonto, kiire avamine ja lihtne integratsioon raamatupidamisega Vaavo kaudu.',
+      fennia: 'Fennia – ärikindlustus. Aitame klientidel valida õiget kindlustust ettevõtte kaitseks.',
+      if: 'If – ärikindlustus. Kõikehõlmav kindlustuskaitse sinu ettevõttele koos Soome juhtiva kindlustajaga.',
+      lahitapiola: 'LähiTapiola – kindlustus ja varahaldus. Kohalik ja usaldusväärne partner ettevõtte riskijuhtimiseks.',
+      wamo: 'Wamo – äripangandus. Kaasaegne ärikonto, kiire avamine ja lihtne integratsioon raamatupidamisega Vaavo kaudu.',
     },
   },
   contact: {
     title: 'Kontakt',
-    subtitle: 'Võta ühendust — vastame samal päeval.',
+    subtitle: 'Võta ühendust – vastame samal päeval.',
     form: {
       sourceLabel: "Kust sa meist kuulsid? (valikuline)",
       sourceHint: "Sinu vastus aitab meil mõista, kust päringud tulevad.",
@@ -348,7 +348,7 @@ export const et = {
       submit: 'Saada sõnum',
       success: 'Täname sõnumi eest! Võtame sinuga peagi ühendust.',
       error: 'Sõnumi saatmine ebaõnnestus. Proovi uuesti või kirjuta meile otse e-postiga.',
-      privacyNotice: 'Vormi saates nõustud, et töötleme sinu andmeid päringu käsitlemiseks. Loe lähemalt privaatsuspoliitikast.',
+      privacyNotice: 'Vormi saates nõustud, et töötleme sinu andmeid päringu käsitlemiseks.',
     },
     info: {
       phone: 'Telefon',
@@ -362,7 +362,7 @@ export const et = {
   howWeWork: {
     title: 'Kuidas peame sinu raamatupidamist',
     subtitle: 'Saada kviitungid ja arved Vaavosse. Meie raamatupidaja kontrollib dokumente, võrdleb neid maksetega ja koostab ettevõtte aruanded. Näed neid kliendiportaalis.',
-    intro: 'Lõime Vaavo Debit Creditis oma meeskonna ja klientide jaoks. Kliendiportaali kasutamine kuulub sinu raamatupidamislepingusse ilma lisatasuta.',
+    intro: 'Lõime Vaavo Debit Creditis oma meeskonna ja klientide jaoks. Kliendiportaali kasutamine sisaldub sinu raamatupidamislepingus ilma lisatasuta.',
     cta: 'Tutvu Vaavo kliendiportaaliga',
     features: {
       documents: { title: 'Kviitungid ja arved', desc: 'Pildista kviitung või laadi arve Vaavosse. Saad raamatupidajale sõnumis selgitada, millise projekti jaoks materjale ostsid.' },
@@ -381,7 +381,7 @@ export const et = {
         title: 'Ettevõtlusvormid',
         intro: 'Levinumad ettevõtlusvormid Soomes on:',
         items: [
-          { title: 'Toiminimi / Tmi (FIE)', desc: 'Kõige lihtsam vorm. Sobib vabakutselistele ja väikeettevõtjatele. Eraldi juriidilist isikut ei ole — ettevõtja vastutab isiklikult.' },
+          { title: 'Toiminimi / Tmi (FIE)', desc: 'Kõige lihtsam vorm. Sobib vabakutselistele ja väikeettevõtjatele. Eraldi juriidilist isikut ei ole – ettevõtja vastutab isiklikult.' },
           { title: 'Osakeyhtiö / Oy (osaühing)', desc: 'Populaarseim ettevõtlusvorm. Eraldi juriidiline isik, piiratud vastutus. Miinimumkapitali nõuet pole (kaotati 2019. aastal). Sobib kasvuks.' },
           { title: 'Kommandiittiyhtiö / Ky (usaldusühing)', desc: 'Äriühing täisosaniku ja usaldusosanikuga. Sobib väikestele pereettevõtetele.' },
           { title: 'Osuuskunta (ühistu)', desc: 'Demokraatial põhinev vorm. Sobib ühisettevõtluseks ja ühistutegevuseks.' },
@@ -397,7 +397,7 @@ export const et = {
           'Registreeru äriregistris (PRH)',
           'Registreeru maksuameti registrites (käibemaks, ettemaks, tööandja)',
           'Ava äritegevuse pangakonto',
-          'Korralda raamatupidamine — palka raamatupidaja või halda ise',
+          'Korralda raamatupidamine – palka raamatupidaja või halda ise',
         ],
       },
       taxes: {
@@ -421,7 +421,7 @@ export const et = {
       },
       starttiraha: {
         title: 'Starttiraha (starditoetus)',
-        desc: 'Starttiraha on TE-teenuste (TE-palvelut) toetus alustavatele ettevõtjatele. See on umbes 37,21 €/päevas ja seda makstakse kuni 12 kuud. Taotle starttiraha enne ettevõtluse alustamist. Vajad äriplaani ja tasuvusarvutust.',
+        desc: 'Starttiraha on tööhõivepiirkonna (työllisyysalue) toetus alustavatele ettevõtjatele. See on umbes 37,21 € päevas ja seda makstakse kuni 12 kuud. Taotle starttiraha enne ettevõtluse alustamist. Vajad äriplaani ja tasuvusarvutust.',
       },
       mistakes: {
         title: 'Levinumad vead',
@@ -445,7 +445,7 @@ export const et = {
       items: [
         { title: 'Võta meiega ühendust', desc: 'Räägi oma praegusest olukorrast. Hindame sinu vajadused ja anname pakkumise.' },
         { title: 'Lõpetame vana lepingu', desc: 'Hoolitseme ülesütlemise ja eelmiselt büroolt andmete ülekandmise eest.' },
-        { title: 'Andmete ülekanne', desc: 'Viime raamatupidamismaterjalid, kviitungid ja ajaloolised andmed meie süsteemi.' },
+        { title: 'Andmete ülekanne', desc: 'Viime raamatupidamismaterjalid, kviitungid ja ajaloolised andmed oma süsteemi.' },
         { title: 'Valmis!', desc: 'Sinu raamatupidamine jätkub katkestusteta uues büroos.' },
       ],
     },
@@ -453,9 +453,9 @@ export const et = {
       title: 'Miks vahetada meie juurde?',
       items: [
         'Selged ja prognoositavad kuuhinnad',
-        'Vaavo platvorm — alati ajakohane ülevaade rahaasjadest',
-        'Kiire suhtlus — vastame samal päeval',
-        'Raamatupidajad soome ja vene keeles · Vaavo kliendiportaal viies keeles',
+        'Vaavo platvorm – alati ajakohane ülevaade rahaasjadest',
+        'Kiire suhtlus – vastame samal päeval',
+        'Raamatupidajad räägivad soome ja vene keelt · Vaavo kliendiportaal viies keeles',
         'Kaasaegsed tööriistad ja AI raamatupidamise abiks',
       ],
     },
@@ -463,23 +463,23 @@ export const et = {
   },
   privacy: {
     title: 'Privaatsuspoliitika',
-    lastUpdated: "Uuendatud 02.11.2026",
+    lastUpdated: "Uuendatud 24.12.2026",
     sections: [
       { title: 'Vastutav töötleja', content: 'Vastutav töötleja on Tilitoimisto Debit Credit (Y-tunnus ehk Soome ettevõtte registrikood 3512702-8), Haapaniemenkatu 7–9 B, 16. korrus, 00530 Helsingi. Andmekaitse kontaktisik: Vladimir Nyman, vladimir@debitcredit.fi.' },
-      { title: 'Milliseid isikuandmeid kogume', content: 'Kogume isikuandmeid kahest allikast. (a) Kontaktivormilt: nimi, e-posti aadress, telefoninumber, ettevõtte nimi ja sõnumi sisu. (b) Vaavo kliendiportaali (raamatupidamise kabinet) ja raamatupidamisteenuse kaudu töötleme lepingu alusel raamatupidamismaterjali, arveid, algdokumente (tositteet — kuludokumendid ja kviitungid), pangatehingute andmeid ja tuvastusandmeid. Soovi korral võid ka öelda, kust sa meist kuulsid; kasutame seda vabatahtlikku vastust päringute allikate hindamiseks. Kui ütled soovitaja nime, kasutame seda ainult soovitajasoodustuse andmiseks.' },
-      { title: 'Töötlemise õiguslik alus (GDPR art 6)', content: 'Töötleme sinu isikuandmeid järgmistel õiguslikel alustel: lepingu täitmine (raamatupidamisteenuste osutamine ja Vaavo kabineti kasutamine); juriidilise kohustuse täitmine (Soome raamatupidamisseadus kirjanpitolaki ja maksuseadusandlus); meie õigustatud huvi (päringutele vastamine ja teenuse turvalisuse tagamine); sinu nõusolek (turundust teostame ainult sinu nõusolekul).' },
+      { title: 'Milliseid isikuandmeid kogume', content: 'Kogume isikuandmeid kahest allikast. (a) Kontaktivormilt: nimi, e-posti aadress, telefoninumber, ettevõtte nimi ja sõnumi sisu. (b) Vaavo kliendiportaali ja raamatupidamisteenuse kaudu töötleme lepingu alusel raamatupidamismaterjali, arveid, algdokumente (tositteet – kuludokumendid ja kviitungid), pangatehingute andmeid ja tuvastusandmeid. Soovi korral võid ka öelda, kust sa meist kuulsid; kasutame seda vabatahtlikku vastust päringute allikate hindamiseks. Kui ütled soovitaja nime, kasutame seda ainult soovitajasoodustuse andmiseks.' },
+      { title: 'Töötlemise õiguslik alus (GDPR art 6)', content: 'Töötleme sinu isikuandmeid järgmistel õiguslikel alustel: lepingu täitmine (raamatupidamisteenuste osutamine ja Vaavo kliendiportaali kasutamine); juriidilise kohustuse täitmine (Soome raamatupidamisseadus kirjanpitolaki ja maksuseadusandlus); meie õigustatud huvi (päringutele vastamine ja teenuse turvalisuse tagamine); sinu nõusolek (turundust teostame ainult sinu nõusolekul).' },
       { title: 'Töötlemise eesmärgid', content: 'Töötleme andmeid kontaktipäringute käsitlemiseks, raamatupidamis-, palga- ja maksuteenuste ning Vaavo kliendiportaali pakkumiseks, seadusjärgse raamatupidamise ja aruandluse tagamiseks ning sinuga suhtlemiseks. Me ei kasuta sinu andmeid turunduseks ilma sinu nõusolekuta.' },
-      { title: 'Vastuvõtjad ja volitatud töötlejad', content: 'Kasutame hoolikalt valitud volitatud töötlejaid, kellega oleme sõlminud andmetöötluslepingud (DPA): veebimajutus — Vercel Inc.; kontaktivormi e-kirjade saatmine — Mailgun (ELi piirkond). Vaavo teenuses kasutame järgmisi töötlejaid: Supabase (andmebaas ja majutus), Enable Banking (PSD2 pangaühendus), Maventa (e-arvete vahetus, kui klient selle kasutusele võtab) ja tehisintellekti teenused (Anthropic ja Mistral AI dokumentide automaatseks tuvastamiseks ja tekstitöötluseks, OpenAI kõnetuvastuseks). Edastame andmeid ka ametiasutustele (nt Verohallinto — Soome maksuamet, ja Tulorekisteri — Soome sissetulekuregister), kui seadus seda nõuab. Me ei müü sinu andmeid.' },
+      { title: 'Vastuvõtjad ja volitatud töötlejad', content: 'Kasutame hoolikalt valitud volitatud töötlejaid, kellega oleme sõlminud andmetöötluslepingud (DPA): veebimajutus – Vercel Inc.; kontaktivormi e-kirjade saatmine – Mailgun (ELi piirkond). Vaavo teenuses kasutame järgmisi töötlejaid: Supabase (andmebaas ja majutus), Enable Banking (PSD2 pangaühendus), Maventa (e-arvete vahetus, kui klient selle kasutusele võtab) ja tehisintellekti teenused (Anthropic ja Mistral AI dokumentide automaatseks tuvastamiseks ja tekstitöötluseks, OpenAI kõnetuvastuseks). Edastame andmeid ka ametiasutustele (nt Verohallinto – Soome maksuamet, ja Tulorekisteri – Soome sissetulekuregister), kui seadus seda nõuab. Me ei müü sinu andmeid.' },
       { title: 'Andmete edastamine väljapoole ELi/EMPd', content: 'Osa volitatud töötlejaid (nt Vercel, Anthropic ja OpenAI) võib töödelda sinu andmeid väljaspool Euroopa Liitu ja Euroopa Majanduspiirkonda (EMP). Sellised edastused on kaitstud Euroopa Komisjoni heaks kiidetud lepingu tüüptingimustega (SCC) või kaitse piisavuse otsusega.' },
-      { title: 'Säilitamise aeg', content: 'Kontaktivormi andmeid säilitame kuni 2 aastat. Raamatupidamismaterjali säilitame Soome raamatupidamisseaduse (kirjanpitolaki) järgi: finantsaruandeid (tilinpäätös — majandusaasta aruanne) ja raamatupidamisregistreid 10 aastat ning algdokumente (tositteet) 6 aastat arvestusaasta lõpust. Seadusega nõutud andmeid ei saa sinu taotluse alusel kustutada enne säilitustähtaja lõppu.' },
-      { title: 'Andmeturve', content: 'Kaitseme sinu andmeid asjakohaste tehniliste ja korralduslike meetmetega, sealhulgas juurdepääsu kontroll, andmete edastuse krüpteerimine ja üksnes usaldusväärsete volitatud töötlejate kasutamine.' },
-      { title: 'Sinu õigused', content: 'Sul on õigus oma andmetega tutvuda, neid parandada ja kustutada, töötlemist piirata, taotleda andmete ülekandmist, esitada töötlemisele vastuväiteid ning nõusolek tagasi võtta. Me ei saa kustutada andmeid, mille säilitamiseks oleme seadusega kohustatud (nt raamatupidamine). Oma õiguste teostamiseks kirjuta aadressil vladimir@debitcredit.fi. Sul on samuti õigus esitada kaebus järelevalveasutusele — Tietosuojavaltuutetun toimisto (Soome andmekaitse ombudsmani büroo, tietosuoja.fi).' },
+      { title: 'Säilitamise aeg', content: 'Kontaktivormi andmeid säilitame kuni 2 aastat. Raamatupidamismaterjali säilitame Soome raamatupidamisseaduse (kirjanpitolaki) järgi: finantsaruandeid (tilinpäätös – majandusaasta aruanne) ja raamatupidamisregistreid 10 aastat ning algdokumente (tositteet) 6 aastat arvestusaasta lõpust. Seadusega nõutud andmeid ei saa sinu taotluse alusel kustutada enne säilitustähtaja lõppu.' },
+      { title: 'Andmeturve', content: 'Kaitseme sinu andmeid asjakohaste tehniliste ja korralduslike meetmetega, sealhulgas juurdepääsu kontrolli, andmete edastuse krüpteerimise ja üksnes usaldusväärsete volitatud töötlejate kasutamisega.' },
+      { title: 'Sinu õigused', content: 'Sul on õigus oma andmetega tutvuda, neid parandada ja kustutada, töötlemist piirata, taotleda andmete ülekandmist, esitada töötlemisele vastuväiteid ning nõusolek tagasi võtta. Me ei saa kustutada andmeid, mille säilitamiseks oleme seadusega kohustatud (nt raamatupidamine). Oma õiguste teostamiseks kirjuta aadressil vladimir@debitcredit.fi. Sul on samuti õigus esitada kaebus järelevalveasutusele – Tietosuojavaltuutetun toimisto (Soome andmekaitse ombudsmani büroo, tietosuoja.fi).' },
       { title: 'Küpsised', content: 'Sait kasutab ainult tehniliselt vajalikke küpsiseid (keelevaliku ja põhifunktsioonide jaoks). Me ei kasuta analüütika- ega jälgimisküpsiseid. Külastuste loendamiseks kasutame Vercel Web Analyticsit, mis töötab ilma küpsisteta, ei tunne korduvat külastajat ära ja näitab ainult koondnumbreid (lehed, riigid, viitavad saidid ja milliste avalehe osadeni jõutakse). Kui see peaks muutuma, küsime selleks sinu nõusolekut.' },
     ],
   },
   terms: {
     title: 'Kasutustingimused',
-    lastUpdated: 'Uuendatud 6/2026',
+    lastUpdated: 'Uuendatud 12/2026',
     sections: [
       { title: 'Teenuse osutaja', content: 'Tilitoimisto Debit Credit (Y-tunnus 3512702-8) osutab raamatupidamis- ja finantsjuhtimise teenuseid.' },
       { title: 'Teenuse kirjeldus', content: 'Meie teenused hõlmavad raamatupidamist, palgaarvestust, maksundust, ettevõtte asutamist ja nõustamist. Vaavo platvorm pakub klientidele juurdepääsu finantsandmetele. Isikuandmete töötlemist kirjeldatakse meie privaatsuspoliitikas.' },
@@ -492,7 +492,7 @@ export const et = {
   guides: {
     eyebrow: "Juhendid",
     hubTitle: "Juhendid ettevõtjale",
-    hubSubtitle: "Selged juhendid ettevõtte loomiseks, maksudeks ja raamatupidamiseks — sinu keeles.",
+    hubSubtitle: "Selged juhendid ettevõtte loomiseks, maksudeks ja raamatupidamiseks – sinu keeles.",
     read: "Loe juhendit",
     updated: "Uuendatud",
     faqTitle: "Korduma kippuvad küsimused",

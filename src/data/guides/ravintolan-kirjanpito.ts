@@ -241,7 +241,7 @@ export const ravintolanKirjanpito: Guide = {
           'Pullopantit kirjataan erikseen: ostolaskussa pantin osuus on 25,5 %:n kannassa, ja palautetuista pulloista saatu hyvitys vähentää ostoja.',
         ] },
         { t: 'h2', x: 'Työntekijät' },
-        { t: 'p', x: 'Ravintola-alalla on oma työehtosopimus, josta tulevat palkat, lisät ja työajat. Palkat ilmoitetaan tulorekisteriin, ja työnantajan maksut maksetaan verotilin kautta. Näitä käsittelemme oppaissamme Ensimmäinen työntekijä, Palkanlaskenta ja Palkkailmoitus tulorekisteriin.' },
+        { t: 'p', x: 'Ravintola-alalla on oma työehtosopimus, josta tulevat palkat, lisät ja työajat. Palkat ilmoitetaan tulorekisteriin, ja työnantajan maksut maksetaan OmaVerossa. Näitä käsittelemme oppaissamme ”Ensimmäinen työntekijä”, ”Palkanlaskenta” ja ”Palkkailmoitus tulorekisteriin”.' },
         { t: 'h2', x: 'Kuukauden kirjanpito: mitä toimitetaan' },
         { t: 'ul', items: [
           'Kassan Z-raportit jokaiselta päivältä sekä kuukauden yhteenveto verokannoittain.',
@@ -366,7 +366,7 @@ export const ravintolanKirjanpito: Guide = {
           'Залоги за бутылки проводятся отдельно: в счёте поставщика доля залога облагается по 25,5 %, а возмещение за сданные бутылки уменьшает закупки.',
         ] },
         { t: 'h2', x: 'Работники' },
-        { t: 'p', x: 'В ресторанной отрасли действует свой коллективный договор (työehtosopimus), который определяет зарплаты, надбавки и рабочее время. Зарплаты подают в реестр доходов (Tulorekisteri), а взносы работодателя уплачивают через налоговый счёт (verotili). Об этом — в наших гидах о первом работнике, о расчёте зарплаты и о подаче зарплат в Tulorekisteri.' },
+        { t: 'p', x: 'В ресторанной отрасли действует свой коллективный договор (työehtosopimus), который определяет зарплаты, надбавки и рабочее время. Зарплаты подают в реестр доходов (Tulorekisteri), а взносы работодателя уплачивают в OmaVero. Об этом — в наших гидах о первом работнике, о расчёте зарплаты и о подаче зарплат в Tulorekisteri.' },
         { t: 'h2', x: 'Бухгалтерия за месяц: что передавать' },
         { t: 'ul', items: [
           'Z-отчёты кассы за каждый день и сводку за месяц по ставкам НДС.',
@@ -491,7 +491,7 @@ export const ravintolanKirjanpito: Guide = {
           'Book bottle deposits separately: on the supplier’s invoice the deposit is at 25.5%, and the credit for returned bottles reduces purchases.',
         ] },
         { t: 'h2', x: 'Employees' },
-        { t: 'p', x: 'The restaurant sector has its own collective agreement, which sets wages, supplements and working hours. Wages are reported to the Incomes Register, and employer contributions are paid through the tax account (verotili). We cover these in our guides First employee, Payroll and Reporting wages to the Incomes Register.' },
+        { t: 'p', x: 'The restaurant sector has its own collective agreement, which sets wages, supplements and working hours. Wages are reported to the Incomes Register, and employer contributions are paid in MyTax (OmaVero). We cover these in our guides “First employee”, “Payroll” and “Reporting wages to the Incomes Register”.' },
         { t: 'h2', x: 'Monthly bookkeeping: what to send' },
         { t: 'ul', items: [
           'The till’s Z reports for every day and a monthly summary by VAT rate.',
@@ -504,7 +504,7 @@ export const ravintolanKirjanpito: Guide = {
           'At year-end, the stock count and the waste list.',
         ] },
         { t: 'h2', x: 'Worked example in euros' },
-        { t: 'p', x: 'A VAT-registered pizzeria sells eat-in, takeaway and through a delivery platform during one month. The platform acts as an intermediary, and its fee invoice shows Finnish VAT.' },
+        { t: 'p', x: 'During one month, a VAT-registered pizzeria sells food to eat in, to take away and through a delivery platform. The platform acts as an intermediary, and its fee invoice shows Finnish VAT.' },
         { t: 'ul', items: [
           'Food sales through the till, eat-in and takeaway, €11,350.00 (incl. 13.5% VAT): sales €10,000.00 and VAT €1,350.00.',
           'Beer and wine €2,510.00 (incl. 25.5% VAT): sales €2,000.00 and VAT €510.00.',
@@ -534,7 +534,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Tax Administration: guide for VAT-liable businesses — restaurant services, deposits, tips (in Finnish)', href: SRC.vatGuide },
           { label: 'Tax Administration: VAT on commission sales and intermediary services (in Finnish)', href: SRC.intermediary },
           { label: 'Tax Administration: obligation to give a receipt in cash sales', href: SRC.receiptEn },
-          { label: 'Tax Administration: restaurant audits revealed misconduct, press release 4.6.2024 (in Finnish)', href: SRC.auditNews },
+          { label: 'Tax Administration: restaurant audits revealed misconduct, press release 4 June 2024 (in Finnish)', href: SRC.auditNews },
           { label: 'Tax Administration: VAT on staff meals (in Finnish)', href: SRC.staffMealsVat },
           { label: 'Tax Administration: fringe benefit values for 2026', href: SRC.benefits2026En },
           { label: 'Tax Administration: goods or services diverted to private use', href: SRC.ownUseEn },
@@ -588,7 +588,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
         { t: 'p', x: 'Maksuamet alustas 2023. aasta kevadel pitsabaaride ja kebabirestoranide tõhustatud kontrolli. Veidi enam kui aastaga tegi ta 174 maksurevisjoni ja esitas kuriteoteate umbes 40 ettevõtja kohta. Leiti muu hulgas raamatupidamisest puuduvat sularahamüüki, kassaga ühendamata makseterminale ja märkimisväärses summas kirjendamata müüki toidukullerifirmade kaudu.' },
         { t: 'h2', x: 'Kassa, kviitung ja sularaha' },
-        { t: 'p', x: 'Soomes ei ole üldist kohustust kasutada ametiasutuse heaks kiidetud või sertifitseeritud kassasüsteemi. Sularahakaubanduses kviitungi pakkumise kohustuse seadus (Laki kuitintarjoamisvelvollisuudesta käteiskaupassa 658/2013) kohustab aga ettevõtet, mille majandusaasta käive on üle 10 000 euro, pakkuma kliendile kviitungit, kui ta maksab sularahas või kaardiga. Kviitung võib olla ka elektrooniline. Seadust ei kohaldata turu- ja platsikaubandusele välitingimustes, välja arvatud alkohoolsete jookide jaemüük ja serveerimine. See erand võib puudutada välisturul müüvat toiduautot, seega kontrolli seda oma raamatupidajaga. Kohustuse rikkumise eest võidakse määrata 300–1000 euro suurune tasu (laiminlyöntimaksu).' },
+        { t: 'p', x: 'Soomes ei ole üldist kohustust kasutada ametiasutuse heaks kiidetud või sertifitseeritud kassasüsteemi. Sularahakaubanduses kviitungi pakkumise kohustuse seadus (Laki kuitintarjoamisvelvollisuudesta käteiskaupassa 658/2013) kohustab aga ettevõtet, mille majandusaasta käive on üle 10 000 euro, pakkuma kliendile kviitungit, kui ta maksab sularahas või kaardiga. Kviitung võib olla ka elektrooniline. Seadust ei kohaldata turu- ja platsikaubandusele välitingimustes, välja arvatud alkohoolsete jookide jaemüük ja serveerimine. See erand võib puudutada välisturul müüvat toiduautot, seega kontrolli seda oma raamatupidajaga. Kohustuse rikkumise eest võidakse määrata 300–1 000 euro suurune tasu (laiminlyöntimaksu).' },
         { t: 'ul', items: [
           'Kviitungil peavad olema ettevõtte nimi, kontaktandmed ja Y-tunnus, kuupäev, kviitungi number või muu tunnus, müüdud kaubad ning makstud summa ja käibemaks maksumäärade kaupa.',
           'Raamatupidamisseaduse järgi tuleb sularahamaksed kirjendada viivitamata ja päevade kaupa ning iga kanne peab põhinema dokumendil.',
@@ -610,13 +610,13 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'p', x: 'Kui toiminimi-ettevõtja sööb ise restoranis või viib tooraineid koju, on tegu kauba omatarbeks võtmisega ja sellelt tuleb maksta käibemaksu. Maksuamet peab väheseks omatarbeks umbes 850 eurot aastas, millelt maksu ei võeta. See leevendus kehtib ainult füüsilistele isikutele, mitte osaühingule. Osaühingus on omaniku tasuta toidukorrad palk või muu maksustatav soodustus.' },
         { t: 'h2', x: 'Ladu, praak ja pandid' },
         { t: 'ul', items: [
-          'Hulgimüüjalt ostetud toorained kirjendatakse ostudeks. Restorani soetuste, näiteks toidukaupade ja laudlinade käibemaksu saab maha arvata.',
+          'Hulgimüüjalt ostetud toorained kirjendatakse ostudeks. Restorani soetuste, näiteks toidukaupade ja laudlinade, käibemaksu saab maha arvata.',
           'Majandusaasta lõpus tehakse inventuur ja alles oleva varu soetusmaksumus kantakse bilanssi. Kui varu tõenäoline soetus- või müügihind on soetusmaksumusest väiksem, kantakse vahe kuluks (KPL 5:6).',
           'Riknenud või ära visatud toorainete kohta tasub pidada kuupäevadega praagilehte. Ilma selleta on müügi ja ostude vahet maksurevisjonil raske selgitada.',
           'Pudelipandid kirjenda eraldi: tarnija arvel on pandi osa 25,5% määraga ja tagastatud pudelite eest saadud hüvitis vähendab oste.',
         ] },
         { t: 'h2', x: 'Töötajad' },
-        { t: 'p', x: 'Restoranivaldkonnal on oma kollektiivleping (työehtosopimus), mis määrab palgad, lisatasud ja tööaja. Palgad deklareeritakse tulude registrisse (tulorekisteri) ja tööandja maksed tasutakse maksukonto (verotili) kaudu. Neist räägime oma juhendites Ensimmäinen työntekijä, Palkanlaskenta ja Palkkailmoitus tulorekisteriin.' },
+        { t: 'p', x: 'Restoranivaldkonnal on oma kollektiivleping (työehtosopimus), mis määrab palgad, lisatasud ja tööaja. Palgad deklareeritakse tulude registrisse (tulorekisteri) ja tööandja maksed tasutakse OmaVeros. Neist räägime oma juhendites „Esimene töötaja Soomes“, „Palgaarvestus“ ja „Millal teatada palgad Soome tuluregistrisse“.' },
         { t: 'h2', x: 'Kuu raamatupidamine: mida saata' },
         { t: 'ul', items: [
           'Kassa Z-aruanded iga päeva kohta ja kuu kokkuvõte maksumäärade kaupa.',
@@ -656,7 +656,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Ametlikud allikad' },
         { t: 'links', items: [
           { label: 'Verohallinto: käibemaksumäärad (inglise keeles)', href: SRC.ratesEn },
-          { label: 'Verohallinto: käibemaksukohustuslase juhend — restoraniteenused, pandid, jootraha (soome keeles)', href: SRC.vatGuide },
+          { label: 'Verohallinto: käibemaksukohustuslase juhend – restoraniteenused, pandid, jootraha (soome keeles)', href: SRC.vatGuide },
           { label: 'Verohallinto: komisjonimüügi ja vahendustegevuse käibemaks (soome keeles)', href: SRC.intermediary },
           { label: 'Verohallinto: kviitungi andmise kohustus sularahakaubanduses (inglise keeles)', href: SRC.receiptEn },
           { label: 'Verohallinto: restoranide kontroll paljastas rikkumisi, pressiteade 4.6.2024 (soome keeles)', href: SRC.auditNews },
@@ -699,7 +699,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'У залі чи навинос' },
         { t: 'p', x: 'Ресторанна послуга — це обслуговування в приміщенні продавця, до якого належать, наприклад, сервірування, столи та прибирання посуду. Коли їжу продають навинос без цих послуг, це продаж харчових продуктів. У Фінляндії в обох випадках діє та сама ставка 13,5 %, тому піца навинос і піца в залі оподатковуються однаково. Алкоголь в обох випадках оподатковується за 25,5 %.' },
         { t: 'h3', x: 'Комплексна ціна: обід із пивом, меню з винним супроводом' },
-        { t: 'p', x: 'За роз’ясненням податкової (Verohallinto) податковий режим кожного товару в принципі визначається окремо, і єдина ціна цього не змінює (принцип розподілу, jakamisperiaate). Найвищий адміністративний суд у справі KHO 2022:58 вирішив, що до бургера, гарніру й напою в дитячому меню фастфуду застосовується знижена ставка, а до іграшки в цьому меню — загальна.' },
+        { t: 'p', x: 'За роз’ясненням податкової (Verohallinto) податковий режим кожного товару в принципі визначається окремо, і єдина ціна цього не змінює (принцип розподілу, jakamisperiaate). Вищий адміністративний суд у справі KHO 2022:58 вирішив, що до бургера, гарніру й напою в дитячому меню фастфуду застосовується знижена ставка, а до іграшки в цьому меню — загальна.' },
         { t: 'p', x: 'Якщо ви продаєте обід із пивом або меню з вином за однією ціною, її потрібно поділити на частину за 13,5 % і частину за 25,5 %. Обов’язкової формули в роз’ясненні немає. Зрозумілий і обґрунтований спосіб — ділити ціну пропорційно звичайним окремим цінам страв і напоїв та заздалегідь налаштувати цей поділ у касі, щоб Z-звіт показував продажі правильно за ставками. Шведський стіл, до ціни якого входять лише їжа та безалкогольні напої, повністю оподатковується за 13,5 %.' },
         { t: 'h3', x: 'Власна доставка' },
         { t: 'p', x: 'Коли ресторан продає їжу з доставкою та виставляє клієнтові рахунок і за їжу, і за доставку, увесь продаж оподатковується за ставкою страви — 13,5 %. Це діє незалежно від того, чи розвозить їжу власний персонал, чи найнята рестораном транспортна компанія. Транспортна компанія виставляє ресторану рахунок за свою послугу за ставкою 25,5 %.' },
@@ -741,7 +741,7 @@ export const ravintolanKirjanpito: Guide = {
           'Застави за пляшки проводьте окремо: у рахунку постачальника частка застави оподатковується за 25,5 %, а відшкодування за здані пляшки зменшує закупівлі.',
         ] },
         { t: 'h2', x: 'Працівники' },
-        { t: 'p', x: 'У ресторанній галузі діє свій колективний договір (työehtosopimus), який визначає зарплати, надбавки та робочий час. Зарплати подають до реєстру доходів (tulorekisteri), а внески роботодавця сплачують через податковий рахунок (verotili). Про це — у наших посібниках Ensimmäinen työntekijä, Palkanlaskenta і Palkkailmoitus tulorekisteriin.' },
+        { t: 'p', x: 'У ресторанній галузі діє свій колективний договір (työehtosopimus), який визначає зарплати, надбавки та робочий час. Зарплати подають до реєстру доходів (tulorekisteri), а внески роботодавця сплачують в OmaVero. Про це — у наших статтях «Перший працівник у Фінляндії», «Розрахунок зарплати» і «Коли подавати відомості про зарплату до Tulorekisteri».' },
         { t: 'h2', x: 'Бухгалтерія за місяць: що передавати' },
         { t: 'ul', items: [
           'Z-звіти каси за кожен день і зведення за місяць за ставками ПДВ.',

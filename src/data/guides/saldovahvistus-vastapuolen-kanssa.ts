@@ -50,7 +50,7 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
       lead: 'Берут список открытых счетов по этому контрагенту из своей бухгалтерии и его выписку на ту же дату и сравнивают построчно: номер счёта, дата, сумма, ссылочный номер оплаты. Каждое расхождение объясняют и, если нужно, исправляют кредит-нотой или письменной договорённостью. Обязательной формы «акта сверки» финский закон не устанавливает — это обычная деловая практика.',
       body: [
         { t: 'h2', x: 'Что это и обязательно ли' },
-        { t: 'p', x: 'По-фински сверку называют saldovahvistus (подтверждение сальдо) или avoimien erien täsmäytys (сверка открытых позиций). Закон о бухгалтерском учёте не предписывает отдельного документа сверки. У частного предпринимателя (toiminimi) долги поставщикам и долги клиентов должно быть можно в любой момент установить по бухгалтерии (KPL 1:1 a § 2 mom.), а при кассовом методе это требование действует для любой фирмы (KPL 2:3 §). У остальных — например, у oy с учётом по методу начисления — открытые позиции видны в бухгалтерии и в расшифровках баланса (tase-erittelyt, KPL 3:13 §), которые составляют к годовой отчётности. Сверка с контрагентом — простой способ убедиться, что эти цифры верны.' },
+        { t: 'p', x: 'По-фински сверку называют saldovahvistus (подтверждение сальдо) или avoimien erien täsmäytys (сверка открытых позиций). Закон о бухгалтерском учёте не предписывает отдельного документа сверки. У частного предпринимателя (toiminimi) долги поставщикам и долги клиентов должно быть можно в любой момент установить по бухгалтерии (KPL 1:1 a § 2 mom.), а при кассовом методе это требование действует для любой фирмы (KPL 2:3 §). У остальных — например, у Oy с учётом по методу начисления — открытые позиции видны в бухгалтерии и в расшифровках баланса (tase-erittelyt, KPL 3:13 §), которые составляют к годовой отчётности. Сверка с контрагентом — простой способ убедиться, что эти цифры верны.' },
         { t: 'h2', x: 'Как провести сверку' },
         { t: 'ol', items: [
           'Выберите дату сверки, например 31.12 или конец месяца.',
@@ -90,9 +90,9 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
     fi: {
       title: 'Tarvitsen laskujen ja maksujen täsmäytyksen tietyn asiakkaan tai toimittajan kanssa. Miten se tehdään?',
       description: 'Saldovahvistus käytännössä: omat avoimet erät vastapuolen tiliotetta vasten, erojen tavalliset syyt, korjaus hyvityslaskulla ja täsmäytyksen säilytys.',
-      lead: 'Otetaan kirjanpidosta vastapuolen avoimet erät ja vastapuolen oma ote samalta päivältä ja verrataan ne rivi riviltä: laskun numero, päivämäärä, summa ja viitenumero. Jokainen ero selvitetään ja tarvittaessa korjataan hyvityslaskulla tai kirjallisella sopimuksella. Laki ei määrää täsmäytykselle omaa lomaketta – kyse on tavallisesta liiketavasta.',
+      lead: 'Otetaan kirjanpidosta vastapuolen avoimet erät ja vastapuolen oma ote samalta päivältä ja verrataan niitä rivi riviltä: laskun numero, päivämäärä, summa ja viitenumero. Jokainen ero selvitetään ja tarvittaessa korjataan hyvityslaskulla tai kirjallisella sopimuksella. Laki ei määrää täsmäytykselle omaa lomaketta – kyse on tavallisesta liiketavasta.',
       body: [
-        { t: 'h2', x: 'Mikä se on ja onko se pakollinen' },
+        { t: 'h2', x: 'Mikä se on ja onko se pakollinen?' },
         { t: 'p', x: 'Täsmäytystä kutsutaan saldovahvistukseksi tai avoimien erien täsmäytykseksi. Kirjanpitolaki ei määrää erillistä täsmäytysasiakirjaa. Toiminimen kirjanpito on pidettävä niin, että ostovelkojen ja myyntisaamisten määrä voidaan jatkuvasti selvittää (KPL 1:1 a § 2 mom.), ja sama vaatimus koskee jokaista, joka kirjaa maksuperusteisesti (KPL 2:3 §). Muilla – esimerkiksi suoriteperusteisesti kirjaavalla osakeyhtiöllä – avoimet erät näkyvät kirjanpidossa ja tilinpäätöstä varmentavissa tase-erittelyissä (KPL 3:13 §). Täsmäytys vastapuolen kanssa on yksinkertainen tapa varmistua siitä, että luvut pitävät paikkansa.' },
         { t: 'h2', x: 'Näin täsmäytys tehdään' },
         { t: 'ol', items: [
@@ -157,7 +157,7 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
         { t: 'h2', x: 'Example' },
         { t: 'p', x: 'The supplier’s statement at 31 December shows three open invoices: no. 2041 €620, no. 2057 €1,240 and no. 2063 €310, total €2,170. Your purchase ledger shows only no. 2057 and no. 2063 open, total €1,550. The €620 difference is invoice no. 2041: you paid it on 31 December and the money reached the supplier on 2 January. Nothing needs correcting; the reconciliation notes “payment in transit €620, paid 31 Dec”. Had the cause been a credit note you never received, you would ask the supplier for a copy and book it.' },
         { t: 'h2', x: 'After the reconciliation' },
-        { t: 'p', x: 'A wrong invoice is corrected with a credit note or a new document that refers to the original invoice; according to the Tax Administration, such a document is also an invoice. An overpayment is refunded or set off against another invoice (kuittaus) — agree a set-off in writing, even by e-mail. Keep the reconciliation and the related correspondence with your bookkeeping material for at least six years from the end of the year in which the financial period ended. If the reconciliation supports a balance sheet itemisation, note that the itemisations themselves are kept for at least 10 years.' },
+        { t: 'p', x: 'A wrong invoice is corrected with a credit note or a new document that refers to the original invoice; according to the Tax Administration, such a document is also an invoice. An overpayment is refunded or set off against another invoice (kuittaus) — agree a set-off in writing, even by email. Keep the reconciliation and the related correspondence with your bookkeeping material for at least six years from the end of the year in which the financial period ended. If the reconciliation supports a balance sheet itemisation, note that the itemisations themselves are kept for at least 10 years.' },
         { t: 'note', x: 'When auditing the financial statements, auditors often request a balance confirmation directly from customers (sometimes also suppliers); instead, they may check payments received after year end. If you receive such a request, reconcile the amounts as described above and reply to the auditor.' },
         { t: 'links', items: [
           { label: 'Finlex: Accounting Act 1336/1997, 1:1 a, 2:3, 2:10 and 3:13 (in Finnish)', href: SRC.kpl },
@@ -175,18 +175,18 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
     },
     et: {
       title: 'Mul on vaja konkreetse kliendi või tarnijaga arveid ja makseid võrrelda. Kuidas seda tehakse?',
-      description: 'Saldo kinnitus Soomes: võrrelge oma avatud kirjeid vastaspoole väljavõttega, leidke erinevuste põhjused, parandage need ja säilitage võrdlus.',
+      description: 'Saldokinnitus Soomes: võrdle oma avatud kirjeid vastaspoole väljavõttega, leia erinevuste põhjused, paranda need ja säilita võrdlus.',
       lead: 'Võetakse raamatupidamisest vastaspoole avatud kirjed ja vastaspoole enda väljavõte samaks kuupäevaks ning võrreldakse neid rida-realt: arve number, kuupäev, summa ja viitenumber. Iga erinevus selgitatakse ja vajaduse korral parandatakse kreeditarve või kirjaliku kokkuleppega. Soome seadus ei näe võrdlusele ette kohustuslikku vormi – see on tavaline äritava.',
       body: [
         { t: 'h2', x: 'Mis see on ja kas see on kohustuslik' },
-        { t: 'p', x: 'Soome keeles nimetatakse võrdlust saldovahvistus (saldo kinnitus) või avoimien erien täsmäytys (avatud kirjete võrdlus). Soome raamatupidamisseadus ei nõua eraldi võrdlusdokumenti. Füüsilisest isikust ettevõtja (toiminimi) puhul peavad võlad tarnijatele ja nõuded ostjate vastu olema igal ajal kindlaks tehtavad (KPL 1:1 a § 2. lõige) ning sama nõue kehtib igaühele, kes peab kassapõhist arvestust (KPL 2:3 §). Teistel – näiteks tekkepõhiselt arvestaval osaühingul – on avatud kirjed näha raamatupidamises ja aastaaruande kinnitamiseks koostatavates bilansi lahtikirjutustes (tase-erittelyt, KPL 3:13 §). Võrdlus vastaspoolega on lihtne viis veenduda, et need numbrid on õiged.' },
+        { t: 'p', x: 'Soome keeles nimetatakse võrdlust saldovahvistus (saldokinnitus) või avoimien erien täsmäytys (avatud kirjete võrdlus). Soome raamatupidamisseadus ei nõua eraldi võrdlusdokumenti. Füüsilisest isikust ettevõtja (toiminimi) puhul peavad võlad tarnijatele ja nõuded ostjate vastu olema igal ajal kindlaks tehtavad (KPL 1:1 a § 2. lõige) ning sama nõue kehtib igaühele, kes peab kassapõhist arvestust (KPL 2:3 §). Teistel – näiteks tekkepõhiselt arvestaval osaühingul – on avatud kirjed näha raamatupidamises ja aastaaruande kinnitamiseks koostatavates bilansi lahtikirjutustes (tase-erittelyt, KPL 3:13 §). Võrdlus vastaspoolega on lihtne viis veenduda, et need numbrid on õiged.' },
         { t: 'h2', x: 'Kuidas võrdlust teha' },
         { t: 'ol', items: [
-          'Valige võrdluse kuupäev, näiteks 31.12 või kuu viimane päev.',
-          'Võtke raamatupidamisest vastaspoole avatud kirjed sellel kuupäeval: kliendi puhul müügireskontro (myyntireskontra), tarnija puhul ostureskontro (ostoreskontra); väikeses ettevõttes tasumata arvete nimekiri.',
-          'Paluge vastaspoolelt avatud kirjete nimekiri (avoimet erät) või konto väljavõte (tiliote) samaks kuupäevaks.',
-          'Siduge read arve numbri, kuupäeva, summa ja viitenumbri järgi ning märkige ühtivad.',
-          'Leidke iga ülejäänud rea põhjus ja leppige kokku, kes mida parandab.',
+          'Vali võrdluse kuupäev, näiteks 31.12 või kuu viimane päev.',
+          'Võta raamatupidamisest vastaspoole avatud kirjed sellel kuupäeval: kliendi puhul müügireskontro (myyntireskontra), tarnija puhul ostureskontro (ostoreskontra); väikeses ettevõttes tasumata arvete nimekiri.',
+          'Palu vastaspoolelt avatud kirjete nimekiri (avoimet erät) või konto väljavõte (tiliote) samaks kuupäevaks.',
+          'Seo read arve numbri, kuupäeva, summa ja viitenumbri järgi ning märgi ühtivad.',
+          'Leia iga ülejäänud rea põhjus ja lepi kokku, kes mida parandab.',
         ] },
         { t: 'h2', x: 'Erinevuste tavalised põhjused' },
         { t: 'ul', items: [
@@ -198,17 +198,17 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
           'Arve ei jõudnud ostjani või on tal veel kirjendamata.',
         ] },
         { t: 'h2', x: 'Näide' },
-        { t: 'p', x: 'Tarnija väljavõte seisuga 31.12 näitab kolme avatud arvet: nr 2041 620 €, nr 2057 1 240 € ja nr 2063 310 €, kokku 2 170 €. Teie ostureskontros on avatud ainult nr 2057 ja nr 2063, kokku 1 550 €. Vahe 620 € on arve nr 2041: tasusite selle 31.12 ja raha jõudis tarnijani 2.1. Midagi parandada ei ole vaja; võrdlusesse märgitakse „makse teel 620 €, tasutud 31.12“. Kui põhjus oleks saamata jäänud kreeditarve, küsitaks tarnijalt selle koopia ja kirjendataks see.' },
+        { t: 'p', x: 'Tarnija väljavõte seisuga 31.12 näitab kolme avatud arvet: nr 2041 620 €, nr 2057 1 240 € ja nr 2063 310 €, kokku 2 170 €. Sinu ostureskontros on avatud ainult nr 2057 ja nr 2063, kokku 1 550 €. Vahe 620 € on arve nr 2041: tasusid selle 31.12 ja raha jõudis tarnijani 2.1. Midagi parandada ei ole vaja; võrdlusesse märgitakse „makse teel 620 €, tasutud 31.12“. Kui põhjus oleks saamata jäänud kreeditarve, küsitaks tarnijalt selle koopia ja kirjendataks see.' },
         { t: 'h2', x: 'Pärast võrdlust' },
-        { t: 'p', x: 'Vigane arve parandatakse kreeditarve või uue dokumendiga, mis viitab algsele arvele; Soome maksuameti (Vero) järgi on ka selline dokument arve. Enammakse tagastatakse või tasaarvestatakse teise arvega (kuittaus) – tasaarvestus tasub kokku leppida kirjalikult, kas või e-kirjaga. Säilitage võrdlus ja sellega seotud kirjavahetus koos raamatupidamise materjalidega vähemalt kuus aastat selle aasta lõpust, mil majandusaasta lõppes. Kui võrdlus toetab bilansi lahtikirjutust, pidage meeles, et lahtikirjutusi endid säilitatakse vähemalt 10 aastat.' },
-        { t: 'note', x: 'Audiitor küsib aastaaruande auditeerimisel sageli saldo kinnitust otse klientidelt (mõnikord ka tarnijatelt); selle asemel võib ta kontrollida pärast aasta lõppu laekunud makseid. Kui teile tuleb selline päring, võrrelge summad ülaltoodud viisil ja vastake audiitorile.' },
+        { t: 'p', x: 'Vigane arve parandatakse kreeditarve või uue dokumendiga, mis viitab algsele arvele; Soome maksuameti (Vero) järgi on ka selline dokument arve. Enammakse tagastatakse või tasaarvestatakse teise arvega (kuittaus) – tasaarvestus tasub kokku leppida kirjalikult, kas või e-kirjaga. Säilita võrdlus ja sellega seotud kirjavahetus koos raamatupidamise materjalidega vähemalt kuus aastat selle aasta lõpust, mil majandusaasta lõppes. Kui võrdlus toetab bilansi lahtikirjutust, pea meeles, et lahtikirjutusi endid säilitatakse vähemalt 10 aastat.' },
+        { t: 'note', x: 'Audiitor küsib aastaaruande auditeerimisel sageli saldo kinnitust otse klientidelt (mõnikord ka tarnijatelt); selle asemel võib ta kontrollida pärast aasta lõppu laekunud makseid. Kui sulle tuleb selline päring, võrdle summad ülaltoodud viisil ja vasta audiitorile.' },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:10 § ja 3:13 §', href: SRC.kpl },
           { label: 'Vero: VAT invoice requirements', href: SRC.invoicingEn },
           { label: 'PRH: Laaduntarkastuksen vuosiraportti 2019 (myyntisaamiset)', href: SRC.prhAudit },
         ] },
         { t: 'h2', x: 'Tavapärased küsimused ilma lisatasuta' },
-        { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks millest tuleneb erinevus tarnija väljavõttega, kuuluvad teenuse sisse lisatasuta; eraldi uurimist vajavad ülesanded on tasulised lisatööd. Raamatupidaja suhtleb soome ja vene keeles.' },
+        { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks millest tuleneb erinevus tarnija väljavõttega, sisalduvad teenuses lisatasuta; eraldi uurimist vajavad ülesanded on tasulised lisatööd. Raamatupidaja suhtleb soome ja vene keeles.' },
       ],
       faq: [
         { q: 'Kas pean vastaspoole saadetud saldo kinnituse allkirjastama?', a: 'Seadus seda ei nõua. Vastata tasub siiski: praegu leitud erinevust on lihtsam parandada kui aasta lõpus.' },
@@ -222,7 +222,7 @@ export const saldovahvistusVastapuolenKanssa: Guide = {
       lead: 'Беруть зі своєї бухгалтерії список відкритих рахунків цього контрагента і його виписку на ту саму дату та порівнюють порядково: номер рахунку, дата, сума, посилальний номер оплати. Кожну розбіжність пояснюють і, якщо треба, виправляють кредит-нотою або письмовою домовленістю. Обов’язкової форми «акта звірки» у Фінляндії немає — це звичайна ділова практика.',
       body: [
         { t: 'h2', x: 'Що це і чи це обов’язково' },
-        { t: 'p', x: 'Фінською звірку називають saldovahvistus (підтвердження сальдо) або avoimien erien täsmäytys (звірка відкритих позицій). Закон про бухгалтерський облік не приписує окремого документа звірки. У приватного підприємця (toiminimi) борги постачальникам і борги клієнтів має бути можливо будь-коли встановити за обліком (KPL 1:1 a § 2 mom.), а за касового методу ця вимога діє для будь-якої фірми (KPL 2:3 §). В інших — наприклад, в oy з обліком за методом нарахування — відкриті позиції видно в обліку та в розшифровках балансу (tase-erittelyt, KPL 3:13 §), які складають до річної звітності. Звірка з контрагентом — простий спосіб переконатися, що ці цифри правильні.' },
+        { t: 'p', x: 'Фінською звірку називають saldovahvistus (підтвердження сальдо) або avoimien erien täsmäytys (звірка відкритих позицій). Закон про бухгалтерський облік не приписує окремого документа звірки. У приватного підприємця (toiminimi) борги постачальникам і борги клієнтів має бути можливо будь-коли встановити за обліком (KPL 1:1 a § 2 mom.), а за касового методу ця вимога діє для будь-якої фірми (KPL 2:3 §). В інших — наприклад, в Oy з обліком за методом нарахування — відкриті позиції видно в обліку та в розшифровках балансу (tase-erittelyt, KPL 3:13 §), які складають до річної звітності. Звірка з контрагентом — простий спосіб переконатися, що ці цифри правильні.' },
         { t: 'h2', x: 'Як провести звірку' },
         { t: 'ol', items: [
           'Оберіть дату звірки, наприклад 31.12 або кінець місяця.',

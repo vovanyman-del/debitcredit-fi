@@ -151,7 +151,7 @@ export const tilinpaatosPienyritykselle: Guide = {
     fi: {
       title: 'Tilinpäätös pienyritykselle 2026: sisältö, määräajat ja vuodenvaihteen tehtävät',
       description:
-        'Tilinpäätös 2026: mitä pien- ja mikroyrityksen tilinpäätökseen kuuluu, tarvitseeko toiminimi sitä, määräajat PRH:lle ja Verolle sekä aikataulu tammi–elokuulle.',
+        'Tilinpäätös 2026: mitä pien- ja mikroyrityksen tilinpäätökseen kuuluu, tarvitseeko toiminimi sitä, määräajat PRH:lle ja Verolle sekä aikataulu joulu–elokuulle.',
       lead: 'Useimpien yritysten tilikausi päättyy 31.12., ja silloin alkaa tilinpäätöksen aika. Kokosimme, mitä pienen osakeyhtiön, avoimen yhtiön, kommandiittiyhtiön ja toiminimen pitää tehdä, mitkä määräajat ovat lakisääteisiä ja mitä kannattaa tarkistaa jo joulukuussa. Lopussa on kuukausittainen aikataulu tammikuusta elokuuhun.',
       body: [
         { t: 'h2', x: 'Mikä tilinpäätös on?' },
@@ -222,7 +222,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Osakeyhtiön tilinpäätös lähetetään veroilmoituksen mukana väärällä liitetyypillä, eikä se koskaan päädy kaupparekisteriin. Myöhästymismaksu tulee silti.',
           'Toimimaton osakeyhtiö ei ilmoita tilinpäätöstä, koska ”mitään ei tapahtunut”.',
-          'Osinko maksetaan ennen kuin yhtiökokous on vahvistanut tilinpäätöksen tai maksukykyä on arvioitu.',
+          'Osinko maksetaan, ennen kuin yhtiökokous on vahvistanut tilinpäätöksen tai maksukykyä on arvioitu.',
           'Toiminimi jättää veroilmoituksen antamatta vuodelta, jona toimintaa ei ollut.',
           'Avoin yhtiö tai kommandiittiyhtiö olettaa, että veroilmoitukselle on neljä kuukautta aikaa, vaikka määräpäivä on huhtikuun alussa.',
           'Kone tai kalusto kirjataan kokonaan kuluksi, vaikka se pitäisi poistaa usealle vuodelle.',
@@ -258,8 +258,8 @@ export const tilinpaatosPienyritykselle: Guide = {
     ru: {
       title: 'Tilinpäätös для малого бизнеса 2026: состав, сроки и задачи на конец года',
       description:
-        'Tilinpäätös 2026: что входит в отчётность малой и микрокомпании, нужна ли она toiminimi, сроки для PRH и налоговой и план действий с января по август.',
-      lead: 'У большинства компаний финансовый год заканчивается 31.12, и с этого момента начинается время годовой отчётности — tilinpäätös. Мы собрали, что нужно сделать небольшому osakeyhtiö (Oy), avoin yhtiö, kommandiittiyhtiö и toiminimi, какие сроки установлены законом и что стоит проверить уже в декабре. В конце — помесячный план с января по август.',
+        'Tilinpäätös 2026: что входит в отчётность малой и микрокомпании, нужна ли она toiminimi, сроки для PRH и налоговой и план действий с декабря по август.',
+      lead: 'У большинства компаний финансовый год заканчивается 31.12, и с этого момента начинается время годовой отчётности — tilinpäätös. Мы собрали, что нужно сделать небольшому osakeyhtiö (Oy), avoin yhtiö, kommandiittiyhtiö и toiminimi, какие сроки установлены законом и что стоит проверить уже в декабре. В конце — помесячный план с декабря по август.',
       body: [
         { t: 'h2', x: 'Что такое tilinpäätös?' },
         { t: 'p', x: 'Tilinpäätös — это предусмотренная законом о бухгалтерском учёте (kirjanpitolaki 1336/1997) сводка результата финансового года и финансового положения компании на его последний день. Её составляют по данным бухгалтерии на финском или шведском языке и в евро. Tilinpäätös — не то же самое, что налоговая декларация: отчётность — документ бухгалтерского закона, а декларацию подают в налоговую (Verohallinto) через OmaVero. У Oy данные отчётности одновременно служат основой декларации.' },
@@ -295,7 +295,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Очередное общее собрание акционеров (varsinainen yhtiökokous) проводят в течение шести месяцев после окончания года. Оно утверждает отчётность, решает, как распорядиться прибылью, и освобождает правление и директора от ответственности (vastuuvapaus).',
           'Утверждённую отчётность подают в торговый реестр в течение двух месяцев после утверждения и не позднее восьми месяцев после окончания года. В этот срок подача бесплатна.',
           'За опоздание PRH назначает сбор: 150 € при опоздании до 2 месяцев, 300 € — на 2–4 месяца, 600 € — более чем на 4 месяца или если отчётность не подана. Сбор удваивается, если отчётность опаздывала два или более года подряд. Компанию, долго не подающую отчётность, могут исключить из реестра или отправить в ликвидацию.',
-          'Отчётность за каждый год обязан подавать и бездействующий Oy.',
+          'Отчётность за каждый год обязано подавать и бездействующее Oy.',
         ] },
         { t: 'p', x: 'Большинство Oy передают отчётность в реестр вместе с налоговой декларацией. Налоговая пересылает её в PRH, только если тип вложения выбран по инструкции. Если собрание ещё не утвердило отчётность, её прикладывают с типом «Tilinpäätös vain Verohallinnolle» («только для налоговой»), а утверждённую подают после собрания. В конце проверьте в сервисе PRH Virre, что отчётность зарегистрирована.' },
         { t: 'h3', x: 'Дивиденды и аудитор' },
@@ -328,7 +328,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'Частые ошибки' },
         { t: 'ul', items: [
           'Отчётность Oy отправлена вместе с декларацией с неверным типом вложения и так и не попала в торговый реестр. Сбор за опоздание всё равно придёт.',
-          'Бездействующий Oy не подаёт отчётность, потому что «ничего не происходило».',
+          'Бездействующее Oy не подаёт отчётность, потому что «ничего не происходило».',
           'Дивиденды выплачены до утверждения отчётности собранием или без оценки платёжеспособности.',
           'Toiminimi не подаёт декларацию за год, когда деятельности не было.',
           'Avoin yhtiö или kommandiittiyhtiö считает, что на декларацию есть четыре месяца, хотя срок — в начале апреля.',
@@ -365,7 +365,7 @@ export const tilinpaatosPienyritykselle: Guide = {
     en: {
       title: 'Financial statements for small businesses 2026: contents, deadlines and year-end tasks',
       description:
-        'Finnish financial statements 2026: what small and micro companies must include, whether a toiminimi needs one, PRH and tax deadlines and a January–August plan.',
+        'Finnish financial statements 2026: what small and micro companies must include, whether a toiminimi needs one, PRH and tax deadlines and a December–August plan.',
       lead: 'Most Finnish companies close their financial year on 31 December, and that is when financial statements (tilinpäätös) season begins. Here is what a small limited company (osakeyhtiö), general or limited partnership and sole trader (toiminimi) must do, which deadlines are set by law and what to check as early as December. At the end you will find a month-by-month plan from January to August.',
       body: [
         { t: 'h2', x: 'What are financial statements?' },
@@ -399,7 +399,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'The financial statements are prepared within four months of the end of the financial year and signed by the board and the managing director.',
           'The tax return (Form 6B) is filed electronically within four months of the end of the last calendar month of the financial year, even if the company had no activity.',
-          'The annual general meeting (varsinainen yhtiökokous) is held within six months of the end of the year. It adopts the financial statements, decides how to use the profit and on discharging the board and managing director from liability.',
+          'The annual general meeting (varsinainen yhtiökokous) is held within six months of the end of the year. It adopts the financial statements, decides how to use the profit and whether to discharge the board and managing director from liability.',
           'The adopted financial statements are filed with the Trade Register within two months of adoption and no later than eight months after the end of the year. Filing is free within that time.',
           'For late filing the Finnish Patent and Registration Office (PRH) charges a fee: €150 if up to 2 months late, €300 if 2–4 months late and €600 if more than 4 months late or never filed. The fee is doubled if filing was late for two or more consecutive years. A company that fails to file for a long time can be struck off the register or placed in liquidation.',
           'A dormant limited company must also file financial statements for every financial year.',
@@ -472,8 +472,8 @@ export const tilinpaatosPienyritykselle: Guide = {
     et: {
       title: 'Majandusaasta aruanne (tilinpäätös) väikeettevõttele 2026: sisu, tähtajad ja aastalõpu tööd',
       description:
-        'Tilinpäätös 2026: mida peab sisaldama väike- ja mikroettevõtte aruanne, kas toiminimi vajab seda, PRH ja maksuameti tähtajad ning plaan jaanuarist augustini.',
-      lead: 'Enamikul Soome ettevõtetel lõpeb majandusaasta 31.12 ja siis algab majandusaasta aruande (tilinpäätös) koostamise aeg. Panime kokku, mida peab tegema väike osaühing (osakeyhtiö), täisühing (avoin yhtiö), usaldusühing (kommandiittiyhtiö) ja füüsilisest isikust ettevõtja (toiminimi), millised tähtajad seadus ette näeb ja mida tasub kontrollida juba detsembris. Lõpus on kuude kaupa plaan jaanuarist augustini.',
+        'Tilinpäätös 2026: mida peab sisaldama väike- ja mikroettevõtte aruanne, kas toiminimi vajab seda, PRH ja maksuameti tähtajad ning plaan detsembrist augustini.',
+      lead: 'Enamikul Soome ettevõtetel lõpeb majandusaasta 31.12 ja siis algab majandusaasta aruande (tilinpäätös) koostamise aeg. Panime kokku, mida peab tegema väike osaühing (osakeyhtiö), täisühing (avoin yhtiö), usaldusühing (kommandiittiyhtiö) ja füüsilisest isikust ettevõtja (toiminimi), millised tähtajad seadus ette näeb ja mida tasub kontrollida juba detsembris. Lõpus on kuude kaupa plaan detsembrist augustini.',
       body: [
         { t: 'h2', x: 'Mis on tilinpäätös?' },
         { t: 'p', x: 'Tilinpäätös on Soome raamatupidamisseaduse (kirjanpitolaki 1336/1997) järgi koostatav kokkuvõte majandusaasta tulemusest ja ettevõtte finantsseisundist aasta viimasel päeval. See koostatakse raamatupidamise põhjal soome või rootsi keeles ja eurodes. Tilinpäätös ei ole sama mis maksudeklaratsioon: aruanne on raamatupidamisseaduse dokument, deklaratsioon esitatakse aga Soome maksuametile (Verohallinto) OmaVero kaudu. Osaühingul on aruande andmed ühtlasi deklaratsiooni aluseks.' },
@@ -484,7 +484,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Lisad (liitetiedot): näiteks koostamise põhimõtted, töötajate keskmine arv ning antud tagatised ja kohustused.',
           'Eelmise aasta võrdlusandmed iga bilansi- ja kasumiaruande kirje kohta.',
         ] },
-        { t: 'p', x: 'Rahavoogude aruannet (rahoituslaskelma) ei ole vaja: see on kohustuslik ainult suurettevõttele ja avaliku huviga üksusele. Väike- ja mikroettevõte ei pea koostama ka tegevusaruannet (toimintakertomus). Nende kohta kehtib eraldi määrus (PMA 1753/2015) lihtsamate skeemidega. Aruandes tuleb märkida, et see on koostatud väike- või mikroettevõtte reeglite järgi. Osaühingu aruandes näidatakse lisaks omakapitali muutused ja juhatuse ettepanek kasumi jaotamiseks. Aruande toetuseks koostatakse bilansi kirjete erittelud (tase-erittelyt), kuid neid ei avaldata.' },
+        { t: 'p', x: 'Rahavoogude aruannet (rahoituslaskelma) ei ole vaja: see on kohustuslik ainult suurettevõttele ja avaliku huviga üksusele. Väike- ja mikroettevõte ei pea koostama ka tegevusaruannet (toimintakertomus). Nende kohta kehtib eraldi määrus (PMA 1753/2015) lihtsamate skeemidega. Aruandes tuleb märkida, et see on koostatud väike- või mikroettevõtte reeglite järgi. Osaühingu aruandes näidatakse lisaks omakapitali muutused ja juhatuse ettepanek kasumi jaotamiseks. Aruande toetuseks koostatakse bilansi kirjete eritelud (tase-erittelyt), kuid neid ei avaldata.' },
         { t: 'h3', x: 'Mikro- või väikeettevõte? 2026. aasta piirid' },
         { t: 'p', x: 'Suurusklassi määravad kolm piiri. Ettevõte kuulub klassi, kui nii lõppenud kui ka sellele eelnenud majandusaastal ületatakse kõige rohkem üks piir:' },
         { t: 'ul', items: [
@@ -511,7 +511,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Hilinemise eest määrab Soome patendi- ja registriamet (PRH) tasu: 150 €, kui hilinetakse kuni 2 kuud, 300 €, kui 2–4 kuud, ja 600 €, kui üle 4 kuu või kui aruanne jääb esitamata. Tasu on kahekordne, kui aruanne on hilinenud kaks või enam järjestikust aastat. Pikka aega aruande esitamata jätnud ühingu võib registrist kustutada või likvideerimisele saata.',
           'Ka tegevuseta osaühing peab esitama aruande iga majandusaasta kohta.',
         ] },
-        { t: 'p', x: 'Enamik osaühinguid saadab aruande äriregistrile koos maksudeklaratsiooniga. Maksuamet edastab selle PRH-le ainult siis, kui lisa tüüp on valitud juhendi järgi. Kui üldkoosolek ei ole aruannet veel kinnitanud, lisatakse see tüübiga „Tilinpäätös vain Verohallinnolle” (ainult maksuametile) ja kinnitatud aruanne esitatakse pärast koosolekut. Lõpuks kontrolli PRH Virre teenusest, et aruanne on registreeritud.' },
+        { t: 'p', x: 'Enamik osaühinguid saadab aruande äriregistrile koos maksudeklaratsiooniga. Maksuamet edastab selle PRH-le ainult siis, kui lisa tüüp on valitud juhendi järgi. Kui üldkoosolek ei ole aruannet veel kinnitanud, lisatakse see tüübiga „Tilinpäätös vain Verohallinnolle“ (ainult maksuametile) ja kinnitatud aruanne esitatakse pärast koosolekut. Lõpuks kontrolli PRH Virre teenusest, et aruanne on registreeritud.' },
         { t: 'h3', x: 'Dividend ja audiitor' },
         { t: 'ul', items: [
           'Juhatus teeb ettepaneku kasumi jaotamiseks. Vahendeid ei tohi jaotada, kui on teada või peaks olema teada, et ühing on maksejõuetu või muutub jaotuse tõttu maksejõuetuks. Kui dividendi otsus tehakse pärast deklaratsiooni esitamist, saadetakse andmed maksuametile ühe kuu jooksul otsusest.',
@@ -525,8 +525,8 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Vaata läbi avatud nõuded ja võlad ning selgita välja, millised arved on päriselt tasumata.',
           'Inventeeri laovarud 31.12 seisuga. Aasta lõpus alles oleva varu soetusmaksumus kantakse bilanssi. Kui asendus- või müügihind on soetusmaksumusest madalam, kantakse vahe kuluks.',
           'Tee perioodistamised: aasta tulud ja kulud kirjendatakse olenemata maksmise päevast (siirtosaamiset ja siirtovelat). Väikesi summasid ei pea korrigeerima, kui nende koosmõju ei ole oluline.',
-          'Kirjenda amortisatsioon. Masinate ja seadmete puhul võib maksustamisel maha arvata kuni 25 % jääkmaksumusest (menojäännös) aastas ning kuni 1 200 € jääkmaksumuse korraga. Vara, mille kasulik eluiga on kuni 3 aastat, võib maha arvata korraga. Samuti võib korraga maha arvata kuni 1 200 € väikeostud (pienhankinnat), kokku kuni 3 600 € aastas. Maksustamisel ei saa maha arvata rohkem amortisatsiooni, kui on kirjendatud raamatupidamises.',
-          'Koosta bilansi erittelud ja kontrolli, et algbilanss vastab eelmise aasta aruandele.',
+          'Kirjenda amortisatsioon. Masinate ja seadmete puhul võib maksustamisel maha arvata kuni 25% jääkmaksumusest (menojäännös) aastas ning kuni 1 200 € jääkmaksumuse korraga. Vara, mille kasulik eluiga on kuni 3 aastat, võib maha arvata korraga. Samuti võib korraga maha arvata kuni 1 200 € väikeostud (pienhankinnat), kokku kuni 3 600 € aastas. Maksustamisel ei saa maha arvata rohkem amortisatsiooni, kui on kirjendatud raamatupidamises.',
+          'Koosta bilansi eritelud ja kontrolli, et algbilanss vastab eelmise aasta aruandele.',
           'Osaühing: valmista ette juhatuse kasumijaotuse ettepanek ja hinda ühingu maksevõimet.',
         ] },
         { t: 'h2', x: 'Ajakava, kui majandusaasta lõpeb 31.12.2026' },
@@ -542,7 +542,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'Levinumad vead' },
         { t: 'ul', items: [
           'Osaühingu aruanne saadetakse koos deklaratsiooniga vale lisa tüübiga ega jõua kunagi äriregistrisse. Hilinemistasu tuleb ikkagi.',
-          'Tegevuseta osaühing ei esita aruannet, sest „midagi ei juhtunud”.',
+          'Tegevuseta osaühing ei esita aruannet, sest „midagi ei juhtunud“.',
           'Dividend makstakse enne, kui üldkoosolek on aruande kinnitanud või maksevõimet on hinnatud.',
           'Toiminimi jätab deklaratsiooni esitamata aasta eest, mil tegevust ei olnud.',
           'Täis- või usaldusühing arvab, et deklaratsiooni jaoks on neli kuud aega, kuigi tähtaeg on aprilli alguses.',
@@ -579,8 +579,8 @@ export const tilinpaatosPienyritykselle: Guide = {
     uk: {
       title: 'Tilinpäätös для малого бізнесу 2026: склад, строки та завдання на кінець року',
       description:
-        'Tilinpäätös 2026: що входить до звітності малої та мікрокомпанії, чи потрібна вона toiminimi, строки для PRH і податкової та план дій із січня до серпня.',
-      lead: 'У більшості компаній фінансовий рік закінчується 31.12, і саме тоді настає час річної звітності — tilinpäätös. Ми зібрали, що потрібно зробити невеликому osakeyhtiö (Oy), avoin yhtiö, kommandiittiyhtiö та toiminimi, які строки встановлено законом і що варто перевірити вже в грудні. Наприкінці — помісячний план із січня до серпня.',
+        'Tilinpäätös 2026: що входить до звітності малої та мікрокомпанії, чи потрібна вона toiminimi, строки для PRH і податкової та план дій із грудня до серпня.',
+      lead: 'У більшості компаній фінансовий рік закінчується 31.12, і саме тоді настає час річної звітності — tilinpäätös. Ми зібрали, що потрібно зробити невеликому osakeyhtiö (Oy), avoin yhtiö, kommandiittiyhtiö та toiminimi, які строки встановлено законом і що варто перевірити вже в грудні. Наприкінці — помісячний план із грудня до серпня.',
       body: [
         { t: 'h2', x: 'Що таке tilinpäätös?' },
         { t: 'p', x: 'Tilinpäätös — це передбачений законом про бухгалтерський облік (kirjanpitolaki 1336/1997) підсумок результату фінансового року та фінансового стану компанії на його останній день. Її складають за даними бухгалтерії фінською або шведською мовою та в євро. Tilinpäätös — не те саме, що податкова декларація: звітність є документом бухгалтерського закону, а декларацію подають до податкової (Verohallinto) через OmaVero. В Oy дані звітності водночас є основою декларації.' },
