@@ -66,6 +66,9 @@ import type { Guide } from './types';
 //   (Osakeyhtiö muutoksenhaku quote above), so only oikaisuvaatimus remains (EVL 22 § minor-expense exception noted).
 //   The 3-year VAT limit runs from the year following the financial year or year concerned. Financial statements
 //   are «laadittu» (prepared); only the tax return is «annettu» (filed).
+// Updated for 2027 (2026-12-24): worked example moved one year (own arithmetic): invoices October 2026 / March
+//   2027, paid November 2027; taxation of 2026 for a calendar-year oy ends by 31.10.2027; tax year 2026 →
+//   3 years from 1.1.2027 → 31.12.2029.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
@@ -82,7 +85,7 @@ const SRC = {
 export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
   slug: 'vanhat-ostolaskut-maksettu-myohemmin',
   datePublished: '2026-12-10',
-  dateModified: '2026-12-10',
+  dateModified: '2027-01-01',
   content: {
     ru: {
       title: 'Счета поставщиков за этот год и даже за прошлый я оплатил только сейчас. В какой период они идут в бухгалтерию?',
@@ -100,12 +103,12 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
         { t: 'h2', x: 'Налог на прибыль' },
         { t: 'p', x: 'По закону о налогообложении предпринимательского дохода расход относится к тому налоговому году, когда возникла обязанность его оплатить (EVL 22 §); только мелкие расходы можно вычесть в год оплаты. Существенный счёт прошлого года вычитается в налогообложении прошлого года. Если декларация уже подана, до окончания налогообложения можно подать новую декларацию, после — требование об исправлении (oikaisuvaatimus) в течение 3 лет с начала года, следующего за налоговым (VML 64 §). Дважды один расход не вычитается, даже если он виден в бухгалтерии открытого года.' },
         { t: 'h2', x: 'Пример' },
-        { t: 'p', x: 'Фирма, у которой финансовый год совпадает с календарным, в ноябре 2026 года оплачивает два счёта: за март 2026 года на 1 255 € (1 000 € + ALV 25,5 % 255 €) и за октябрь 2025 года на 627,50 € (500 € + ALV 127,50 €). Отчётность за 2025 год уже составлена, а налоговая декларация подана.' },
+        { t: 'p', x: 'Фирма, у которой финансовый год совпадает с календарным, в ноябре 2027 года оплачивает два счёта: за март 2027 года на 1 255 € (1 000 € + ALV 25,5 % 255 €) и за октябрь 2026 года на 627,50 € (500 € + ALV 127,50 €). Отчётность за 2026 год уже составлена, а налоговая декларация подана.' },
         { t: 'ul', items: [
-          'Бухгалтерия: оба счёта идут в бухгалтерию 2026 года — 1 500 € расходов и 382,50 € ALV.',
-          'Налог на прибыль: 1 000 € вычитается за 2026 год, 500 € относятся к 2025 году — налогообложение 2025 года уже закончилось (31.10.2026), поэтому остаётся oikaisuvaatimus не позже 31.12.2028, если сумма не считается мелкой (EVL 22 §).',
-          'Обычный ALV: 255 € относятся к марту 2026 года, 127,50 € — к октябрю 2025 года. Каждое изменение меньше 500 €, поэтому их можно исправить не позже декларации, срок подачи которой наступает следующим; иначе — заменяющая декларация за каждый период.',
-          'Кассовый ALV: все 382,50 € вычитаются в декларации за ноябрь 2026 года.',
+          'Бухгалтерия: оба счёта идут в бухгалтерию 2027 года — 1 500 € расходов и 382,50 € ALV.',
+          'Налог на прибыль: 1 000 € вычитается за 2027 год, 500 € относятся к 2026 году — налогообложение 2026 года к тому времени уже закончилось (31.10.2027), поэтому остаётся oikaisuvaatimus не позже 31.12.2029, если сумма не считается мелкой (EVL 22 §).',
+          'Обычный ALV: 255 € относятся к марту 2027 года, 127,50 € — к октябрю 2026 года. Каждое изменение меньше 500 €, поэтому их можно исправить не позже декларации, срок подачи которой наступает следующим; иначе — заменяющая декларация за каждый период.',
+          'Кассовый ALV: все 382,50 € вычитаются в декларации за ноябрь 2027 года.',
         ] },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:7 §, 3:3 § ja 3:4 §', href: SRC.kpl },
@@ -123,7 +126,7 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
       faq: [
         { q: 'Можно ли записать старый счёт в расходы датой оплаты?', a: 'Счёт текущего финансового года в течение года — да, но в отчётности расход относится к периоду получения. Счёт закрытого года для налога вычитается как расход того года.' },
         { q: 'Нужно ли исправлять старые декларации ALV?', a: 'При обычном методе — да: заменяющая декларация за тот период или, если налог за период меняется не больше чем на 500 €, исправление не позже ближайшей по сроку декларации. При кассовом методе — нет: вычет делается за месяц оплаты.' },
-        { q: 'Сколько времени есть на исправление?', a: 'И для ALV, и для налога на прибыль — 3 года с начала года, следующего за годом, о котором речь. Для 2025 года — до 31.12.2028.' },
+        { q: 'Сколько времени есть на исправление?', a: 'И для ALV, и для налога на прибыль — 3 года с начала года, следующего за годом, о котором речь. Для 2026 года — до 31.12.2029.' },
       ],
     },
     fi: {
@@ -142,12 +145,12 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
         { t: 'h2', x: 'Tulovero' },
         { t: 'p', x: 'Elinkeinoverolain mukaan meno on sen verovuoden kulua, jonka aikana sen suorittamisvelvollisuus on syntynyt (EVL 22 §); vain vähäiset menoerät saa lukea maksuvuoden kuluksi. Edellisen vuoden olennainen lasku vähennetään siis edellisen vuoden verotuksessa. Jos sen veroilmoitus on jo annettu, ilmoitusta voi korjata uudella veroilmoituksella verotuksen päättymiseen asti, ja sen jälkeen tehdään oikaisuvaatimus 3 vuoden kuluessa verovuoden päättymistä seuraavan vuoden alusta (VML 64 §). Samaa kulua ei vähennetä kahteen kertaan, vaikka se näkyy avoimen vuoden kirjanpidossa.' },
         { t: 'h2', x: 'Esimerkki' },
-        { t: 'p', x: 'Kalenterivuoden tilikautta noudattava yritys maksaa marraskuussa 2026 kaksi laskua: maaliskuun 2026 laskun 1 255 € (1 000 € + alv 25,5 % 255 €) ja lokakuun 2025 laskun 627,50 € (500 € + alv 127,50 €). Vuoden 2025 tilinpäätös on jo laadittu ja veroilmoitus annettu.' },
+        { t: 'p', x: 'Kalenterivuoden tilikautta noudattava yritys maksaa marraskuussa 2027 kaksi laskua: maaliskuun 2027 laskun 1 255 € (1 000 € + alv 25,5 % 255 €) ja lokakuun 2026 laskun 627,50 € (500 € + alv 127,50 €). Vuoden 2026 tilinpäätös on jo laadittu ja veroilmoitus annettu.' },
         { t: 'ul', items: [
-          'Kirjanpito: molemmat laskut kirjataan vuoden 2026 kirjanpitoon, yhteensä 1 500 € kuluja ja 382,50 € arvonlisäveroa.',
-          'Tulovero: 1 000 € vähennetään vuoden 2026 verotuksessa, 500 € kuuluu vuodelle 2025 – vuoden 2025 verotus on jo päättynyt (31.10.2026), joten jäljellä on oikaisuvaatimus viimeistään 31.12.2028, ellei meno ole vähäinen (EVL 22 §).',
-          'Tavallinen alv: 255 € kuuluu maaliskuulle 2026 ja 127,50 € lokakuulle 2025. Kumpikin muutos jää alle 500 €:n, joten ne voi korjata myös viimeistään seuraavana määräpäivänä annettavalla ilmoituksella; muuten korvaava ilmoitus kummallekin kaudelle.',
-          'Maksuperusteinen alv: koko 382,50 € vähennetään marraskuun 2026 ilmoituksella.',
+          'Kirjanpito: molemmat laskut kirjataan vuoden 2027 kirjanpitoon, yhteensä 1 500 € kuluja ja 382,50 € arvonlisäveroa.',
+          'Tulovero: 1 000 € vähennetään vuoden 2027 verotuksessa, 500 € kuuluu vuodelle 2026 – vuoden 2026 verotus on tuolloin jo päättynyt (31.10.2027), joten jäljellä on oikaisuvaatimus viimeistään 31.12.2029, ellei meno ole vähäinen (EVL 22 §).',
+          'Tavallinen alv: 255 € kuuluu maaliskuulle 2027 ja 127,50 € lokakuulle 2026. Kumpikin muutos jää alle 500 €:n, joten ne voi korjata myös viimeistään seuraavana määräpäivänä annettavalla ilmoituksella; muuten korvaava ilmoitus kummallekin kaudelle.',
+          'Maksuperusteinen alv: koko 382,50 € vähennetään marraskuun 2027 ilmoituksella.',
         ] },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:7 §, 3:3 § ja 3:4 §', href: SRC.kpl },
@@ -165,7 +168,7 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
       faq: [
         { q: 'Voinko kirjata vanhan laskun kuluksi maksupäivänä?', a: 'Avoimen tilikauden laskun voi tilikauden aikana kirjata maksun perusteella, mutta tilinpäätöksessä kulu kuuluu vastaanottokaudelle. Päättyneen vuoden lasku vähennetään verotuksessa sen vuoden kuluna.' },
         { q: 'Pitääkö vanhat alv-ilmoitukset korjata?', a: 'Tavallisessa menettelyssä kyllä: korvaava ilmoitus kyseiselle kaudelle tai, jos vero muuttuu verokaudella enintään 500 euroa, korjaus viimeistään seuraavana määräpäivänä annettavalla ilmoituksella. Maksuperusteisessa alv:ssa ei: vähennys tehdään maksukuukaudelta.' },
-        { q: 'Kuinka kauan korjaus on mahdollista?', a: 'Sekä alv:n että tuloveron korjaukseen on 3 vuotta kyseistä vuotta seuraavan vuoden alusta. Vuoden 2025 osalta 31.12.2028 asti.' },
+        { q: 'Kuinka kauan korjaus on mahdollista?', a: 'Sekä alv:n että tuloveron korjaukseen on 3 vuotta kyseistä vuotta seuraavan vuoden alusta. Vuoden 2026 osalta 31.12.2029 asti.' },
       ],
     },
     en: {
@@ -184,12 +187,12 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
         { t: 'h2', x: 'Income tax' },
         { t: 'p', x: 'Under the Business Income Tax Act an expense belongs to the tax year in which the obligation to pay it arose (EVL 22 §); only minor expenses may be deducted in the year of payment. A material invoice from last year is therefore deducted in last year’s taxation. If that tax return has been filed, it can be corrected with a new return until the tax assessment is completed; after that, a request for rectification (oikaisuvaatimus) is filed within 3 years from the start of the year following the tax year (VML 64 §). The same expense is not deducted twice, even though it appears in the open year’s books.' },
         { t: 'h2', x: 'Example' },
-        { t: 'p', x: 'A company with a calendar financial year pays two invoices in November 2026: one from March 2026 for €1,255 (€1,000 + 25.5% VAT €255) and one from October 2025 for €627.50 (€500 + VAT €127.50). The 2025 financial statements have already been prepared and the tax return filed.' },
+        { t: 'p', x: 'A company with a calendar financial year pays two invoices in November 2027: one from March 2027 for €1,255 (€1,000 + 25.5% VAT €255) and one from October 2026 for €627.50 (€500 + VAT €127.50). The 2026 financial statements have already been prepared and the tax return filed.' },
         { t: 'ul', items: [
-          'Bookkeeping: both invoices go into the 2026 books — €1,500 of expenses and €382.50 of VAT.',
-          'Income tax: €1,000 is deducted for 2026; €500 belongs to 2025 — the 2025 taxation has already ended (31 October 2026), so what remains is an oikaisuvaatimus by 31 December 2028, unless the amount is minor (EVL 22 §).',
-          'Ordinary VAT: €255 belongs to March 2026 and €127.50 to October 2025. Each change is under €500, so both can be corrected at the latest in the return whose due date comes next; otherwise a replacement return for each period.',
-          'Cash-based VAT: the full €382.50 is deducted in the November 2026 return.',
+          'Bookkeeping: both invoices go into the 2027 books — €1,500 of expenses and €382.50 of VAT.',
+          'Income tax: €1,000 is deducted for 2027; €500 belongs to 2026 — the 2026 taxation has by then ended (31 October 2027), so what remains is an oikaisuvaatimus by 31 December 2029, unless the amount is minor (EVL 22 §).',
+          'Ordinary VAT: €255 belongs to March 2027 and €127.50 to October 2026. Each change is under €500, so both can be corrected at the latest in the return whose due date comes next; otherwise a replacement return for each period.',
+          'Cash-based VAT: the full €382.50 is deducted in the November 2027 return.',
         ] },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:7 §, 3:3 § ja 3:4 §', href: SRC.kpl },
@@ -207,7 +210,7 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
       faq: [
         { q: 'Can I record an old invoice as an expense on the payment date?', a: 'For an invoice from the open financial year, yes, during the year — but in the financial statements the expense belongs to the period of receipt. An invoice from a closed year is deducted for tax as an expense of that year.' },
         { q: 'Do I have to correct old VAT returns?', a: 'Under the ordinary method, yes: a replacement return for that period or, if the tax for a period changes by no more than €500, a correction at the latest in the return due next. Under cash-based VAT, no: the deduction is made for the month of payment.' },
-        { q: 'How long do I have to make the correction?', a: 'For both VAT and income tax, 3 years from the start of the year following the year concerned. For 2025, until 31 December 2028.' },
+        { q: 'How long do I have to make the correction?', a: 'For both VAT and income tax, 3 years from the start of the year following the year concerned. For 2026, until 31 December 2029.' },
       ],
     },
     et: {
@@ -226,12 +229,12 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
         { t: 'h2', x: 'Tulumaks' },
         { t: 'p', x: 'Soome ettevõtlustulu maksustamise seaduse järgi kuulub kulu sellesse maksuaastasse, mil tekkis kohustus see tasuda (EVL 22 §); ainult väikesed kulud võib maha arvata maksmise aastal. Eelmise aasta oluline arve arvatakse seega maha eelmise aasta maksustamises. Kui tolle aasta deklaratsioon on esitatud, võib seda kuni maksustamise lõpuni parandada uue deklaratsiooniga, pärast seda esitatakse parandusnõue (oikaisuvaatimus) 3 aasta jooksul maksuaastale järgneva aasta algusest (VML 64 §). Sama kulu kaks korda maha ei arvata, kuigi see on näha avatud aasta raamatupidamises.' },
         { t: 'h2', x: 'Näide' },
-        { t: 'p', x: 'Kalendriaastaga majandusaastat pidav ettevõte maksab novembris 2026 kaks arvet: 2026. aasta märtsi arve 1 255 € (1 000 € + käibemaks 25,5 % 255 €) ja 2025. aasta oktoobri arve 627,50 € (500 € + käibemaks 127,50 €). 2025. aasta aruanne on juba koostatud ja tulumaksudeklaratsioon esitatud.' },
+        { t: 'p', x: 'Kalendriaastaga majandusaastat pidav ettevõte maksab novembris 2027 kaks arvet: 2027. aasta märtsi arve 1 255 € (1 000 € + käibemaks 25,5 % 255 €) ja 2026. aasta oktoobri arve 627,50 € (500 € + käibemaks 127,50 €). 2026. aasta aruanne on juba koostatud ja tulumaksudeklaratsioon esitatud.' },
         { t: 'ul', items: [
-          'Raamatupidamine: mõlemad arved lähevad 2026. aasta raamatupidamisse – 1 500 € kulusid ja 382,50 € käibemaksu.',
-          'Tulumaks: 1 000 € arvatakse maha 2026. aasta eest, 500 € kuulub 2025. aastasse – 2025. aasta maksustamine on juba lõppenud (31.10.2026), seega jääb üle oikaisuvaatimus hiljemalt 31.12.2028, kui summa ei ole väike (EVL 22 §).',
-          'Tavaline käibemaks: 255 € kuulub 2026. aasta märtsi ja 127,50 € 2025. aasta oktoobri perioodi. Kumbki muudatus on alla 500 €, seega võib need parandada hiljemalt järgmisena tähtpäevaga deklaratsioonis; muidu asendav deklaratsioon kummagi perioodi eest.',
-          'Kassapõhine käibemaks: kogu 382,50 € arvatakse maha 2026. aasta novembri deklaratsioonis.',
+          'Raamatupidamine: mõlemad arved lähevad 2027. aasta raamatupidamisse – 1 500 € kulusid ja 382,50 € käibemaksu.',
+          'Tulumaks: 1 000 € arvatakse maha 2027. aasta eest, 500 € kuulub 2026. aastasse – 2026. aasta maksustamine on selleks ajaks juba lõppenud (31.10.2027), seega jääb üle oikaisuvaatimus hiljemalt 31.12.2029, kui summa ei ole väike (EVL 22 §).',
+          'Tavaline käibemaks: 255 € kuulub 2027. aasta märtsi ja 127,50 € 2026. aasta oktoobri perioodi. Kumbki muudatus on alla 500 €, seega võib need parandada hiljemalt järgmisena tähtpäevaga deklaratsioonis; muidu asendav deklaratsioon kummagi perioodi eest.',
+          'Kassapõhine käibemaks: kogu 382,50 € arvatakse maha 2027. aasta novembri deklaratsioonis.',
         ] },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:7 §, 3:3 § ja 3:4 §', href: SRC.kpl },
@@ -249,7 +252,7 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
       faq: [
         { q: 'Kas vana arve võib kirjendada kuluks maksepäevaga?', a: 'Avatud majandusaasta arve puhul aasta jooksul jah, kuid aruandes kuulub kulu saamise perioodi. Lõppenud aasta arve arvatakse maksustamises maha tolle aasta kuluna.' },
         { q: 'Kas vanu käibemaksudeklaratsioone tuleb parandada?', a: 'Tavalise meetodi korral jah: asendav deklaratsioon selle perioodi eest või, kui maks muutub perioodi kohta kuni 500 €, parandus hiljemalt järgmisena tähtpäevaga deklaratsioonis. Kassapõhise käibemaksu korral ei: mahaarvamine tehakse maksekuu eest.' },
-        { q: 'Kui kaua on parandamiseks aega?', a: 'Nii käibemaksu kui ka tulumaksu puhul 3 aastat asjaomasele aastale järgneva aasta algusest. 2025. aasta kohta kuni 31.12.2028.' },
+        { q: 'Kui kaua on parandamiseks aega?', a: 'Nii käibemaksu kui ka tulumaksu puhul 3 aastat asjaomasele aastale järgneva aasta algusest. 2026. aasta kohta kuni 31.12.2029.' },
       ],
     },
     uk: {
@@ -268,12 +271,12 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
         { t: 'h2', x: 'Податок на прибуток' },
         { t: 'p', x: 'За законом про оподаткування підприємницького доходу витрата належить до того податкового року, коли виник обов’язок її оплатити (EVL 22 §); лише дрібні витрати можна відрахувати в рік оплати. Суттєвий рахунок минулого року відраховується в оподаткуванні минулого року. Якщо декларацію вже подано, до закінчення оподаткування можна подати нову декларацію, а після — вимогу про виправлення (oikaisuvaatimus) протягом 3 років з початку року, що настає за податковим (VML 64 §). Двічі одна витрата не відраховується, навіть якщо вона видна в обліку відкритого року.' },
         { t: 'h2', x: 'Приклад' },
-        { t: 'p', x: 'Фірма, фінансовий рік якої збігається з календарним, у листопаді 2026 року оплачує два рахунки: за березень 2026 року на 1 255 € (1 000 € + ALV 25,5 % 255 €) і за жовтень 2025 року на 627,50 € (500 € + ALV 127,50 €). Звітність за 2025 рік уже складено, а податкову декларацію подано.' },
+        { t: 'p', x: 'Фірма, фінансовий рік якої збігається з календарним, у листопаді 2027 року оплачує два рахунки: за березень 2027 року на 1 255 € (1 000 € + ALV 25,5 % 255 €) і за жовтень 2026 року на 627,50 € (500 € + ALV 127,50 €). Звітність за 2026 рік уже складено, а податкову декларацію подано.' },
         { t: 'ul', items: [
-          'Бухгалтерія: обидва рахунки йдуть в облік 2026 року — 1 500 € витрат і 382,50 € ALV.',
-          'Податок на прибуток: 1 000 € відраховується за 2026 рік, 500 € належать до 2025 року — оподаткування 2025 року вже закінчилося (31.10.2026), тож лишається oikaisuvaatimus не пізніше 31.12.2028, якщо сума не вважається дрібною (EVL 22 §).',
-          'Звичайний ALV: 255 € належать до березня 2026 року, 127,50 € — до жовтня 2025 року. Кожна зміна менша за 500 €, тож їх можна виправити не пізніше декларації, строк подання якої настає наступним; інакше — замінна декларація за кожен період.',
-          'Касовий ALV: усі 382,50 € відраховуються в декларації за листопад 2026 року.',
+          'Бухгалтерія: обидва рахунки йдуть в облік 2027 року — 1 500 € витрат і 382,50 € ALV.',
+          'Податок на прибуток: 1 000 € відраховується за 2027 рік, 500 € належать до 2026 року — оподаткування 2026 року на той час уже закінчилося (31.10.2027), тож лишається oikaisuvaatimus не пізніше 31.12.2029, якщо сума не вважається дрібною (EVL 22 §).',
+          'Звичайний ALV: 255 € належать до березня 2027 року, 127,50 € — до жовтня 2026 року. Кожна зміна менша за 500 €, тож їх можна виправити не пізніше декларації, строк подання якої настає наступним; інакше — замінна декларація за кожен період.',
+          'Касовий ALV: усі 382,50 € відраховуються в декларації за листопад 2027 року.',
         ] },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 1:1 a §, 2:3 §, 2:7 §, 3:3 § ja 3:4 §', href: SRC.kpl },
@@ -291,7 +294,7 @@ export const vanhatOstolaskutMaksettuMyohemmin: Guide = {
       faq: [
         { q: 'Чи можна записати старий рахунок у витрати датою оплати?', a: 'Рахунок поточного фінансового року протягом року — так, але у звітності витрата належить до періоду отримання. Рахунок закритого року для податку відраховується як витрата того року.' },
         { q: 'Чи потрібно виправляти старі декларації ALV?', a: 'За звичайного методу — так: замінна декларація за той період або, якщо податок за період змінюється не більше ніж на 500 €, виправлення не пізніше найближчої за строком декларації. За касового методу — ні: відрахування робиться за місяць оплати.' },
-        { q: 'Скільки часу є на виправлення?', a: 'І для ALV, і для податку на прибуток — 3 роки з початку року, що настає за роком, про який ідеться. Для 2025 року — до 31.12.2028.' },
+        { q: 'Скільки часу є на виправлення?', a: 'І для ALV, і для податку на прибуток — 3 роки з початку року, що настає за роком, про який ідеться. Для 2026 року — до 31.12.2029.' },
       ],
     },
   },

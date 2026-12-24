@@ -84,13 +84,19 @@ const SRC = {
   deadlinesEn: `${VERO}/en/incomes-register/companies-and-organisations/deadlines-for-reporting/`,
 };
 
+// Updated for 2027 (verified 2026-12-24):
+// - Corporate rate: Laki 1099/2026 (finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1099), TVL 124 § 2 mom.: "Yhteisön
+//   tuloveroprosentti on 18."; "Lain 124 §:n 2 momenttia sovelletaan ensimmäisen kerran verovuodelta 2027
+//   toimitettavassa verotuksessa." Same 18 repeated in Laki 1299/2026. Tax year (VML 3 §): "kalenterivuosi tai, jos ...
+//   tilikautena ei ole kalenterivuosi, se tai ne tilikaudet, jotka ovat kalenterivuoden aikana päättyneet" → a
+//   financial year ending in 2027 is taxed at 18 % as a whole, one ending in 2026 at 20 %.
 export const yhdistyksenKirjanpito: Guide = {
   slug: 'yhdistyksen-kirjanpito',
   datePublished: '2026-09-23',
-  dateModified: '2026-09-23',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Yhdistyksen kirjanpito ja tilinpäätös: mitä laki vaatii (2026)',
+      title: 'Yhdistyksen kirjanpito ja tilinpäätös: mitä laki vaatii (2027)',
       description:
         'Yhdistyksen kirjanpito selkeästi: kevennetty tilinpito, tilinpäätös, toiminnantarkastaja vai tilintarkastaja, veroilmoitus 6C, ALV ja tulorekisteri.',
       lead: 'Rekisteröity yhdistys on lähtökohtaisesti kirjanpitovelvollinen kuten yritys, mutta sillä on omat sääntönsä: pienen yhdistyksen kevennetty tilinpito, toiminnantarkastus, yhdistyksen kokous ja yleishyödyllisen yhteisön verotus. Kokosimme, mitä laki vaatii ja mitä hallituksen kannattaa muistaa.',
@@ -117,7 +123,7 @@ export const yhdistyksenKirjanpito: Guide = {
           'Toiminnantarkastaja tarkastaa yhdistyksen talouden ja hallinnon toiminnan edellyttämässä laajuudessa ja antaa kirjallisen toiminnantarkastuskertomuksen kokoukselle, joka päättää tilinpäätöksestä.',
         ] },
         { t: 'h2', x: 'Yleishyödyllisen yhdistyksen tulovero' },
-        { t: 'p', x: 'Yleishyödyllinen yhdistys maksaa tuloveroa vain elinkeinotoiminnan tulosta sekä kiinteistön tulosta, jos kiinteistöä on käytetty muuhun kuin yleiseen tai yleishyödylliseen tarkoitukseen. Yhdistys, joka ei ole yleishyödyllinen, on verovelvollinen kaikista tuloistaan. Elinkeinotulon veroprosentti on 20 %.' },
+        { t: 'p', x: 'Yleishyödyllinen yhdistys maksaa tuloveroa vain elinkeinotoiminnan tulosta sekä kiinteistön tulosta, jos kiinteistöä on käytetty muuhun kuin yleiseen tai yleishyödylliseen tarkoitukseen. Yhdistys, joka ei ole yleishyödyllinen, on verovelvollinen kaikista tuloistaan. Elinkeinotulon veroprosentti on 18 % verovuodesta 2027 alkaen (verovuonna 2026: 20 %).' },
         { t: 'p', x: 'Verovapaita ovat muun muassa jäsenmaksut, lahjoitukset ja yleishyödylliseen toimintaan saadut avustukset. Myös yhdistyksen omien tilaisuuksien, kuten arpajaisten, myyjäisten ja urheilukilpailujen, tulot ovat lähtökohtaisesti verovapaita, jos tulo hankitaan yleishyödyllisen toiminnan rahoittamiseksi eikä toiminta täytä elinkeinotoiminnan tunnusmerkkejä. Jos yhdistys esimerkiksi järjestää toistuvasti tarjoilua muiden tapahtumiin, toiminta on yleensä elinkeinotoimintaa.' },
         { t: 'note', x: 'Kirjanpidon kannalta tärkeintä: yleishyödyllisen toiminnan, varainhankinnan, elinkeinotoiminnan ja kiinteistön tuotot ja kulut on eriteltävä sekä kirjanpidossa että veroilmoituksella. Kun erittely tehdään tositteittain koko vuoden ajan, tilinpäätös ja veroilmoitus valmistuvat ilman jälkikäteistä selvittelyä.' },
         { t: 'h2', x: 'Milloin yhdistyksen on annettava veroilmoitus?' },
@@ -165,7 +171,7 @@ export const yhdistyksenKirjanpito: Guide = {
       ],
     },
     ru: {
-      title: 'Бухгалтерия ассоциации (ry) в Финляндии: что обязательно по закону (2026)',
+      title: 'Бухгалтерия ассоциации (ry) в Финляндии: что обязательно по закону (2027)',
       description:
         'Бухгалтерия ассоциации (ry): упрощённый учёт, годовой отчёт, ревизор или аудитор, декларация 6C, ALV и Tulorekisteri — со ссылками на закон.',
       lead: 'Зарегистрированная ассоциация (ry), как правило, обязана вести бухгалтерию так же, как компания, но у неё свои правила: упрощённый учёт для маленьких ассоциаций, ревизия деятельности, общее собрание и налоги общественно полезной организации. Собрали, что требует закон и о чём стоит помнить правлению.',
@@ -192,7 +198,7 @@ export const yhdistyksenKirjanpito: Guide = {
           'Ревизор проверяет финансы и управление ассоциации в том объёме, которого требует её деятельность, и даёт письменный отчёт о проверке (toiminnantarkastuskertomus) собранию, которое утверждает годовой отчёт.',
         ] },
         { t: 'h2', x: 'Налог на прибыль общественно полезной ассоциации' },
-        { t: 'p', x: 'Общественно полезная ассоциация (yleishyödyllinen yhdistys) платит налог на прибыль только с дохода от предпринимательской деятельности (elinkeinotoiminta) и с дохода от недвижимости, если та использовалась не для общих или общественно полезных целей. Ассоциация, которая не считается общественно полезной, платит налог со всех доходов. Ставка налога на предпринимательский доход — 20 %.' },
+        { t: 'p', x: 'Общественно полезная ассоциация (yleishyödyllinen yhdistys) платит налог на прибыль только с дохода от предпринимательской деятельности (elinkeinotoiminta) и с дохода от недвижимости, если та использовалась не для общих или общественно полезных целей. Ассоциация, которая не считается общественно полезной, платит налог со всех доходов. Ставка налога на предпринимательский доход — 18 % начиная с налогового 2027 года (за 2026 год — 20 %).' },
         { t: 'p', x: 'Не облагаются, в частности, членские взносы, пожертвования и гранты на общественно полезную деятельность. Доходы от собственных мероприятий ассоциации — лотерей, ярмарок, спортивных соревнований — в принципе тоже не облагаются, если их получают для финансирования общественно полезной деятельности и деятельность не имеет признаков предпринимательской. Но если ассоциация, например, регулярно организует питание на чужих мероприятиях, это обычно уже предпринимательская деятельность.' },
         { t: 'note', x: 'Главное для бухгалтерии: доходы и расходы общественно полезной деятельности, сбора средств (varainhankinta), предпринимательской деятельности и недвижимости нужно разделять — и в бухгалтерии, и в налоговой декларации. Если разносить их по документам весь год, годовой отчёт и декларация готовятся без разбирательств задним числом.' },
         { t: 'h2', x: 'Когда ассоциация подаёт налоговую декларацию?' },
@@ -240,7 +246,7 @@ export const yhdistyksenKirjanpito: Guide = {
       ],
     },
     en: {
-      title: 'Bookkeeping for a Finnish association (ry): what the law requires (2026)',
+      title: 'Bookkeeping for a Finnish association (ry): what the law requires (2027)',
       description:
         'Association bookkeeping in Finland: simplified accounts, financial statements, operations auditor or auditor, tax return 6C, VAT and the Incomes Register.',
       lead: 'A registered association (ry) generally has to keep books just like a company, but its rules differ: simplified accounts for small associations, the operations audit, the general meeting and the taxation of non-profit organisations. Here is what the law requires and what the board should keep in mind.',
@@ -267,7 +273,7 @@ export const yhdistyksenKirjanpito: Guide = {
           'The operations auditor reviews the association’s finances and administration to the extent its activities require and gives a written report (toiminnantarkastuskertomus) to the meeting that decides on the financial statements.',
         ] },
         { t: 'h2', x: 'Income tax of a non-profit association' },
-        { t: 'p', x: 'A non-profit association (yleishyödyllinen yhdistys) pays income tax only on business income and on income from real estate if the property has been used for purposes other than general or public benefit. An association that does not qualify as non-profit is taxed on all its income. The tax rate on business income is 20%.' },
+        { t: 'p', x: 'A non-profit association (yleishyödyllinen yhdistys) pays income tax only on business income and on income from real estate if the property has been used for purposes other than general or public benefit. An association that does not qualify as non-profit is taxed on all its income. The tax rate on business income is 18% from tax year 2027 (20% for tax year 2026).' },
         { t: 'p', x: 'Tax-exempt income includes membership fees, donations and grants received for non-profit activities. Income from the association’s own events – such as raffles, bazaars and sports competitions – is in principle also tax-exempt if it is raised to fund non-profit activities and the activity does not have the characteristics of a business. If the association, for example, regularly provides catering at other organisers’ events, that is usually business.' },
         { t: 'note', x: 'The key point for bookkeeping: income and expenses from non-profit activities, fundraising (varainhankinta), business and real estate must be kept separate both in the books and in the tax return. When this is done document by document throughout the year, the financial statements and the tax return are ready without after-the-fact detective work.' },
         { t: 'h2', x: 'When must an association file a tax return?' },
@@ -315,7 +321,7 @@ export const yhdistyksenKirjanpito: Guide = {
       ],
     },
     et: {
-      title: 'Ühingu (ry) raamatupidamine Soomes: mida seadus nõuab (2026)',
+      title: 'Ühingu (ry) raamatupidamine Soomes: mida seadus nõuab (2027)',
       description:
         'Soome ühingu raamatupidamine: lihtsustatud arvestus, raamatupidamise aastaaruanne, revident või audiitor, tuludeklaratsioon 6C, käibemaks ja tuluregister.',
       lead: 'Registreeritud ühing (ry) peab üldjuhul raamatupidamist nagu ettevõte, kuid tal on omad reeglid: väikese ühingu lihtsustatud arvestus, tegevuse revisjon, üldkoosolek ja üldkasuliku ühenduse maksustamine. Kogusime kokku, mida seadus nõuab ja mida juhatus peaks meeles pidama.',
@@ -342,7 +348,7 @@ export const yhdistyksenKirjanpito: Guide = {
           'Revident kontrollib ühingu majandust ja juhtimist ühingu tegevuse laadi arvestades vajalikus ulatuses ning esitab kirjaliku revisjoniaruande (toiminnantarkastuskertomus) koosolekule, mis otsustab aastaaruande üle.',
         ] },
         { t: 'h2', x: 'Üldkasuliku ühingu tulumaks' },
-        { t: 'p', x: 'Üldkasulik ühing (yleishyödyllinen yhdistys) maksab tulumaksu ainult ettevõtlustulult (elinkeinotulo) ning kinnisvaratulult juhul, kui kinnisvara on kasutatud muuks kui üldiseks või üldkasulikuks otstarbeks. Ühing, mis ei ole üldkasulik, maksab tulumaksu kogu oma tulult. Ettevõtlustulu maksumäär on 20%.' },
+        { t: 'p', x: 'Üldkasulik ühing (yleishyödyllinen yhdistys) maksab tulumaksu ainult ettevõtlustulult (elinkeinotulo) ning kinnisvaratulult juhul, kui kinnisvara on kasutatud muuks kui üldiseks või üldkasulikuks otstarbeks. Ühing, mis ei ole üldkasulik, maksab tulumaksu kogu oma tulult. Ettevõtlustulu maksumäär on alates maksuaastast 2027 18% (2026. aasta eest 20%).' },
         { t: 'p', x: 'Maksuvabad on näiteks liikmemaksud, annetused ja üldkasulikuks tegevuseks saadud toetused. Ka ühingu enda ürituste – näiteks loteriide, laatade ja spordivõistluste – tulu on põhimõtteliselt maksuvaba, kui see saadakse üldkasuliku tegevuse rahastamiseks ja tegevusel ei ole ettevõtluse tunnuseid. Kui ühing aga näiteks korraldab korduvalt toitlustust teiste üritustel, on see tavaliselt ettevõtlus.' },
         { t: 'note', x: 'Raamatupidamise jaoks kõige tähtsam: üldkasuliku tegevuse, vahendite kogumise (varainhankinta), ettevõtluse ja kinnisvara tulud ja kulud tuleb eristada nii raamatupidamises kui ka tuludeklaratsioonis. Kui seda tehakse dokumendi kaupa kogu aasta jooksul, valmivad aastaaruanne ja deklaratsioon ilma tagantjärele selgitamiseta.' },
         { t: 'h2', x: 'Millal peab ühing tuludeklaratsiooni esitama?' },
@@ -390,7 +396,7 @@ export const yhdistyksenKirjanpito: Guide = {
       ],
     },
     uk: {
-      title: 'Бухгалтерія асоціації (ry) у Фінляндії: що обовʼязково за законом (2026)',
+      title: 'Бухгалтерія асоціації (ry) у Фінляндії: що обовʼязково за законом (2027)',
       description:
         'Бухгалтерія асоціації (ry): спрощений облік, річний звіт, ревізор чи аудитор, декларація 6C, ПДВ і Tulorekisteri — з посиланнями на закон.',
       lead: 'Зареєстрована асоціація (ry), як правило, зобовʼязана вести бухгалтерію так само, як компанія, але в неї свої правила: спрощений облік для малих асоціацій, ревізія діяльності, загальні збори й оподаткування суспільно корисної організації. Зібрали, чого вимагає закон і про що варто памʼятати правлінню.',
@@ -417,7 +423,7 @@ export const yhdistyksenKirjanpito: Guide = {
           'Ревізор перевіряє фінанси й управління асоціації в обсязі, якого вимагає її діяльність, і подає письмовий звіт про перевірку (toiminnantarkastuskertomus) зборам, які затверджують річний звіт.',
         ] },
         { t: 'h2', x: 'Податок на прибуток суспільно корисної асоціації' },
-        { t: 'p', x: 'Суспільно корисна асоціація (yleishyödyllinen yhdistys) сплачує податок на прибуток лише з доходу від підприємницької діяльності (elinkeinotoiminta) та з доходу від нерухомості, якщо її використовували не для загальних або суспільно корисних цілей. Асоціація, яка не вважається суспільно корисною, сплачує податок з усіх доходів. Ставка податку на підприємницький дохід — 20 %.' },
+        { t: 'p', x: 'Суспільно корисна асоціація (yleishyödyllinen yhdistys) сплачує податок на прибуток лише з доходу від підприємницької діяльності (elinkeinotoiminta) та з доходу від нерухомості, якщо її використовували не для загальних або суспільно корисних цілей. Асоціація, яка не вважається суспільно корисною, сплачує податок з усіх доходів. Ставка податку на підприємницький дохід — 18 % починаючи з податкового 2027 року (за 2026 рік — 20 %).' },
         { t: 'p', x: 'Не оподатковуються, зокрема, членські внески, пожертви та гранти на суспільно корисну діяльність. Доходи від власних заходів асоціації — лотерей, ярмарків, спортивних змагань — у принципі теж не оподатковуються, якщо їх отримують для фінансування суспільно корисної діяльності й діяльність не має ознак підприємницької. Але якщо асоціація, наприклад, регулярно організовує харчування на чужих заходах, це зазвичай уже підприємницька діяльність.' },
         { t: 'note', x: 'Головне для бухгалтерії: доходи й витрати суспільно корисної діяльності, збору коштів (varainhankinta), підприємницької діяльності та нерухомості треба розділяти — і в бухгалтерії, і в податковій декларації. Якщо розносити їх за документами весь рік, річний звіт і декларація готуються без зʼясувань заднім числом.' },
         { t: 'h2', x: 'Коли асоціація подає податкову декларацію?' },

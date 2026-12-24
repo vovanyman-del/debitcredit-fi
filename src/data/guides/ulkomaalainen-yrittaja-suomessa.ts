@@ -1,5 +1,13 @@
 import type { Guide } from './types';
 
+// Updated for 2027 (verified 2026-12-24):
+// - Vero, 30.11.2026 (https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/yhteisoveroprosentti-alenee-ja-elinkeinotoiminnan-tappioiden-vahentamisaika-pitenee/):
+//   "Yhteisöveroprosentti alenee 20 prosentista 18 prosenttiin verovuonna 2027."; "Uutta 18 prosentin verokantaa sovelletaan
+//   ensimmäisen kerran verovuodelta 2027 toimitettavassa verotuksessa."
+// - PRH fees for 2027: NOT published on 24.12.2026 (prh.fi price list "Viimeksi päivitetty 01.01.2026"; the 2027 decree
+//   VN/33390/2026 is only a draft; decree 1216/2025 covers 2026). The 2026 amounts stay, labelled as 2026. Update them when
+//   the 2027 decree is issued.
+//
 // Facts verified 2026-11-05, verbatim, against Finlex (consolidated Finnish texts), prh.fi, vero.fi and
 // suomi.fi (page update date in brackets where the page shows one). migri.fi and Business Finland were
 // used for research only and are deliberately not linked; Migri's site refused automated fetches, so the
@@ -166,13 +174,13 @@ const SRC = {
 export const ulkomaalainenYrittajaSuomessa: Guide = {
   slug: 'ulkomaalainen-yrittaja-suomessa',
   datePublished: '2026-11-09',
-  dateModified: '2026-11-09',
+  dateModified: '2027-01-01',
   content: {
     fi: {
       title: 'Ulkomaalainen yrittäjä Suomessa: Y-tunnus, oleskelulupa, pankkitili ja verot',
       description:
-        'Näin ulkomaalainen perustaa toiminimen tai osakeyhtiön Suomeen 2026: oleskelulupa, ETA-asuinpaikka, PRH:n lupa, Y-tunnus, pankkitili ja verot.',
-      lead: 'Suomessa yrityksen voi perustaa myös ulkomaan kansalainen, mutta matkalla on kaksi erillistä kysymystä: saatko oleskella ja tehdä työtä Suomessa, ja saatko harjoittaa elinkeinoa ja rekisteröidä yrityksen. Ensimmäiseen vastaa Maahanmuuttovirasto, toiseen Patentti- ja rekisterihallitus (PRH) ja Verohallinto. Kokosimme vuoden 2026 säännöt, maksut ja muistilistan.',
+        'Näin ulkomaalainen perustaa toiminimen tai osakeyhtiön Suomeen 2027: oleskelulupa, ETA-asuinpaikka, PRH:n lupa, Y-tunnus, pankkitili ja verot.',
+      lead: 'Suomessa yrityksen voi perustaa myös ulkomaan kansalainen, mutta matkalla on kaksi erillistä kysymystä: saatko oleskella ja tehdä työtä Suomessa, ja saatko harjoittaa elinkeinoa ja rekisteröidä yrityksen. Ensimmäiseen vastaa Maahanmuuttovirasto, toiseen Patentti- ja rekisterihallitus (PRH) ja Verohallinto. Kokosimme vuoden 2027 säännöt, maksut ja muistilistan.',
       body: [
         { t: 'h2', x: 'Kuka saa perustaa yrityksen Suomeen?' },
         { t: 'p', x: 'Elinkeinotoimintalain (565/2023) mukaan oikeus harjoittaa elinkeinoa riippuu asuinpaikasta, ei kansalaisuudesta. Luonnollinen henkilö, jonka asuinpaikka on Euroopan talousalueella (ETA), saa harjoittaa elinkeinoa ilman erillistä lupaa. ETA:n ulkopuolella asuva tarvitsee PRH:n luvan. Oleskeluoikeus on eri asia: siitä päättää Maahanmuuttovirasto (Migri).' },
@@ -188,20 +196,20 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'note', x: 'Oleskelulupien ehdot, maksut ja käsittelyajat muuttuvat, ja ne ratkaistaan aina tapauskohtaisesti. Tarkista oma tilanteesi Maahanmuuttovirastosta ennen kuin teet sitoumuksia, kuten vuokrasopimuksia tai laitehankintoja.' },
         { t: 'h2', x: 'Kun asut ETA:n ulkopuolella: PRH:n luvat' },
         { t: 'h3', x: 'Toiminimi' },
-        { t: 'p', x: 'Jos pysyvä asuinpaikkasi on ETA:n ulkopuolella, tarvitset PRH:n luvan ennen kuin voit tehdä toiminimen perustamisilmoituksen. Hakemus maksaa 150 euroa ja laskutuslisä 6,50 euroa. Tällöin toiminimi on pakko merkitä kaupparekisteriin, ja sillä on oltava Suomessa asuva edustaja, joka voi ottaa vastaan haasteita ja muita tiedoksiantoja. PRH:n julkaistu käytäntö mainitsee vain Sveitsissä pysyvästi asuvat, joille lupia on myönnetty Luganon sopimuksen perusteella. Muut tapaukset ratkaistaan tapauskohtaisesti. Elinkeinotoimintalain 3 §:n 2 momentin mukaan PRH:n on myönnettävä lupa, jos elinkeinonharjoittaja on antamansa selvityksen perusteella tavoitettavissa yritystoiminnan velvoitteiden täyttämistä varten. Esimerkiksi Venäjällä asuvan kannattaa silti varautua siihen, ettei lupaa myönnetä.' },
+        { t: 'p', x: 'Jos pysyvä asuinpaikkasi on ETA:n ulkopuolella, tarvitset PRH:n luvan ennen kuin voit tehdä toiminimen perustamisilmoituksen. Hakemus maksaa 150 euroa ja laskutuslisä 6,50 euroa (vuoden 2026 hinnasto). Tällöin toiminimi on pakko merkitä kaupparekisteriin, ja sillä on oltava Suomessa asuva edustaja, joka voi ottaa vastaan haasteita ja muita tiedoksiantoja. PRH:n julkaistu käytäntö mainitsee vain Sveitsissä pysyvästi asuvat, joille lupia on myönnetty Luganon sopimuksen perusteella. Muut tapaukset ratkaistaan tapauskohtaisesti. Elinkeinotoimintalain 3 §:n 2 momentin mukaan PRH:n on myönnettävä lupa, jos elinkeinonharjoittaja on antamansa selvityksen perusteella tavoitettavissa yritystoiminnan velvoitteiden täyttämistä varten. Esimerkiksi Venäjällä asuvan kannattaa silti varautua siihen, ettei lupaa myönnetä.' },
         { t: 'h3', x: 'Osakeyhtiö' },
         { t: 'ul', items: [
           'Osakeyhtiölain mukaan vähintään yhdellä hallituksen jäsenellä on oltava asuinpaikka ETA:ssa, jollei PRH myönnä poikkeusta. Jos hallituksessa on alle kolme jäsentä, sillä on oltava varajäsen.',
           'PRH:n käytännössä vähintään yhden varsinaisen jäsenen ja, jos varajäseniä on, myös vähintään yhden varajäsenen on asuttava ETA:ssa. Muuten lupa tarvitaan kaikille varsinaisille jäsenille tai kaikille varajäsenille.',
           'Jos yhtiöllä on toimitusjohtaja, hänen ja hänen mahdollisen sijaisensa on asuttava ETA:ssa tai heille on haettava PRH:n lupa.',
-          'Lupa maksaa 150 euroa jokaista henkilöä kohden, jolle sitä haetaan, ja lisäksi peritään 6,50 euron laskutuslisä hakemusta kohden. Kolmelle hallituksen jäsenelle maksu on siis 450 euroa ja 6,50 euron laskutuslisä.',
+          'Lupa maksaa vuoden 2026 hinnaston mukaan 150 euroa jokaista henkilöä kohden, jolle sitä haetaan, ja lisäksi peritään 6,50 euron laskutuslisä hakemusta kohden. Kolmelle hallituksen jäsenelle maksu on siis 450 euroa ja 6,50 euron laskutuslisä.',
           'PRH ei myönnä lupaa esimerkiksi, jos kaikki hallituksen jäsenet asuvat Venäjällä tai Australiassa, tai jos ainoa varsinainen jäsen asuu Australiassa ja varajäsen Suomessa. Suomessa asuva varajäsen ei siis yksin ratkaise asiaa.',
           'Yhtiöllä on oltava Suomessa asuva edustaja haasteita varten, ellei kaupparekisteriin ole merkitty ETA:ssa asuvaa hallituksen jäsentä, varajäsentä, toimitusjohtajaa, edustamiseen oikeutettua tai prokuristia.',
         ] },
         { t: 'h2', x: 'Y-tunnus ja rekisterit' },
         { t: 'ol', items: [
-          'Toiminimi: Y-tunnuksen voi hakea OmaVerossa, jolloin yritys merkitään vain Verohallinnon rekistereihin. Kaupparekisteriin ilmoittautuminen YTJ-palvelussa maksaa 75 euroa, ja se on pakollinen, jos asut ETA:n ulkopuolella. Toiminimi voi edelleen tehdä ilmoituksen myös paperilomakkeella Y3.',
-          'Osakeyhtiö perustetaan aina YTJ-palvelussa, ja vuodesta 2026 alkaen vain sähköisesti. Ohjattu perustaminen maksaa 300 euroa, mutta se edellyttää muun muassa, että kaikilla ilmoitettavilla henkilöillä on suomalainen henkilötunnus. Muuten käytetään tavallista perustamisilmoitusta, joka maksaa 400 euroa. Ilmoitus on tehtävä kolmen kuukauden kuluessa perustamissopimuksen allekirjoittamisesta, muuten perustaminen raukeaa.',
+          'Toiminimi: Y-tunnuksen voi hakea OmaVerossa, jolloin yritys merkitään vain Verohallinnon rekistereihin. Kaupparekisteriin ilmoittautuminen YTJ-palvelussa maksaa 75 euroa (vuoden 2026 hinnasto), ja se on pakollinen, jos asut ETA:n ulkopuolella. Toiminimi voi edelleen tehdä ilmoituksen myös paperilomakkeella Y3.',
+          'Osakeyhtiö perustetaan aina YTJ-palvelussa, ja vuodesta 2026 alkaen vain sähköisesti. Ohjattu perustaminen maksaa 300 euroa, mutta se edellyttää muun muassa, että kaikilla ilmoitettavilla henkilöillä on suomalainen henkilötunnus. Muuten käytetään tavallista perustamisilmoitusta, joka maksaa 400 euroa (hinnat vuoden 2026 hinnastosta). Ilmoitus on tehtävä kolmen kuukauden kuluessa perustamissopimuksen allekirjoittamisesta, muuten perustaminen raukeaa.',
           'Ennakkoperintärekisteri: vapaaehtoinen, mutta ilman sitä asiakkaasi joutuu pidättämään työkorvauksesta veroa (yhtiöltä 13 %, verokortitta toimivalta yksityiseltä elinkeinonharjoittajalta 60 %). Aloittavan yrittäjän voi olla vaikea saada toimeksiantoja ilman rekisteriä.',
           'Arvonlisäverorekisteri: pakollinen, kun liikevaihto ylittää 20 000 euroa kalenterivuodessa. Vero on maksettava rajan ylittymisestä alkaen, joten ilmoittaudu hyvissä ajoin. Yleinen verokanta on 25,5 %. Alle rajan voit hakeutua rekisteriin vapaaehtoisesti.',
           'Työnantajarekisteri: vain, jos olet säännöllinen työnantaja, esimerkiksi kun maksat palkkaa vakituisesti vähintään kahdelle työntekijälle. Älä ilmoittaudu, jos yrityksessä työskentelevät vain sinä, puolisosi tai alle 15-vuotias lapsesi.',
@@ -229,7 +237,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Asut verotuksessa Suomessa, jos sinulla on täällä varsinainen asunto ja koti tai oleskelet täällä jatkuvasti yli kuusi kuukautta. Tilapäinen poissaolo ei katkaise oleskelua. Silloin maksat Suomeen veroa kaikista tuloistasi, myös ulkomaisista. Verosopimus voi vaikuttaa siihen, kumpi valtio saa verottaa.',
           'Toiminimen tulos on henkilökohtaista tuloasi, ja sitä verotetaan progressiivisesti. Itsellesi et voi maksaa palkkaa. Ennakkoveroa et saa automaattisesti, vaan sinun on haettava sitä itse OmaVerossa.',
-          'Osakeyhtiö maksaa voitostaan 20 % yhteisöveroa. Henkilökohtaista veroa maksat, kun nostat yhtiöstä palkkaa tai osinkoa.',
+          'Osakeyhtiö maksaa voitostaan yhteisöveroa 18 % verovuodesta 2027 alkaen (verovuonna 2026 vielä 20 %). Henkilökohtaista veroa maksat, kun nostat yhtiöstä palkkaa tai osinkoa.',
           'YEL-vakuutus on pakollinen Suomessa asuvalle ja toimivalle yrittäjälle, ja myös EU- tai ETA-maassa asuvalle, jos häneen sovelletaan Suomen sosiaaliturvalainsäädäntöä. Sen, minkä maan vakuutukseen kuulut, ratkaisevat EU:n säännöt. Vakuutus on otettava kuuden kuukauden kuluessa toiminnan alkamisesta. Rajat ja maksut on koottu erilliseen YEL-oppaaseemme.',
           'Jos toimit Suomessa virolaisen OÜ:n kautta, verotus ja rekisteröinti menevät toisin. Siitä kerrotaan erillisessä oppaassamme Virolainen OÜ Suomessa.',
         ] },
@@ -237,7 +245,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Taloudellisia sitoumuksia, kuten vuokrasopimuksia, hankintoja tai asiakassopimuksia, tehdään ennen kuin oma lupareitti on tarkistettu Maahanmuuttovirastosta. Yritys on yleensä rekisteröitävä ennen yrittäjän oleskeluluvan myöntämistä, mutta pelkkä Y-tunnus ei anna oikeutta oleskella Suomessa.',
           'Oletetaan, että Suomen kansalaisuus tai Suomessa asuva varajäsen riittää. PRH:n luvan tarve määräytyy asuinpaikan ja hallituksen kokoonpanon mukaan.',
-          'Ohjattu 300 euron perustaminen valitaan, vaikka jollakulla ei ole suomalaista henkilötunnusta.',
+          'Ohjattu perustaminen valitaan, vaikka jollakulla ei ole suomalaista henkilötunnusta.',
           'Perustamisilmoitus jää tekemättä kolmessa kuukaudessa perustamissopimuksesta, ja perustaminen raukeaa.',
           'Ennakkoveroa ei haeta, ja verot tulevat maksettavaksi kerralla jäännösverona.',
           'Arvonlisäverorekisteriin ilmoittaudutaan vasta, kun 20 000 euron raja on jo ylittynyt.',
@@ -256,7 +264,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
           'Ota YEL-vakuutus kuuden kuukauden kuluessa ja harkitse muut vakuutukset.',
           'Järjestä kirjanpito ennen ensimmäistä laskua ja säilytä kaikki tositteet.',
         ] },
-        { t: 'note', x: 'Tiedot on tarkistettu marraskuussa 2026: PRH:n perustamismaksut 75 euroa (toiminimi), 300 tai 400 euroa (osakeyhtiö) ja ETA:n ulkopuolella asuvan lupahakemus 150 euroa ja 6,50 euron laskutuslisä, alv-rekisteröinnin raja 20 000 euroa ja yhteisövero 20 %. Lähteet: elinkeinotoimintalaki (565/2023), osakeyhtiölaki (624/2006), tuloverolaki (1535/1992), rahanpesulaki (444/2017), PRH, Verohallinto ja Suomi.fi. Oleskeluluvista päättää Maahanmuuttovirasto.' },
+        { t: 'note', x: 'Tiedot on tarkistettu joulukuussa 2026: PRH:n vuoden 2026 perustamismaksut 75 euroa (toiminimi), 300 tai 400 euroa (osakeyhtiö) ja ETA:n ulkopuolella asuvan lupahakemus 150 euroa ja 6,50 euron laskutuslisä, alv-rekisteröinnin raja 20 000 euroa ja yhteisövero 18 % verovuonna 2027 (20 % verovuonna 2026). PRH:n vuoden 2027 maksuja ei ollut vielä vahvistettu, joten tarkista hinta PRH:n hinnastosta ennen ilmoitusta. Lähteet: elinkeinotoimintalaki (565/2023), osakeyhtiölaki (624/2006), tuloverolaki (1535/1992), rahanpesulaki (444/2017), PRH, Verohallinto ja Suomi.fi. Oleskeluluvista päättää Maahanmuuttovirasto.' },
         { t: 'h2', x: 'Autamme aloittamaan oikein' },
         { t: 'p', x: 'Tilitoimisto Debit Credit auttaa ulkomaalaisia yrittäjiä valitsemaan yritysmuodon, tekemään perustamisilmoituksen ja rekisteröinnit sekä hakemaan ennakkoveron. Hoidamme kirjanpidon, alv-ilmoitukset ja tilinpäätöksen, ja asiakkaamme voivat toimittaa kuitit Vaavo-sovelluksen kautta. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä jo ennen perustamista, niin käydään vaiheet läpi yhdessä.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -280,8 +288,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
       ],
       faq: [
         { q: 'Tarvitseeko EU-kansalainen oleskeluluvan ollakseen yrittäjä Suomessa?', a: 'Ei tarvitse. Jos oleskelet Suomessa yli kolme kuukautta, rekisteröi oleskeluoikeutesi Maahanmuuttovirastossa. Yrityksen voit perustaa samoin kuin suomalainen, ja ETA:ssa asuva ei tarvitse PRH:n lupaa.' },
-        { q: 'Voinko perustaa toiminimen Suomeen, jos asun Venäjällä?', a: 'Tarvitset ensin PRH:n luvan (150 euroa ja 6,50 euron laskutuslisä), kaupparekisteriin merkinnän ja Suomessa asuvan edustajan. PRH:n julkaistu käytäntö mainitsee vain Sveitsissä asuvat, ja muut tapaukset ratkaistaan tapauskohtaisesti. Lain mukaan lupa on myönnettävä, jos olet selvityksesi perusteella tavoitettavissa yritystoiminnan velvoitteiden täyttämistä varten, mutta varaudu siihen, ettei lupaa myönnetä. Suomeen muuttamiseen tarvitset lisäksi oleskeluluvan.' },
-        { q: 'Voiko osakeyhtiön perustaa ilman suomalaista henkilötunnusta?', a: 'Voi, mutta ohjattu 300 euron perustaminen ei silloin käy. Tehdään tavallinen 400 euron perustamisilmoitus, jonka voi PRH:n mukaan tehdä valtuutettu yhteyshenkilö, vastuuhenkilö tietyn EU-maan (esimerkiksi Viron) tunnistusvälineellä tai suomalainen asianajaja. Lisäksi vähintään yhden hallituksen jäsenen ja mahdollisen toimitusjohtajan on asuttava ETA:ssa tai heille tarvitaan PRH:n lupa.' },
+        { q: 'Voinko perustaa toiminimen Suomeen, jos asun Venäjällä?', a: 'Tarvitset ensin PRH:n luvan (150 euroa ja 6,50 euron laskutuslisä vuoden 2026 hinnaston mukaan), kaupparekisteriin merkinnän ja Suomessa asuvan edustajan. PRH:n julkaistu käytäntö mainitsee vain Sveitsissä asuvat, ja muut tapaukset ratkaistaan tapauskohtaisesti. Lain mukaan lupa on myönnettävä, jos olet selvityksesi perusteella tavoitettavissa yritystoiminnan velvoitteiden täyttämistä varten, mutta varaudu siihen, ettei lupaa myönnetä. Suomeen muuttamiseen tarvitset lisäksi oleskeluluvan.' },
+        { q: 'Voiko osakeyhtiön perustaa ilman suomalaista henkilötunnusta?', a: 'Voi, mutta ohjattu perustaminen ei silloin käy. Tehdään tavallinen perustamisilmoitus (400 euroa vuonna 2026), jonka voi PRH:n mukaan tehdä valtuutettu yhteyshenkilö, vastuuhenkilö tietyn EU-maan (esimerkiksi Viron) tunnistusvälineellä tai suomalainen asianajaja. Lisäksi vähintään yhden hallituksen jäsenen ja mahdollisen toimitusjohtajan on asuttava ETA:ssa tai heille tarvitaan PRH:n lupa.' },
         { q: 'Milloin minun on ilmoittauduttava arvonlisäverorekisteriin?', a: 'Kun liikevaihto ylittää 20 000 euroa kalenterivuodessa. Vero on maksettava rajan ylittymisestä alkaen, joten ilmoittaudu ennen kuin raja ylittyy. Rekisteriin voi hakeutua myös vapaaehtoisesti.' },
         { q: 'Milloin maksan veroa Suomeen kaikista tuloistani?', a: 'Kun sinulla on Suomessa varsinainen asunto ja koti tai oleskelet täällä jatkuvasti yli kuusi kuukautta. Lyhyet matkat ulkomaille eivät katkaise oleskelua. Verosopimus voi rajoittaa Suomen verotusoikeutta.' },
       ],
@@ -289,8 +297,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
     ru: {
       title: 'Иностранный предприниматель в Финляндии: Y-tunnus, вид на жительство, банковский счёт и налоги',
       description:
-        'Как иностранцу открыть toiminimi или Oy в Финляндии в 2026 году: ВНЖ, проживание в ЕЭЗ, разрешение PRH, Y-tunnus, банковский счёт и налоги.',
-      lead: 'Открыть фирму в Финляндии может и иностранец, но на пути два отдельных вопроса: можете ли вы жить и работать в Финляндии и можете ли вы вести предпринимательскую деятельность и зарегистрировать компанию. На первый отвечает Миграционная служба (Maahanmuuttovirasto, Migri), на второй — Патентно-регистрационное ведомство (PRH) и Налоговая (Verohallinto). Собрали правила, сборы и пошаговый список на 2026 год.',
+        'Как иностранцу открыть toiminimi или Oy в Финляндии в 2027 году: ВНЖ, проживание в ЕЭЗ, разрешение PRH, Y-tunnus, банковский счёт и налоги.',
+      lead: 'Открыть фирму в Финляндии может и иностранец, но на пути два отдельных вопроса: можете ли вы жить и работать в Финляндии и можете ли вы вести предпринимательскую деятельность и зарегистрировать компанию. На первый отвечает Миграционная служба (Maahanmuuttovirasto, Migri), на второй — Патентно-регистрационное ведомство (PRH) и Налоговая (Verohallinto). Собрали правила, сборы и пошаговый список на 2027 год.',
       body: [
         { t: 'h2', x: 'Кто может открыть фирму в Финляндии' },
         { t: 'p', x: 'По закону о предпринимательской деятельности (elinkeinotoimintalaki 565/2023) право вести бизнес зависит от места проживания, а не от гражданства. Физическое лицо, которое живёт в Европейской экономической зоне (ЕЭЗ), может вести деятельность без особого разрешения. Живущему за пределами ЕЭЗ нужно разрешение PRH. Право на пребывание — отдельный вопрос, его решает Migri.' },
@@ -306,20 +314,20 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'note', x: 'Условия, сборы и сроки рассмотрения видов на жительство меняются, и решение всегда принимается индивидуально. Проверьте свою ситуацию в Migri до того, как брать на себя обязательства — подписывать договор аренды или покупать оборудование.' },
         { t: 'h2', x: 'Если вы живёте вне ЕЭЗ: разрешения PRH' },
         { t: 'h3', x: 'Toiminimi (индивидуальный предприниматель)' },
-        { t: 'p', x: 'Если ваше постоянное место жительства находится за пределами ЕЭЗ, разрешение PRH нужно получить до подачи заявления о регистрации toiminimi. Заявление стоит 150 € плюс 6,50 € за выставление счёта. В этом случае toiminimi обязательно вносится в торговый реестр, и у него должен быть представитель, живущий в Финляндии, который принимает повестки и другие уведомления. В опубликованной практике PRH упомянуты только постоянные жители Швейцарии, которым разрешения выдавались на основании Луганской конвенции; остальные случаи решаются индивидуально. По закону о предпринимательской деятельности (565/2023, § 3, часть 2) PRH обязано выдать разрешение, если по представленным сведениям с предпринимателем можно связаться для исполнения обязательств бизнеса. Тем не менее, например, живущему в России стоит быть готовым к тому, что разрешение не выдадут.' },
+        { t: 'p', x: 'Если ваше постоянное место жительства находится за пределами ЕЭЗ, разрешение PRH нужно получить до подачи заявления о регистрации toiminimi. Заявление стоит 150 € плюс 6,50 € за выставление счёта (тариф 2026 года). В этом случае toiminimi обязательно вносится в торговый реестр, и у него должен быть представитель, живущий в Финляндии, который принимает повестки и другие уведомления. В опубликованной практике PRH упомянуты только постоянные жители Швейцарии, которым разрешения выдавались на основании Луганской конвенции; остальные случаи решаются индивидуально. По закону о предпринимательской деятельности (565/2023, § 3, часть 2) PRH обязано выдать разрешение, если по представленным сведениям с предпринимателем можно связаться для исполнения обязательств бизнеса. Тем не менее, например, живущему в России стоит быть готовым к тому, что разрешение не выдадут.' },
         { t: 'h3', x: 'Osakeyhtiö (Oy)' },
         { t: 'ul', items: [
           'По закону об акционерных обществах хотя бы один член правления должен жить в ЕЭЗ, если PRH не разрешит исключение. Если в правлении меньше трёх членов, в нём должен быть заместитель (varajäsen).',
           'На практике PRH требует, чтобы в ЕЭЗ жил хотя бы один основной член правления и, если есть заместители, хотя бы один заместитель. Иначе разрешение нужно всем основным членам или всем заместителям.',
           'Если в компании есть управляющий директор (toimitusjohtaja), он и его возможный заместитель должны жить в ЕЭЗ, иначе для них нужно разрешение PRH.',
-          'Разрешение стоит 150 € за каждого человека, для которого его запрашивают, плюс 6,50 € за выставление счёта за одно заявление. Для трёх членов правления — 450 € плюс 6,50 €.',
+          'Разрешение по тарифу 2026 года стоит 150 € за каждого человека, для которого его запрашивают, плюс 6,50 € за выставление счёта за одно заявление. Для трёх членов правления — 450 € плюс 6,50 €.',
           'PRH не выдаёт разрешение, например, если все члены правления живут в России или Австралии или если единственный основной член живёт в Австралии, а заместитель в Финляндии. Заместитель из Финляндии сам по себе проблему не решает.',
           'У компании должен быть представитель с местом жительства в Финляндии для получения повесток, если в торговом реестре нет живущего в ЕЭЗ члена правления, заместителя, управляющего директора, лица с правом подписи или прокуриста.',
         ] },
         { t: 'h2', x: 'Y-tunnus и реестры' },
         { t: 'ol', items: [
-          'Toiminimi: Y-tunnus можно получить в OmaVero — тогда фирма вносится только в реестры Налоговой. Регистрация в торговом реестре через сервис YTJ стоит 75 € и обязательна, если вы живёте вне ЕЭЗ. Toiminimi по-прежнему может подать заявление и на бумажной форме Y3.',
-          'Osakeyhtiö всегда регистрируется в YTJ, а с 2026 года — только в электронном виде. Управляемая регистрация стоит 300 €, но требует, среди прочего, чтобы у всех указываемых лиц был финский henkilötunnus. Иначе подаётся обычное заявление за 400 €. Его нужно подать в течение трёх месяцев после подписания учредительного договора, иначе учреждение компании аннулируется.',
+          'Toiminimi: Y-tunnus можно получить в OmaVero — тогда фирма вносится только в реестры Налоговой. Регистрация в торговом реестре через сервис YTJ стоит 75 € (тариф 2026 года) и обязательна, если вы живёте вне ЕЭЗ. Toiminimi по-прежнему может подать заявление и на бумажной форме Y3.',
+          'Osakeyhtiö всегда регистрируется в YTJ, а с 2026 года — только в электронном виде. Управляемая регистрация стоит 300 €, но требует, среди прочего, чтобы у всех указываемых лиц был финский henkilötunnus. Иначе подаётся обычное заявление за 400 € (цены по тарифу 2026 года). Его нужно подать в течение трёх месяцев после подписания учредительного договора, иначе учреждение компании аннулируется.',
           'Реестр предоплаты налогов (ennakkoperintärekisteri): добровольный, но без него заказчик обязан удерживать налог из оплаты работы (у компании — 13 %, у частного предпринимателя без налоговой карточки — 60 %). Начинающему предпринимателю без этого реестра бывает трудно получить заказы.',
           'Реестр НДС (ALV): обязателен, если оборот превышает 20 000 € за календарный год. Налог платится с момента превышения порога, поэтому регистрируйтесь заранее. Общая ставка — 25,5 %. При меньшем обороте можно встать в реестр добровольно.',
           'Реестр работодателей: только если вы регулярный работодатель — например, постоянно платите зарплату как минимум двум работникам. Не регистрируйтесь, если в фирме работаете только вы, ваш супруг или ребёнок младше 15 лет.',
@@ -347,7 +355,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Вы считаетесь налоговым резидентом Финляндии, если у вас здесь постоянное жильё и дом или вы непрерывно находитесь здесь больше шести месяцев. Временные отъезды пребывание не прерывают. Тогда вы платите в Финляндии налог со всех доходов, в том числе зарубежных. Налоговое соглашение может определить, какое государство вправе облагать доход.',
           'Прибыль toiminimi — ваш личный доход, он облагается по прогрессивной шкале. Платить зарплату самому себе нельзя. Авансовый налог (ennakkovero) не назначается автоматически — его нужно запросить самому в OmaVero.',
-          'Osakeyhtiö платит с прибыли 20 % налога на прибыль (yhteisövero). Личный налог вы платите, когда получаете из компании зарплату или дивиденды.',
+          'Osakeyhtiö платит налог на прибыль (yhteisövero): 18 % начиная с 2027 налогового года (за 2026 год — ещё 20 %). Личный налог вы платите, когда получаете из компании зарплату или дивиденды.',
           'Страхование YEL обязательно для предпринимателя, который живёт и работает в Финляндии, а также для живущего в стране ЕС или ЕЭЗ, если к нему применяется финское законодательство о социальном обеспечении. Страховка какой страны действует, определяют правила ЕС. Оформить YEL нужно в течение шести месяцев с начала деятельности. Лимиты и взносы — в нашем отдельном гиде по YEL.',
           'Если вы работаете в Финляндии через эстонскую OÜ, налоги и регистрация устроены иначе — об этом у нас есть отдельный гид про эстонскую OÜ в Финляндии.',
         ] },
@@ -355,7 +363,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Берут на себя финансовые обязательства — аренду, покупки, договоры — до того, как проверили в Migri свой путь к разрешению. Обычно фирму нужно зарегистрировать до выдачи разрешения предпринимателю, но сам по себе Y-tunnus не даёт права жить в Финляндии.',
           'Считают, что достаточно финского гражданства или заместителя в правлении, который живёт в Финляндии. Нужно ли разрешение PRH, зависит от места жительства и состава правления.',
-          'Выбирают управляемую регистрацию за 300 €, хотя у кого-то из участников нет финского henkilötunnus.',
+          'Выбирают управляемую регистрацию, хотя у кого-то из участников нет финского henkilötunnus.',
           'Не подают заявление в течение трёх месяцев после учредительного договора, и учреждение аннулируется.',
           'Не запрашивают ennakkovero, и налог приходится платить разом как доплату (jäännösvero).',
           'Встают в реестр НДС, когда порог 20 000 € уже превышен.',
@@ -374,7 +382,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
           'Оформите YEL в течение шести месяцев и продумайте остальные страховки.',
           'Наладьте бухгалтерию до первого счёта и сохраняйте все документы.',
         ] },
-        { t: 'note', x: 'Данные проверены в ноябре 2026 года: сборы PRH — 75 € (toiminimi), 300 или 400 € (Oy), разрешение для живущих вне ЕЭЗ — 150 € и 6,50 € за счёт, порог регистрации НДС — 20 000 €, налог на прибыль компании — 20 %. Источники: закон о предпринимательской деятельности (565/2023), закон об акционерных обществах (624/2006), закон о подоходном налоге (1535/1992), закон о противодействии отмыванию денег (444/2017), PRH, Verohallinto и Suomi.fi. Решения о видах на жительство принимает Migri.' },
+        { t: 'note', x: 'Данные проверены в декабре 2026 года: сборы PRH по тарифу 2026 года — 75 € (toiminimi), 300 или 400 € (Oy), разрешение для живущих вне ЕЭЗ — 150 € и 6,50 € за счёт, порог регистрации НДС — 20 000 €, налог на прибыль компании — 18 % за 2027 год (20 % за 2026 год). Сборы PRH на 2027 год ещё не были утверждены, поэтому перед подачей проверьте цену в прейскуранте PRH. Источники: закон о предпринимательской деятельности (565/2023), закон об акционерных обществах (624/2006), закон о подоходном налоге (1535/1992), закон о противодействии отмыванию денег (444/2017), PRH, Verohallinto и Suomi.fi. Решения о видах на жительство принимает Migri.' },
         { t: 'h2', x: 'Поможем начать правильно' },
         { t: 'p', x: 'Tilitoimisto Debit Credit помогает иностранным предпринимателям выбрать форму компании, подать заявление о регистрации и встать в реестры, а также запросить ennakkovero. Мы ведём бухгалтерию, подаём декларации по НДС и составляем годовую отчётность, а наши клиенты могут передавать чеки через приложение Vaavo. Работаем на русском и финском. Свяжитесь с нами ещё до регистрации — пройдём все шаги вместе.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -396,8 +404,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
       ],
       faq: [
         { q: 'Нужен ли гражданину ЕС вид на жительство, чтобы быть предпринимателем в Финляндии?', a: 'Нет. Если вы находитесь в Финляндии больше трёх месяцев, зарегистрируйте право на пребывание в Migri. Фирму можно открыть так же, как финну, а живущему в ЕЭЗ разрешение PRH не нужно.' },
-        { q: 'Можно ли открыть toiminimi в Финляндии, если я живу в России?', a: 'Сначала нужно разрешение PRH (150 € и 6,50 € за счёт), внесение в торговый реестр и представитель, живущий в Финляндии. В опубликованной практике PRH упомянуты только жители Швейцарии, остальные случаи решаются индивидуально. По закону разрешение обязаны выдать, если с вами можно связаться для исполнения обязательств бизнеса, но будьте готовы к тому, что его не выдадут. Для переезда в Финляндию нужен ещё и вид на жительство.' },
-        { q: 'Можно ли открыть osakeyhtiö без финского henkilötunnus?', a: 'Можно, но управляемая регистрация за 300 € тогда не подходит. Подаётся обычное заявление за 400 €; по данным PRH, его может подать уполномоченное контактное лицо, ответственное лицо со средством идентификации определённой страны ЕС (например, Эстонии) или финский адвокат. Кроме того, хотя бы один член правления и управляющий директор, если он есть, должны жить в ЕЭЗ, иначе нужно разрешение PRH.' },
+        { q: 'Можно ли открыть toiminimi в Финляндии, если я живу в России?', a: 'Сначала нужно разрешение PRH (150 € и 6,50 € за счёт по тарифу 2026 года), внесение в торговый реестр и представитель, живущий в Финляндии. В опубликованной практике PRH упомянуты только жители Швейцарии, остальные случаи решаются индивидуально. По закону разрешение обязаны выдать, если с вами можно связаться для исполнения обязательств бизнеса, но будьте готовы к тому, что его не выдадут. Для переезда в Финляндию нужен ещё и вид на жительство.' },
+        { q: 'Можно ли открыть osakeyhtiö без финского henkilötunnus?', a: 'Можно, но управляемая регистрация тогда не подходит. Подаётся обычное заявление (400 € в 2026 году); по данным PRH, его может подать уполномоченное контактное лицо, ответственное лицо со средством идентификации определённой страны ЕС (например, Эстонии) или финский адвокат. Кроме того, хотя бы один член правления и управляющий директор, если он есть, должны жить в ЕЭЗ, иначе нужно разрешение PRH.' },
         { q: 'Когда нужно вставать в реестр НДС?', a: 'Когда оборот превышает 20 000 € за календарный год. Налог платится с момента превышения порога, поэтому регистрируйтесь заранее. Встать в реестр можно и добровольно.' },
         { q: 'Когда я плачу в Финляндии налог со всех своих доходов?', a: 'Когда у вас в Финляндии постоянное жильё и дом или вы непрерывно находитесь здесь больше шести месяцев. Короткие поездки за границу пребывание не прерывают. Налоговое соглашение может ограничить право Финляндии на налогообложение.' },
       ],
@@ -405,8 +413,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
     en: {
       title: 'Foreign entrepreneur in Finland: Business ID, residence permit, bank account and taxes',
       description:
-        'How a foreigner sets up a sole trader business or limited company in Finland in 2026: residence permit, EEA residence, PRH permit, Business ID and taxes.',
-      lead: 'Foreign nationals can start a business in Finland too, but there are two separate questions along the way: may you live and work in Finland, and may you carry on a business and register a company. The Finnish Immigration Service (Migri) answers the first, the Finnish Patent and Registration Office (PRH) and the Tax Administration the second. We have gathered the 2026 rules, fees and a checklist.',
+        'How a foreigner sets up a sole trader business or limited company in Finland in 2027: residence permit, EEA residence, PRH permit, Business ID and taxes.',
+      lead: 'Foreign nationals can start a business in Finland too, but there are two separate questions along the way: may you live and work in Finland, and may you carry on a business and register a company. The Finnish Immigration Service (Migri) answers the first, the Finnish Patent and Registration Office (PRH) and the Tax Administration the second. We have gathered the 2027 rules, fees and a checklist.',
       body: [
         { t: 'h2', x: 'Who may start a business in Finland?' },
         { t: 'p', x: 'Under the Business Operations Act (elinkeinotoimintalaki 565/2023), the right to carry on a business depends on where you live, not on your citizenship. A natural person resident in the European Economic Area (EEA) may do business without a separate permit. Someone living outside the EEA needs a permit from PRH. The right to stay in Finland is a different matter, decided by Migri.' },
@@ -422,20 +430,20 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'note', x: 'Conditions, fees and processing times for residence permits change, and every case is decided individually. Check your own situation with Migri before you commit to anything such as a lease or equipment purchases.' },
         { t: 'h2', x: 'Living outside the EEA: PRH permits' },
         { t: 'h3', x: 'Sole trader (toiminimi)' },
-        { t: 'p', x: 'If your permanent residence is outside the EEA, you need a PRH permit before you can file the start-up notification for a sole trader business. The application costs 150 euros plus a 6.50 euro invoicing charge. The business must then be entered in the Trade Register, and it needs a representative living in Finland who can receive summonses and other notices. PRH’s published practice mentions only people living permanently in Switzerland, who have been granted permits based on the Lugano Convention; other cases are decided case by case. Under section 3(2) of the Business Operations Act, PRH must grant the permit if, based on the information provided, the trader can be reached for fulfilling the obligations of the business. Someone living in Russia, for example, should still be prepared for the permit not being granted.' },
+        { t: 'p', x: 'If your permanent residence is outside the EEA, you need a PRH permit before you can file the start-up notification for a sole trader business. The application costs 150 euros plus a 6.50 euro invoicing charge (2026 price list). The business must then be entered in the Trade Register, and it needs a representative living in Finland who can receive summonses and other notices. PRH’s published practice mentions only people living permanently in Switzerland, who have been granted permits based on the Lugano Convention; other cases are decided case by case. Under section 3(2) of the Business Operations Act, PRH must grant the permit if, based on the information provided, the trader can be reached for fulfilling the obligations of the business. Someone living in Russia, for example, should still be prepared for the permit not being granted.' },
         { t: 'h3', x: 'Limited company (osakeyhtiö, Oy)' },
         { t: 'ul', items: [
           'Under the Limited Liability Companies Act, at least one board member must reside in the EEA unless PRH grants an exemption. A board with fewer than three members must have a deputy member.',
           'In PRH’s practice, at least one ordinary member and, if there are deputies, at least one deputy must live in the EEA. Otherwise a permit is needed for all ordinary members or all deputies.',
           'If the company has a managing director, they and any deputy managing director must live in the EEA, or a PRH permit must be applied for.',
-          'The permit costs 150 euros for each person it is applied for, plus a 6.50 euro invoicing charge per application. For three board members that is 450 euros plus 6.50 euros.',
+          'Under the 2026 price list the permit costs 150 euros for each person it is applied for, plus a 6.50 euro invoicing charge per application. For three board members that is 450 euros plus 6.50 euros.',
           'PRH does not grant a permit if, for example, all board members live in Russia or Australia, or if the only ordinary member lives in Australia and the deputy in Finland. A deputy living in Finland does not solve the problem on its own.',
           'The company must have a representative living in Finland to receive summonses, unless an EEA-resident board member, deputy, managing director, authorised signatory or procurator is entered in the Trade Register.',
         ] },
         { t: 'h2', x: 'Business ID and registers' },
         { t: 'ol', items: [
-          'Sole trader: you can get a Business ID (Y-tunnus) in MyTax (OmaVero), in which case the business is entered only in the Tax Administration’s registers. Registering in the Trade Register through the YTJ service costs 75 euros, and it is compulsory if you live outside the EEA. A sole trader can still file on paper form Y3.',
-          'A limited company is always set up in the YTJ service, and from 2026 only electronically. The guided set-up costs 300 euros but requires, among other things, that every person named has a Finnish personal identity code. Otherwise you file the regular start-up notification for 400 euros. It must be filed within three months of signing the memorandum of association, or the formation lapses.',
+          'Sole trader: you can get a Business ID (Y-tunnus) in MyTax (OmaVero), in which case the business is entered only in the Tax Administration’s registers. Registering in the Trade Register through the YTJ service costs 75 euros (2026 price list), and it is compulsory if you live outside the EEA. A sole trader can still file on paper form Y3.',
+          'A limited company is always set up in the YTJ service, and from 2026 only electronically. The guided set-up costs 300 euros but requires, among other things, that every person named has a Finnish personal identity code. Otherwise you file the regular start-up notification for 400 euros (prices from the 2026 price list). It must be filed within three months of signing the memorandum of association, or the formation lapses.',
           'Prepayment register: voluntary, but without it your customers must withhold tax from payments for work (13 % from a company, 60 % from a sole trader without a tax card). A new entrepreneur may find it hard to get assignments without it.',
           'VAT register: compulsory when turnover exceeds 20,000 euros in a calendar year. VAT is due from the moment the threshold is exceeded, so register in good time. The general rate is 25.5 %. Below the threshold you can register voluntarily.',
           'Employer register: only if you are a regular employer, for example when you pay wages permanently to at least two employees. Do not register if the only people working in the business are you, your spouse or your child under 15.',
@@ -463,7 +471,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'You are resident in Finland for tax purposes if you have your actual home here or stay here continuously for more than six months. Temporary absences do not break the stay. You then pay Finnish tax on all your income, including income from abroad. A tax treaty may decide which country has the right to tax.',
           'A sole trader’s profit is your personal income and is taxed progressively. You cannot pay yourself a salary. Prepayment tax is not imposed automatically: you must apply for it yourself in MyTax.',
-          'A limited company pays 20 % corporate income tax on its profit. You pay personal tax when you take a salary or dividends from the company.',
+          'A limited company pays corporate income tax on its profit at 18 % from tax year 2027 (still 20 % for tax year 2026). You pay personal tax when you take a salary or dividends from the company.',
           'YEL pension insurance is compulsory for an entrepreneur who lives and works in Finland, and also for one living in an EU or EEA country if Finnish social security legislation applies to them. Which country’s insurance applies is determined by EU rules. YEL must be taken out within six months of starting. Limits and contributions are in our separate YEL guide.',
           'If you work in Finland through an Estonian OÜ, registration and taxation work differently. We cover that in a separate guide on Estonian OÜs in Finland.',
         ] },
@@ -471,7 +479,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Making financial commitments such as a lease, purchases or contracts before checking your permit route with Migri. The business usually has to be registered before an entrepreneur’s permit is granted, but a Business ID alone gives no right to live in Finland.',
           'Assuming that Finnish citizenship or a deputy board member living in Finland is enough. Whether a PRH permit is needed depends on residence and the composition of the board.',
-          'Choosing the 300 euro guided set-up although someone has no Finnish personal identity code.',
+          'Choosing the guided set-up although someone has no Finnish personal identity code.',
           'Missing the three-month deadline after the memorandum of association, so the formation lapses.',
           'Not applying for prepayment tax, so the tax falls due in one go as residual tax.',
           'Registering for VAT only after the 20,000 euro threshold has already been exceeded.',
@@ -490,7 +498,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
           'Take out YEL within six months and consider other insurance.',
           'Arrange bookkeeping before the first invoice and keep all receipts.',
         ] },
-        { t: 'note', x: 'Information checked in November 2026: PRH start-up fees 75 euros (sole trader), 300 or 400 euros (limited company), permit for persons living outside the EEA 150 euros plus a 6.50 euro invoicing charge, VAT registration threshold 20,000 euros and corporate income tax 20 %. Sources: Business Operations Act (565/2023), Limited Liability Companies Act (624/2006), Income Tax Act (1535/1992), Anti-Money Laundering Act (444/2017), PRH, the Tax Administration and Suomi.fi. Residence permits are decided by Migri.' },
+        { t: 'note', x: 'Information checked in December 2026: PRH’s 2026 start-up fees of 75 euros (sole trader) and 300 or 400 euros (limited company), permit for persons living outside the EEA 150 euros plus a 6.50 euro invoicing charge, VAT registration threshold 20,000 euros and corporate income tax 18 % for tax year 2027 (20 % for 2026). PRH’s fees for 2027 had not yet been confirmed, so check the PRH price list before you file. Sources: Business Operations Act (565/2023), Limited Liability Companies Act (624/2006), Income Tax Act (1535/1992), Anti-Money Laundering Act (444/2017), PRH, the Tax Administration and Suomi.fi. Residence permits are decided by Migri.' },
         { t: 'h2', x: 'We help you start right' },
         { t: 'p', x: 'Tilitoimisto Debit Credit helps foreign entrepreneurs choose the business form, file the start-up notification and registrations and apply for prepayment tax. We keep the books, file the VAT returns and prepare the financial statements, and our clients can send their receipts through the Vaavo app. We work in Finnish and Russian. Get in touch before you register, and we will go through the steps together.' },
         { t: 'h2', x: 'Official sources' },
@@ -513,8 +521,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
       ],
       faq: [
         { q: 'Does an EU citizen need a residence permit to be an entrepreneur in Finland?', a: 'No. If you stay in Finland for more than three months, register your right of residence with Migri. You can set up a business in the same way as a Finn, and if you live in the EEA you need no PRH permit.' },
-        { q: 'Can I set up a sole trader business in Finland if I live in Russia?', a: 'You first need a PRH permit (150 euros plus a 6.50 euro invoicing charge), an entry in the Trade Register and a representative living in Finland. PRH’s published practice mentions only people living in Switzerland, and other cases are decided case by case. By law the permit must be granted if you can be reached for fulfilling the obligations of the business, but be prepared for it not being granted. To move to Finland you also need a residence permit.' },
-        { q: 'Can I set up a limited company without a Finnish personal identity code?', a: 'Yes, but the 300 euro guided set-up is then not available. You file the regular 400 euro start-up notification, which according to PRH can be done by an authorised contact person, by a responsible person with an e-ID from certain EU countries (such as Estonia) or by a Finnish attorney. In addition, at least one board member and any managing director must live in the EEA, or a PRH permit is needed.' },
+        { q: 'Can I set up a sole trader business in Finland if I live in Russia?', a: 'You first need a PRH permit (150 euros plus a 6.50 euro invoicing charge under the 2026 price list), an entry in the Trade Register and a representative living in Finland. PRH’s published practice mentions only people living in Switzerland, and other cases are decided case by case. By law the permit must be granted if you can be reached for fulfilling the obligations of the business, but be prepared for it not being granted. To move to Finland you also need a residence permit.' },
+        { q: 'Can I set up a limited company without a Finnish personal identity code?', a: 'Yes, but the guided set-up is then not available. You file the regular start-up notification (400 euros in 2026), which according to PRH can be done by an authorised contact person, by a responsible person with an e-ID from certain EU countries (such as Estonia) or by a Finnish attorney. In addition, at least one board member and any managing director must live in the EEA, or a PRH permit is needed.' },
         { q: 'When must I register for VAT?', a: 'When turnover exceeds 20,000 euros in a calendar year. VAT is due from the moment the threshold is exceeded, so register before that. You can also register voluntarily.' },
         { q: 'When do I pay Finnish tax on all my income?', a: 'When you have your actual home in Finland or stay here continuously for more than six months. Short trips abroad do not break the stay. A tax treaty may limit Finland’s right to tax.' },
       ],
@@ -522,8 +530,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
     et: {
       title: 'Välismaalasest ettevõtja Soomes: Y-tunnus, elamisluba, pangakonto ja maksud',
       description:
-        'Kuidas välismaalane asutab 2026. aastal Soome toiminimi või osaühingu: elamisluba, elukoht EMP-s, PRH luba, Y-tunnus, pangakonto ja maksud.',
-      lead: 'Ettevõtte võib Soome asutada ka välismaalane, kuid teel on kaks eraldi küsimust: kas sa võid Soomes elada ja töötada ning kas sa võid tegeleda ettevõtlusega ja ettevõtte registreerida. Esimesele vastab Soome migratsiooniamet (Maahanmuuttovirasto, Migri), teisele Patendi- ja registriamet (PRH) ning maksuamet (Verohallinto). Kogusime kokku 2026. aasta reeglid, tasud ja kontrollnimekirja.',
+        'Kuidas välismaalane asutab 2027. aastal Soome toiminimi või osaühingu: elamisluba, elukoht EMP-s, PRH luba, Y-tunnus, pangakonto ja maksud.',
+      lead: 'Ettevõtte võib Soome asutada ka välismaalane, kuid teel on kaks eraldi küsimust: kas sa võid Soomes elada ja töötada ning kas sa võid tegeleda ettevõtlusega ja ettevõtte registreerida. Esimesele vastab Soome migratsiooniamet (Maahanmuuttovirasto, Migri), teisele Patendi- ja registriamet (PRH) ning maksuamet (Verohallinto). Kogusime kokku 2027. aasta reeglid, tasud ja kontrollnimekirja.',
       body: [
         { t: 'h2', x: 'Kes võib Soome ettevõtte asutada?' },
         { t: 'p', x: 'Ettevõtlusseaduse (elinkeinotoimintalaki 565/2023) järgi sõltub õigus tegeleda ettevõtlusega elukohast, mitte kodakondsusest. Euroopa Majanduspiirkonnas (EMP) elav füüsiline isik võib ettevõtlusega tegeleda ilma eraldi loata. EMP-st väljaspool elav inimene vajab PRH luba. Õigus Soomes viibida on eraldi küsimus, mille üle otsustab Migri.' },
@@ -539,20 +547,20 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'note', x: 'Elamislubade tingimused, tasud ja menetlusajad muutuvad ning iga juhtum otsustatakse eraldi. Kontrolli oma olukorda Migrist enne, kui võtad kohustusi, näiteks sõlmid üürilepingu või ostad seadmeid.' },
         { t: 'h2', x: 'Kui elad väljaspool EMP-d: PRH load' },
         { t: 'h3', x: 'Toiminimi (füüsilisest isikust ettevõtja)' },
-        { t: 'p', x: 'Kui su alaline elukoht on väljaspool EMP-d, vajad PRH luba enne, kui saad esitada toiminimi asutamisteate. Taotlus maksab 150 eurot ja arvetasu 6,50 eurot. Sellisel juhul tuleb toiminimi kanda äriregistrisse ning tal peab olema Soomes elav esindaja, kes võtab vastu kohtukutseid ja muid teateid. PRH avaldatud praktikas on nimetatud ainult Šveitsis alaliselt elavaid, kellele on lube antud Lugano konventsiooni alusel; muud juhtumid otsustatakse juhtumipõhiselt. Ettevõtlusseaduse 3 § 2. lõike järgi peab PRH loa andma, kui esitatud selgituse põhjal on ettevõtja ettevõtluse kohustuste täitmiseks kättesaadav. Näiteks Venemaal elav inimene peaks siiski arvestama, et luba ei pruugita anda.' },
+        { t: 'p', x: 'Kui su alaline elukoht on väljaspool EMP-d, vajad PRH luba enne, kui saad esitada toiminimi asutamisteate. Taotlus maksab 150 eurot ja arvetasu 6,50 eurot (2026. aasta hinnakiri). Sellisel juhul tuleb toiminimi kanda äriregistrisse ning tal peab olema Soomes elav esindaja, kes võtab vastu kohtukutseid ja muid teateid. PRH avaldatud praktikas on nimetatud ainult Šveitsis alaliselt elavaid, kellele on lube antud Lugano konventsiooni alusel; muud juhtumid otsustatakse juhtumipõhiselt. Ettevõtlusseaduse 3 § 2. lõike järgi peab PRH loa andma, kui esitatud selgituse põhjal on ettevõtja ettevõtluse kohustuste täitmiseks kättesaadav. Näiteks Venemaal elav inimene peaks siiski arvestama, et luba ei pruugita anda.' },
         { t: 'h3', x: 'Osakeyhtiö (osaühing, Oy)' },
         { t: 'ul', items: [
           'Osaühinguseaduse järgi peab vähemalt üks juhatuse liige elama EMP-s, kui PRH ei luba erandit. Kui juhatuses on alla kolme liikme, peab sel olema asendusliige (varajäsen).',
           'PRH praktikas peab EMP-s elama vähemalt üks põhiliige ja, kui asendusliikmeid on, ka vähemalt üks asendusliige. Muidu on luba vaja kõigile põhiliikmetele või kõigile asendusliikmetele.',
           'Kui ühingul on tegevjuht (toimitusjohtaja), peavad tema ja tema võimalik asendaja elama EMP-s, muidu tuleb neile taotleda PRH luba.',
-          'Luba maksab 150 eurot iga inimese kohta, kellele seda taotletakse, ja lisaks võetakse 6,50 eurot arvetasu taotluse kohta. Kolme juhatuse liikme puhul on see 450 eurot pluss 6,50 eurot.',
+          'Luba maksab 2026. aasta hinnakirja järgi 150 eurot iga inimese kohta, kellele seda taotletakse, ja lisaks võetakse 6,50 eurot arvetasu taotluse kohta. Kolme juhatuse liikme puhul on see 450 eurot pluss 6,50 eurot.',
           'PRH ei anna luba näiteks siis, kui kõik juhatuse liikmed elavad Venemaal või Austraalias või kui ainus põhiliige elab Austraalias ja asendusliige Soomes. Soomes elav asendusliige üksi probleemi ei lahenda.',
           'Ühingul peab olema Soomes elav esindaja kohtukutsete vastuvõtmiseks, kui äriregistrisse pole kantud EMP-s elavat juhatuse liiget, asendusliiget, tegevjuhti, esindusõiguslikku isikut ega prokuristi.',
         ] },
         { t: 'h2', x: 'Y-tunnus ja registrid' },
         { t: 'ol', items: [
-          'Toiminimi: Y-tunnuse (Soome registrikoodi) saab OmaVeros, siis kantakse ettevõte ainult maksuameti registritesse. Äriregistrisse registreerimine YTJ-teenuses maksab 75 eurot ja on kohustuslik, kui elad väljaspool EMP-d. Toiminimi võib teate esitada ka paberil vormil Y3.',
-          'Osaühing asutatakse alati YTJ-teenuses ja alates 2026. aastast ainult elektrooniliselt. Juhendatud asutamine maksab 300 eurot, kuid eeldab muu hulgas, et kõigil märgitud isikutel on Soome isikukood. Muidu esitatakse tavaline asutamisteade, mis maksab 400 eurot. See tuleb esitada kolme kuu jooksul asutamislepingu allkirjastamisest, muidu asutamine aegub.',
+          'Toiminimi: Y-tunnuse (Soome registrikoodi) saab OmaVeros, siis kantakse ettevõte ainult maksuameti registritesse. Äriregistrisse registreerimine YTJ-teenuses maksab 75 eurot (2026. aasta hinnakiri) ja on kohustuslik, kui elad väljaspool EMP-d. Toiminimi võib teate esitada ka paberil vormil Y3.',
+          'Osaühing asutatakse alati YTJ-teenuses ja alates 2026. aastast ainult elektrooniliselt. Juhendatud asutamine maksab 300 eurot, kuid eeldab muu hulgas, et kõigil märgitud isikutel on Soome isikukood. Muidu esitatakse tavaline asutamisteade, mis maksab 400 eurot (hinnad 2026. aasta hinnakirjast). See tuleb esitada kolme kuu jooksul asutamislepingu allkirjastamisest, muidu asutamine aegub.',
           'Ettemaksuregister (ennakkoperintärekisteri): vabatahtlik, kuid ilma selleta peab klient töö eest makstavast tasust maksu kinni pidama (ühingult 13 %, maksukaardita füüsilisest isikust ettevõtjalt 60 %). Alustaval ettevõtjal võib ilma registrita olla raske tellimusi saada.',
           'Käibemaksuregister (ALV): kohustuslik, kui käive ületab kalendriaastas 20 000 eurot. Maks tuleb tasuda piiri ületamise hetkest, seega registreeru aegsasti. Üldmäär on 25,5 %. Alla piiri saab registreeruda vabatahtlikult.',
           'Tööandjate register: ainult siis, kui oled korrapärane tööandja, näiteks maksad püsivalt palka vähemalt kahele töötajale. Ära registreeru, kui ettevõttes töötavad ainult sina, su abikaasa või alla 15-aastane laps.',
@@ -580,7 +588,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Oled Soome maksuresident, kui sul on siin tegelik eluase ja kodu või viibid siin järjest üle kuue kuu. Ajutine eemalolek viibimist ei katkesta. Siis maksad Soome tulumaksu kõigilt oma tuludelt, ka välismaistelt. Maksuleping võib määrata, kumb riik tohib maksustada.',
           'Toiminimi kasum on sinu isiklik tulu ja seda maksustatakse progresseeruvalt. Endale palka maksta ei saa. Ettemaksu (ennakkovero) ei määrata automaatselt, vaid pead seda ise OmaVeros taotlema.',
-          'Osaühing maksab kasumilt 20 % tulumaksu (yhteisövero). Isiklikku maksu maksad siis, kui võtad ühingust palka või dividendi.',
+          'Osaühing maksab kasumilt tulumaksu (yhteisövero) 18 % alates maksuaastast 2027 (maksuaastal 2026 veel 20 %). Isiklikku maksu maksad siis, kui võtad ühingust palka või dividendi.',
           'YEL-pensionikindlustus on kohustuslik Soomes elavale ja tegutsevale ettevõtjale ning ka EL-i või EMP riigis elavale ettevõtjale, kui tema suhtes kohaldatakse Soome sotsiaalkindlustuse õigusakte. Selle, millise riigi kindlustus kehtib, määravad EL-i reeglid. YEL tuleb võtta kuue kuu jooksul tegevuse algusest. Piirid ja maksed on meie eraldi YEL-juhendis.',
           'Kui tegutsed Soomes Eesti OÜ kaudu, käivad registreerimine ja maksustamine teisiti. Selle kohta on meil eraldi juhend Eesti OÜ-st Soomes.',
         ] },
@@ -588,7 +596,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Võetakse rahalisi kohustusi, näiteks üürileping, ostud või lepingud, enne kui on Migrist üle kontrollitud, millist luba on vaja. Ettevõte tuleb tavaliselt registreerida enne ettevõtja elamisloa andmist, kuid Y-tunnus üksi ei anna õigust Soomes elada.',
           'Arvatakse, et piisab Soome kodakondsusest või Soomes elavast asendusliikmest. PRH loa vajadus sõltub elukohast ja juhatuse koosseisust.',
-          'Valitakse juhendatud 300-eurone asutamine, kuigi kellelgi pole Soome isikukoodi.',
+          'Valitakse juhendatud asutamine, kuigi kellelgi pole Soome isikukoodi.',
           'Asutamisteade jääb kolme kuu jooksul asutamislepingust esitamata ja asutamine aegub.',
           'Ettemaksu ei taotleta ning maks tuleb hiljem tasuda korraga juurdemaksuna.',
           'Käibemaksuregistrisse registreerutakse alles siis, kui 20 000 euro piir on juba ületatud.',
@@ -607,7 +615,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
           'Võta YEL kuue kuu jooksul ja mõtle läbi muud kindlustused.',
           'Korralda raamatupidamine enne esimest arvet ja hoia kõik kuludokumendid alles.',
         ] },
-        { t: 'note', x: 'Andmed on kontrollitud 2026. aasta novembris: PRH asutamistasud 75 eurot (toiminimi), 300 või 400 eurot (osaühing), EMP-st väljaspool elava loataotlus 150 eurot ja 6,50 eurot arvetasu, käibemaksuregistri piir 20 000 eurot ja ühingu tulumaks 20 %. Allikad: ettevõtlusseadus (565/2023), osaühinguseadus (624/2006), tulumaksuseadus (1535/1992), rahapesu tõkestamise seadus (444/2017), PRH, Soome maksuamet ja Suomi.fi. Elamislubade üle otsustab Migri.' },
+        { t: 'note', x: 'Andmed on kontrollitud 2026. aasta detsembris: PRH 2026. aasta asutamistasud 75 eurot (toiminimi), 300 või 400 eurot (osaühing), EMP-st väljaspool elava loataotlus 150 eurot ja 6,50 eurot arvetasu, käibemaksuregistri piir 20 000 eurot ja ühingu tulumaks 18 % maksuaastal 2027 (20 % maksuaastal 2026). PRH 2027. aasta tasud ei olnud veel kinnitatud, seega kontrolli hinda enne teate esitamist PRH hinnakirjast. Allikad: ettevõtlusseadus (565/2023), osaühinguseadus (624/2006), tulumaksuseadus (1535/1992), rahapesu tõkestamise seadus (444/2017), PRH, Soome maksuamet ja Suomi.fi. Elamislubade üle otsustab Migri.' },
         { t: 'h2', x: 'Aitame alustada õigesti' },
         { t: 'p', x: 'Tilitoimisto Debit Credit aitab välismaalastest ettevõtjatel valida ettevõtlusvormi, esitada asutamisteate ja registreeringud ning taotleda ettemaksu. Peame raamatupidamist, esitame käibemaksudeklaratsioonid ja koostame majandusaasta aruande ning meie kliendid saavad saata kuludokumendid Vaavo rakenduse kaudu. Teenindame soome ja vene keeles. Võta ühendust juba enne asutamist, siis vaatame sammud koos läbi.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -629,8 +637,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
       ],
       faq: [
         { q: 'Kas EL-i kodanik vajab Soomes ettevõtjaks olemiseks elamisluba?', a: 'Ei vaja. Kui viibid Soomes üle kolme kuu, registreeri oma elamisõigus Migris. Ettevõtte saad asutada samamoodi nagu soomlane ja EMP-s elades pole PRH luba vaja.' },
-        { q: 'Kas saan asutada Soome toiminimi, kui elan Venemaal?', a: 'Esmalt on vaja PRH luba (150 eurot ja 6,50 eurot arvetasu), kannet äriregistris ja Soomes elavat esindajat. PRH on oma sõnul praktikas andnud lube Šveitsis elavatele ja muud juhtumid otsustatakse juhtumipõhiselt. Seaduse järgi tuleb luba anda, kui oled ettevõtluse kohustuste täitmiseks kättesaadav, kuid arvesta, et luba ei pruugita anda. Soome kolimiseks on vaja ka elamisluba.' },
-        { q: 'Kas osaühingu saab asutada ilma Soome isikukoodita?', a: 'Saab, kuid juhendatud 300-eurone asutamine siis ei sobi. Esitatakse tavaline 400-eurone asutamisteade, mille võib PRH andmetel esitada volitatud kontaktisik, teatud EL-i riigi (näiteks Eesti) tuvastusvahendiga vastutav isik või Soome advokaat. Lisaks peavad vähemalt üks juhatuse liige ja võimalik tegevjuht elama EMP-s, muidu on vaja PRH luba.' },
+        { q: 'Kas saan asutada Soome toiminimi, kui elan Venemaal?', a: 'Esmalt on vaja PRH luba (150 eurot ja 6,50 eurot arvetasu 2026. aasta hinnakirja järgi), kannet äriregistris ja Soomes elavat esindajat. PRH on oma sõnul praktikas andnud lube Šveitsis elavatele ja muud juhtumid otsustatakse juhtumipõhiselt. Seaduse järgi tuleb luba anda, kui oled ettevõtluse kohustuste täitmiseks kättesaadav, kuid arvesta, et luba ei pruugita anda. Soome kolimiseks on vaja ka elamisluba.' },
+        { q: 'Kas osaühingu saab asutada ilma Soome isikukoodita?', a: 'Saab, kuid juhendatud asutamine siis ei sobi. Esitatakse tavaline asutamisteade (2026. aastal 400 eurot), mille võib PRH andmetel esitada volitatud kontaktisik, teatud EL-i riigi (näiteks Eesti) tuvastusvahendiga vastutav isik või Soome advokaat. Lisaks peavad vähemalt üks juhatuse liige ja võimalik tegevjuht elama EMP-s, muidu on vaja PRH luba.' },
         { q: 'Millal pean registreeruma käibemaksukohustuslaseks?', a: 'Kui käive ületab kalendriaastas 20 000 eurot. Maks tuleb tasuda piiri ületamise hetkest, seega registreeru enne seda. Registreeruda saab ka vabatahtlikult.' },
         { q: 'Millal maksan Soome maksu kõigilt oma tuludelt?', a: 'Kui sul on Soomes tegelik eluase ja kodu või viibid siin järjest üle kuue kuu. Lühikesed välisreisid viibimist ei katkesta. Maksuleping võib Soome maksustamisõigust piirata.' },
       ],
@@ -638,8 +646,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
     uk: {
       title: 'Іноземний підприємець у Фінляндії: Y-tunnus, дозвіл на проживання, банківський рахунок і податки',
       description:
-        'Як іноземцю відкрити toiminimi або Oy у Фінляндії у 2026 році: дозвіл на проживання, проживання в ЄЕЗ, дозвіл PRH, Y-tunnus, рахунок і податки.',
-      lead: 'Відкрити фірму у Фінляндії може й іноземець, але на шляху є два окремі питання: чи можете ви жити й працювати у Фінляндії і чи можете ви займатися підприємництвом та зареєструвати компанію. На перше відповідає Міграційна служба (Maahanmuuttovirasto, Migri), на друге — Патентно-реєстраційне відомство (PRH) і Податкова (Verohallinto). Зібрали правила, збори й покроковий список на 2026 рік.',
+        'Як іноземцю відкрити toiminimi або Oy у Фінляндії у 2027 році: дозвіл на проживання, проживання в ЄЕЗ, дозвіл PRH, Y-tunnus, рахунок і податки.',
+      lead: 'Відкрити фірму у Фінляндії може й іноземець, але на шляху є два окремі питання: чи можете ви жити й працювати у Фінляндії і чи можете ви займатися підприємництвом та зареєструвати компанію. На перше відповідає Міграційна служба (Maahanmuuttovirasto, Migri), на друге — Патентно-реєстраційне відомство (PRH) і Податкова (Verohallinto). Зібрали правила, збори й покроковий список на 2027 рік.',
       body: [
         { t: 'h2', x: 'Хто може відкрити фірму у Фінляндії' },
         { t: 'p', x: 'За законом про підприємницьку діяльність (elinkeinotoimintalaki 565/2023) право вести бізнес залежить від місця проживання, а не від громадянства. Фізична особа, яка живе в Європейській економічній зоні (ЄЕЗ), може вести діяльність без окремого дозволу. Тому, хто живе поза ЄЕЗ, потрібен дозвіл PRH. Право на перебування — окреме питання, його вирішує Migri.' },
@@ -655,20 +663,20 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'note', x: 'Умови, збори й строки розгляду дозволів на проживання змінюються, і рішення завжди ухвалюють індивідуально. Перевірте свою ситуацію в Migri, перш ніж брати на себе зобов’язання — підписувати договір оренди чи купувати обладнання.' },
         { t: 'h2', x: 'Якщо ви живете поза ЄЕЗ: дозволи PRH' },
         { t: 'h3', x: 'Toiminimi (фізична особа-підприємець)' },
-        { t: 'p', x: 'Якщо ваше постійне місце проживання поза ЄЕЗ, дозвіл PRH треба отримати до подання заяви про реєстрацію toiminimi. Заява коштує 150 € плюс 6,50 € за виставлення рахунку. У такому разі toiminimi обов’язково вносять до торговельного реєстру, і в нього має бути представник, який живе у Фінляндії й приймає повістки та інші повідомлення. В опублікованій практиці PRH згадано лише постійних жителів Швейцарії, яким дозволи видавали на підставі Конвенції Лугано; інші випадки вирішують індивідуально. За законом про підприємницьку діяльність (565/2023, § 3, частина 2) PRH зобов’язане видати дозвіл, якщо за наданими відомостями з підприємцем можна зв’язатися для виконання зобов’язань бізнесу. Тож, наприклад, людині, яка живе в Росії, варто бути готовою до того, що дозволу не видадуть.' },
+        { t: 'p', x: 'Якщо ваше постійне місце проживання поза ЄЕЗ, дозвіл PRH треба отримати до подання заяви про реєстрацію toiminimi. Заява коштує 150 € плюс 6,50 € за виставлення рахунку (тариф 2026 року). У такому разі toiminimi обов’язково вносять до торговельного реєстру, і в нього має бути представник, який живе у Фінляндії й приймає повістки та інші повідомлення. В опублікованій практиці PRH згадано лише постійних жителів Швейцарії, яким дозволи видавали на підставі Конвенції Лугано; інші випадки вирішують індивідуально. За законом про підприємницьку діяльність (565/2023, § 3, частина 2) PRH зобов’язане видати дозвіл, якщо за наданими відомостями з підприємцем можна зв’язатися для виконання зобов’язань бізнесу. Тож, наприклад, людині, яка живе в Росії, варто бути готовою до того, що дозволу не видадуть.' },
         { t: 'h3', x: 'Osakeyhtiö (Oy)' },
         { t: 'ul', items: [
           'За законом про акціонерні товариства щонайменше один член правління має жити в ЄЕЗ, якщо PRH не дозволить виняток. Якщо в правлінні менше трьох членів, у ньому має бути заступник (varajäsen).',
           'На практиці PRH вимагає, щоб у ЄЕЗ жив щонайменше один основний член правління і, якщо є заступники, щонайменше один заступник. Інакше дозвіл потрібен усім основним членам або всім заступникам.',
           'Якщо в компанії є керівний директор (toimitusjohtaja), він і його можливий заступник мають жити в ЄЕЗ, інакше для них потрібен дозвіл PRH.',
-          'Дозвіл коштує 150 € за кожну особу, для якої його запитують, плюс 6,50 € за виставлення рахунку за одну заяву. Для трьох членів правління — 450 € плюс 6,50 €.',
+          'Дозвіл за тарифом 2026 року коштує 150 € за кожну особу, для якої його запитують, плюс 6,50 € за виставлення рахунку за одну заяву. Для трьох членів правління — 450 € плюс 6,50 €.',
           'PRH не видає дозвіл, наприклад, якщо всі члени правління живуть у Росії чи Австралії або якщо єдиний основний член живе в Австралії, а заступник — у Фінляндії. Заступник із Фінляндії сам по собі проблеми не вирішує.',
           'Компанія повинна мати представника з місцем проживання у Фінляндії для отримання повісток, якщо в торговельному реєстрі немає члена правління, заступника, керівного директора, особи з правом підпису чи прокуриста, які живуть у ЄЕЗ.',
         ] },
         { t: 'h2', x: 'Y-tunnus і реєстри' },
         { t: 'ol', items: [
-          'Toiminimi: Y-tunnus можна отримати в OmaVero — тоді фірму вносять лише до реєстрів Податкової. Реєстрація в торговельному реєстрі через сервіс YTJ коштує 75 € і обов’язкова, якщо ви живете поза ЄЕЗ. Toiminimi досі може подати заяву й на паперовій формі Y3.',
-          'Osakeyhtiö завжди реєструють у YTJ, а з 2026 року — лише електронно. Керована реєстрація коштує 300 €, але вимагає, зокрема, щоб у всіх зазначених осіб був фінський henkilötunnus. Інакше подають звичайну заяву за 400 €. Її треба подати протягом трьох місяців після підписання установчого договору, інакше заснування компанії втрачає силу.',
+          'Toiminimi: Y-tunnus можна отримати в OmaVero — тоді фірму вносять лише до реєстрів Податкової. Реєстрація в торговельному реєстрі через сервіс YTJ коштує 75 € (тариф 2026 року) і обов’язкова, якщо ви живете поза ЄЕЗ. Toiminimi досі може подати заяву й на паперовій формі Y3.',
+          'Osakeyhtiö завжди реєструють у YTJ, а з 2026 року — лише електронно. Керована реєстрація коштує 300 €, але вимагає, зокрема, щоб у всіх зазначених осіб був фінський henkilötunnus. Інакше подають звичайну заяву за 400 € (ціни за тарифом 2026 року). Її треба подати протягом трьох місяців після підписання установчого договору, інакше заснування компанії втрачає силу.',
           'Реєстр передоплати податків (ennakkoperintärekisteri): добровільний, але без нього замовник мусить утримувати податок з оплати роботи (з компанії — 13 %, з приватного підприємця без податкової картки — 60 %). Підприємцю-початківцю без цього реєстру буває важко отримати замовлення.',
           'Реєстр ПДВ (ALV): обов’язковий, якщо оборот перевищує 20 000 € за календарний рік. Податок сплачують з моменту перевищення порогу, тож реєструйтеся заздалегідь. Загальна ставка — 25,5 %. За меншого обороту можна стати на облік добровільно.',
           'Реєстр роботодавців: лише якщо ви регулярний роботодавець — наприклад, постійно виплачуєте зарплату щонайменше двом працівникам. Не реєструйтеся, якщо у фірмі працюєте лише ви, ваш чоловік чи дружина або дитина до 15 років.',
@@ -696,7 +704,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Ви вважаєтеся податковим резидентом Фінляндії, якщо маєте тут постійне житло й дім або безперервно перебуваєте тут понад шість місяців. Тимчасові від’їзди перебування не переривають. Тоді ви сплачуєте у Фінляндії податок з усіх доходів, зокрема закордонних. Податкова угода може визначити, яка держава має право оподатковувати дохід.',
           'Прибуток toiminimi — ваш особистий дохід, він оподатковується за прогресивною шкалою. Виплачувати зарплату самому собі не можна. Авансовий податок (ennakkovero) не призначають автоматично — на нього треба самостійно подати заявку в OmaVero.',
-          'Osakeyhtiö сплачує з прибутку 20 % податку на прибуток (yhteisövero). Особистий податок ви сплачуєте, коли отримуєте з компанії зарплату або дивіденди.',
+          'Osakeyhtiö сплачує податок на прибуток (yhteisövero): 18 % починаючи з 2027 податкового року (за 2026 рік — ще 20 %). Особистий податок ви сплачуєте, коли отримуєте з компанії зарплату або дивіденди.',
           'Страхування YEL обов’язкове для підприємця, який живе й працює у Фінляндії, а також для того, хто живе в країні ЄС чи ЄЕЗ, якщо до нього застосовується фінське законодавство про соціальне забезпечення. Страхування якої країни діє, визначають правила ЄС. Оформити YEL треба протягом шести місяців від початку діяльності. Ліміти й внески — в нашому окремому посібнику про YEL.',
           'Якщо ви працюєте у Фінляндії через естонську OÜ, податки й реєстрація влаштовані інакше — про це в нас є окремий посібник про естонську OÜ у Фінляндії.',
         ] },
@@ -704,7 +712,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
         { t: 'ul', items: [
           'Беруть на себе фінансові зобов’язання — оренду, покупки, договори — раніше, ніж перевірили в Migri свій шлях до дозволу. Зазвичай фірму треба зареєструвати до видачі дозволу підприємцю, але сам по собі Y-tunnus не дає права жити у Фінляндії.',
           'Вважають, що досить фінського громадянства чи заступника в правлінні, який живе у Фінляндії. Чи потрібен дозвіл PRH, залежить від місця проживання й складу правління.',
-          'Обирають керовану реєстрацію за 300 €, хоча в когось із учасників немає фінського henkilötunnus.',
+          'Обирають керовану реєстрацію, хоча в когось із учасників немає фінського henkilötunnus.',
           'Не подають заяву протягом трьох місяців після установчого договору, і заснування втрачає силу.',
           'Не подають заявку на ennakkovero, і податок доводиться сплачувати разом як доплату (jäännösvero).',
           'Стають на облік ПДВ, коли поріг 20 000 € уже перевищено.',
@@ -723,7 +731,7 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
           'Оформіть YEL протягом шести місяців і продумайте інше страхування.',
           'Налагодьте бухгалтерію до першого рахунку й зберігайте всі документи.',
         ] },
-        { t: 'note', x: 'Дані перевірено в листопаді 2026 року: збори PRH — 75 € (toiminimi), 300 або 400 € (Oy), дозвіл для тих, хто живе поза ЄЕЗ, — 150 € і 6,50 € за рахунок, поріг реєстрації ПДВ — 20 000 €, податок на прибуток компанії — 20 %. Джерела: закон про підприємницьку діяльність (565/2023), закон про акціонерні товариства (624/2006), закон про податок на доходи (1535/1992), закон про запобігання відмиванню коштів (444/2017), PRH, Verohallinto і Suomi.fi. Рішення про дозволи на проживання ухвалює Migri.' },
+        { t: 'note', x: 'Дані перевірено в грудні 2026 року: збори PRH за тарифом 2026 року — 75 € (toiminimi), 300 або 400 € (Oy), дозвіл для тих, хто живе поза ЄЕЗ, — 150 € і 6,50 € за рахунок, поріг реєстрації ПДВ — 20 000 €, податок на прибуток компанії — 18 % за 2027 рік (20 % за 2026 рік). Збори PRH на 2027 рік ще не були затверджені, тож перед поданням перевірте ціну в прейскуранті PRH. Джерела: закон про підприємницьку діяльність (565/2023), закон про акціонерні товариства (624/2006), закон про податок на доходи (1535/1992), закон про запобігання відмиванню коштів (444/2017), PRH, Verohallinto і Suomi.fi. Рішення про дозволи на проживання ухвалює Migri.' },
         { t: 'h2', x: 'Допоможемо почати правильно' },
         { t: 'p', x: 'Tilitoimisto Debit Credit допомагає іноземним підприємцям обрати форму компанії, подати заяву про реєстрацію, стати на облік у реєстрах і подати заявку на ennakkovero. Ми ведемо бухгалтерію, подаємо декларації з ПДВ і складаємо річну звітність, а наші клієнти можуть передавати чеки через застосунок Vaavo. Працюємо фінською та російською. Зв’яжіться з нами ще до реєстрації — пройдемо всі кроки разом.' },
         { t: 'h2', x: 'Офіційні джерела' },
@@ -745,8 +753,8 @@ export const ulkomaalainenYrittajaSuomessa: Guide = {
       ],
       faq: [
         { q: 'Чи потрібен громадянину ЄС дозвіл на проживання, щоб бути підприємцем у Фінляндії?', a: 'Ні. Якщо ви перебуваєте у Фінляндії понад три місяці, зареєструйте право на перебування в Migri. Фірму можна відкрити так само, як фінові, а тому, хто живе в ЄЕЗ, дозвіл PRH не потрібен.' },
-        { q: 'Чи можна відкрити toiminimi у Фінляндії, якщо я живу в Росії?', a: 'Спершу потрібні дозвіл PRH (150 € і 6,50 € за рахунок), внесення до торговельного реєстру і представник, який живе у Фінляндії. В опублікованій практиці PRH згадано лише жителів Швейцарії, інші випадки вирішують індивідуально. За законом дозвіл мають видати, якщо з вами можна зв’язатися для виконання зобов’язань бізнесу, але будьте готові до того, що його не видадуть. Для переїзду до Фінляндії потрібен ще й дозвіл на проживання.' },
-        { q: 'Чи можна відкрити osakeyhtiö без фінського henkilötunnus?', a: 'Можна, але керована реєстрація за 300 € тоді не підходить. Подають звичайну заяву за 400 €; за даними PRH, її може подати уповноважена контактна особа, відповідальна особа із засобом ідентифікації певної країни ЄС (наприклад, Естонії) або фінський адвокат. Крім того, щонайменше один член правління і керівний директор, якщо він є, мають жити в ЄЕЗ, інакше потрібен дозвіл PRH.' },
+        { q: 'Чи можна відкрити toiminimi у Фінляндії, якщо я живу в Росії?', a: 'Спершу потрібні дозвіл PRH (150 € і 6,50 € за рахунок за тарифом 2026 року), внесення до торговельного реєстру і представник, який живе у Фінляндії. В опублікованій практиці PRH згадано лише жителів Швейцарії, інші випадки вирішують індивідуально. За законом дозвіл мають видати, якщо з вами можна зв’язатися для виконання зобов’язань бізнесу, але будьте готові до того, що його не видадуть. Для переїзду до Фінляндії потрібен ще й дозвіл на проживання.' },
+        { q: 'Чи можна відкрити osakeyhtiö без фінського henkilötunnus?', a: 'Можна, але керована реєстрація тоді не підходить. Подають звичайну заяву (400 € у 2026 році); за даними PRH, її може подати уповноважена контактна особа, відповідальна особа із засобом ідентифікації певної країни ЄС (наприклад, Естонії) або фінський адвокат. Крім того, щонайменше один член правління і керівний директор, якщо він є, мають жити в ЄЕЗ, інакше потрібен дозвіл PRH.' },
         { q: 'Коли треба ставати на облік як платник ПДВ?', a: 'Коли оборот перевищує 20 000 € за календарний рік. Податок сплачують з моменту перевищення порогу, тож реєструйтеся заздалегідь. Стати на облік можна й добровільно.' },
         { q: 'Коли я сплачую у Фінляндії податок з усіх своїх доходів?', a: 'Коли маєте у Фінляндії постійне житло й дім або безперервно перебуваєте тут понад шість місяців. Короткі поїздки за кордон перебування не переривають. Податкова угода може обмежити право Фінляндії на оподаткування.' },
       ],

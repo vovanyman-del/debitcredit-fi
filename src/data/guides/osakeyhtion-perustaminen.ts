@@ -6,15 +6,18 @@ import type { Guide } from './types';
 // Y-tunnus usually within a few business days. Audit not mandatory for a small company
 // (must exceed at most one of: turnover 200 000 €, balance 100 000 €, avg 3
 // employees, in two consecutive years).
+// Updated for 2027 (verified 2026-12-24): PRH fees for 2027 are not published. The 2026 decree (1216/2025) covers
+//   2026 only; for 2027 only a draft exists: "luonnos Patentti- ja rekisterihallituksen maksullisista suoritteista
+//   vuonna 2027 annettavaksi asetukseksi (VN/33390/2026)" (yrittajat.fi, 26.11.2026). 300 € / 400 € stay as 2026 fees.
 export const osakeyhtionPerustaminen: Guide = {
   slug: 'osakeyhtion-perustaminen',
   datePublished: '2026-06-21',
-  dateModified: '2026-09-23',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Osakeyhtiön perustaminen vaihe vaiheelta (2026)',
+      title: 'Osakeyhtiön perustaminen vaihe vaiheelta (2027)',
       description:
-        'Näin perustat osakeyhtiön Suomessa 2026: vaiheet, kustannukset (PRH 300 €), rekisterit, tilintarkastus ja mitä tehdä perustamisen jälkeen.',
+        'Näin perustat osakeyhtiön Suomessa 2027: vaiheet, kustannukset (PRH 300 € vuonna 2026), rekisterit, tilintarkastus ja mitä tehdä perustamisen jälkeen.',
       lead: 'Osakeyhtiön perustaminen on nykyään nopeaa ja edullista. Käymme läpi vaiheet, kustannukset ja rekisterit sekä sen, mitä kannattaa tehdä heti perustamisen jälkeen.',
       body: [
         { t: 'h2', x: 'Ennen perustamista: mitä päätät?' },
@@ -33,15 +36,15 @@ export const osakeyhtionPerustaminen: Guide = {
           'Maksa käsittelymaksu ja lähetä — sama ilmoitus menee PRH:lle ja Verohallinnolle.',
           'Saat Y-tunnuksen yleensä muutaman arkipäivän kuluessa; kaupparekisterimerkintä voi kestää hieman kauemmin.',
         ] },
-        { t: 'h2', x: 'Mitä osakeyhtiön perustaminen maksaa 2026?' },
+        { t: 'h2', x: 'Mitä osakeyhtiön perustaminen maksaa?' },
         { t: 'ul', items: [
-          'Ohjattu sähköinen perustaminen YTJ-palvelussa: 300 €.',
-          'Tavallinen sähköinen perustamisilmoitus: 400 €.',
+          'Ohjattu sähköinen perustaminen YTJ-palvelussa: 300 € (2026).',
+          'Tavallinen sähköinen perustamisilmoitus: 400 € (2026).',
           'Osakepääoma: 0 €.',
           'Kirjanpito: kuukausimaksu (alkaen muutamia kymmeniä euroja).',
           'Mahdollinen tilintarkastus (ei pakollinen pienelle yhtiölle).',
         ] },
-        { t: 'note', x: 'PRH:n käsittelymaksut nousivat 1.1.2026. Ohjattu paketti edellyttää 0 €:n osakepääomaa, vakiomuotoista yhtiöjärjestystä ja että kaikilla osakkailla on suomalainen henkilötunnus. Varmista ajantasaiset maksut PRH:lta. Lähde: prh.fi (06/2026).' },
+        { t: 'note', x: 'PRH:n käsittelymaksut ovat vuoden 2026 maksuja; vuoden 2027 maksuja ei ole vielä vahvistettu. Ohjattu paketti edellyttää 0 €:n osakepääomaa, vakiomuotoista yhtiöjärjestystä ja että kaikilla osakkailla on suomalainen henkilötunnus. Varmista ajantasaiset maksut PRH:lta. Lähde: prh.fi (06/2026).' },
         { t: 'h2', x: 'Tarvitseeko osakeyhtiö tilintarkastajan?' },
         { t: 'p', x: 'Pieni osakeyhtiö ei tarvitse tilintarkastajaa, jos enintään yksi seuraavista raja-arvoista ylittyy kahtena peräkkäisenä tilikautena: liikevaihto 200 000 €, taseen loppusumma 100 000 € tai keskimäärin kolme työntekijää. Useimmat aloittavat yhtiöt jäävät rajojen alle.' },
         { t: 'h2', x: 'Perustamisen jälkeen' },
@@ -62,9 +65,9 @@ export const osakeyhtionPerustaminen: Guide = {
       ],
     },
     ru: {
-      title: 'Открытие osakeyhtiö (Oy) пошагово в Финляндии (2026)',
+      title: 'Открытие osakeyhtiö (Oy) пошагово в Финляндии (2027)',
       description:
-        'Как открыть osakeyhtiö в Финляндии в 2026 году: этапы, расходы (PRH 300 €), реестры, аудит и что делать после регистрации — понятный гид.',
+        'Как открыть osakeyhtiö в Финляндии в 2027 году: этапы, расходы (PRH 300 € в 2026), реестры, аудит и что делать после регистрации — понятный гид.',
       lead: 'Открыть osakeyhtiö сегодня быстро и недорого. Разбираем этапы, расходы и реестры, а также то, что стоит сделать сразу после регистрации.',
       body: [
         { t: 'h2', x: 'До регистрации: что вы решаете' },
@@ -83,15 +86,15 @@ export const osakeyhtionPerustaminen: Guide = {
           'Оплатите сбор и отправьте — одно заявление идёт в PRH и налоговую.',
           'Y-tunnus вы обычно получаете в течение нескольких рабочих дней; запись в торговый реестр может занять чуть дольше.',
         ] },
-        { t: 'h2', x: 'Сколько стоит открыть osakeyhtiö в 2026?' },
+        { t: 'h2', x: 'Сколько стоит открыть osakeyhtiö?' },
         { t: 'ul', items: [
-          'Управляемая электронная регистрация в YTJ: 300 €.',
-          'Обычное электронное заявление о регистрации: 400 €.',
+          'Управляемая электронная регистрация в YTJ: 300 € (2026).',
+          'Обычное электронное заявление о регистрации: 400 € (2026).',
           'Уставный капитал: 0 €.',
           'Бухгалтерия: месячная плата (от нескольких десятков евро).',
           'Возможный аудит (не обязателен для небольшой компании).',
         ] },
-        { t: 'note', x: 'Сборы PRH выросли с 1.1.2026. Управляемый пакет требует капитала 0 €, стандартного устава и наличия финского henkilötunnus у всех участников. Уточняйте актуальные сборы в PRH. Источник: prh.fi (06/2026).' },
+        { t: 'note', x: 'Сборы PRH указаны за 2026 год; сборы на 2027 год ещё не утверждены. Управляемый пакет требует капитала 0 €, стандартного устава и наличия финского henkilötunnus у всех участников. Уточняйте актуальные сборы в PRH. Источник: prh.fi (06/2026).' },
         { t: 'h2', x: 'Нужен ли osakeyhtiö аудитор?' },
         { t: 'p', x: 'Небольшой osakeyhtiö не нуждается в аудиторе, если за два отчётных года подряд превышено не более одного из порогов: оборот 200 000 €, баланс 100 000 € или в среднем три работника. Большинство начинающих компаний остаются ниже порогов.' },
         { t: 'h2', x: 'После регистрации' },
@@ -112,9 +115,9 @@ export const osakeyhtionPerustaminen: Guide = {
       ],
     },
     en: {
-      title: 'How to set up a limited company (Oy) in Finland, step by step (2026)',
+      title: 'How to set up a limited company (Oy) in Finland, step by step (2027)',
       description:
-        'How to set up an Oy in Finland in 2026: the steps, costs (PRH €300), registers, audit and what to do after founding — a clear guide.',
+        'How to set up an Oy in Finland in 2027: the steps, costs (PRH €300 in 2026), registers, audit and what to do after founding — a clear guide.',
       lead: 'Setting up a limited company is now fast and cheap. We go through the steps, the costs and the registers, plus what you should do right after founding.',
       body: [
         { t: 'h2', x: 'Before founding: what you decide' },
@@ -133,15 +136,15 @@ export const osakeyhtionPerustaminen: Guide = {
           'Pay the handling fee and submit — the same notification goes to both PRH and the Tax Administration.',
           'You usually get a Business ID (Y-tunnus) within a few business days; the Trade Register entry can take a little longer.',
         ] },
-        { t: 'h2', x: 'What does founding an Oy cost in 2026?' },
+        { t: 'h2', x: 'What does founding an Oy cost?' },
         { t: 'ul', items: [
-          'Guided electronic founding in YTJ: €300.',
-          'Regular electronic start-up notification: €400.',
+          'Guided electronic founding in YTJ: €300 (2026).',
+          'Regular electronic start-up notification: €400 (2026).',
           'Share capital: €0.',
           'Bookkeeping: a monthly fee (from a few dozen euros).',
           'A possible audit (not mandatory for a small company).',
         ] },
-        { t: 'note', x: 'PRH handling fees rose on 1 Jan 2026. The guided package requires €0 share capital, standard articles of association and that all shareholders have a Finnish personal ID. Confirm the current fees with PRH. Source: prh.fi (06/2026).' },
+        { t: 'note', x: 'The PRH handling fees are those for 2026; the 2027 fees have not been confirmed yet. The guided package requires €0 share capital, standard articles of association and that all shareholders have a Finnish personal ID. Confirm the current fees with PRH. Source: prh.fi (06/2026).' },
         { t: 'h2', x: 'Does an Oy need an auditor?' },
         { t: 'p', x: 'A small limited company does not need an auditor if at most one of these limits is exceeded in two consecutive financial years: turnover €200,000, balance-sheet total €100,000, or an average of three employees. Most new companies stay below the limits.' },
         { t: 'h2', x: 'After founding' },
@@ -162,9 +165,9 @@ export const osakeyhtionPerustaminen: Guide = {
       ],
     },
     et: {
-      title: 'Osaühingu (Oy) asutamine Soomes samm-sammult (2026)',
+      title: 'Osaühingu (Oy) asutamine Soomes samm-sammult (2027)',
       description:
-        'Kuidas asutada Oy Soomes 2026: sammud, kulud (PRH 300 €), registrid, audit ja mida teha pärast asutamist — selge juhend.',
+        'Kuidas asutada Oy Soomes 2027: sammud, kulud (PRH 300 € 2026. aastal), registrid, audit ja mida teha pärast asutamist — selge juhend.',
       lead: 'Osaühingu asutamine on nüüd kiire ja odav. Vaatame läbi sammud, kulud ja registrid ning selle, mida tasub teha kohe pärast asutamist.',
       body: [
         { t: 'h2', x: 'Enne asutamist: mida otsustad' },
@@ -183,15 +186,15 @@ export const osakeyhtionPerustaminen: Guide = {
           'Maksa menetlustasu ja saada teade ära — sama teade läheb PRH-le ja maksuametile.',
           'Y-tunnuse saad tavaliselt mõne tööpäeva jooksul; äriregistri kanne võib võtta veidi kauem.',
         ] },
-        { t: 'h2', x: 'Mis maksab osaühingu asutamine 2026?' },
+        { t: 'h2', x: 'Mis maksab osaühingu asutamine?' },
         { t: 'ul', items: [
-          'Juhitud elektrooniline asutamine YTJ-s: 300 €.',
-          'Tavaline elektrooniline asutamisteade: 400 €.',
+          'Juhitud elektrooniline asutamine YTJ-s: 300 € (2026).',
+          'Tavaline elektrooniline asutamisteade: 400 € (2026).',
           'Osakapital: 0 €.',
           'Raamatupidamine: kuutasu (alates mõnekümnest eurost).',
           'Võimalik audit (väikesele ettevõttele pole kohustuslik).',
         ] },
-        { t: 'note', x: 'PRH menetlustasud tõusid 1.1.2026. Juhitud pakett eeldab 0 € osakapitali, standardpõhikirja ja seda, et kõigil osanikel on Soome isikukood. Kontrolli ajakohased tasud PRH-st. Allikas: prh.fi (06/2026).' },
+        { t: 'note', x: 'PRH menetlustasud on 2026. aasta tasud; 2027. aasta tasud ei ole veel kinnitatud. Juhitud pakett eeldab 0 € osakapitali, standardpõhikirja ja seda, et kõigil osanikel on Soome isikukood. Kontrolli ajakohased tasud PRH-st. Allikas: prh.fi (06/2026).' },
         { t: 'h2', x: 'Kas osaühing vajab audiitorit?' },
         { t: 'p', x: 'Väike osaühing ei vaja audiitorit, kui kahel järjestikusel majandusaastal ületatakse kõige rohkem üks järgmistest: käive 200 000 €, bilansimaht 100 000 € või keskmiselt kolm töötajat. Enamik alustavaid ettevõtteid jääb piiridest allapoole.' },
         { t: 'h2', x: 'Pärast asutamist' },
@@ -212,9 +215,9 @@ export const osakeyhtionPerustaminen: Guide = {
       ],
     },
     uk: {
-      title: 'Як відкрити osakeyhtiö (Oy) у Фінляндії крок за кроком (2026)',
+      title: 'Як відкрити osakeyhtiö (Oy) у Фінляндії крок за кроком (2027)',
       description:
-        'Як відкрити Oy у Фінляндії 2026: етапи, витрати (PRH 300 €), реєстри, аудит і що робити після реєстрації — зрозумілий гід.',
+        'Як відкрити Oy у Фінляндії 2027: етапи, витрати (PRH 300 € у 2026), реєстри, аудит і що робити після реєстрації — зрозумілий гід.',
       lead: 'Відкрити osakeyhtiö сьогодні швидко й недорого. Розбираємо етапи, витрати та реєстри, а також те, що варто зробити одразу після реєстрації.',
       body: [
         { t: 'h2', x: 'До реєстрації: що ви вирішуєте' },
@@ -233,15 +236,15 @@ export const osakeyhtionPerustaminen: Guide = {
           'Сплатіть збір і надішліть — одна заява йде в PRH і податкову.',
           'Y-tunnus ви зазвичай отримуєте протягом кількох робочих днів; внесення до торгового реєстру може тривати трохи довше.',
         ] },
-        { t: 'h2', x: 'Скільки коштує відкрити osakeyhtiö у 2026?' },
+        { t: 'h2', x: 'Скільки коштує відкрити osakeyhtiö?' },
         { t: 'ul', items: [
-          'Кероване електронне відкриття в YTJ: 300 €.',
-          'Звичайна електронна заява про реєстрацію: 400 €.',
+          'Кероване електронне відкриття в YTJ: 300 € (2026).',
+          'Звичайна електронна заява про реєстрацію: 400 € (2026).',
           'Статутний капітал: 0 €.',
           'Бухгалтерія: місячна плата (від кількох десятків євро).',
           'Можливий аудит (не обовʼязковий для невеликої компанії).',
         ] },
-        { t: 'note', x: 'Збори PRH зросли з 1.1.2026. Керований пакет вимагає капіталу 0 €, стандартного статуту і наявності фінського henkilötunnus у всіх учасників. Уточнюйте актуальні збори в PRH. Джерело: prh.fi (06/2026).' },
+        { t: 'note', x: 'Збори PRH наведено за 2026 рік; збори на 2027 рік ще не затверджено. Керований пакет вимагає капіталу 0 €, стандартного статуту і наявності фінського henkilötunnus у всіх учасників. Уточнюйте актуальні збори в PRH. Джерело: prh.fi (06/2026).' },
         { t: 'h2', x: 'Чи потрібен osakeyhtiö аудитор?' },
         { t: 'p', x: 'Невеликий osakeyhtiö не потребує аудитора, якщо за два звітні роки поспіль перевищено не більше одного з порогів: оборот 200 000 €, баланс 100 000 € або в середньому три працівники. Більшість компаній-початківців залишаються нижче порогів.' },
         { t: 'h2', x: 'Після реєстрації' },

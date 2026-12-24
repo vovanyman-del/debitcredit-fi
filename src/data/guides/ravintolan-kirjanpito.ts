@@ -144,13 +144,18 @@ import type { Guide } from './types';
 //   same day (Finlex served the PDF as an image), so neither PAM/MaRa nor general applicability is
 //   claimed.
 // - Vaavo: the bureau's app for sending receipts; mentioned once, in the closing paragraph.
-// Worked example (2026 rates): 11 350,00 = 10 000,00 + 1 350,00 (13,5 %); 2 510,00 = 2 000,00 +
+// Worked example (2026 and 2027 rates): 11 350,00 = 10 000,00 + 1 350,00 (13,5 %); 2 510,00 = 2 000,00 +
 // 510,00 (25,5 %); 2 270,00 = 2 000,00 + 270,00; commission 600,00 + 153,00; payout 1 517,00;
 // purchases 4 540,00 = 4 000,00 + 540,00 and alcoholic drinks 1 255,00 = 1 000,00 + 255,00 (soft
 // drinks would be 13,5 %); payable
 // 1 350 + 510 + 270 − 153 − 540 − 255 = 1 182,00. Beer at 13,5 %: 2 510 × 13,5/113,5 = 298,55
 // (211,45 too little). Net payout as base: 1 517 × 13,5/113,5 = 180,44 (89,56 too little).
-// Staff meal: 20 × 7,48 = 149,60; with 3,00 paid per meal 20 × 4,48 = 89,60.
+// Updated for 2027 (verified 2026-12-24): Verohallinnon luontoisetupäätös 2027, VH/5689/00.01.00/2026,
+//   16.11.2026 (SRC.benefits2027Fi) 12 § "Hotelli- ja ravintola-alan henkilökunnan ja lentohenkilöstön lennon
+//   aikana saaman ravintoedun raha-arvona pidetään 7,65 euroa ateriaa kohden." VAT rates (SRC.ratesFi, page
+//   updated 1.1.2026) still 25,5 % / 13,5 % and Vero's list of 2027 tax changes (7.12.2026) names no VAT
+//   change; the guides cited above are still the versions in force.
+// Staff meal 2027: 20 × 7,65 = 153,00; with 3,00 paid per meal 20 × 4,65 = 93,00.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
@@ -159,8 +164,8 @@ const SRC = {
   vatGuide: `${VERO}/syventavat-vero-ohjeet/ohje-hakusivu/335806/arvonlis%C3%A4verovelvollisen-opas/`,
   staffMealsVat: `${VERO}/syventavat-vero-ohjeet/ohje-hakusivu/48158/henkilostoruokailun-arvonlisaverotuksesta4/`,
   intermediary: `${VERO}/syventavat-vero-ohjeet/ohje-hakusivu/152899/komissiokaupan-ja-valitystoiminnan-arvonlisaverotus4/`,
-  benefits2026Fi: `${VERO}/syventavat-vero-ohjeet/paatokset/47380/verohallinnon-paatos-vuodelta-2026-toimitettavassa-verotuksessa-noudatettavista-luontoisetujen-laskentaperusteista/`,
-  benefits2026En: `${VERO}/en/detailed-guidance/decisions/47380/in-kind-benefits-fringe-benefits-2026/`,
+  benefits2027Fi: `${VERO}/syventavat-vero-ohjeet/paatokset/47380/verohallinnon-paatos-vuodelta-2027-toimitettavassa-verotuksessa-noudatettavista-luontoisetujen-laskentaperusteista/`,
+  benefits2027En: `${VERO}/en/detailed-guidance/decisions/47380/in-kind-benefits-fringe-benefits-2027/`,
   receiptFi: `${VERO}/yritykset-ja-yhteisot/yhteistyo-ja-palvelut/verotarkastus-ja-harmaa-talous/kuitinantovelvollisuus-harmaan-talouden-torjunnassa/kuitintarjoamisvelvollisuudesta-kateiskaupassa/`,
   receiptEn: `${VERO}/en/businesses-and-corporations/cooperation-and-services/tax-auditing-and-shadow-economy/kuitinantovelvollisuus-harmaan-talouden-torjunnassa/legislation_on_the_obligation_to_give_a/`,
   ownUseFi: `${VERO}/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/tavaran-tai-palvelun-ottaminen-omaan-kayttoon/`,
@@ -174,18 +179,18 @@ const SRC = {
 export const ravintolanKirjanpito: Guide = {
   slug: 'ravintolan-kirjanpito',
   datePublished: '2026-11-23',
-  dateModified: '2026-11-23',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Ravintolan ja kahvilan kirjanpito ja ALV-kannat 2026: kassa, Wolt ja ateriat',
+      title: 'Ravintolan ja kahvilan kirjanpito ja ALV-kannat 2027: kassa, Wolt ja ateriat',
       description:
-        'Ravintolan ja kahvilan kirjanpito 2026: ruoka 13,5 %, alkoholi 25,5 %, yhteishinnan jako, Wolt-tilitykset, kassa ja Z-raportit sekä henkilökunnan ateriat.',
-      lead: 'Pizzeria, kebab-paikka, kahvila tai food truck aloitetaan usein toiminimellä tai pienellä osakeyhtiöllä. Kirjanpidossa ratkaisevat oikeat alv-kannat, jokaisen kassapäivän kirjaaminen, ruokalähettialustojen tilitykset ja henkilökunnan ateriat. Kokosimme vuoden 2026 säännöt, kuukauden tositteet, yleisimmät virheet ja esimerkin euroina.',
+        'Ravintolan ja kahvilan kirjanpito 2027: ruoka 13,5 %, alkoholi 25,5 %, yhteishinnan jako, Wolt-tilitykset, kassa ja Z-raportit sekä henkilökunnan ateriat.',
+      lead: 'Pizzeria, kebab-paikka, kahvila tai food truck aloitetaan usein toiminimellä tai pienellä osakeyhtiöllä. Kirjanpidossa ratkaisevat oikeat alv-kannat, jokaisen kassapäivän kirjaaminen, ruokalähettialustojen tilitykset ja henkilökunnan ateriat. Kokosimme vuoden 2027 säännöt, kuukauden tositteet, yleisimmät virheet ja esimerkin euroina.',
       body: [
         { t: 'h2', x: 'Ilmoitukset ja luvat lyhyesti' },
         { t: 'p', x: 'Ennen avaamista tee perustamisilmoitus, jolla saat Y-tunnuksen ja voit samalla ilmoittautua ennakkoperintärekisteriin ja arvonlisäverovelvollisten rekisteriin. Alv-rekisteriin on ilmoittauduttava, kun liikevaihto ylittää 20 000 euroa kalenterivuodessa. Ravintolassa raja ylittyy yleensä nopeasti, ja moni rekisteröityy heti alusta, jotta voi vähentää kalusteiden, laitteiden ja raaka-aineiden arvonlisäveron.' },
         { t: 'p', x: 'Elintarvikelain (297/2021) mukaan elintarviketoiminnasta on tehtävä ilmoitus kunnan elintarvikevalvontaan viimeistään neljä viikkoa ennen toiminnan aloittamista tai olennaista muuttamista. Alkoholin anniskeluun tarvitaan anniskelulupa, jonka myöntää 1.1.2026 alkaen Lupa- ja valvontavirasto (aiemmin aluehallintovirastot ja Valvira).' },
-        { t: 'h2', x: 'Arvonlisäverokannat 2026' },
+        { t: 'h2', x: 'Arvonlisäverokannat 2027' },
         { t: 'p', x: 'Alennettu arvonlisäverokanta laski 1.1.2026 alkaen 14 %:sta 13,5 %:iin (AVL 85 §). Samaa kantaa sovelletaan sekä elintarvikkeiden myyntiin että ravintola- ja ateriapalveluihin. Yleinen verokanta on 25,5 % (AVL 84 §). Ratkaisevaa on myynnin ajankohta, joten vuoden 2025 myyntiin kuului 14 %.' },
         { t: 'ul', items: [
           'Ruoka-annokset, lounas, buffet ja kahvilan tuotteet: 13,5 %.',
@@ -225,9 +230,9 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'Juomarahat' },
         { t: 'p', x: 'Vapaaehtoinen tippi, joka maksetaan suoraan henkilökunnalle, ei kuulu ravintolan myynnin veron perusteeseen, eikä siitä makseta arvonlisäveroa. Jos ravintola veloittaa palvelurahan asiakkaalta tämän tahdosta riippumatta, palveluraha on osa myyntiä ja siitä on maksettava arvonlisävero. Kun juomarahat maksetaan kortilla yrityksen tilille ja tilitetään henkilökunnalle, kirjaa ne erikseen ja sovi niiden käsittelystä palkanlaskennassa kirjanpitäjäsi kanssa.' },
         { t: 'h2', x: 'Henkilökunnan ateriat' },
-        { t: 'p', x: 'Hotelli- ja ravintola-alan henkilökunnan ravintoedun verotusarvo on vuonna 2026 7,48 euroa ateriaa kohden ja vuonna 2027 7,65 euroa. Jos työntekijä maksaa ateriasta, maksu vähennetään edun arvosta. Etu on verotettavaa palkkaa, joka käsitellään palkanlaskennassa ja ilmoitetaan tulorekisteriin.' },
+        { t: 'p', x: 'Hotelli- ja ravintola-alan henkilökunnan ravintoedun verotusarvo on vuonna 2027 7,65 euroa ateriaa kohden (vuonna 2026 7,48 euroa). Jos työntekijä maksaa ateriasta, maksu vähennetään edun arvosta. Etu on verotettavaa palkkaa, joka käsitellään palkanlaskennassa ja ilmoitetaan tulorekisteriin.' },
         { t: 'ul', items: [
-          'Esimerkki: työntekijä syö kuukaudessa 20 ateriaa ilmaiseksi. Verotettavaa etua syntyy 20 × 7,48 = 149,60 euroa. Jos hän maksaa 3,00 euroa ateriaa kohden, etu on 20 × 4,48 = 89,60 euroa.',
+          'Esimerkki: työntekijä syö kuukaudessa 20 ateriaa ilmaiseksi. Verotettavaa etua syntyy 20 × 7,65 = 153,00 euroa. Jos hän maksaa 3,00 euroa ateriaa kohden, etu on 20 × 4,65 = 93,00 euroa.',
           'Arvonlisävero: ilmaiseksi annetuista aterioista maksetaan oman käytön veroa 13,5 %. Itse valmistetun aterian veron peruste on välittömät ja välilliset kustannukset; välillisiksi kustannuksiksi voi halutessaan laskea 22 % välittömistä kustannuksista.',
           'Jos työntekijä maksaa vähintään ravintoedun arvon, ateria on tavallista myyntiä, ja arvonlisävero lasketaan hänen maksamastaan hinnasta. Jos hinta alittaa ravintoedun arvon, veron peruste korotetaan käypään markkina-arvoon.',
         ] },
@@ -267,7 +272,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Yleisimmät virheet' },
         { t: 'ul', items: [
           'Olut ja viini myydään kassassa ruoan 13,5 %:n kannalla, tai lounaan ja oluen yhteishintaa ei jaeta verokannoille.',
-          'Vuoden 2026 myynnissä käytetään vielä 14 %:n kantaa, koska kassan verokantoja ei ole päivitetty.',
+          'Kassassa on yhä vanha 14 %:n kanta, vaikka kanta on ollut 13,5 % jo 1.1.2026 alkaen.',
           'Käteismyyntiä ei kirjata joka päivä, kassaa ei lasketa tai Z-raportteja puuttuu.',
           'Maksupäätettä ei ole yhdistetty kassaan, ja korttimyynti ja kassan myynti eivät täsmää.',
           'Ruokalähettialustan myynti kirjataan tilitettynä nettosummana tai jätetään kokonaan kirjaamatta.',
@@ -275,7 +280,7 @@ export const ravintolanKirjanpito: Guide = {
           'Pakollinen palveluraha jätetään arvonlisäveron ulkopuolelle.',
           'Varastoa ei inventoida tilikauden lopussa, jolloin tulos vääristyy.',
         ] },
-        { t: 'note', x: 'Tiedot on tarkistettu marraskuussa 2026: elintarvikkeiden sekä ravintola- ja ateriapalvelujen arvonlisävero 13,5 % (14 % vuonna 2025), alkoholi- ja tupakkatuotteet ja pullopantit 25,5 %, kuitintarjoamisvelvollisuuden raja 10 000 euroa, alv-rekisteröinnin raja 20 000 euroa kalenterivuodessa ja hotelli- ja ravintola-alan henkilökunnan ravintoetu 7,48 euroa vuonna 2026 ja 7,65 euroa vuonna 2027. Ruokalähettialustojen sopimukset vaihtelevat, joten tarkista oma tilitysraporttisi ja palkkiolaskusi. Lähteet: arvonlisäverolaki (1501/1993), kirjanpitolaki (1336/1997), laki kuitintarjoamisvelvollisuudesta käteiskaupassa (658/2013), elintarvikelaki (297/2021), alkoholilaki (1102/2017) ja Verohallinto.' },
+        { t: 'note', x: 'Tiedot on tarkistettu joulukuussa 2026: elintarvikkeiden sekä ravintola- ja ateriapalvelujen arvonlisävero 13,5 % (14 % vuonna 2025), alkoholi- ja tupakkatuotteet ja pullopantit 25,5 %, kuitintarjoamisvelvollisuuden raja 10 000 euroa, alv-rekisteröinnin raja 20 000 euroa kalenterivuodessa ja hotelli- ja ravintola-alan henkilökunnan ravintoetu 7,65 euroa vuonna 2027 (7,48 euroa vuonna 2026). Ruokalähettialustojen sopimukset vaihtelevat, joten tarkista oma tilitysraporttisi ja palkkiolaskusi. Lähteet: arvonlisäverolaki (1501/1993), kirjanpitolaki (1336/1997), laki kuitintarjoamisvelvollisuudesta käteiskaupassa (658/2013), elintarvikelaki (297/2021), alkoholilaki (1102/2017) ja Verohallinto.' },
         { t: 'h2', x: 'Autamme ravintoloita ja kahviloita' },
         { t: 'p', x: 'Tilitoimisto Debit Credit hoitaa ravintoloiden, kahviloiden, pizzerioiden ja kebab-paikkojen kirjanpidon ja alv-ilmoitukset: kirjaamme Z-raportit ja ruokalähettialustojen tilitykset oikeille verokannoille, täsmäytämme kassan, maksupäätteen ja pankin sekä käsittelemme henkilökunnan ateriat palkanlaskennassa. Asiakkaamme voivat toimittaa kuitit ja raportit Vaavo-sovelluksen kautta. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä jo ennen avaamista, niin kassa, verokannat ja rekisteröinnit ovat kunnossa ensimmäisestä päivästä.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -286,7 +291,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Verohallinto: kuitintarjoamisvelvollisuus käteiskaupassa', href: SRC.receiptFi },
           { label: 'Verohallinto: valvonta paljasti ravintoloista väärinkäytöksiä (tiedote 4.6.2024)', href: SRC.auditNews },
           { label: 'Verohallinto: henkilöstöruokailun arvonlisäverotus', href: SRC.staffMealsVat },
-          { label: 'Verohallinto: luontoisetujen laskentaperusteet vuodelle 2026', href: SRC.benefits2026Fi },
+          { label: 'Verohallinto: luontoisetujen laskentaperusteet vuodelle 2027', href: SRC.benefits2027Fi },
           { label: 'Verohallinto: tavaran tai palvelun ottaminen omaan käyttöön', href: SRC.ownUseFi },
           { label: 'Finlex: arvonlisäverolaki (1501/1993)', href: SRC.avl },
           { label: 'Finlex: kirjanpitolaki (1336/1997)', href: SRC.kpl },
@@ -294,7 +299,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Mikä on ravintolaruoan arvonlisävero vuonna 2026?', a: 'Ravintola- ja ateriapalvelujen sekä elintarvikkeiden arvonlisävero on 1.1.2026 alkaen 13,5 %. Vuonna 2025 se oli 14 %. Alkoholijuomat ja tupakkatuotteet ovat aina 25,5 %:n kannassa, myös ravintolassa tarjoiltuina.' },
+        { q: 'Mikä on ravintolaruoan arvonlisävero vuonna 2027?', a: 'Ravintola- ja ateriapalvelujen sekä elintarvikkeiden arvonlisävero on 1.1.2026 alkaen 13,5 %. Vuonna 2025 se oli 14 %. Alkoholijuomat ja tupakkatuotteet ovat aina 25,5 %:n kannassa, myös ravintolassa tarjoiltuina.' },
         { q: 'Onko mukaan myyty ruoka eri verokannassa kuin salissa syöty?', a: 'Ei. Mukaan myyty ruoka on elintarvikkeen myyntiä ja salissa tarjoiltu ruoka ravintolapalvelua, mutta molempiin sovelletaan 13,5 %:n verokantaa. Mukaan myyty alkoholi on 25,5 %.' },
         { q: 'Miten lounaan ja oluen yhteishinta jaetaan?', a: 'Hinta jaetaan 13,5 %:n ruokaosuuteen ja 25,5 %:n alkoholiosuuteen, koska yksi yhteinen hinta ei muuta tuotteiden verokantoja. Perusteltu tapa on jakaa hinta tuotteiden tavanomaisten erillishintojen suhteessa ja määrittää jako kassaan valmiiksi.' },
         { q: 'Ilmoitetaanko Woltin kautta myydyn ruoan arvonlisävero tilityksestä vai asiakkaan maksamasta hinnasta?', a: 'Kun ravintola on ruoan myyjä ja alusta välittäjä, vero ilmoitetaan asiakkaiden maksamasta koko ruoan hinnasta. Alustan palkkio on erillinen kulu, jonka arvonlisävero käsitellään palkkiolaskun mukaan.' },
@@ -302,15 +307,15 @@ export const ravintolanKirjanpito: Guide = {
       ],
     },
     ru: {
-      title: 'Бухгалтерия и НДС ресторана и кафе в Финляндии 2026: касса, Wolt и питание персонала',
+      title: 'Бухгалтерия и НДС ресторана и кафе в Финляндии 2027: касса, Wolt и питание персонала',
       description:
-        'Бухгалтерия ресторана и кафе в Финляндии в 2026 году: еда 13,5 %, алкоголь 25,5 %, комплексная цена, отчёты Wolt, касса и Z-отчёты, питание персонала.',
-      lead: 'Пиццерию, кебаб, кафе или фудтрак в Финляндии часто открывают как toiminimi или небольшое osakeyhtiö. В бухгалтерии всё решают правильные ставки НДС, учёт каждого кассового дня, отчёты платформ доставки и питание персонала. Мы собрали правила 2026 года, документы за месяц, типичные ошибки и пример в евро.',
+        'Бухгалтерия ресторана и кафе в Финляндии в 2027 году: еда 13,5 %, алкоголь 25,5 %, комплексная цена, отчёты Wolt, касса и Z-отчёты, питание персонала.',
+      lead: 'Пиццерию, кебаб, кафе или фудтрак в Финляндии часто открывают как toiminimi или небольшое osakeyhtiö. В бухгалтерии всё решают правильные ставки НДС, учёт каждого кассового дня, отчёты платформ доставки и питание персонала. Мы собрали правила 2027 года, документы за месяц, типичные ошибки и пример в евро.',
       body: [
         { t: 'h2', x: 'Коротко об уведомлениях и лицензиях' },
         { t: 'p', x: 'До открытия подайте уведомление о регистрации (perustamisilmoitus): вы получите Y-tunnus и сможете сразу встать в реестр предоплаты (ennakkoperintärekisteri) и в реестр плательщиков НДС. Регистрация плательщиком НДС обязательна, когда оборот превышает 20 000 евро за календарный год. Ресторан обычно быстро переходит этот порог, и многие регистрируются с самого начала, чтобы вычитать НДС с мебели, оборудования и продуктов.' },
         { t: 'p', x: 'По закону о продуктах питания (elintarvikelaki 297/2021) о пищевой деятельности нужно уведомить муниципальный пищевой надзор (kunnan elintarvikevalvonta) не позднее чем за четыре недели до начала или существенного изменения деятельности. Для подачи алкоголя нужна лицензия (anniskelulupa), которую с 1.1.2026 выдаёт Lupa- ja valvontavirasto (раньше — региональные управления AVI и Valvira).' },
-        { t: 'h2', x: 'Ставки НДС в 2026 году' },
+        { t: 'h2', x: 'Ставки НДС в 2027 году' },
         { t: 'p', x: 'С 1.1.2026 пониженная ставка НДС снизилась с 14 % до 13,5 % (AVL 85 §). Она применяется и к продаже продуктов питания, и к ресторанным услугам и услугам питания. Общая ставка — 25,5 % (AVL 84 §). Важна дата продажи: к продажам 2025 года применялась ставка 14 %.' },
         { t: 'ul', items: [
           'Блюда, обеды, шведский стол и продукция кафе: 13,5 %.',
@@ -350,9 +355,9 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'Чаевые' },
         { t: 'p', x: 'Добровольные чаевые, которые платят напрямую персоналу, не входят в налоговую базу продаж ресторана, и НДС с них не уплачивается. Если ресторан берёт с клиента плату за обслуживание независимо от его желания, эта плата является частью продаж и облагается НДС. Если чаевые платят картой на счёт предприятия и затем передают персоналу, проводите их отдельно и согласуйте их оформление в расчёте зарплаты со своим бухгалтером.' },
         { t: 'h2', x: 'Питание персонала' },
-        { t: 'p', x: 'Налоговая стоимость питания (ravintoetu) для персонала гостиниц и ресторанов в 2026 году — 7,48 евро за приём пищи, в 2027 году — 7,65 евро. Если работник платит за еду, его плата вычитается из стоимости льготы. Льгота — облагаемая зарплата: её проводят в расчёте зарплаты и подают в реестр доходов (Tulorekisteri).' },
+        { t: 'p', x: 'Налоговая стоимость питания (ravintoetu) для персонала гостиниц и ресторанов в 2027 году — 7,65 евро за приём пищи (в 2026 году — 7,48 евро). Если работник платит за еду, его плата вычитается из стоимости льготы. Льгота — облагаемая зарплата: её проводят в расчёте зарплаты и подают в реестр доходов (Tulorekisteri).' },
         { t: 'ul', items: [
-          'Пример: работник бесплатно ест 20 раз в месяц. Облагаемая льгота составляет 20 × 7,48 = 149,60 евро. Если он платит по 3,00 евро за обед, льгота равна 20 × 4,48 = 89,60 евро.',
+          'Пример: работник бесплатно ест 20 раз в месяц. Облагаемая льгота составляет 20 × 7,65 = 153,00 евро. Если он платит по 3,00 евро за обед, льгота равна 20 × 4,65 = 93,00 евро.',
           'НДС: с бесплатно выданных обедов уплачивается НДС на собственное потребление по ставке 13,5 %. Для приготовленной самим рестораном еды база — прямые и косвенные расходы; косвенные расходы можно по желанию принять равными 22 % от прямых.',
           'Если работник платит не меньше стоимости льготы, обед — обычная продажа, и НДС считается с уплаченной им цены. Если цена ниже стоимости льготы, налоговая база НДС повышается до рыночной стоимости.',
         ] },
@@ -392,7 +397,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Типичные ошибки' },
         { t: 'ul', items: [
           'Пиво и вино проводятся в кассе по ставке еды 13,5 %, или комплексная цена обеда с пивом не делится по ставкам.',
-          'В продажах 2026 года всё ещё применяется ставка 14 %, потому что ставки в кассе не обновили.',
+          'В кассе осталась старая ставка 14 %, хотя с 1.1.2026 действует 13,5 %.',
           'Наличная выручка не проводится каждый день, касса не пересчитывается или не хватает Z-отчётов.',
           'Платёжный терминал не подключён к кассе, и продажи по картам не сходятся с кассой.',
           'Продажи через платформу доставки проводятся нетто-суммой выплаты или не проводятся вовсе.',
@@ -400,7 +405,7 @@ export const ravintolanKirjanpito: Guide = {
           'Обязательная плата за обслуживание не облагается НДС.',
           'В конце года не проводится инвентаризация, и результат искажается.',
         ] },
-        { t: 'note', x: 'Данные проверены в ноябре 2026 года: НДС на продукты питания и ресторанные услуги 13,5 % (14 % в 2025 году), алкоголь, табак и залог за бутылки 25,5 %, порог обязанности предлагать чек 10 000 евро, порог регистрации плательщиком НДС 20 000 евро за календарный год, стоимость питания персонала гостиниц и ресторанов 7,48 евро в 2026 году и 7,65 евро в 2027 году. Договоры платформ доставки различаются, поэтому проверяйте свой отчёт о выплатах и счёт за комиссию. Источники: закон об НДС (1501/1993), закон о бухгалтерском учёте (1336/1997), закон об обязанности предлагать чек (658/2013), закон о продуктах питания (297/2021), закон об алкоголе (1102/2017) и Verohallinto.' },
+        { t: 'note', x: 'Данные проверены в декабре 2026 года: НДС на продукты питания и ресторанные услуги 13,5 % (14 % в 2025 году), алкоголь, табак и залог за бутылки 25,5 %, порог обязанности предлагать чек 10 000 евро, порог регистрации плательщиком НДС 20 000 евро за календарный год, стоимость питания персонала гостиниц и ресторанов 7,65 евро в 2027 году (7,48 евро в 2026 году). Договоры платформ доставки различаются, поэтому проверяйте свой отчёт о выплатах и счёт за комиссию. Источники: закон об НДС (1501/1993), закон о бухгалтерском учёте (1336/1997), закон об обязанности предлагать чек (658/2013), закон о продуктах питания (297/2021), закон об алкоголе (1102/2017) и Verohallinto.' },
         { t: 'h2', x: 'Мы помогаем ресторанам и кафе' },
         { t: 'p', x: 'Tilitoimisto Debit Credit ведёт бухгалтерию ресторанов, кафе, пиццерий и кебабных и подаёт декларации по НДС: проводим Z-отчёты и выплаты платформ доставки по правильным ставкам, сверяем кассу, терминал и банк и оформляем питание персонала в расчёте зарплаты. Наши клиенты могут отправлять чеки и отчёты через приложение Vaavo. Мы работаем на финском и русском языках. Свяжитесь с нами ещё до открытия, чтобы касса, ставки НДС и регистрации были в порядке с первого дня.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -411,7 +416,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Verohallinto: обязанность предлагать чек (на английском)', href: SRC.receiptEn },
           { label: 'Verohallinto: проверки ресторанов выявили нарушения, пресс-релиз 4.6.2024 (на финском)', href: SRC.auditNews },
           { label: 'Verohallinto: НДС при питании персонала (на финском)', href: SRC.staffMealsVat },
-          { label: 'Verohallinto: стоимость натуральных льгот на 2026 год (на английском)', href: SRC.benefits2026En },
+          { label: 'Verohallinto: стоимость натуральных льгот на 2027 год (на английском)', href: SRC.benefits2027En },
           { label: 'Verohallinto: изъятие товаров и услуг для собственного потребления (на английском)', href: SRC.ownUseEn },
           { label: 'Finlex: закон об НДС (1501/1993)', href: SRC.avl },
           { label: 'Finlex: закон о бухгалтерском учёте (1336/1997)', href: SRC.kpl },
@@ -419,7 +424,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Какая ставка НДС на ресторанную еду в 2026 году?', a: 'С 1.1.2026 НДС на ресторанные услуги, услуги питания и продукты питания составляет 13,5 %. В 2025 году ставка была 14 %. Алкогольные напитки и табак всегда облагаются по 25,5 %, в том числе когда их подают в ресторане.' },
+        { q: 'Какая ставка НДС на ресторанную еду в 2027 году?', a: 'С 1.1.2026 НДС на ресторанные услуги, услуги питания и продукты питания составляет 13,5 %. В 2025 году ставка была 14 %. Алкогольные напитки и табак всегда облагаются по 25,5 %, в том числе когда их подают в ресторане.' },
         { q: 'Отличается ли ставка для еды навынос и еды в зале?', a: 'Нет. Еда навынос — это продажа продуктов питания, а еда в зале — ресторанная услуга, но в обоих случаях ставка 13,5 %. Алкоголь навынос облагается по 25,5 %.' },
         { q: 'Как разделить комплексную цену обеда с пивом?', a: 'Цену делят на часть еды по 13,5 % и часть алкоголя по 25,5 %, потому что единая цена не меняет ставки товаров. Обоснованный способ — делить пропорционально обычным отдельным ценам и заранее настроить разделение в кассе.' },
         { q: 'НДС с продаж через Wolt считается с выплаты или с цены, которую заплатил клиент?', a: 'Если продавец еды — ресторан, а платформа — посредник, НДС декларируется со всей цены еды, которую заплатили клиенты. Комиссия платформы — отдельный расход, НДС с которого учитывается по счёту за комиссию.' },
@@ -427,15 +432,15 @@ export const ravintolanKirjanpito: Guide = {
       ],
     },
     en: {
-      title: 'Restaurant and café bookkeeping and VAT rates in Finland 2026: till, Wolt and staff meals',
+      title: 'Restaurant and café bookkeeping and VAT rates in Finland 2027: till, Wolt and staff meals',
       description:
-        'Restaurant and café bookkeeping in Finland 2026: food 13.5%, alcohol 25.5%, splitting combined prices, Wolt settlements, the till and Z reports, staff meals.',
-      lead: 'A pizzeria, kebab shop, café or food truck in Finland is often started as a sole trader (toiminimi) or a small limited company (osakeyhtiö). The bookkeeping turns on the right VAT rates, recording every till day, the settlements from food delivery platforms and staff meals. Here are the 2026 rules, the monthly paperwork, the most common mistakes and a worked example in euros.',
+        'Restaurant and café bookkeeping in Finland 2027: food 13.5%, alcohol 25.5%, splitting combined prices, Wolt settlements, the till and Z reports, staff meals.',
+      lead: 'A pizzeria, kebab shop, café or food truck in Finland is often started as a sole trader (toiminimi) or a small limited company (osakeyhtiö). The bookkeeping turns on the right VAT rates, recording every till day, the settlements from food delivery platforms and staff meals. Here are the 2027 rules, the monthly paperwork, the most common mistakes and a worked example in euros.',
       body: [
         { t: 'h2', x: 'Notifications and licences in brief' },
         { t: 'p', x: 'Before opening, file a start-up notification (perustamisilmoitus) to get a Business ID (Y-tunnus); in the same notification you can register for prepayment and for VAT. VAT registration is mandatory once turnover exceeds €20,000 in a calendar year. A restaurant usually passes that quickly, and many register from day one so they can deduct the VAT on furniture, equipment and ingredients.' },
         { t: 'p', x: 'Under the Food Act (elintarvikelaki 297/2021), food business operations must be notified to the municipal food control authority at least four weeks before they start or change significantly. Serving alcohol requires a licence (anniskelulupa), which since 1 January 2026 is granted by the Permit and Supervision Agency (Lupa- ja valvontavirasto), replacing the regional state administrative agencies and Valvira.' },
-        { t: 'h2', x: 'VAT rates in 2026' },
+        { t: 'h2', x: 'VAT rates in 2027' },
         { t: 'p', x: 'From 1 January 2026, the reduced VAT rate fell from 14% to 13.5% (VAT Act section 85). It applies both to sales of foodstuffs and to restaurant and catering services. The general rate is 25.5% (section 84). The date of the sale decides the rate, so 2025 sales were at 14%.' },
         { t: 'ul', items: [
           'Dishes, lunch, buffet and café products: 13.5%.',
@@ -475,9 +480,9 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'Tips' },
         { t: 'p', x: 'A voluntary tip paid directly to the staff is not part of the restaurant’s taxable sales, and no VAT is due on it. If the restaurant charges a service charge regardless of the customer’s wishes, the charge is part of the sale and VAT is due on it. When tips are paid by card into the company’s account and passed on to the staff, record them separately and agree with your accountant how they are handled in payroll.' },
         { t: 'h2', x: 'Staff meals' },
-        { t: 'p', x: 'The taxable value of a meal benefit for hotel and restaurant staff is €7.48 per meal in 2026 and €7.65 in 2027. If the employee pays for the meal, the payment is deducted from the benefit value. The benefit is taxable pay, processed in payroll and reported to the Incomes Register (tulorekisteri).' },
+        { t: 'p', x: 'The taxable value of a meal benefit for hotel and restaurant staff is €7.65 per meal in 2027 (€7.48 in 2026). If the employee pays for the meal, the payment is deducted from the benefit value. The benefit is taxable pay, processed in payroll and reported to the Incomes Register (tulorekisteri).' },
         { t: 'ul', items: [
-          'Example: an employee eats 20 free meals a month. The taxable benefit is 20 × €7.48 = €149.60. If they pay €3.00 per meal, the benefit is 20 × €4.48 = €89.60.',
+          'Example: an employee eats 20 free meals a month. The taxable benefit is 20 × €7.65 = €153.00. If they pay €3.00 per meal, the benefit is 20 × €4.65 = €93.00.',
           'VAT: on meals given free of charge, VAT on own use is due at 13.5%. For meals the restaurant makes itself, the tax base is the direct and indirect costs; you may choose to put the indirect costs at 22% of the direct costs.',
           'If the employee pays at least the benefit value, the meal is an ordinary sale and VAT is calculated on the price they paid. If the price is below the benefit value, the VAT base is raised to fair market value.',
         ] },
@@ -517,7 +522,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Most common mistakes' },
         { t: 'ul', items: [
           'Beer and wine are rung up at the 13.5% food rate, or the combined price of lunch and a beer is not split between the rates.',
-          'Sales in 2026 still use the 14% rate because the till’s VAT rates were never updated.',
+          'The till still uses the old 14% rate, although the rate has been 13.5% since 1 January 2026.',
           'Cash sales are not recorded every day, the till is not counted or Z reports are missing.',
           'The card terminal is not connected to the till, and card sales and till sales do not match.',
           'Delivery platform sales are booked at the net payout or not booked at all.',
@@ -525,7 +530,7 @@ export const ravintolanKirjanpito: Guide = {
           'A compulsory service charge is left outside VAT.',
           'The stock is not counted at year-end, which distorts the result.',
         ] },
-        { t: 'note', x: 'Checked in November 2026: VAT on foodstuffs and restaurant and catering services 13.5% (14% in 2025); alcohol, tobacco and bottle deposits 25.5%; receipt obligation threshold €10,000; VAT registration threshold €20,000 per calendar year; meal benefit for hotel and restaurant staff €7.48 in 2026 and €7.65 in 2027. Delivery platform contracts differ, so check your own settlement report and fee invoice. Sources: VAT Act (1501/1993), Accounting Act (1336/1997), Act on the obligation to offer a receipt in cash sales (658/2013), Food Act (297/2021), Alcohol Act (1102/2017) and the Tax Administration.' },
+        { t: 'note', x: 'Checked in December 2026: VAT on foodstuffs and restaurant and catering services 13.5% (14% in 2025); alcohol, tobacco and bottle deposits 25.5%; receipt obligation threshold €10,000; VAT registration threshold €20,000 per calendar year; meal benefit for hotel and restaurant staff €7.65 in 2027 (€7.48 in 2026). Delivery platform contracts differ, so check your own settlement report and fee invoice. Sources: VAT Act (1501/1993), Accounting Act (1336/1997), Act on the obligation to offer a receipt in cash sales (658/2013), Food Act (297/2021), Alcohol Act (1102/2017) and the Tax Administration.' },
         { t: 'h2', x: 'We help restaurants and cafés' },
         { t: 'p', x: 'Tilitoimisto Debit Credit keeps the books and files the VAT returns for restaurants, cafés, pizzerias and kebab shops: we book Z reports and delivery platform settlements at the right rates, reconcile the till, the card terminal and the bank, and handle staff meals in payroll. Our clients can send their receipts and reports through the Vaavo app. We work in Finnish and Russian. Get in touch before you open, and your till, VAT rates and registrations will be in order from day one.' },
         { t: 'h2', x: 'Official sources' },
@@ -536,7 +541,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Tax Administration: obligation to give a receipt in cash sales', href: SRC.receiptEn },
           { label: 'Tax Administration: restaurant audits revealed misconduct, press release 4.6.2024 (in Finnish)', href: SRC.auditNews },
           { label: 'Tax Administration: VAT on staff meals (in Finnish)', href: SRC.staffMealsVat },
-          { label: 'Tax Administration: fringe benefit values for 2026', href: SRC.benefits2026En },
+          { label: 'Tax Administration: fringe benefit values for 2027', href: SRC.benefits2027En },
           { label: 'Tax Administration: goods or services diverted to private use', href: SRC.ownUseEn },
           { label: 'Finlex: VAT Act (1501/1993, in Finnish)', href: SRC.avl },
           { label: 'Finlex: Accounting Act (1336/1997, in Finnish)', href: SRC.kpl },
@@ -544,7 +549,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'What is the VAT rate on restaurant food in 2026?', a: 'From 1 January 2026, VAT on restaurant and catering services and on foodstuffs is 13.5%. In 2025 it was 14%. Alcoholic beverages and tobacco are always at 25.5%, even when served in a restaurant.' },
+        { q: 'What is the VAT rate on restaurant food in 2027?', a: 'From 1 January 2026, VAT on restaurant and catering services and on foodstuffs is 13.5%. In 2025 it was 14%. Alcoholic beverages and tobacco are always at 25.5%, even when served in a restaurant.' },
         { q: 'Is takeaway food at a different rate from food eaten in?', a: 'No. Takeaway food is a sale of foodstuffs and food served in the dining room is a restaurant service, but both are at 13.5%. Alcohol sold to take away is 25.5%.' },
         { q: 'How do I split the combined price of lunch and a beer?', a: 'Split the price into a 13.5% food part and a 25.5% alcohol part, because one combined price does not change the items’ VAT rates. A method you can justify is to split in proportion to the normal separate prices and set the split up in the till in advance.' },
         { q: 'Is VAT on Wolt sales based on the payout or on what the customer paid?', a: 'When the restaurant sells the food and the platform is an intermediary, VAT is reported on the full food price the customers paid. The platform fee is a separate expense, and its VAT is handled according to the fee invoice.' },
@@ -552,15 +557,15 @@ export const ravintolanKirjanpito: Guide = {
       ],
     },
     et: {
-      title: 'Restorani ja kohviku raamatupidamine ja käibemaks Soomes 2026: kassa, Wolt ja toitlustus',
+      title: 'Restorani ja kohviku raamatupidamine ja käibemaks Soomes 2027: kassa, Wolt ja toitlustus',
       description:
-        'Restorani ja kohviku raamatupidamine Soomes 2026: toit 13,5%, alkohol 25,5%, koondhinna jagamine, Wolti aruanded, kassa ja Z-aruanded, töötajate toitlustus.',
-      lead: 'Pitsabaar, kebabikoht, kohvik või toiduauto alustab Soomes sageli füüsilisest isikust ettevõtjana (toiminimi) või väikese osaühinguna (osakeyhtiö). Raamatupidamises on määravad õiged käibemaksumäärad, iga kassapäeva kirjendamine, toidukulleriplatvormide väljamaksed ja töötajate toitlustus. Kogusime kokku 2026. aasta reeglid, kuu dokumendid, levinumad vead ja näite eurodes.',
+        'Restorani ja kohviku raamatupidamine Soomes 2027: toit 13,5%, alkohol 25,5%, koondhinna jagamine, Wolti aruanded, kassa ja Z-aruanded, töötajate toitlustus.',
+      lead: 'Pitsabaar, kebabikoht, kohvik või toiduauto alustab Soomes sageli füüsilisest isikust ettevõtjana (toiminimi) või väikese osaühinguna (osakeyhtiö). Raamatupidamises on määravad õiged käibemaksumäärad, iga kassapäeva kirjendamine, toidukulleriplatvormide väljamaksed ja töötajate toitlustus. Kogusime kokku 2027. aasta reeglid, kuu dokumendid, levinumad vead ja näite eurodes.',
       body: [
         { t: 'h2', x: 'Teatised ja load lühidalt' },
         { t: 'p', x: 'Enne avamist esita asutamisteatis (perustamisilmoitus): saad Y-tunnuse ja saad samas registreeruda ettemaksuregistrisse (ennakkoperintärekisteri) ja käibemaksukohustuslaste registrisse. Käibemaksukohustuslaseks registreerimine on kohustuslik, kui käive ületab kalendriaastas 20 000 eurot. Restoran ületab selle piiri tavaliselt kiiresti ja paljud registreeruvad kohe algusest, et arvata maha mööbli, seadmete ja toorainete käibemaks.' },
         { t: 'p', x: 'Toiduseaduse (elintarvikelaki 297/2021) järgi tuleb toidualasest tegevusest teatada omavalitsuse toidujärelevalvele (kunnan elintarvikevalvonta) hiljemalt neli nädalat enne tegevuse alustamist või olulist muutmist. Alkoholi serveerimiseks on vaja serveerimisluba (anniskelulupa), mida annab 1.1.2026 alates välja Lupa- ja valvontavirasto (varem regionaalhaldusametid ja Valvira).' },
-        { t: 'h2', x: 'Käibemaksumäärad 2026' },
+        { t: 'h2', x: 'Käibemaksumäärad 2027' },
         { t: 'p', x: 'Alates 1.1.2026 langes vähendatud käibemaksumäär 14%-lt 13,5%-le (AVL 85 §). Seda kohaldatakse nii toidukaupade müügile kui ka restorani- ja toitlustusteenustele. Üldine määr on 25,5% (AVL 84 §). Määrav on müügi aeg, nii et 2025. aasta müügile kehtis 14%.' },
         { t: 'ul', items: [
           'Toidud, lõuna, rootsi laud ja kohviku tooted: 13,5%.',
@@ -600,9 +605,9 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'Jootraha' },
         { t: 'p', x: 'Vabatahtlik jootraha, mis makstakse otse töötajatele, ei kuulu restorani müügi maksustatava väärtuse hulka ja sellelt käibemaksu ei maksta. Kui restoran võtab kliendilt teenustasu tema soovist sõltumata, on see osa müügist ja sellelt tuleb maksta käibemaksu. Kui jootraha makstakse kaardiga ettevõtte kontole ja antakse edasi töötajatele, kirjenda see eraldi ja lepi oma raamatupidajaga kokku, kuidas seda palgaarvestuses käsitletakse.' },
         { t: 'h2', x: 'Töötajate toitlustus' },
-        { t: 'p', x: 'Hotelli- ja restoranitöötajate toitlustussoodustuse (ravintoetu) maksustatav väärtus on 2026. aastal 7,48 eurot toidukorra kohta ja 2027. aastal 7,65 eurot. Kui töötaja maksab toidu eest, arvatakse tema makse soodustuse väärtusest maha. Soodustus on maksustatav palk, mida käsitletakse palgaarvestuses ja deklareeritakse tulude registrisse (tulorekisteri).' },
+        { t: 'p', x: 'Hotelli- ja restoranitöötajate toitlustussoodustuse (ravintoetu) maksustatav väärtus on 2027. aastal 7,65 eurot toidukorra kohta (2026. aastal 7,48 eurot). Kui töötaja maksab toidu eest, arvatakse tema makse soodustuse väärtusest maha. Soodustus on maksustatav palk, mida käsitletakse palgaarvestuses ja deklareeritakse tulude registrisse (tulorekisteri).' },
         { t: 'ul', items: [
-          'Näide: töötaja sööb kuus 20 korda tasuta. Maksustatav soodustus on 20 × 7,48 = 149,60 eurot. Kui ta maksab 3,00 eurot toidukorra eest, on soodustus 20 × 4,48 = 89,60 eurot.',
+          'Näide: töötaja sööb kuus 20 korda tasuta. Maksustatav soodustus on 20 × 7,65 = 153,00 eurot. Kui ta maksab 3,00 eurot toidukorra eest, on soodustus 20 × 4,65 = 93,00 eurot.',
           'Käibemaks: tasuta antud toidukordadelt makstakse omatarbe käibemaksu 13,5%. Restorani enda valmistatud toidu puhul on maksustatav väärtus otsesed ja kaudsed kulud; kaudseteks kuludeks võib soovi korral võtta 22% otsestest kuludest.',
           'Kui töötaja maksab vähemalt soodustuse väärtuse, on toidukord tavaline müük ja käibemaks arvutatakse tema makstud hinnalt. Kui hind jääb alla soodustuse väärtuse, tõstetakse käibemaksu maksustatav väärtus turuväärtuseni.',
         ] },
@@ -642,7 +647,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Levinumad vead' },
         { t: 'ul', items: [
           'Õlu ja vein lüüakse kassasse toidu 13,5% määraga või lõuna ja õlle koondhinda ei jagata maksumäärade vahel.',
-          '2026. aasta müügil kasutatakse veel 14% määra, sest kassa maksumäärasid ei ole uuendatud.',
+          'Kassas on endiselt vana 14% määr, kuigi alates 1.1.2026 kehtib 13,5%.',
           'Sularahamüüki ei kirjendata iga päev, kassat ei loeta üle või Z-aruanded puuduvad.',
           'Makseterminal ei ole kassaga ühendatud ning kaardimüük ja kassamüük ei klapi.',
           'Toidukulleriplatvormi müük kirjendatakse välja makstud netosummana või jäetakse üldse kirjendamata.',
@@ -650,7 +655,7 @@ export const ravintolanKirjanpito: Guide = {
           'Kohustuslik teenustasu jäetakse käibemaksust välja.',
           'Majandusaasta lõpus ei tehta inventuuri ja tulemus moonutub.',
         ] },
-        { t: 'note', x: 'Andmed kontrolliti 2026. aasta novembris: toidukaupade ning restorani- ja toitlustusteenuste käibemaks 13,5% (2025. aastal 14%), alkohol, tubakas ja pudelipandid 25,5%, kviitungi pakkumise kohustuse piir 10 000 eurot, käibemaksukohustuslaseks registreerimise piir 20 000 eurot kalendriaastas ning hotelli- ja restoranitöötajate toitlustussoodustus 7,48 eurot 2026. aastal ja 7,65 eurot 2027. aastal. Toidukulleriplatvormide lepingud erinevad, seega kontrolli oma väljamakse aruannet ja tasu arvet. Allikad: käibemaksuseadus (1501/1993), raamatupidamisseadus (1336/1997), sularahakaubanduses kviitungi pakkumise kohustuse seadus (658/2013), toiduseadus (297/2021), alkoholiseadus (1102/2017) ja Verohallinto.' },
+        { t: 'note', x: 'Andmed kontrolliti 2026. aasta detsembris: toidukaupade ning restorani- ja toitlustusteenuste käibemaks 13,5% (2025. aastal 14%), alkohol, tubakas ja pudelipandid 25,5%, kviitungi pakkumise kohustuse piir 10 000 eurot, käibemaksukohustuslaseks registreerimise piir 20 000 eurot kalendriaastas ning hotelli- ja restoranitöötajate toitlustussoodustus 7,65 eurot 2027. aastal (2026. aastal 7,48 eurot). Toidukulleriplatvormide lepingud erinevad, seega kontrolli oma väljamakse aruannet ja tasu arvet. Allikad: käibemaksuseadus (1501/1993), raamatupidamisseadus (1336/1997), sularahakaubanduses kviitungi pakkumise kohustuse seadus (658/2013), toiduseadus (297/2021), alkoholiseadus (1102/2017) ja Verohallinto.' },
         { t: 'h2', x: 'Aitame restorane ja kohvikuid' },
         { t: 'p', x: 'Tilitoimisto Debit Credit peab restoranide, kohvikute, pitsabaaride ja kebabikohtade raamatupidamist ja esitab käibemaksudeklaratsioonid: kirjendame Z-aruanded ja toidukulleriplatvormide väljamaksed õigete maksumääradega, võrdleme kassat, makseterminali ja panka ning käsitleme töötajate toitlustust palgaarvestuses. Meie kliendid saavad saata kviitungid ja aruanded Vaavo rakenduse kaudu. Teenindame soome ja vene keeles. Võta ühendust juba enne avamist, siis on kassa, maksumäärad ja registreeringud korras esimesest päevast.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -661,7 +666,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Verohallinto: kviitungi andmise kohustus sularahakaubanduses (inglise keeles)', href: SRC.receiptEn },
           { label: 'Verohallinto: restoranide kontroll paljastas rikkumisi, pressiteade 4.6.2024 (soome keeles)', href: SRC.auditNews },
           { label: 'Verohallinto: töötajate toitlustuse käibemaks (soome keeles)', href: SRC.staffMealsVat },
-          { label: 'Verohallinto: mitterahaliste soodustuste väärtused 2026 (inglise keeles)', href: SRC.benefits2026En },
+          { label: 'Verohallinto: mitterahaliste soodustuste väärtused 2027 (inglise keeles)', href: SRC.benefits2027En },
           { label: 'Verohallinto: kauba või teenuse omatarbeks võtmine (inglise keeles)', href: SRC.ownUseEn },
           { label: 'Finlex: käibemaksuseadus (1501/1993, soome keeles)', href: SRC.avl },
           { label: 'Finlex: raamatupidamisseadus (1336/1997, soome keeles)', href: SRC.kpl },
@@ -669,7 +674,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Milline on restoranitoidu käibemaks 2026. aastal?', a: 'Alates 1.1.2026 on restorani- ja toitlustusteenuste ning toidukaupade käibemaks 13,5%. 2025. aastal oli see 14%. Alkohoolsed joogid ja tubakatooted on alati 25,5%, ka restoranis serveerituna.' },
+        { q: 'Milline on restoranitoidu käibemaks 2027. aastal?', a: 'Alates 1.1.2026 on restorani- ja toitlustusteenuste ning toidukaupade käibemaks 13,5%. 2025. aastal oli see 14%. Alkohoolsed joogid ja tubakatooted on alati 25,5%, ka restoranis serveerituna.' },
         { q: 'Kas kaasa müüdud toidul on teine määr kui saalis söödud toidul?', a: 'Ei. Kaasa müüdud toit on toidukauba müük ja saalis serveeritud toit restoraniteenus, kuid mõlemale kehtib 13,5%. Kaasa müüdud alkohol on 25,5%.' },
         { q: 'Kuidas jagada lõuna ja õlle koondhinda?', a: 'Hind jagatakse 13,5% toiduosaks ja 25,5% alkoholiosaks, sest üks ühine hind ei muuda toodete maksumäärasid. Põhjendatav viis on jagada tavaliste eraldi hindade vahekorras ja seadistada jaotus kassasse ette.' },
         { q: 'Kas Wolti kaudu müüdud toidu käibemaks arvestatakse väljamaksest või kliendi makstud hinnast?', a: 'Kui toidu müüja on restoran ja platvorm on vahendaja, deklareeritakse käibemaks kogu toidu hinnalt, mille kliendid maksid. Platvormi tasu on eraldi kulu, mille käibemaksu käsitletakse tasu arve järgi.' },
@@ -677,15 +682,15 @@ export const ravintolanKirjanpito: Guide = {
       ],
     },
     uk: {
-      title: 'Бухгалтерія та ПДВ ресторану й кафе у Фінляндії 2026: каса, Wolt і харчування персоналу',
+      title: 'Бухгалтерія та ПДВ ресторану й кафе у Фінляндії 2027: каса, Wolt і харчування персоналу',
       description:
-        'Бухгалтерія ресторану й кафе у Фінляндії у 2026 році: їжа 13,5 %, алкоголь 25,5 %, комплексна ціна, звіти Wolt, каса і Z-звіти, харчування персоналу.',
-      lead: 'Піцерію, кебаб, кафе чи фудтрак у Фінляндії часто відкривають як toiminimi або невелике osakeyhtiö. У бухгалтерії все вирішують правильні ставки ПДВ, облік кожного касового дня, звіти платформ доставки та харчування персоналу. Ми зібрали правила 2026 року, документи за місяць, типові помилки й приклад у євро.',
+        'Бухгалтерія ресторану й кафе у Фінляндії у 2027 році: їжа 13,5 %, алкоголь 25,5 %, комплексна ціна, звіти Wolt, каса і Z-звіти, харчування персоналу.',
+      lead: 'Піцерію, кебаб, кафе чи фудтрак у Фінляндії часто відкривають як toiminimi або невелике osakeyhtiö. У бухгалтерії все вирішують правильні ставки ПДВ, облік кожного касового дня, звіти платформ доставки та харчування персоналу. Ми зібрали правила 2027 року, документи за місяць, типові помилки й приклад у євро.',
       body: [
         { t: 'h2', x: 'Коротко про повідомлення та ліцензії' },
         { t: 'p', x: 'До відкриття подайте повідомлення про реєстрацію (perustamisilmoitus): ви отримаєте Y-tunnus і зможете одразу зареєструватися в реєстрі авансового стягнення податку (ennakkoperintärekisteri) та в реєстрі платників ПДВ. Реєстрація платником ПДВ обов’язкова, коли оборот перевищує 20 000 євро за календарний рік. Ресторан зазвичай швидко перевищує цей поріг, і багато хто реєструється з самого початку, щоб відраховувати ПДВ із меблів, обладнання та продуктів.' },
         { t: 'p', x: 'За законом про харчові продукти (elintarvikelaki 297/2021) про харчову діяльність потрібно повідомити муніципальний харчовий нагляд (kunnan elintarvikevalvonta) не пізніше ніж за чотири тижні до початку або суттєвої зміни діяльності. Для подавання алкоголю потрібна ліцензія (anniskelulupa), яку з 1.1.2026 видає Lupa- ja valvontavirasto (раніше — регіональні управління AVI та Valvira).' },
-        { t: 'h2', x: 'Ставки ПДВ у 2026 році' },
+        { t: 'h2', x: 'Ставки ПДВ у 2027 році' },
         { t: 'p', x: 'З 1.1.2026 знижена ставка ПДВ зменшилася з 14 % до 13,5 % (AVL 85 §). Вона застосовується і до продажу харчових продуктів, і до ресторанних послуг та послуг харчування. Загальна ставка — 25,5 % (AVL 84 §). Має значення дата продажу: до продажів 2025 року застосовувалася ставка 14 %.' },
         { t: 'ul', items: [
           'Страви, обіди, шведський стіл і продукція кафе: 13,5 %.',
@@ -725,9 +730,9 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h3', x: 'Чайові' },
         { t: 'p', x: 'Добровільні чайові, які платять безпосередньо персоналу, не входять до податкової бази продажів ресторану, і ПДВ із них не сплачується. Якщо ресторан бере з клієнта плату за обслуговування незалежно від його бажання, ця плата є частиною продажу й оподатковується ПДВ. Якщо чайові платять карткою на рахунок підприємства й потім передають персоналу, проводьте їх окремо й узгодьте їхнє оформлення в розрахунку зарплати зі своїм бухгалтером.' },
         { t: 'h2', x: 'Харчування персоналу' },
-        { t: 'p', x: 'Податкова вартість харчування (ravintoetu) для персоналу готелів і ресторанів у 2026 році — 7,48 євро за прийом їжі, у 2027 році — 7,65 євро. Якщо працівник платить за їжу, його плата віднімається від вартості пільги. Пільга — оподатковувана зарплата: її проводять у розрахунку зарплати й подають до реєстру доходів (tulorekisteri).' },
+        { t: 'p', x: 'Податкова вартість харчування (ravintoetu) для персоналу готелів і ресторанів у 2027 році — 7,65 євро за прийом їжі (у 2026 році — 7,48 євро). Якщо працівник платить за їжу, його плата віднімається від вартості пільги. Пільга — оподатковувана зарплата: її проводять у розрахунку зарплати й подають до реєстру доходів (tulorekisteri).' },
         { t: 'ul', items: [
-          'Приклад: працівник безкоштовно їсть 20 разів на місяць. Оподатковувана пільга становить 20 × 7,48 = 149,60 євро. Якщо він платить по 3,00 євро за обід, пільга дорівнює 20 × 4,48 = 89,60 євро.',
+          'Приклад: працівник безкоштовно їсть 20 разів на місяць. Оподатковувана пільга становить 20 × 7,65 = 153,00 євро. Якщо він платить по 3,00 євро за обід, пільга дорівнює 20 × 4,65 = 93,00 євро.',
           'ПДВ: із безкоштовно виданих обідів сплачується ПДВ на власне споживання за ставкою 13,5 %. Для їжі, приготовленої самим рестораном, база — прямі та непрямі витрати; непрямі витрати можна за бажанням прийняти рівними 22 % від прямих.',
           'Якщо працівник платить не менше вартості пільги, обід — звичайний продаж, і ПДВ рахують зі сплаченої ним ціни. Якщо ціна нижча за вартість пільги, базу ПДВ підвищують до ринкової вартості.',
         ] },
@@ -767,7 +772,7 @@ export const ravintolanKirjanpito: Guide = {
         { t: 'h2', x: 'Типові помилки' },
         { t: 'ul', items: [
           'Пиво та вино проводять у касі за ставкою їжі 13,5 %, або комплексну ціну обіду з пивом не ділять за ставками.',
-          'У продажах 2026 року досі застосовують ставку 14 %, бо ставки в касі не оновили.',
+          'У касі залишилася стара ставка 14 %, хоча з 1.1.2026 діє 13,5 %.',
           'Готівкову виручку не проводять щодня, касу не перераховують або бракує Z-звітів.',
           'Платіжний термінал не підключено до каси, і продажі за картками не сходяться з касою.',
           'Продажі через платформу доставки проводять нетто-сумою виплати або не проводять узагалі.',
@@ -775,7 +780,7 @@ export const ravintolanKirjanpito: Guide = {
           'Обов’язкову плату за обслуговування не оподатковують ПДВ.',
           'Наприкінці року не проводять інвентаризацію, і результат спотворюється.',
         ] },
-        { t: 'note', x: 'Дані перевірено в листопаді 2026 року: ПДВ на харчові продукти та ресторанні послуги 13,5 % (14 % у 2025 році), алкоголь, тютюн і застава за пляшки 25,5 %, поріг обов’язку пропонувати чек 10 000 євро, поріг реєстрації платником ПДВ 20 000 євро за календарний рік, вартість харчування персоналу готелів і ресторанів 7,48 євро у 2026 році та 7,65 євро у 2027 році. Договори платформ доставки різняться, тож перевіряйте свій звіт про виплати й рахунок за комісію. Джерела: закон про ПДВ (1501/1993), закон про бухгалтерський облік (1336/1997), закон про обов’язок пропонувати чек (658/2013), закон про харчові продукти (297/2021), закон про алкоголь (1102/2017) і Verohallinto.' },
+        { t: 'note', x: 'Дані перевірено в грудні 2026 року: ПДВ на харчові продукти та ресторанні послуги 13,5 % (14 % у 2025 році), алкоголь, тютюн і застава за пляшки 25,5 %, поріг обов’язку пропонувати чек 10 000 євро, поріг реєстрації платником ПДВ 20 000 євро за календарний рік, вартість харчування персоналу готелів і ресторанів 7,65 євро у 2027 році (7,48 євро у 2026 році). Договори платформ доставки різняться, тож перевіряйте свій звіт про виплати й рахунок за комісію. Джерела: закон про ПДВ (1501/1993), закон про бухгалтерський облік (1336/1997), закон про обов’язок пропонувати чек (658/2013), закон про харчові продукти (297/2021), закон про алкоголь (1102/2017) і Verohallinto.' },
         { t: 'h2', x: 'Ми допомагаємо ресторанам і кафе' },
         { t: 'p', x: 'Tilitoimisto Debit Credit веде бухгалтерію ресторанів, кафе, піцерій і кебабних та подає декларації з ПДВ: проводимо Z-звіти й виплати платформ доставки за правильними ставками, звіряємо касу, термінал і банк та оформлюємо харчування персоналу в розрахунку зарплати. Наші клієнти можуть надсилати чеки та звіти через застосунок Vaavo. Ми працюємо фінською та російською мовами. Зв’яжіться з нами ще до відкриття, щоб каса, ставки ПДВ і реєстрації були в порядку з першого дня.' },
         { t: 'h2', x: 'Офіційні джерела' },
@@ -786,7 +791,7 @@ export const ravintolanKirjanpito: Guide = {
           { label: 'Verohallinto: обов’язок пропонувати чек (англійською)', href: SRC.receiptEn },
           { label: 'Verohallinto: перевірки ресторанів виявили порушення, пресреліз 4.6.2024 (фінською)', href: SRC.auditNews },
           { label: 'Verohallinto: ПДВ на харчування персоналу (фінською)', href: SRC.staffMealsVat },
-          { label: 'Verohallinto: вартість натуральних пільг на 2026 рік (англійською)', href: SRC.benefits2026En },
+          { label: 'Verohallinto: вартість натуральних пільг на 2027 рік (англійською)', href: SRC.benefits2027En },
           { label: 'Verohallinto: вилучення товарів і послуг для власного споживання (англійською)', href: SRC.ownUseEn },
           { label: 'Finlex: закон про ПДВ (1501/1993)', href: SRC.avl },
           { label: 'Finlex: закон про бухгалтерський облік (1336/1997)', href: SRC.kpl },
@@ -794,7 +799,7 @@ export const ravintolanKirjanpito: Guide = {
         ] },
       ],
       faq: [
-        { q: 'Яка ставка ПДВ на ресторанну їжу у 2026 році?', a: 'З 1.1.2026 ПДВ на ресторанні послуги, послуги харчування та харчові продукти становить 13,5 %. У 2025 році ставка була 14 %. Алкогольні напої та тютюн завжди оподатковуються за 25,5 %, зокрема й коли їх подають у ресторані.' },
+        { q: 'Яка ставка ПДВ на ресторанну їжу у 2027 році?', a: 'З 1.1.2026 ПДВ на ресторанні послуги, послуги харчування та харчові продукти становить 13,5 %. У 2025 році ставка була 14 %. Алкогольні напої та тютюн завжди оподатковуються за 25,5 %, зокрема й коли їх подають у ресторані.' },
         { q: 'Чи відрізняється ставка для їжі навинос і їжі в залі?', a: 'Ні. Їжа навинос — це продаж харчових продуктів, а їжа в залі — ресторанна послуга, але в обох випадках ставка 13,5 %. Алкоголь навинос оподатковується за 25,5 %.' },
         { q: 'Як поділити комплексну ціну обіду з пивом?', a: 'Ціну ділять на частину їжі за 13,5 % і частину алкоголю за 25,5 %, бо єдина ціна не змінює ставок товарів. Обґрунтований спосіб — ділити пропорційно звичайним окремим цінам і заздалегідь налаштувати поділ у касі.' },
         { q: 'ПДВ із продажів через Wolt рахують із виплати чи з ціни, яку сплатив клієнт?', a: 'Якщо продавець їжі — ресторан, а платформа — посередник, ПДВ декларують з усієї ціни їжі, яку сплатили клієнти. Комісія платформи — окрема витрата, ПДВ із якої враховують за рахунком за комісію.' },

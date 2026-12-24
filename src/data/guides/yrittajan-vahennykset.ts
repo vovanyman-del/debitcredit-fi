@@ -4,13 +4,17 @@ import type { Guide } from './types';
 // ~0.55 €/km (2026), per-diem €25 (6–10 h) / €54 (>10 h); home-office deduction
 // still available for sole traders (actual costs or formulaic). Allowance amounts
 // are confirmed yearly by the Tax Administration — article hedges with a note.
+// Updated for 2027 (verified 2026-12-24):
+// - Verohallinto decision VH/5639/00.01.00/2026 (vero.fi/syventavat-vero-ohjeet/paatokset/47405/...vuonna-2027/): "58 senttiä
+//   kilometriltä"; "yli 6 tuntia (osapäiväraha) 25", "yli 10 tuntia (kokopäiväraha) 55"; "Tätä päätöstä sovelletaan
+//   työmatkaan tai sen osaan, joka tehdään vuonna 2027."
 export const yrittajanVahennykset: Guide = {
   slug: 'yrittajan-vahennykset',
   datePublished: '2026-06-21',
-  dateModified: '2026-09-23',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Yrittäjän verovähennykset: mitä kuluja voit vähentää? (2026)',
+      title: 'Yrittäjän verovähennykset: mitä kuluja voit vähentää? (2027)',
       description:
         'Mitä yrittäjä voi vähentää verotuksessa? Toimitila, työvälineet, matkat, työhuone, vakuutukset ja YEL — selkeä lista vähennyksistä toiminimelle ja Oy:lle.',
       lead: 'Verovähennykset pienentävät verotettavaa tulosta — siksi kannattaa vähentää kaikki liiketoimintaan liittyvät kulut, kun ne täyttävät vähennyksen ehdot. Käymme läpi, mitä yrittäjä voi vähentää.',
@@ -29,8 +33,8 @@ export const yrittajanVahennykset: Guide = {
           'Kirjanpito- ja asiantuntijapalvelut.',
         ] },
         { t: 'h2', x: 'Matkakulut: kilometrit ja päivärahat' },
-        { t: 'p', x: 'Työajot omalla autolla ja työmatkat voi vähentää. Verovapaan kilometrikorvauksen määrä on vuonna 2026 noin 0,55 €/km, ja päivärahat ovat osapäiväraha 25 € (matka 6–10 h) ja kokopäiväraha 54 € (yli 10 h). Toiminimiyrittäjä ei maksa itselleen korvauksia, vaan tekee vähennyksen verotuksessa.' },
-        { t: 'note', x: 'Verohallinto vahvistaa korvausten määrät vuosittain — tarkista vuoden 2026 ajantasaiset luvut. Osa kuluista (esim. edustusmenot) on vain osittain vähennyskelpoisia. Lähde: vero.fi, kesäkuu 2026.' },
+        { t: 'p', x: 'Työajot omalla autolla ja työmatkat voi vähentää. Verovapaan kilometrikorvauksen määrä on vuonna 2027 0,58 €/km (vuonna 2026: 0,55 €/km), ja päivärahat ovat osapäiväraha 25 € (matka 6–10 h) ja kokopäiväraha 55 € (yli 10 h; vuonna 2026: 54 €). Toiminimiyrittäjä ei maksa itselleen korvauksia, vaan tekee vähennyksen verotuksessa.' },
+        { t: 'note', x: 'Verohallinto vahvistaa korvausten määrät vuosittain — tarkista aina sen vuoden luvut, jona matka tehtiin. Osa kuluista (esim. edustusmenot) on vain osittain vähennyskelpoisia. Lähde: vero.fi, joulukuu 2026.' },
         { t: 'h2', x: 'Työhuonevähennys' },
         { t: 'p', x: 'Jos teet työtä kotona, voit vähentää työhuoneen kulut joko todellisten kulujen mukaan tai kaavamaisesti. Toiminimiyrittäjä voi tehdä työhuonevähennyksen omassa verotuksessaan.' },
         { t: 'h2', x: 'Älä jätä vähennyksiä käyttämättä' },
@@ -44,7 +48,7 @@ export const yrittajanVahennykset: Guide = {
       ],
     },
     ru: {
-      title: 'Налоговые вычеты предпринимателя: что можно вычесть? (2026)',
+      title: 'Налоговые вычеты предпринимателя: что можно вычесть? (2027)',
       description:
         'Что предприниматель может вычесть из налогов? Помещение, инструменты, поездки, рабочий кабинет, страховки и YEL — понятный список вычетов для toiminimi и Oy.',
       lead: 'Вычеты уменьшают налогооблагаемую прибыль — поэтому стоит вычитать все расходы, связанные с бизнесом, если они отвечают условиям вычета. Разбираем, что предприниматель может вычесть.',
@@ -63,8 +67,8 @@ export const yrittajanVahennykset: Guide = {
           'Бухгалтерские и консультационные услуги.',
         ] },
         { t: 'h2', x: 'Командировочные: километры и суточные' },
-        { t: 'p', x: 'Рабочие поездки на своём авто и командировки можно вычесть. Необлагаемая компенсация за километр в 2026 году — около 0,55 €/км, суточные: неполные 25 € (поездка 6–10 ч) и полные 54 € (свыше 10 ч). Предприниматель-toiminimi не платит себе компенсации, а делает вычет в налогообложении.' },
-        { t: 'note', x: 'Налоговая ежегодно подтверждает суммы компенсаций — уточняйте актуальные цифры 2026 года. Часть расходов (напр. представительские) вычитается лишь частично. Источник: vero.fi, июнь 2026.' },
+        { t: 'p', x: 'Рабочие поездки на своём авто и командировки можно вычесть. Необлагаемая компенсация за километр в 2027 году — 0,58 €/км (в 2026 году — 0,55 €/км), суточные: неполные 25 € (поездка 6–10 ч) и полные 55 € (свыше 10 ч; в 2026 году — 54 €). Предприниматель-toiminimi не платит себе компенсации, а делает вычет в налогообложении.' },
+        { t: 'note', x: 'Налоговая ежегодно подтверждает суммы компенсаций — всегда смотрите цифры того года, когда была поездка. Часть расходов (напр. представительские) вычитается лишь частично. Источник: vero.fi, декабрь 2026.' },
         { t: 'h2', x: 'Вычет за рабочий кабинет' },
         { t: 'p', x: 'Если вы работаете дома, можно вычесть расходы на рабочий кабинет либо по фактическим затратам, либо по формуле. Предприниматель-toiminimi делает этот вычет в своём налогообложении.' },
         { t: 'h2', x: 'Не оставляйте вычеты неиспользованными' },
@@ -78,7 +82,7 @@ export const yrittajanVahennykset: Guide = {
       ],
     },
     en: {
-      title: 'Entrepreneur’s tax deductions: what expenses can you deduct? (2026)',
+      title: 'Entrepreneur’s tax deductions: what expenses can you deduct? (2027)',
       description:
         'What can an entrepreneur deduct? Premises, tools, travel, home office, insurance and YEL — a clear list of deductions for a toiminimi and an Oy.',
       lead: 'Deductions reduce your taxable profit — so it pays to deduct every business-related expense that meets the conditions for a deduction. We go through what an entrepreneur can deduct.',
@@ -97,8 +101,8 @@ export const yrittajanVahennykset: Guide = {
           'Bookkeeping and expert services.',
         ] },
         { t: 'h2', x: 'Travel costs: kilometres and daily allowances' },
-        { t: 'p', x: 'Work driving with your own car and business trips can be deducted. The tax-free kilometre allowance in 2026 is about €0.55/km, and daily allowances are €25 (a trip of 6–10 hours) and €54 (over 10 hours). A sole trader doesn’t pay themselves allowances but makes the deduction in their taxation.' },
-        { t: 'note', x: 'The Tax Administration confirms the allowance amounts every year — check the current 2026 figures. Some expenses (e.g. entertainment) are only partly deductible. Source: vero.fi, June 2026.' },
+        { t: 'p', x: 'Work driving with your own car and business trips can be deducted. The tax-free kilometre allowance in 2027 is €0.58/km (2026: €0.55/km), and daily allowances are €25 (a trip of 6–10 hours) and €55 (over 10 hours; 2026: €54). A sole trader doesn’t pay themselves allowances but makes the deduction in their taxation.' },
+        { t: 'note', x: 'The Tax Administration confirms the allowance amounts every year — always check the figures for the year in which the trip was made. Some expenses (e.g. entertainment) are only partly deductible. Source: vero.fi, December 2026.' },
         { t: 'h2', x: 'Home-office deduction' },
         { t: 'p', x: 'If you work at home, you can deduct the workroom costs either by actual costs or by a formula. A sole trader makes the home-office deduction in their own taxation.' },
         { t: 'h2', x: 'Don’t leave deductions unused' },
@@ -112,7 +116,7 @@ export const yrittajanVahennykset: Guide = {
       ],
     },
     et: {
-      title: 'Ettevõtja mahaarvamised: milliseid kulusid saad maha arvata? (2026)',
+      title: 'Ettevõtja mahaarvamised: milliseid kulusid saad maha arvata? (2027)',
       description:
         'Mida saab ettevõtja maha arvata? Ruumid, töövahendid, reisid, kodukontor, kindlustused ja YEL — selge nimekiri mahaarvamistest toiminimele ja Oy-le.',
       lead: 'Mahaarvamised vähendavad maksustatavat kasumit — seega tasub maha arvata kõik äriga seotud kulud, kui need vastavad mahaarvamise tingimustele. Vaatame, mida ettevõtja saab maha arvata.',
@@ -131,8 +135,8 @@ export const yrittajanVahennykset: Guide = {
           'Raamatupidamis- ja eksperditeenused.',
         ] },
         { t: 'h2', x: 'Reisikulud: kilomeetrid ja päevarahad' },
-        { t: 'p', x: 'Tööreise oma autoga ja töölähetusi saab maha arvata. Maksuvaba kilomeetrihüvitis on 2026. aastal umbes 0,55 €/km ja päevarahad on osapäevaraha 25 € (reis 6–10 h) ja täispäevaraha 54 € (üle 10 h). Toiminimi-ettevõtja ei maksa endale hüvitisi, vaid teeb mahaarvamise maksustamises.' },
-        { t: 'note', x: 'Maksuamet kinnitab hüvitiste summad igal aastal — kontrolli 2026. aasta ajakohaseid numbreid. Osa kuludest (nt esinduskulud) on vaid osaliselt mahaarvatavad. Allikas: vero.fi, juuni 2026.' },
+        { t: 'p', x: 'Tööreise oma autoga ja töölähetusi saab maha arvata. Maksuvaba kilomeetrihüvitis on 2027. aastal 0,58 €/km (2026. aastal 0,55 €/km) ja päevarahad on osapäevaraha 25 € (reis 6–10 h) ja täispäevaraha 55 € (üle 10 h; 2026. aastal 54 €). Toiminimi-ettevõtja ei maksa endale hüvitisi, vaid teeb mahaarvamise maksustamises.' },
+        { t: 'note', x: 'Maksuamet kinnitab hüvitiste summad igal aastal — kontrolli alati selle aasta numbreid, mil reis tehti. Osa kuludest (nt esinduskulud) on vaid osaliselt mahaarvatavad. Allikas: vero.fi, detsember 2026.' },
         { t: 'h2', x: 'Kodukontori mahaarvamine' },
         { t: 'p', x: 'Kui töötad kodus, saad töötoa kulud maha arvata kas tegelike kulude alusel või valemiga. Toiminimi-ettevõtja teeb kodukontori vähenduse oma maksustamises.' },
         { t: 'h2', x: 'Ära jäta vähendusi kasutamata' },
@@ -146,7 +150,7 @@ export const yrittajanVahennykset: Guide = {
       ],
     },
     uk: {
-      title: 'Податкові вирахування підприємця: що можна вирахувати? (2026)',
+      title: 'Податкові вирахування підприємця: що можна вирахувати? (2027)',
       description:
         'Що підприємець може вирахувати з податків? Приміщення, інструменти, поїздки, домашній офіс, страховки і YEL — зрозумілий список вирахувань для toiminimi та Oy.',
       lead: 'Вирахування зменшують оподатковуваний прибуток — тож варто вираховувати всі витрати, повʼязані з бізнесом, якщо вони відповідають умовам вирахування. Розбираємо, що підприємець може вирахувати.',
@@ -165,8 +169,8 @@ export const yrittajanVahennykset: Guide = {
           'Бухгалтерські та консультаційні послуги.',
         ] },
         { t: 'h2', x: 'Витрати на поїздки: кілометри й добові' },
-        { t: 'p', x: 'Робочі поїздки на власному авто та відрядження можна вирахувати. Неоподатковувана компенсація за кілометр у 2026 році — близько 0,55 €/км, добові: неповні 25 € (поїздка 6–10 год) і повні 54 € (понад 10 год). Підприємець-toiminimi не платить собі компенсації, а робить вирахування в оподаткуванні.' },
-        { t: 'note', x: 'Податкова щороку підтверджує суми компенсацій — уточнюйте актуальні цифри 2026 року. Частина витрат (напр. представницькі) вираховується лише частково. Джерело: vero.fi, червень 2026.' },
+        { t: 'p', x: 'Робочі поїздки на власному авто та відрядження можна вирахувати. Неоподатковувана компенсація за кілометр у 2027 році — 0,58 €/км (у 2026 році — 0,55 €/км), добові: неповні 25 € (поїздка 6–10 год) і повні 55 € (понад 10 год; у 2026 році — 54 €). Підприємець-toiminimi не платить собі компенсації, а робить вирахування в оподаткуванні.' },
+        { t: 'note', x: 'Податкова щороку підтверджує суми компенсацій — завжди дивіться цифри того року, коли була поїздка. Частина витрат (напр. представницькі) вираховується лише частково. Джерело: vero.fi, грудень 2026.' },
         { t: 'h2', x: 'Вирахування за робочий кабінет' },
         { t: 'p', x: 'Якщо ви працюєте вдома, можна вирахувати витрати на робочий кабінет або за фактичними витратами, або за формулою. Підприємець-toiminimi робить це вирахування у своєму оподаткуванні.' },
         { t: 'h2', x: 'Не залишайте вирахування невикористаними' },

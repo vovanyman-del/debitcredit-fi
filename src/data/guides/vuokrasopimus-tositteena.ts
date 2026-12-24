@@ -46,6 +46,8 @@ import type { Guide } from './types';
 //   (consultationIncluded: usual accounting and tax questions at no extra cost, separate research charged as extra
 //   work) and no longer promises a free document review; ru/uk «Налоговая/Податкова» as a noun → «Налоговая
 //   администрация (Vero)» / «Податкова адміністрація (Vero)».
+// Updated for 2027 (2026-12-24): retention example moved one year (own arithmetic, KPL 2:10 §): financial year
+//   2027 → vouchers until 31.12.2033.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
@@ -60,7 +62,7 @@ const SRC = {
 export const vuokrasopimusTositteena: Guide = {
   slug: 'vuokrasopimus-tositteena',
   datePublished: '2026-12-07',
-  dateModified: '2026-12-07',
+  dateModified: '2027-01-01',
   content: {
     ru: {
       title: 'Аренда по договору на год: нужен ли счёт каждый месяц или хватит договора?',
@@ -78,7 +80,7 @@ export const vuokrasopimusTositteena: Guide = {
         { t: 'h2', x: 'Пример' },
         { t: 'p', x: 'Аренда офиса — 1 255 € в месяц, арендодатель зарегистрирован плательщиком ALV по этому помещению, ставка 25,5 %. В сумме 1 000 € без налога и 255 € ALV. Если договор содержит все данные счёта, фирма каждый месяц записывает 1 000 € в расходы и 255 € к вычету — за год 3 060 €. Если в договоре нет, например, ALV-номера арендодателя или суммы налога, все 1 255 € записываются на основании договора, но вычет делать нельзя, пока не будет счёта или дополнения с недостающими данными.' },
         { t: 'h2', x: 'Как хранить' },
-        { t: 'p', x: 'Договор — документ для всех платежей по нему, поэтому храните его не меньше шести лет с конца года, в котором закончился последний финансовый год с такими платежами. Платежи 2026 года при календарном финансовом годе — до конца 2032 года. На практике договор загружают один раз и ссылаются на него в каждом ежемесячном документе либо прикладывают к каждому месяцу вместе с выпиской.' },
+        { t: 'p', x: 'Договор — документ для всех платежей по нему, поэтому храните его не меньше шести лет с конца года, в котором закончился последний финансовый год с такими платежами. Платежи 2027 года при календарном финансовом годе — до конца 2033 года. На практике договор загружают один раз и ссылаются на него в каждом ежемесячном документе либо прикладывают к каждому месяцу вместе с выпиской.' },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 5 § ja 10 §', href: SRC.kpl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 27, 30, 102 a, 209 e §', href: SRC.avl },
@@ -111,7 +113,7 @@ export const vuokrasopimusTositteena: Guide = {
         { t: 'h2', x: 'Esimerkki' },
         { t: 'p', x: 'Toimiston vuokra on 1 255 € kuukaudessa, ja vuokranantaja on hakeutunut verovelvolliseksi tilan vuokrauksesta, verokanta 25,5 %. Summassa on 1 000 € veroton vuokra ja 255 € arvonlisäveroa. Jos sopimuksessa on kaikki laskumerkinnät, yritys kirjaa kuukausittain 1 000 € kuluksi ja 255 € vähennettäväksi veroksi, vuodessa veroa yhteensä 3 060 €. Jos sopimuksesta puuttuu esimerkiksi vuokranantajan alv-tunniste tai veron määrä, 1 255 € kirjataan tositteen perusteella, mutta vähennystä ei voi tehdä ennen laskua tai täydennystä, josta puuttuvat tiedot käyvät ilmi.' },
         { t: 'h2', x: 'Säilytys' },
-        { t: 'p', x: 'Sopimus on tosite kaikille sen perusteella tehdyille maksuille, joten säilytä se vähintään kuusi vuotta sen vuoden lopusta, jonka aikana viimeinen näitä maksuja sisältävä tilikausi päättyi. Kalenterivuoden tilikaudella vuoden 2026 maksujen tositteet säilytetään vuoden 2032 loppuun. Käytännössä sopimus tallennetaan kerran ja jokaisessa kuukausitositteessa viitataan siihen, tai se liitetään joka kuukauden tositteeseen tiliotteen kanssa.' },
+        { t: 'p', x: 'Sopimus on tosite kaikille sen perusteella tehdyille maksuille, joten säilytä se vähintään kuusi vuotta sen vuoden lopusta, jonka aikana viimeinen näitä maksuja sisältävä tilikausi päättyi. Kalenterivuoden tilikaudella vuoden 2027 maksujen tositteet säilytetään vuoden 2033 loppuun. Käytännössä sopimus tallennetaan kerran ja jokaisessa kuukausitositteessa viitataan siihen, tai se liitetään joka kuukauden tositteeseen tiliotteen kanssa.' },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 5 § ja 10 §', href: SRC.kpl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 27, 30, 102 a ja 209 e §', href: SRC.avl },
@@ -144,7 +146,7 @@ export const vuokrasopimusTositteena: Guide = {
         { t: 'h2', x: 'Example' },
         { t: 'p', x: 'Office rent is €1,255 a month; the landlord is registered for VAT for these premises and the rate is 25.5 %. That is €1,000 rent without VAT plus €255 VAT. If the lease contains all invoice details, the company books €1,000 as an expense and €255 as deductible VAT each month — €3,060 a year. If the lease lacks, for example, the landlord’s VAT number or the VAT amount, the full €1,255 is still booked on the voucher, but no deduction can be made until an invoice or an addendum supplies the missing details.' },
         { t: 'h2', x: 'How long to keep it' },
-        { t: 'p', x: 'The lease is the voucher for every payment made under it, so keep it for at least six years from the end of the year in which the last financial period containing those payments ended. With a calendar-year financial period, vouchers for 2026 payments are kept until the end of 2032. In practice, upload the lease once and refer to it in every monthly voucher, or attach it to each month together with the bank statement.' },
+        { t: 'p', x: 'The lease is the voucher for every payment made under it, so keep it for at least six years from the end of the year in which the last financial period containing those payments ended. With a calendar-year financial period, vouchers for 2027 payments are kept until the end of 2033. In practice, upload the lease once and refer to it in every monthly voucher, or attach it to each month together with the bank statement.' },
         { t: 'links', items: [
           { label: 'Finlex: Accounting Act 1336/1997, chapter 2, sections 5 and 10 (in Finnish)', href: SRC.kpl },
           { label: 'Finlex: VAT Act 1501/1993, sections 27, 30, 102 a, 209 e (in Finnish)', href: SRC.avl },
@@ -177,7 +179,7 @@ export const vuokrasopimusTositteena: Guide = {
         { t: 'h2', x: 'Näide' },
         { t: 'p', x: 'Kontori üür on 1 255 € kuus, üürileandja on selle ruumi üürimise osas käibemaksukohustuslane, maksumäär 25,5 %. Summas on 1 000 € maksuta üüri ja 255 € käibemaksu. Kui lepingus on kõik arve andmed, kirjendab ettevõte igal kuul 1 000 € kuluks ja 255 € mahaarvatava maksuna – aastas 3 060 €. Kui lepingust puudub näiteks üürileandja käibemaksukohustuslase number või maksusumma, kirjendatakse 1 255 € dokumendi alusel ikkagi, kuid mahaarvamist ei saa teha enne, kui on olemas arve või lisa puuduvate andmetega.' },
         { t: 'h2', x: 'Kuidas säilitada' },
-        { t: 'p', x: 'Leping on dokument kõigile selle alusel tehtud maksetele, seega säilitage seda vähemalt kuus aastat selle aasta lõpust, mil lõppes viimane neid makseid sisaldav majandusaasta. Kalendriaastaga majandusaasta puhul säilitatakse 2026. aasta maksete dokumente 2032. aasta lõpuni. Praktikas laaditakse leping üles üks kord ja igas kuudokumendis viidatakse sellele või lisatakse see iga kuu juurde koos pangaväljavõttega.' },
+        { t: 'p', x: 'Leping on dokument kõigile selle alusel tehtud maksetele, seega säilitage seda vähemalt kuus aastat selle aasta lõpust, mil lõppes viimane neid makseid sisaldav majandusaasta. Kalendriaastaga majandusaasta puhul säilitatakse 2027. aasta maksete dokumente 2033. aasta lõpuni. Praktikas laaditakse leping üles üks kord ja igas kuudokumendis viidatakse sellele või lisatakse see iga kuu juurde koos pangaväljavõttega.' },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 5 § ja 10 §', href: SRC.kpl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 27, 30, 102 a, 209 e §', href: SRC.avl },
@@ -210,7 +212,7 @@ export const vuokrasopimusTositteena: Guide = {
         { t: 'h2', x: 'Приклад' },
         { t: 'p', x: 'Оренда офісу — 1 255 € на місяць, орендодавець зареєстрований платником ALV щодо цього приміщення, ставка 25,5 %. У сумі 1 000 € без податку і 255 € ALV. Якщо договір містить усі дані рахунку, фірма щомісяця записує 1 000 € у витрати і 255 € до відрахування — за рік 3 060 €. Якщо в договорі бракує, наприклад, ALV-номера орендодавця чи суми податку, усі 1 255 € усе одно проводяться за документом, але відрахування робити не можна, доки не буде рахунку або доповнення з відсутніми даними.' },
         { t: 'h2', x: 'Як зберігати' },
-        { t: 'p', x: 'Договір — документ для всіх платежів за ним, тому зберігайте його щонайменше шість років від кінця року, у якому закінчився останній фінансовий рік із такими платежами. Якщо фінансовий рік збігається з календарним, документи щодо платежів 2026 року зберігають до кінця 2032 року. На практиці договір завантажують один раз і посилаються на нього в кожному щомісячному документі або додають до кожного місяця разом із випискою.' },
+        { t: 'p', x: 'Договір — документ для всіх платежів за ним, тому зберігайте його щонайменше шість років від кінця року, у якому закінчився останній фінансовий рік із такими платежами. Якщо фінансовий рік збігається з календарним, документи щодо платежів 2027 року зберігають до кінця 2033 року. На практиці договір завантажують один раз і посилаються на нього в кожному щомісячному документі або додають до кожного місяця разом із випискою.' },
         { t: 'links', items: [
           { label: 'Finlex: Kirjanpitolaki 1336/1997, 2 luku 5 § ja 10 §', href: SRC.kpl },
           { label: 'Finlex: Arvonlisäverolaki 1501/1993, 27, 30, 102 a, 209 e §', href: SRC.avl },

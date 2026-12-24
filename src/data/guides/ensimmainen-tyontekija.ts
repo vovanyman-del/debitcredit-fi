@@ -114,6 +114,22 @@ import type { Guide } from './types';
 // - Worked example (own arithmetic on the rates above): 3 000 € × 17,10 % = 513,00; × 0,31 % = 9,30;
 //   × 1,91 % = 57,30 → 579,60 € (19,32 %) before accident and group-life insurance; employee TyEL
 //   219,00 € and unemployment 26,70 €.
+//
+// Updated for 2027 (verified 2026-12-24); the 2026 rates quoted above are history:
+// - Vero, Sosiaalivakuutusmaksut (updated 11.12.2026; EN 12/11/2026), columns "2027 / 2026":
+//   "Työnantajan sairausvakuutusmaksu 1,87 % 1,91 %"; "Työntekijän eläkevakuutusmaksu 7,30 % 7,30 %";
+//   "Sopimustyönantajan eläkemaksu keskimäärin ... 17,10 % 17,10 %"; "Työnantajan osuus 0,26 %, jos
+//   palkkoja maksettu enintään 2 568 000 euroa 2 568 000 euroa ylittävältä osalta 1,04 %"; "Työntekijän
+//   osuus 0,74 % 0,89 %"; accident insurance "jos maksat palkkoja kalenterivuodessa yhteensä yli 1 600
+//   euroa". (The page still says 1 500 euroa for the unemployment threshold; the fund's figure is used.)
+// - Työllisyysrahasto, https://www.tyollisyysrahasto.fi/uutiset/vuoden-2027-tyottomyysvakuutusmaksut-on-vahvistettu/
+//   (11.12.2026): "Työnantajan alempi maksu on 0,26 prosenttia palkkasummasta ... ylempi maksu 1,04
+//   prosenttia"; "Työntekijöiden maksu on 0,74 prosenttia palkasta"; "Ensi vuonna työnantaja on
+//   velvollinen maksamaan työttömyysvakuutusmaksut, jos työnantaja maksaa palkkaa yli 1 600 euroa
+//   kalenterivuoden aikana. Vuonna 2026 maksuvelvollisuuden raja oli 1 500 euroa."
+// - Kela, työterveyshuolto (24.12.2026): 60 % / 50 %, "Hakuaika on 6 kuukautta tilikauden päättymisestä".
+// - Worked example 2027: 3 000 € × 17,10 % = 513,00; × 0,26 % = 7,80; × 1,87 % = 56,10 → 576,90 €
+//   (19,23 %); employee TyEL 219,00 € and unemployment 22,20 €.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
@@ -140,13 +156,13 @@ const SRC = {
 export const ensimmainenTyontekija: Guide = {
   slug: 'ensimmainen-tyontekija',
   datePublished: '2026-10-22',
-  dateModified: '2026-10-22',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Ensimmäinen työntekijä: työnantajan muistilista 2026',
+      title: 'Ensimmäinen työntekijä: työnantajan muistilista 2027',
       description:
-        'Ensimmäisen työntekijän palkkaaminen 2026: työsopimus, verokortti, tulorekisterin määräajat, TyEL 17,10 %, työttömyysvakuutus 0,31 %, vakuutukset ja työterveys.',
-      lead: 'Ensimmäinen työntekijä tekee yrityksestä työnantajan, ja velvoitteet alkavat jo ennen ensimmäistä palkkapäivää. Kokosimme yhteen, mitä työsopimuksessa pitää olla, miten ennakonpidätys ja tulorekisteri toimivat, mitkä vakuutukset on otettava, paljonko työnantajamaksut ovat vuonna 2026 ja missä pienyritykset useimmin kompastuvat.',
+        'Ensimmäisen työntekijän palkkaaminen 2027: työsopimus, verokortti, tulorekisterin määräajat, TyEL 17,10 %, työttömyysvakuutus 0,26 %, vakuutukset ja työterveys.',
+      lead: 'Ensimmäinen työntekijä tekee yrityksestä työnantajan, ja velvoitteet alkavat jo ennen ensimmäistä palkkapäivää. Kokosimme yhteen, mitä työsopimuksessa pitää olla, miten ennakonpidätys ja tulorekisteri toimivat, mitkä vakuutukset on otettava, paljonko työnantajamaksut ovat vuonna 2027 ja missä pienyritykset useimmin kompastuvat.',
       body: [
         { t: 'h2', x: 'Tarkistuslista ennen ensimmäistä työpäivää' },
         { t: 'ol', items: [
@@ -177,7 +193,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Osa tiedoista on annettava seitsemän päivän kuluessa ja loput kuukauden kuluessa työnteon aloittamisesta. Koeajasta voi sopia: se voi olla enintään kuusi kuukautta, ja määräaikaisessa työsuhteessa enintään puolet sopimuksen kestosta. Jos alalla on yleissitova työehtosopimus, sen ehtoja on noudatettava vähintään, eikä työsopimuksella voi sopia huonommin. Jos mikään työehtosopimus ei sido eikä palkasta ole sovittu, työntekijälle on maksettava tavanomainen ja kohtuullinen palkka.' },
         { t: 'h2', x: 'Verokortti ja ennakonpidätys' },
         { t: 'p', x: 'Työnantaja toimittaa palkasta ennakonpidätyksen työntekijän verokortin mukaan. Verokortin tiedot voi hakea palkanlaskentaohjelmaan suoraan Verohallinnosta Vero API -rajapinnan kautta, tai työntekijä toimittaa verokortin itse. Työntekijä voi myös ilmoittaa suoraan työnantajalle suuremman veroprosentin. Jos verokorttia ei saada, ennakonpidätys on 60 %.' },
-        { t: 'p', x: 'Työntekijän sairausvakuutusmaksu sisältyy ennakonpidätysprosenttiin. Lisäksi palkasta peritään työntekijän osuus työeläkemaksusta (7,30 % vuonna 2026) ja työttömyysvakuutusmaksusta (0,89 % vuonna 2026). Ennakonpidätykset ja työnantajan sairausvakuutusmaksu maksetaan OmaVerossa, ja eräpäivä on palkanmaksukuukautta seuraavan kuukauden 12. päivä.' },
+        { t: 'p', x: 'Työntekijän sairausvakuutusmaksu sisältyy ennakonpidätysprosenttiin. Lisäksi palkasta peritään työntekijän osuus työeläkemaksusta (7,30 % vuonna 2027) ja työttömyysvakuutusmaksusta (0,74 % vuonna 2027). Ennakonpidätykset ja työnantajan sairausvakuutusmaksu maksetaan OmaVerossa, ja eräpäivä on palkanmaksukuukautta seuraavan kuukauden 12. päivä.' },
         { t: 'h2', x: 'Tulorekisteri: kaksi ilmoitusta ja niiden määräajat' },
         { t: 'ul', items: [
           'Palkkatietoilmoitus jokaisesta palkansaajasta 5 päivän kuluessa maksupäivästä. Maksupäivä on päivä, jolloin palkka on työntekijän käytettävissä. Jos määräpäivä osuu lauantaille, sunnuntaille tai pyhäpäivälle, ilmoituksen voi antaa seuraavana arkipäivänä.',
@@ -194,20 +210,20 @@ export const ensimmainenTyontekija: Guide = {
           'maksaa palkkaa samanaikaisesti vähintään kuudelle työntekijälle, vaikka työsuhteet olisivat tilapäisiä.',
         ] },
         { t: 'p', x: 'Kun yrityksellä on vain yksi vakituinen työntekijä tai 1–5 työntekijää, joiden työsuhde ei kestä koko kalenterivuotta, se on satunnainen työnantaja, eikä rekisteröityminen ole pakollista. Palkat ilmoitetaan tulorekisteriin silti. Satunnainen työnantaja maksaa työnantajasuoritukset aina kuukausittain, sillä pidempää verokautta se ei voi hakea. Rekisteriin ilmoittaudutaan OmaVerossa tai YTJ-muutosilmoituksella.' },
-        { t: 'h2', x: 'Työnantajamaksut vuonna 2026' },
+        { t: 'h2', x: 'Työnantajamaksut vuonna 2027' },
         { t: 'ul', items: [
           'Työeläkemaksu (TyEL): keskimäärin 24,40 % palkasta. Työntekijän osuus on 7,30 % kaikissa ikäryhmissä, ja työnantajalle jää keskimäärin 17,10 %. Tarkka maksu määräytyy työeläkeyhtiön mukaan.',
-          'Työttömyysvakuutusmaksu: työnantajan osuus on 0,31 % palkkasumman 2 509 500 euroon asti ja sen ylittävältä osalta 1,23 %. Työntekijän osuus on 0,89 %. Maksu koskee 18–64-vuotiaita. Työnantajan oma maksuvelvollisuus alkaa, kun palkkoja maksetaan kalenterivuonna yhteensä yli 1 500 euroa, mutta työntekijän osuus pidätetään palkasta aina, myös rajan alittuessa. Työllisyysrahasto laskuttaa tulorekisterin tietojen perusteella neljä kertaa vuodessa.',
-          'Työnantajan sairausvakuutusmaksu: 1,91 % palkasta (1,87 % vuonna 2025). Maksu koskee 16–67-vuotiaita työntekijöitä.',
+          'Työttömyysvakuutusmaksu: työnantajan osuus on 0,26 % palkkasumman 2 568 000 euroon asti ja sen ylittävältä osalta 1,04 %. Työntekijän osuus on 0,74 %. Maksu koskee 18–64-vuotiaita. Työnantajan oma maksuvelvollisuus alkaa, kun palkkoja maksetaan kalenterivuonna yhteensä yli 1 600 euroa, mutta työntekijän osuus pidätetään palkasta aina, myös rajan alittuessa. Työllisyysrahasto laskuttaa tulorekisterin tietojen perusteella neljä kertaa vuodessa.',
+          'Työnantajan sairausvakuutusmaksu: 1,87 % palkasta (1,91 % vuonna 2026). Maksu koskee 16–67-vuotiaita työntekijöitä.',
           'Tapaturmavakuutus: maksu vaihtelee toimialan ja yrityksen mukaan, ja vakuutusyhtiö laskuttaa sen.',
           'Ryhmähenkivakuutus: maksetaan, jos työehtosopimus edellyttää sitä. Maksu laskutetaan tapaturmavakuutuksen yhteydessä.',
         ] },
-        { t: 'p', x: 'Esimerkki: kun bruttopalkka on 3 000 euroa kuukaudessa, työnantaja maksaa keskimääräisellä TyEL-maksulla 513,00 euroa työeläkemaksua, 9,30 euroa työttömyysvakuutusmaksua ja 57,30 euroa sairausvakuutusmaksua. Yhteensä sivukuluja kertyy 579,60 euroa eli noin 19,3 % palkasta, ja lisäksi tulevat tapaturma- ja ryhmähenkivakuutus. Lisäksi työntekijän palkasta peritään 219,00 euroa työeläkemaksua ja 26,70 euroa työttömyysvakuutusmaksua. Ennakonpidätys lasketaan bruttopalkasta, ja työntekijän osuudet vähennetään palkasta sen lisäksi.' },
-        { t: 'note', x: 'Prosentit ovat vuoden 2026 maksuja. Lähteet: Verohallinto, sosiaalivakuutusmaksut (päivitetty 8.12.2025), Työllisyysrahasto (vuoden 2026 työttömyysvakuutusmaksut) ja Eläketurvakeskus (lakisääteiset sosiaalivakuutusmaksut 2026). TyEL-maksu on keskiarvo, ja oman maksusi kertoo työeläkeyhtiö. Maksut muuttuvat vuosittain.' },
+        { t: 'p', x: 'Esimerkki: kun bruttopalkka on 3 000 euroa kuukaudessa, työnantaja maksaa keskimääräisellä TyEL-maksulla 513,00 euroa työeläkemaksua, 7,80 euroa työttömyysvakuutusmaksua ja 56,10 euroa sairausvakuutusmaksua. Yhteensä sivukuluja kertyy 576,90 euroa eli noin 19,2 % palkasta, ja lisäksi tulevat tapaturma- ja ryhmähenkivakuutus. Lisäksi työntekijän palkasta peritään 219,00 euroa työeläkemaksua ja 22,20 euroa työttömyysvakuutusmaksua. Ennakonpidätys lasketaan bruttopalkasta, ja työntekijän osuudet vähennetään palkasta sen lisäksi.' },
+        { t: 'note', x: 'Prosentit ovat vuoden 2027 maksuja. Lähteet: Verohallinto, sosiaalivakuutusmaksut (päivitetty 11.12.2026) ja Työllisyysrahasto (vuoden 2027 työttömyysvakuutusmaksut). TyEL-maksu on keskiarvo, ja oman maksusi kertoo työeläkeyhtiö. Maksut muuttuvat vuosittain.' },
         { t: 'h2', x: 'Pakolliset vakuutukset' },
         { t: 'ul', items: [
           'TyEL-vakuutus koskee 17 vuotta täyttäneitä työntekijöitä, joiden kuukausiansio ylittää vakuuttamisvelvollisuuden alarajan. Raja on niin matala, että käytännössä lähes jokainen palkka kuuluu vakuutuksen piiriin. Eläketurva on järjestettävä viimeistään ennen kuin palkka on ilmoitettava tulorekisteriin.',
-          'Tapaturmavakuutus on Verohallinnon mukaan otettava, kun palkkoja maksetaan kalenterivuodessa yhteensä yli 1 500 euroa. Vakuutuksen on oltava voimassa heti, kun työntekijä aloittaa työt.',
+          'Tapaturmavakuutus on Verohallinnon mukaan otettava, kun palkkoja maksetaan kalenterivuodessa yhteensä yli 1 600 euroa. Vakuutuksen on oltava voimassa heti, kun työntekijä aloittaa työt.',
           'Ryhmähenkivakuutus voi tulla pakolliseksi, jos työnantajaa koskevassa työehtosopimuksessa on sovittu niin.',
         ] },
         { t: 'h2', x: 'Työterveyshuolto' },
@@ -227,21 +243,21 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'ul', items: [
           'Työt alkavat ennen kuin tapaturmavakuutus on voimassa.',
           'Palkka maksetaan ilman verokorttia. Ilman verokorttia pidätys on 60 %, ja työntekijä joutuu odottamaan liikaa perittyä veroa takaisin.',
-          'Vuoden 2025 prosentit jäävät palkkaohjelmaan. Vuonna 2026 työntekijän työttömyysvakuutusmaksu on 0,89 % (ennen 0,59 %) ja työeläkemaksu 7,30 % kaikilta.',
+          'Vuoden 2026 prosentit jäävät palkkaohjelmaan. Vuonna 2027 työntekijän työttömyysvakuutusmaksu on 0,74 % (ennen 0,89 %) ja työeläkemaksu 7,30 % kaikilta.',
           'Palkkatietoilmoitus tai erillisilmoitus myöhästyy. Työnantajarekisteriin kuuluva yritys unohtaa Ei palkanmaksua -tiedon kuukaudelta, jolloin palkkaa ei maksettu.',
           'Työehtosopimusta ei tarkisteta, ja palkka, lisät tai lomaraha jäävät alle yleissitovan TES:n tason.',
           'Työterveyshuoltosopimus jää tekemättä, tai Kelan korvaus jää hakematta 6 kuukauden määräajassa.',
           'Palkka maksetaan käteisenä tai ilman palkkalaskelmaa.',
         ] },
         { t: 'h2', x: 'Me hoidamme palkanlaskennan alusta asti' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit auttaa yrityksiä palkkaamaan ensimmäisen työntekijän oikein: käymme työsopimuksen palkkaehdot läpi työehtosopimusta vasten, laskemme palkat vuoden 2026 maksuprosenteilla, teemme palkkalaskelmat ja tulorekisteri-ilmoitukset määräajassa sekä huolehdimme työnantajasuorituksista ja lomapalkoista. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä, niin käydään yrityksesi tilanne läpi ennen ensimmäistä palkkapäivää.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit auttaa yrityksiä palkkaamaan ensimmäisen työntekijän oikein: käymme työsopimuksen palkkaehdot läpi työehtosopimusta vasten, laskemme palkat vuoden 2027 maksuprosenteilla, teemme palkkalaskelmat ja tulorekisteri-ilmoitukset määräajassa sekä huolehdimme työnantajasuorituksista ja lomapalkoista. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä, niin käydään yrityksesi tilanne läpi ennen ensimmäistä palkkapäivää.' },
         { t: 'h2', x: 'Viranomaislähteet' },
         { t: 'links', items: [
-          { label: 'Verohallinto: sosiaalivakuutusmaksut 2026', href: SRC.socialFi },
+          { label: 'Verohallinto: sosiaalivakuutusmaksut 2027', href: SRC.socialFi },
           { label: 'Verohallinto: näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
           { label: 'Verohallinto: työnantajarekisteri', href: SRC.registerFi },
           { label: 'Verohallinto: verokorttiohjeet työnantajille', href: SRC.taxCardFi },
-          { label: 'Työllisyysrahasto: työttömyysvakuutusmaksun maksaminen ja vuoden 2026 maksut', href: SRC.unemployment },
+          { label: 'Työllisyysrahasto: työttömyysvakuutusmaksun maksaminen ja vuoden 2027 maksut', href: SRC.unemployment },
           { label: 'Verohallinto: tulorekisteri-ilmoittamisen laiminlyöntimaksu', href: SRC.penaltyFi },
           { label: 'Kela: työterveyshuollon korvauksen määrä', href: SRC.kela },
           { label: 'Suomi.fi: rekrytoinnin muistilista työnantajalle', href: SRC.suomiFi },
@@ -253,16 +269,16 @@ export const ensimmainenTyontekija: Guide = {
       faq: [
         { q: 'Pitääkö työsopimus tehdä kirjallisena?', a: 'Työsopimuksen voi tehdä myös suullisesti, mutta työnantajan on annettava kirjallinen selvitys työnteon keskeisistä ehdoista, jos ne eivät käy ilmi kirjallisesta sopimuksesta. Osa tiedoista on annettava seitsemän päivän ja loput kuukauden kuluessa työn alkamisesta. Kirjallinen työsopimus on siksi yleensä selkein ratkaisu.' },
         { q: 'Pitääkö yhden työntekijän yrityksen ilmoittautua työnantajarekisteriin?', a: 'Ei välttämättä. Jos yrityksellä on vain yksi vakituinen työntekijä, se on verotuksessa satunnainen työnantaja, eikä rekisteröityminen ole pakollista. Palkat on silti ilmoitettava tulorekisteriin 5 päivän kuluessa maksupäivästä. Rekisteröityminen tulee pakolliseksi esimerkiksi silloin, kun vakituisia työntekijöitä on kaksi.' },
-        { q: 'Paljonko työnantajamaksut ovat vuonna 2026?', a: 'Keskimääräinen työnantajan TyEL-maksu on 17,10 %, työttömyysvakuutusmaksu 0,31 % (yli 2 509 500 euron palkkasummasta 1,23 %) ja sairausvakuutusmaksu 1,91 %. Lisäksi maksetaan tapaturmavakuutus ja mahdollinen ryhmähenkivakuutus, joiden hinta riippuu toimialasta ja vakuutusyhtiöstä.' },
+        { q: 'Paljonko työnantajamaksut ovat vuonna 2027?', a: 'Keskimääräinen työnantajan TyEL-maksu on 17,10 %, työttömyysvakuutusmaksu 0,26 % (yli 2 568 000 euron palkkasummasta 1,04 %) ja sairausvakuutusmaksu 1,87 %. Lisäksi maksetaan tapaturmavakuutus ja mahdollinen ryhmähenkivakuutus, joiden hinta riippuu toimialasta ja vakuutusyhtiöstä.' },
         { q: 'Mitä tapahtuu, jos työntekijä ei toimita verokorttia?', a: 'Työnantajan on silloin pidätettävä palkasta 60 %. Verokortin tiedot saa myös suoraan Verohallinnosta Vero API -rajapinnan kautta, jos palkanlaskentaohjelma tukee sitä.' },
         { q: 'Onko työterveyshuolto pakollinen jo yhdelle työntekijälle?', a: 'Kyllä. Ennaltaehkäisevä työterveyshuolto on järjestettävä jo ensimmäiselle työntekijälle, ja siitä tehdään kirjallinen sopimus palveluntuottajan kanssa. Kela korvaa hakemuksesta 60 % ehkäisevän työterveyshuollon hyväksytyistä kustannuksista.' },
       ],
     },
     ru: {
-      title: 'Первый работник в Финляндии: памятка работодателю на 2026 год',
+      title: 'Первый работник в Финляндии: памятка работодателю на 2027 год',
       description:
-        'Первый работник в Финляндии в 2026 году: трудовой договор, налоговая карта, сроки Tulorekisteri, TyEL 17,10 %, взносы работодателя, страховки и медобслуживание.',
-      lead: 'С первым работником ваша фирма становится работодателем, и обязанности начинаются ещё до первой зарплаты. Собрали в одном месте, что должно быть в трудовом договоре, как работают удержание налога и Tulorekisteri, какие страховки обязательны, сколько составляют взносы работодателя в 2026 году и где малый бизнес ошибается чаще всего.',
+        'Первый работник в Финляндии в 2027 году: трудовой договор, налоговая карта, сроки Tulorekisteri, TyEL 17,10 %, взносы работодателя, страховки и медобслуживание.',
+      lead: 'С первым работником ваша фирма становится работодателем, и обязанности начинаются ещё до первой зарплаты. Собрали в одном месте, что должно быть в трудовом договоре, как работают удержание налога и Tulorekisteri, какие страховки обязательны, сколько составляют взносы работодателя в 2027 году и где малый бизнес ошибается чаще всего.',
       body: [
         { t: 'h2', x: 'Чек-лист до первого рабочего дня' },
         { t: 'ol', items: [
@@ -293,7 +309,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Часть сведений нужно дать в течение семи дней, остальные — в течение месяца с начала работы. Можно договориться об испытательном сроке: не длиннее шести месяцев, а в срочном договоре — не больше половины его срока. Если в отрасли есть общеобязательный коллективный договор, его условия — это минимум, и договориться о худших условиях нельзя. Если никакой коллективный договор не применяется и зарплата не оговорена, работнику положена обычная и разумная зарплата.' },
         { t: 'h2', x: 'Налоговая карта и удержание налога' },
         { t: 'p', x: 'Работодатель удерживает из зарплаты аванс налога (ennakonpidätys) по налоговой карте работника. Данные налоговой карты программа расчёта зарплаты может получать напрямую из налоговой через интерфейс Vero API, либо работник передаёт карту сам. Работник вправе сообщить работодателю более высокий процент. Если налоговой карты нет, удерживается 60 %.' },
-        { t: 'p', x: 'Взнос работника по медицинскому страхованию уже входит в процент удержания. Кроме того, из зарплаты удерживаются доля работника в пенсионном взносе (7,30 % в 2026 году) и в страховании от безработицы (0,89 % в 2026 году). Удержанный налог и взнос работодателя по медицинскому страхованию платятся в OmaVero, срок — 12-е число месяца, следующего за месяцем выплаты.' },
+        { t: 'p', x: 'Взнос работника по медицинскому страхованию уже входит в процент удержания. Кроме того, из зарплаты удерживаются доля работника в пенсионном взносе (7,30 % в 2027 году) и в страховании от безработицы (0,74 % в 2027 году). Удержанный налог и взнос работодателя по медицинскому страхованию платятся в OmaVero, срок — 12-е число месяца, следующего за месяцем выплаты.' },
         { t: 'h2', x: 'Tulorekisteri: два отчёта и их сроки' },
         { t: 'ul', items: [
           'Отчёт о зарплате (palkkatietoilmoitus) по каждому работнику — в течение 5 дней с даты выплаты. Дата выплаты — день, когда деньги доступны работнику. Если срок выпадает на субботу, воскресенье или праздник, отчёт можно подать в следующий рабочий день.',
@@ -310,20 +326,20 @@ export const ensimmainenTyontekija: Guide = {
           'одновременно платит зарплату не менее чем шести работникам, даже если все они временные.',
         ] },
         { t: 'p', x: 'Если у фирмы только один постоянный работник или 1–5 работников, чьи трудовые отношения длятся меньше календарного года, она считается нерегулярным работодателем, и регистрация не обязательна. Зарплаты всё равно сообщаются в Tulorekisteri. Нерегулярный работодатель всегда платит налоги и взносы помесячно: более длинный налоговый период ему недоступен. Зарегистрироваться можно в OmaVero или через изменение данных в YTJ.' },
-        { t: 'h2', x: 'Взносы работодателя в 2026 году' },
+        { t: 'h2', x: 'Взносы работодателя в 2027 году' },
         { t: 'ul', items: [
           'Пенсионный взнос (TyEL): в среднем 24,40 % от зарплаты. Доля работника — 7,30 % для всех возрастов, на работодателя приходится в среднем 17,10 %. Точный процент называет ваша пенсионная компания.',
-          'Взнос по страхованию от безработицы: доля работодателя — 0,31 % от фонда оплаты труда до 2 509 500 евро и 1,23 % сверх этой суммы. Доля работника — 0,89 %. Взнос платится за работников 18–64 лет. Собственная доля работодателя возникает, если за календарный год выплачено больше 1 500 евро зарплаты, а долю работника удерживают из зарплаты всегда, даже ниже этого порога. Työllisyysrahasto выставляет счёт по данным Tulorekisteri четыре раза в год.',
-          'Взнос работодателя по медицинскому страхованию: 1,91 % от зарплаты (1,87 % в 2025 году), за работников 16–67 лет.',
+          'Взнос по страхованию от безработицы: доля работодателя — 0,26 % от фонда оплаты труда до 2 568 000 евро и 1,04 % сверх этой суммы. Доля работника — 0,74 %. Взнос платится за работников 18–64 лет. Собственная доля работодателя возникает, если за календарный год выплачено больше 1 600 евро зарплаты, а долю работника удерживают из зарплаты всегда, даже ниже этого порога. Työllisyysrahasto выставляет счёт по данным Tulorekisteri четыре раза в год.',
+          'Взнос работодателя по медицинскому страхованию: 1,87 % от зарплаты (1,91 % в 2026 году), за работников 16–67 лет.',
           'Страхование от несчастных случаев: взнос зависит от отрасли и фирмы, счёт выставляет страховая компания.',
           'Групповое страхование жизни: платится, если этого требует коллективный договор, обычно одним счётом со страховкой от несчастных случаев.',
         ] },
-        { t: 'p', x: 'Пример: при зарплате брутто 3 000 евро в месяц работодатель при среднем взносе TyEL платит 513,00 евро пенсионного взноса, 9,30 евро взноса по безработице и 57,30 евро медицинского взноса. Итого 579,60 евро, то есть около 19,3 % от зарплаты, плюс страхование от несчастных случаев и групповое страхование жизни. Кроме того, из зарплаты работника удерживается 219,00 евро пенсионного взноса и 26,70 евро взноса по безработице. Аванс налога считается с зарплаты брутто, а доли работника вычитаются дополнительно.' },
-        { t: 'note', x: 'Проценты — ставки 2026 года. Источники: налоговая Verohallinto, социальные страховые взносы (обновлено 8.12.2025), Työllisyysrahasto (взносы по безработице 2026) и Eläketurvakeskus (обязательные социальные взносы 2026). Ставка TyEL — средняя, ваш процент сообщит пенсионная компания. Ставки меняются ежегодно.' },
+        { t: 'p', x: 'Пример: при зарплате брутто 3 000 евро в месяц работодатель при среднем взносе TyEL платит 513,00 евро пенсионного взноса, 7,80 евро взноса по безработице и 56,10 евро медицинского взноса. Итого 576,90 евро, то есть около 19,2 % от зарплаты, плюс страхование от несчастных случаев и групповое страхование жизни. Кроме того, из зарплаты работника удерживается 219,00 евро пенсионного взноса и 22,20 евро взноса по безработице. Аванс налога считается с зарплаты брутто, а доли работника вычитаются дополнительно.' },
+        { t: 'note', x: 'Проценты — ставки 2027 года. Источники: налоговая Verohallinto, социальные страховые взносы (обновлено 11.12.2026) и Työllisyysrahasto (взносы по безработице 2027). Ставка TyEL — средняя, ваш процент сообщит пенсионная компания. Ставки меняются ежегодно.' },
         { t: 'h2', x: 'Обязательные страховки' },
         { t: 'ul', items: [
           'Пенсионное страхование TyEL оформляется на работников от 17 лет, чей месячный заработок выше минимального порога. Порог настолько низкий, что под страхование попадает практически любая зарплата. Страхование нужно оформить не позднее срока, когда зарплату нужно сообщить в Tulorekisteri.',
-          'По данным налоговой, страхование от несчастных случаев обязательно, если за календарный год выплачивается больше 1 500 евро зарплаты. Оно должно действовать с первого дня работы.',
+          'По данным налоговой, страхование от несчастных случаев обязательно, если за календарный год выплачивается больше 1 600 евро зарплаты. Оно должно действовать с первого дня работы.',
           'Групповое страхование жизни становится обязательным, если это предусмотрено коллективным договором, который распространяется на работодателя.',
         ] },
         { t: 'h2', x: 'Производственная медицина (työterveyshuolto)' },
@@ -343,21 +359,21 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'ul', items: [
           'Работа начинается до того, как вступила в силу страховка от несчастных случаев.',
           'Зарплата выплачивается без налоговой карты: удержание 60 %, и работник долго ждёт возврата переплаты.',
-          'В программе остались проценты 2025 года. В 2026 году взнос работника по безработице — 0,89 % (было 0,59 %), а пенсионный — 7,30 % для всех.',
+          'В программе остались проценты 2026 года. В 2027 году взнос работника по безработице — 0,74 % (было 0,89 %), а пенсионный — 7,30 % для всех.',
           'Отчёт о зарплате или отдельный отчёт работодателя подан с опозданием. Фирма из реестра забывает отметку Ei palkanmaksua за месяц без зарплаты.',
           'Не проверен коллективный договор, и зарплата, надбавки или отпускная премия ниже уровня общеобязательного TES.',
           'Не заключён договор о производственной медицине или упущен 6-месячный срок для возмещения от Kela.',
           'Зарплата выдаётся наличными или без расчётного листка.',
         ] },
         { t: 'h2', x: 'Мы ведём расчёт зарплаты с первого работника' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit помогает правильно нанять первого работника: проверим условия оплаты в трудовом договоре по коллективному договору, рассчитаем зарплату по ставкам 2026 года, подготовим расчётные листки и отчёты в Tulorekisteri в срок, проследим за налогами, взносами и отпускными. Работаем на русском и финском. Свяжитесь с нами — разберём ситуацию вашей фирмы до первой зарплаты.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit помогает правильно нанять первого работника: проверим условия оплаты в трудовом договоре по коллективному договору, рассчитаем зарплату по ставкам 2027 года, подготовим расчётные листки и отчёты в Tulorekisteri в срок, проследим за налогами, взносами и отпускными. Работаем на русском и финском. Свяжитесь с нами — разберём ситуацию вашей фирмы до первой зарплаты.' },
         { t: 'h2', x: 'Официальные источники' },
         { t: 'links', items: [
-          { label: 'Vero: социальные страховые взносы 2026 (на английском)', href: SRC.socialEn },
+          { label: 'Vero: социальные страховые взносы 2027 (на английском)', href: SRC.socialEn },
           { label: 'Vero: как сообщать зарплаты и платежи работодателя (на английском)', href: SRC.reportEn },
           { label: 'Vero: реестр работодателей (на английском)', href: SRC.registerEn },
           { label: 'Vero: налоговые карты — инструкция для работодателей (на финском)', href: SRC.taxCardFi },
-          { label: 'Työllisyysrahasto: взносы по безработице 2026 (на финском)', href: SRC.unemployment },
+          { label: 'Työllisyysrahasto: взносы по безработице 2027 (на финском)', href: SRC.unemployment },
           { label: 'Vero: штраф за неподачу сведений в Tulorekisteri (на финском)', href: SRC.penaltyFi },
           { label: 'Kela: возмещение расходов на производственную медицину (на финском)', href: SRC.kela },
           { label: 'Suomi.fi: памятка работодателю по найму (на английском)', href: SRC.suomiEn },
@@ -369,16 +385,16 @@ export const ensimmainenTyontekija: Guide = {
       faq: [
         { q: 'Обязательно ли заключать трудовой договор письменно?', a: 'Договор можно заключить и устно, но работодатель обязан дать письменное описание основных условий работы, если их нет в письменном договоре. Часть сведений — в течение семи дней, остальные — в течение месяца с начала работы. Поэтому проще всего сразу оформить письменный договор.' },
         { q: 'Нужно ли фирме с одним работником регистрироваться в реестре работодателей?', a: 'Не обязательно. Если у фирмы только один постоянный работник, для налоговой она нерегулярный работодатель, и регистрация не требуется. Зарплаты всё равно нужно сообщать в Tulorekisteri в течение 5 дней с даты выплаты. Регистрация становится обязательной, например, когда постоянных работников двое.' },
-        { q: 'Сколько составляют взносы работодателя в 2026 году?', a: 'Средний взнос работодателя TyEL — 17,10 %, взнос по безработице — 0,31 % (с фонда оплаты труда сверх 2 509 500 евро — 1,23 %), медицинский взнос — 1,91 %. Плюс страхование от несчастных случаев и, при необходимости, групповое страхование жизни: их цена зависит от отрасли и страховой компании.' },
+        { q: 'Сколько составляют взносы работодателя в 2027 году?', a: 'Средний взнос работодателя TyEL — 17,10 %, взнос по безработице — 0,26 % (с фонда оплаты труда сверх 2 568 000 евро — 1,04 %), медицинский взнос — 1,87 %. Плюс страхование от несчастных случаев и, при необходимости, групповое страхование жизни: их цена зависит от отрасли и страховой компании.' },
         { q: 'Что если работник не принёс налоговую карту?', a: 'Тогда работодатель обязан удержать из зарплаты 60 %. Данные налоговой карты можно также получать напрямую из налоговой через Vero API, если это поддерживает программа расчёта зарплаты.' },
         { q: 'Обязательна ли производственная медицина уже для одного работника?', a: 'Да. Профилактическую производственную медицину нужно организовать уже для первого работника и заключить письменный договор с поставщиком услуг. Kela по заявлению возмещает 60 % одобренных расходов на профилактику.' },
       ],
     },
     en: {
-      title: 'Your first employee in Finland: an employer’s checklist for 2026',
+      title: 'Your first employee in Finland: an employer’s checklist for 2027',
       description:
-        'Hiring your first employee in Finland in 2026: employment contract, tax card, Incomes Register deadlines, TyEL 17.10%, insurance and occupational health care.',
-      lead: 'Your first employee turns your company into an employer, and the obligations start before the first payday. We have put together what the employment contract must contain, how withholding and the Incomes Register work, which insurance policies are mandatory, what employer contributions cost in 2026 and where small businesses most often go wrong.',
+        'Hiring your first employee in Finland in 2027: employment contract, tax card, Incomes Register deadlines, TyEL 17.10%, insurance and occupational health care.',
+      lead: 'Your first employee turns your company into an employer, and the obligations start before the first payday. We have put together what the employment contract must contain, how withholding and the Incomes Register work, which insurance policies are mandatory, what employer contributions cost in 2027 and where small businesses most often go wrong.',
       body: [
         { t: 'h2', x: 'Checklist before the first working day' },
         { t: 'ol', items: [
@@ -409,7 +425,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Part of the information must be given within seven days and the rest within a month of the start of work. A trial period can be agreed: up to six months, and in a fixed-term contract no more than half of its duration. If a generally binding collective agreement covers the industry, its terms are the minimum, and the contract cannot set less favourable terms. If no collective agreement applies and pay has not been agreed, the employee must be paid a customary and reasonable wage.' },
         { t: 'h2', x: 'Tax card and withholding' },
         { t: 'p', x: 'The employer withholds tax from the salary according to the employee’s tax card. Payroll software can fetch the tax card details directly from the Tax Administration through the Vero API, or the employee hands over the tax card. The employee may also tell the employer to use a higher rate. If there is no tax card, the withholding is 60%.' },
-        { t: 'p', x: 'The employee’s health insurance contribution is already included in the withholding rate. In addition, the employee’s share of the pension contribution (7.30% in 2026) and of the unemployment insurance contribution (0.89% in 2026) is deducted from the salary. Withholdings and the employer’s health insurance contribution are paid in MyTax (OmaVero) by the 12th day of the month after the payment month.' },
+        { t: 'p', x: 'The employee’s health insurance contribution is already included in the withholding rate. In addition, the employee’s share of the pension contribution (7.30% in 2027) and of the unemployment insurance contribution (0.74% in 2027) is deducted from the salary. Withholdings and the employer’s health insurance contribution are paid in MyTax (OmaVero) by the 12th day of the month after the payment month.' },
         { t: 'h2', x: 'Incomes Register: two reports and their deadlines' },
         { t: 'ul', items: [
           'An earnings payment report for each employee within 5 days of the payment date. The payment date is the day the salary is available to the employee. If the deadline falls on a Saturday, Sunday or public holiday, you can report on the next working day.',
@@ -426,20 +442,20 @@ export const ensimmainenTyontekija: Guide = {
           'pays wages to at least six employees at the same time, even if all of them are temporary.',
         ] },
         { t: 'p', x: 'A company with only one permanent employee, or with 1–5 employees whose employment does not last the whole calendar year, is an occasional employer and does not have to register. Wages are still reported to the Incomes Register. An occasional employer always pays employer contributions monthly, as it cannot apply for a longer tax period. You register in MyTax or with a change notification in YTJ.' },
-        { t: 'h2', x: 'Employer contributions in 2026' },
+        { t: 'h2', x: 'Employer contributions in 2027' },
         { t: 'ul', items: [
           'Pension contribution (TyEL): on average 24.40% of the salary. The employee share is 7.30% for all age groups, leaving the employer an average of 17.10%. Your exact rate comes from your pension company.',
-          'Unemployment insurance contribution: the employer pays 0.31% of the payroll up to €2,509,500 and 1.23% on the part above it. The employee share is 0.89%. It applies to employees aged 18–64. The employer’s own obligation starts when the wages paid in a calendar year exceed €1,500 in total, but the employee share is always withheld from pay, even below that limit. The Employment Fund (Työllisyysrahasto) invoices four times a year based on Incomes Register data.',
-          'Employer’s health insurance contribution: 1.91% of the salary (1.87% in 2025), for employees aged 16–67.',
+          'Unemployment insurance contribution: the employer pays 0.26% of the payroll up to €2,568,000 and 1.04% on the part above it. The employee share is 0.74%. It applies to employees aged 18–64. The employer’s own obligation starts when the wages paid in a calendar year exceed €1,600 in total, but the employee share is always withheld from pay, even below that limit. The Employment Fund (Työllisyysrahasto) invoices four times a year based on Incomes Register data.',
+          'Employer’s health insurance contribution: 1.87% of the salary (1.91% in 2026), for employees aged 16–67.',
           'Accident insurance: the premium varies by industry and company and is invoiced by the insurer.',
           'Group life insurance: paid if the collective agreement requires it, usually invoiced together with the accident insurance.',
         ] },
-        { t: 'p', x: 'Example: on a gross salary of €3,000 a month, with the average TyEL rate the employer pays €513.00 in pension contributions, €9.30 in unemployment insurance and €57.30 in health insurance. That is €579.60, about 19.3% of the salary, plus accident and group life insurance. In addition, €219.00 in pension contributions and €26.70 in unemployment insurance are deducted from the employee’s salary. Tax is withheld from the gross salary, and the employee’s shares are deducted on top of that.' },
-        { t: 'note', x: 'The percentages are the 2026 rates. Sources: Tax Administration, social insurance contributions (updated 8 December 2025), the Employment Fund (2026 unemployment insurance contributions) and the Finnish Centre for Pensions (statutory social insurance contributions 2026). The TyEL rate is an average; your pension company tells you your own rate. Rates change every year.' },
+        { t: 'p', x: 'Example: on a gross salary of €3,000 a month, with the average TyEL rate the employer pays €513.00 in pension contributions, €7.80 in unemployment insurance and €56.10 in health insurance. That is €576.90, about 19.2% of the salary, plus accident and group life insurance. In addition, €219.00 in pension contributions and €22.20 in unemployment insurance are deducted from the employee’s salary. Tax is withheld from the gross salary, and the employee’s shares are deducted on top of that.' },
+        { t: 'note', x: 'The percentages are the 2027 rates. Sources: Tax Administration, social insurance contributions (updated 11 December 2026) and the Employment Fund (2027 unemployment insurance contributions). The TyEL rate is an average; your pension company tells you your own rate. Rates change every year.' },
         { t: 'h2', x: 'Mandatory insurance' },
         { t: 'ul', items: [
           'TyEL insurance covers employees aged 17 or over whose monthly earnings exceed the lower limit of the insurance obligation. The limit is so low that practically every salary is covered. Pension cover must be arranged at the latest before the wages must be reported to the Incomes Register.',
-          'According to the Tax Administration, accident insurance is required if you pay more than €1,500 in wages in a calendar year. It must be in force from the moment the employee starts work.',
+          'According to the Tax Administration, accident insurance is required if you pay more than €1,600 in wages in a calendar year. It must be in force from the moment the employee starts work.',
           'Group life insurance can become mandatory if the collective agreement that applies to the employer requires it.',
         ] },
         { t: 'h2', x: 'Occupational health care' },
@@ -459,21 +475,21 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'ul', items: [
           'Work starts before the accident insurance is in force.',
           'Salary is paid without a tax card: 60% is withheld and the employee waits for the excess tax to come back.',
-          'The 2025 rates stay in the payroll software. In 2026 the employee’s unemployment contribution is 0.89% (previously 0.59%) and the pension contribution is 7.30% for everyone.',
+          'The 2026 rates stay in the payroll software. In 2027 the employee’s unemployment contribution is 0.74% (previously 0.89%) and the pension contribution is 7.30% for everyone.',
           'The earnings payment report or the separate report is late. A company in the employer register forgets the “No wages payable” entry for a month without pay.',
           'The collective agreement is not checked, and pay, supplements or the holiday bonus fall below the generally binding TES.',
           'No occupational health care agreement is made, or the Kela reimbursement is not claimed within 6 months.',
           'The salary is paid in cash or without a pay slip.',
         ] },
         { t: 'h2', x: 'We run payroll from your first employee' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit helps companies hire their first employee correctly: we check the pay terms of the contract against the collective agreement, calculate salaries with the 2026 rates, prepare pay slips and Incomes Register reports on time, and take care of employer contributions and holiday pay. We work in Finnish and Russian. Get in touch and we will go through your company’s situation before the first payday.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit helps companies hire their first employee correctly: we check the pay terms of the contract against the collective agreement, calculate salaries with the 2027 rates, prepare pay slips and Incomes Register reports on time, and take care of employer contributions and holiday pay. We work in Finnish and Russian. Get in touch and we will go through your company’s situation before the first payday.' },
         { t: 'h2', x: 'Official sources' },
         { t: 'links', items: [
-          { label: 'Vero: social insurance contributions 2026', href: SRC.socialEn },
+          { label: 'Vero: social insurance contributions 2027', href: SRC.socialEn },
           { label: 'Vero: how to report wages and employer contributions', href: SRC.reportEn },
           { label: 'Vero: employer register', href: SRC.registerEn },
           { label: 'Vero: tax card instructions for employers (in Finnish)', href: SRC.taxCardFi },
-          { label: 'Employment Fund: 2026 unemployment insurance contributions (in Finnish)', href: SRC.unemployment },
+          { label: 'Employment Fund: 2027 unemployment insurance contributions (in Finnish)', href: SRC.unemployment },
           { label: 'Vero: negligence penalty for Incomes Register reporting (in Finnish)', href: SRC.penaltyFi },
           { label: 'Kela: occupational health care reimbursement (in Finnish)', href: SRC.kela },
           { label: 'Suomi.fi: recruitment checklist for employers', href: SRC.suomiEn },
@@ -485,16 +501,16 @@ export const ensimmainenTyontekija: Guide = {
       faq: [
         { q: 'Does the employment contract have to be in writing?', a: 'A contract can also be made orally, but the employer must give a written statement of the key terms if they are not in a written contract. Part of the information is due within seven days and the rest within a month of the start of work. A written contract is therefore usually the clearest option.' },
         { q: 'Does a company with one employee have to join the employer register?', a: 'Not necessarily. With only one permanent employee, the company is an occasional employer for tax purposes and registration is not mandatory. Wages must still be reported to the Incomes Register within 5 days of the payment date. Registration becomes mandatory, for example, once there are two permanent employees.' },
-        { q: 'How much are employer contributions in 2026?', a: 'The average employer TyEL contribution is 17.10%, the unemployment insurance contribution 0.31% (1.23% on payroll above €2,509,500) and the health insurance contribution 1.91%. On top come accident insurance and possibly group life insurance, priced by industry and insurer.' },
+        { q: 'How much are employer contributions in 2027?', a: 'The average employer TyEL contribution is 17.10%, the unemployment insurance contribution 0.26% (1.04% on payroll above €2,568,000) and the health insurance contribution 1.87%. On top come accident insurance and possibly group life insurance, priced by industry and insurer.' },
         { q: 'What if the employee does not provide a tax card?', a: 'The employer must then withhold 60% of the salary. Tax card details can also be fetched directly from the Tax Administration through the Vero API if your payroll software supports it.' },
         { q: 'Is occupational health care mandatory for just one employee?', a: 'Yes. Preventive occupational health care must be arranged from the very first employee, with a written agreement with the service provider. On application, Kela reimburses 60% of the approved costs of preventive care.' },
       ],
     },
     et: {
-      title: 'Esimene töötaja Soomes: tööandja meelespea 2026',
+      title: 'Esimene töötaja Soomes: tööandja meelespea 2027',
       description:
-        'Esimese töötaja palkamine Soomes 2026: tööleping, maksukaart, Tulorekisteri tähtajad, TyEL 17,10 %, tööandja maksed, kindlustused ja töötervishoid.',
-      lead: 'Esimese töötajaga saab sinu ettevõttest tööandja ja kohustused algavad juba enne esimest palgapäeva. Panime kokku, mis peab olema töölepingus, kuidas toimivad tulumaksu kinnipidamine ja Tulorekisteri, millised kindlustused on kohustuslikud, kui suured on tööandja maksed 2026. aastal ja kus väikeettevõtted kõige sagedamini eksivad.',
+        'Esimese töötaja palkamine Soomes 2027: tööleping, maksukaart, Tulorekisteri tähtajad, TyEL 17,10 %, tööandja maksed, kindlustused ja töötervishoid.',
+      lead: 'Esimese töötajaga saab sinu ettevõttest tööandja ja kohustused algavad juba enne esimest palgapäeva. Panime kokku, mis peab olema töölepingus, kuidas toimivad tulumaksu kinnipidamine ja Tulorekisteri, millised kindlustused on kohustuslikud, kui suured on tööandja maksed 2027. aastal ja kus väikeettevõtted kõige sagedamini eksivad.',
       body: [
         { t: 'h2', x: 'Kontrollnimekiri enne esimest tööpäeva' },
         { t: 'ol', items: [
@@ -525,7 +541,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Osa andmetest tuleb anda seitsme päeva ja ülejäänud kuu jooksul töö algusest. Katseajas võib kokku leppida: see võib olla kuni kuus kuud ja tähtajalise lepingu korral kuni pool lepingu kestusest. Kui tegevusalal kehtib üldsiduv kollektiivleping, on selle tingimused miinimum ja halvemates tingimustes kokku leppida ei saa. Kui ükski kollektiivleping ei kehti ja palgas pole kokku lepitud, tuleb maksta tavapärast ja mõistlikku palka.' },
         { t: 'h2', x: 'Maksukaart ja kinnipidamine' },
         { t: 'p', x: 'Tööandja peab palgast kinni maksu ettemaksu (ennakonpidätys) töötaja maksukaardi järgi. Maksukaardi andmed saab palgatarkvara otse Soome maksuametist Vero API liidese kaudu või annab töötaja maksukaardi ise. Töötaja võib tööandjale teatada ka kõrgema protsendi. Kui maksukaarti ei ole, peetakse kinni 60 %.' },
-        { t: 'p', x: 'Töötaja ravikindlustusmakse sisaldub juba kinnipidamise protsendis. Lisaks peetakse palgast kinni töötaja osa pensionimaksest (2026. aastal 7,30 %) ja töötuskindlustusmaksest (2026. aastal 0,89 %). Kinnipeetud maks ja tööandja ravikindlustusmakse makstakse OmaVero kaudu hiljemalt palgamaksmise kuule järgneva kuu 12. kuupäevaks.' },
+        { t: 'p', x: 'Töötaja ravikindlustusmakse sisaldub juba kinnipidamise protsendis. Lisaks peetakse palgast kinni töötaja osa pensionimaksest (2027. aastal 7,30 %) ja töötuskindlustusmaksest (2027. aastal 0,74 %). Kinnipeetud maks ja tööandja ravikindlustusmakse makstakse OmaVero kaudu hiljemalt palgamaksmise kuule järgneva kuu 12. kuupäevaks.' },
         { t: 'h2', x: 'Tulorekisteri: kaks teadet ja nende tähtajad' },
         { t: 'ul', items: [
           'Palgateade (palkkatietoilmoitus) iga töötaja kohta 5 päeva jooksul maksepäevast. Maksepäev on päev, mil palk on töötajale kättesaadav. Kui tähtaeg langeb laupäevale, pühapäevale või pühale, võib teate esitada järgmisel tööpäeval.',
@@ -542,20 +558,20 @@ export const ensimmainenTyontekija: Guide = {
           'maksab korraga palka vähemalt kuuele töötajale, isegi kui nende töösuhted on ajutised.',
         ] },
         { t: 'p', x: 'Kui ettevõttel on ainult üks alaline töötaja või 1–5 töötajat, kelle töösuhe ei kesta terve kalendriaasta, on ta juhuslik tööandja ja registreerimine ei ole kohustuslik. Palgad teatatakse Tulorekisterisse ikkagi. Juhuslik tööandja maksab tööandja makseid alati igakuiselt, sest pikemat maksuperioodi ta taotleda ei saa. Registreeruda saab OmaVeros või YTJ muudatusteatega.' },
-        { t: 'h2', x: 'Tööandja maksed 2026. aastal' },
+        { t: 'h2', x: 'Tööandja maksed 2027. aastal' },
         { t: 'ul', items: [
           'Pensionimakse (TyEL): keskmiselt 24,40 % palgast. Töötaja osa on kõigis vanuserühmades 7,30 %, tööandjale jääb keskmiselt 17,10 %. Täpse protsendi ütleb sinu pensionikindlustusselts.',
-          'Töötuskindlustusmakse: tööandja osa on 0,31 % palgafondist kuni 2 509 500 euroni ja seda ületavalt osalt 1,23 %. Töötaja osa on 0,89 %. Makse kehtib 18–64-aastastele töötajatele. Tööandja enda maksekohustus tekib, kui kalendriaasta jooksul makstakse palka kokku üle 1 500 euro, kuid töötaja osa peetakse palgast kinni alati, ka allpool seda piiri. Työllisyysrahasto esitab Tulorekisteri andmete põhjal arve neli korda aastas.',
-          'Tööandja ravikindlustusmakse: 1,91 % palgast (2025. aastal 1,87 %), 16–67-aastaste töötajate eest.',
+          'Töötuskindlustusmakse: tööandja osa on 0,26 % palgafondist kuni 2 568 000 euroni ja seda ületavalt osalt 1,04 %. Töötaja osa on 0,74 %. Makse kehtib 18–64-aastastele töötajatele. Tööandja enda maksekohustus tekib, kui kalendriaasta jooksul makstakse palka kokku üle 1 600 euro, kuid töötaja osa peetakse palgast kinni alati, ka allpool seda piiri. Työllisyysrahasto esitab Tulorekisteri andmete põhjal arve neli korda aastas.',
+          'Tööandja ravikindlustusmakse: 1,87 % palgast (2026. aastal 1,91 %), 16–67-aastaste töötajate eest.',
           'Õnnetusjuhtumikindlustus: makse sõltub tegevusalast ja ettevõttest, arve esitab kindlustusselts.',
           'Grupielukindlustus: makstakse, kui kollektiivleping seda nõuab, tavaliselt koos õnnetusjuhtumikindlustuse arvega.',
         ] },
-        { t: 'p', x: 'Näide: kui brutopalk on 3 000 eurot kuus, maksab tööandja keskmise TyEL-määraga 513,00 eurot pensionimakset, 9,30 eurot töötuskindlustusmakset ja 57,30 eurot ravikindlustusmakset. Kokku 579,60 eurot ehk umbes 19,3 % palgast, lisaks õnnetusjuhtumi- ja grupielukindlustus. Lisaks peetakse töötaja palgast kinni 219,00 eurot pensionimakset ja 26,70 eurot töötuskindlustusmakset. Maksu ettemaks arvutatakse brutopalgast ja töötaja osad peetakse kinni selle kõrval.' },
-        { t: 'note', x: 'Protsendid on 2026. aasta määrad. Allikad: Soome maksuamet, sotsiaalkindlustusmaksed (uuendatud 8.12.2025), Työllisyysrahasto (2026. aasta töötuskindlustusmaksed) ja Eläketurvakeskus (seadusjärgsed sotsiaalkindlustusmaksed 2026). TyEL-määr on keskmine, sinu enda määra ütleb pensionikindlustusselts. Määrad muutuvad igal aastal.' },
+        { t: 'p', x: 'Näide: kui brutopalk on 3 000 eurot kuus, maksab tööandja keskmise TyEL-määraga 513,00 eurot pensionimakset, 7,80 eurot töötuskindlustusmakset ja 56,10 eurot ravikindlustusmakset. Kokku 576,90 eurot ehk umbes 19,2 % palgast, lisaks õnnetusjuhtumi- ja grupielukindlustus. Lisaks peetakse töötaja palgast kinni 219,00 eurot pensionimakset ja 22,20 eurot töötuskindlustusmakset. Maksu ettemaks arvutatakse brutopalgast ja töötaja osad peetakse kinni selle kõrval.' },
+        { t: 'note', x: 'Protsendid on 2027. aasta määrad. Allikad: Soome maksuamet, sotsiaalkindlustusmaksed (uuendatud 11.12.2026) ja Työllisyysrahasto (2027. aasta töötuskindlustusmaksed). TyEL-määr on keskmine, sinu enda määra ütleb pensionikindlustusselts. Määrad muutuvad igal aastal.' },
         { t: 'h2', x: 'Kohustuslikud kindlustused' },
         { t: 'ul', items: [
           'TyEL-kindlustus kehtib vähemalt 17-aastastele töötajatele, kelle kuutulu ületab kindlustamiskohustuse alampiiri. Piir on nii madal, et praktiliselt iga palk kuulub kindlustuse alla. Pensionikindlustus tuleb korraldada hiljemalt enne, kui palk tuleb Tulorekisterisse teatada.',
-          'Maksuameti andmetel on õnnetusjuhtumikindlustus kohustuslik, kui kalendriaastas makstakse palka kokku üle 1 500 euro. See peab kehtima kohe, kui töötaja tööd alustab.',
+          'Maksuameti andmetel on õnnetusjuhtumikindlustus kohustuslik, kui kalendriaastas makstakse palka kokku üle 1 600 euro. See peab kehtima kohe, kui töötaja tööd alustab.',
           'Grupielukindlustus võib muutuda kohustuslikuks, kui tööandjale kehtivas kollektiivlepingus on nii kokku lepitud.',
         ] },
         { t: 'h2', x: 'Töötervishoid (työterveyshuolto)' },
@@ -575,21 +591,21 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'ul', items: [
           'Töö algab enne, kui õnnetusjuhtumikindlustus kehtib.',
           'Palk makstakse ilma maksukaardita: kinni peetakse 60 % ja töötaja ootab ülemakstud maksu tagasi.',
-          'Palgatarkvarasse jäävad 2025. aasta määrad. 2026. aastal on töötaja töötuskindlustusmakse 0,89 % (varem 0,59 %) ja pensionimakse kõigile 7,30 %.',
+          'Palgatarkvarasse jäävad 2026. aasta määrad. 2027. aastal on töötaja töötuskindlustusmakse 0,74 % (varem 0,89 %) ja pensionimakse kõigile 7,30 %.',
           'Palgateade või eraldi teade hilineb. Tööandjate registris olev ettevõte jätab märke Ei palkanmaksua tegemata kuu kohta, mil palka ei makstud.',
           'Kollektiivlepingut ei kontrollita ning palk, lisatasud või puhkuseraha jäävad alla üldsiduva TES-i taseme.',
           'Töötervishoiu leping jääb sõlmimata või Kela hüvitis jääb 6 kuu jooksul taotlemata.',
           'Palk makstakse sularahas või ilma palgaleheta.',
         ] },
         { t: 'h2', x: 'Korraldame palgaarvestuse esimesest töötajast alates' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit aitab ettevõtetel esimese töötaja õigesti palgata: kontrollime töölepingu palgatingimusi kollektiivlepingu järgi, arvutame palgad 2026. aasta määradega, koostame palgalehed ja Tulorekisteri teated tähtajaks ning hoolitseme tööandja maksete ja puhkusetasude eest. Teenindame soome ja vene keeles. Võta ühendust ja vaatame sinu ettevõtte olukorra üle enne esimest palgapäeva.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit aitab ettevõtetel esimese töötaja õigesti palgata: kontrollime töölepingu palgatingimusi kollektiivlepingu järgi, arvutame palgad 2027. aasta määradega, koostame palgalehed ja Tulorekisteri teated tähtajaks ning hoolitseme tööandja maksete ja puhkusetasude eest. Teenindame soome ja vene keeles. Võta ühendust ja vaatame sinu ettevõtte olukorra üle enne esimest palgapäeva.' },
         { t: 'h2', x: 'Ametlikud allikad' },
         { t: 'links', items: [
-          { label: 'Vero: sotsiaalkindlustusmaksed 2026 (inglise keeles)', href: SRC.socialEn },
+          { label: 'Vero: sotsiaalkindlustusmaksed 2027 (inglise keeles)', href: SRC.socialEn },
           { label: 'Vero: kuidas teatada palkadest ja tööandja maksetest (inglise keeles)', href: SRC.reportEn },
           { label: 'Vero: tööandjate register (inglise keeles)', href: SRC.registerEn },
           { label: 'Vero: maksukaardi juhised tööandjale (soome keeles)', href: SRC.taxCardFi },
-          { label: 'Työllisyysrahasto: 2026. aasta töötuskindlustusmaksed (soome keeles)', href: SRC.unemployment },
+          { label: 'Työllisyysrahasto: 2027. aasta töötuskindlustusmaksed (soome keeles)', href: SRC.unemployment },
           { label: 'Vero: Tulorekisteri teadete hooletustasu (soome keeles)', href: SRC.penaltyFi },
           { label: 'Kela: töötervishoiu kulude hüvitis (soome keeles)', href: SRC.kela },
           { label: 'Suomi.fi: tööandja värbamise kontrollnimekiri (inglise keeles)', href: SRC.suomiEn },
@@ -601,16 +617,16 @@ export const ensimmainenTyontekija: Guide = {
       faq: [
         { q: 'Kas tööleping peab olema kirjalik?', a: 'Lepingu võib sõlmida ka suuliselt, kuid tööandja peab andma kirjaliku ülevaate peamistest tingimustest, kui need ei ole kirjalikus lepingus. Osa andmetest tuleb anda seitsme päeva ja ülejäänud kuu jooksul töö algusest. Seetõttu on kirjalik leping tavaliselt kõige selgem lahendus.' },
         { q: 'Kas ühe töötajaga ettevõte peab registreeruma tööandjate registrisse?', a: 'Mitte tingimata. Kui ettevõttel on ainult üks alaline töötaja, on ta maksuameti jaoks juhuslik tööandja ja registreerimine ei ole kohustuslik. Palgad tuleb siiski teatada Tulorekisterisse 5 päeva jooksul maksepäevast. Registreerimine muutub kohustuslikuks näiteks siis, kui alalisi töötajaid on kaks.' },
-        { q: 'Kui suured on tööandja maksed 2026. aastal?', a: 'Tööandja keskmine TyEL-makse on 17,10 %, töötuskindlustusmakse 0,31 % (üle 2 509 500 euro palgafondilt 1,23 %) ja ravikindlustusmakse 1,91 %. Lisaks tulevad õnnetusjuhtumikindlustus ja vajadusel grupielukindlustus, mille hind sõltub tegevusalast ja kindlustusseltsist.' },
+        { q: 'Kui suured on tööandja maksed 2027. aastal?', a: 'Tööandja keskmine TyEL-makse on 17,10 %, töötuskindlustusmakse 0,26 % (üle 2 568 000 euro palgafondilt 1,04 %) ja ravikindlustusmakse 1,87 %. Lisaks tulevad õnnetusjuhtumikindlustus ja vajadusel grupielukindlustus, mille hind sõltub tegevusalast ja kindlustusseltsist.' },
         { q: 'Mis saab, kui töötaja ei too maksukaarti?', a: 'Siis peab tööandja palgast kinni pidama 60 %. Maksukaardi andmeid saab ka otse maksuametist Vero API kaudu, kui palgatarkvara seda toetab.' },
         { q: 'Kas töötervishoid on kohustuslik juba ühele töötajale?', a: 'Jah. Ennetav töötervishoid tuleb korraldada juba esimesele töötajale ja sõlmida teenuseosutajaga kirjalik leping. Kela hüvitab taotluse alusel 60 % ennetava töötervishoiu heakskiidetud kuludest.' },
       ],
     },
     uk: {
-      title: 'Перший працівник у Фінляндії: памʼятка роботодавцю на 2026 рік',
+      title: 'Перший працівник у Фінляндії: памʼятка роботодавцю на 2027 рік',
       description:
-        'Перший працівник у Фінляндії 2026: трудовий договір, податкова картка, строки Tulorekisteri, TyEL 17,10 %, внески роботодавця, страховки і медицина праці.',
-      lead: 'З першим працівником ваша фірма стає роботодавцем, і обовʼязки починаються ще до першої зарплати. Зібрали в одному місці, що має бути в трудовому договорі, як працюють утримання податку і Tulorekisteri, які страховки обовʼязкові, скільки становлять внески роботодавця у 2026 році і де малий бізнес помиляється найчастіше.',
+        'Перший працівник у Фінляндії 2027: трудовий договір, податкова картка, строки Tulorekisteri, TyEL 17,10 %, внески роботодавця, страховки і медицина праці.',
+      lead: 'З першим працівником ваша фірма стає роботодавцем, і обовʼязки починаються ще до першої зарплати. Зібрали в одному місці, що має бути в трудовому договорі, як працюють утримання податку і Tulorekisteri, які страховки обовʼязкові, скільки становлять внески роботодавця у 2027 році і де малий бізнес помиляється найчастіше.',
       body: [
         { t: 'h2', x: 'Чек-лист до першого робочого дня' },
         { t: 'ol', items: [
@@ -641,7 +657,7 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'p', x: 'Частину відомостей треба надати протягом семи днів, решту — протягом місяця від початку роботи. Можна домовитися про випробувальний строк: не довше шести місяців, а в строковому договорі — не більше половини його строку. Якщо в галузі є загальнообовʼязковий колективний договір, його умови — це мінімум, і домовитися про гірші умови не можна. Якщо жоден колективний договір не застосовується і зарплату не узгоджено, працівникові належить звичайна і розумна зарплата.' },
         { t: 'h2', x: 'Податкова картка й утримання податку' },
         { t: 'p', x: 'Роботодавець утримує із зарплати аванс податку (ennakonpidätys) за податковою карткою працівника. Дані податкової картки програма розрахунку зарплати може отримувати напряму з податкової через інтерфейс Vero API, або працівник передає картку сам. Працівник має право повідомити роботодавцю вищий відсоток. Якщо податкової картки немає, утримується 60 %.' },
-        { t: 'p', x: 'Внесок працівника на медичне страхування вже входить у відсоток утримання. Крім того, із зарплати утримуються частка працівника в пенсійному внеску (7,30 % у 2026 році) і в страхуванні від безробіття (0,89 % у 2026 році). Утриманий податок і внесок роботодавця на медичне страхування сплачуються в OmaVero до 12-го числа місяця, наступного за місяцем виплати.' },
+        { t: 'p', x: 'Внесок працівника на медичне страхування вже входить у відсоток утримання. Крім того, із зарплати утримуються частка працівника в пенсійному внеску (7,30 % у 2027 році) і в страхуванні від безробіття (0,74 % у 2027 році). Утриманий податок і внесок роботодавця на медичне страхування сплачуються в OmaVero до 12-го числа місяця, наступного за місяцем виплати.' },
         { t: 'h2', x: 'Tulorekisteri: два звіти та їхні строки' },
         { t: 'ul', items: [
           'Звіт про зарплату (palkkatietoilmoitus) щодо кожного працівника — протягом 5 днів від дати виплати. Дата виплати — день, коли гроші доступні працівникові. Якщо строк припадає на суботу, неділю чи свято, звіт можна подати наступного робочого дня.',
@@ -658,20 +674,20 @@ export const ensimmainenTyontekija: Guide = {
           'одночасно платить зарплату щонайменше шести працівникам, навіть якщо всі вони тимчасові.',
         ] },
         { t: 'p', x: 'Якщо у фірми лише один постійний працівник або 1–5 працівників, чиї трудові відносини тривають менше календарного року, вона вважається нерегулярним роботодавцем, і реєстрація не обовʼязкова. Зарплати все одно повідомляються до Tulorekisteri. Нерегулярний роботодавець завжди сплачує податки і внески щомісяця: довший податковий період йому недоступний. Зареєструватися можна в OmaVero або через повідомлення про зміни в YTJ.' },
-        { t: 'h2', x: 'Внески роботодавця у 2026 році' },
+        { t: 'h2', x: 'Внески роботодавця у 2027 році' },
         { t: 'ul', items: [
           'Пенсійний внесок (TyEL): у середньому 24,40 % від зарплати. Частка працівника — 7,30 % для всіх вікових груп, на роботодавця припадає в середньому 17,10 %. Точний відсоток називає ваша пенсійна компанія.',
-          'Внесок на страхування від безробіття: частка роботодавця — 0,31 % від фонду оплати праці до 2 509 500 євро і 1,23 % понад цю суму. Частка працівника — 0,89 %. Внесок сплачується за працівників 18–64 років. Власна частка роботодавця виникає, якщо за календарний рік виплачено понад 1 500 євро зарплати, а частку працівника утримують із зарплати завжди, навіть нижче цього порогу. Työllisyysrahasto виставляє рахунок за даними Tulorekisteri чотири рази на рік.',
-          'Внесок роботодавця на медичне страхування: 1,91 % від зарплати (1,87 % у 2025 році), за працівників 16–67 років.',
+          'Внесок на страхування від безробіття: частка роботодавця — 0,26 % від фонду оплати праці до 2 568 000 євро і 1,04 % понад цю суму. Частка працівника — 0,74 %. Внесок сплачується за працівників 18–64 років. Власна частка роботодавця виникає, якщо за календарний рік виплачено понад 1 600 євро зарплати, а частку працівника утримують із зарплати завжди, навіть нижче цього порогу. Työllisyysrahasto виставляє рахунок за даними Tulorekisteri чотири рази на рік.',
+          'Внесок роботодавця на медичне страхування: 1,87 % від зарплати (1,91 % у 2026 році), за працівників 16–67 років.',
           'Страхування від нещасних випадків: внесок залежить від галузі та фірми, рахунок виставляє страхова компанія.',
           'Групове страхування життя: сплачується, якщо цього вимагає колективний договір, зазвичай одним рахунком зі страхуванням від нещасних випадків.',
         ] },
-        { t: 'p', x: 'Приклад: за зарплати брутто 3 000 євро на місяць роботодавець за середнього внеску TyEL сплачує 513,00 євро пенсійного внеску, 9,30 євро внеску на безробіття і 57,30 євро медичного внеску. Разом 579,60 євро, тобто близько 19,3 % від зарплати, плюс страхування від нещасних випадків і групове страхування життя. Крім того, із зарплати працівника утримується 219,00 євро пенсійного внеску і 26,70 євро внеску на безробіття. Аванс податку розраховується від зарплати брутто, а частки працівника вираховуються додатково.' },
-        { t: 'note', x: 'Відсотки — ставки 2026 року. Джерела: податкова Verohallinto, соціальні страхові внески (оновлено 8.12.2025), Työllisyysrahasto (внески на безробіття 2026) і Eläketurvakeskus (обовʼязкові соціальні внески 2026). Ставка TyEL — середня, ваш відсоток повідомить пенсійна компанія. Ставки змінюються щороку.' },
+        { t: 'p', x: 'Приклад: за зарплати брутто 3 000 євро на місяць роботодавець за середнього внеску TyEL сплачує 513,00 євро пенсійного внеску, 7,80 євро внеску на безробіття і 56,10 євро медичного внеску. Разом 576,90 євро, тобто близько 19,2 % від зарплати, плюс страхування від нещасних випадків і групове страхування життя. Крім того, із зарплати працівника утримується 219,00 євро пенсійного внеску і 22,20 євро внеску на безробіття. Аванс податку розраховується від зарплати брутто, а частки працівника вираховуються додатково.' },
+        { t: 'note', x: 'Відсотки — ставки 2027 року. Джерела: податкова Verohallinto, соціальні страхові внески (оновлено 11.12.2026) і Työllisyysrahasto (внески на безробіття 2027). Ставка TyEL — середня, ваш відсоток повідомить пенсійна компанія. Ставки змінюються щороку.' },
         { t: 'h2', x: 'Обовʼязкові страховки' },
         { t: 'ul', items: [
           'Пенсійне страхування TyEL оформлюється на працівників від 17 років, чий місячний заробіток перевищує мінімальний поріг. Поріг настільки низький, що під страхування потрапляє практично будь-яка зарплата. Страхування потрібно оформити не пізніше, ніж зарплату треба повідомити до Tulorekisteri.',
-          'За даними податкової, страхування від нещасних випадків обовʼязкове, якщо за календарний рік виплачується понад 1 500 євро зарплати. Воно має діяти з першого дня роботи.',
+          'За даними податкової, страхування від нещасних випадків обовʼязкове, якщо за календарний рік виплачується понад 1 600 євро зарплати. Воно має діяти з першого дня роботи.',
           'Групове страхування життя стає обовʼязковим, якщо це передбачено колективним договором, який поширюється на роботодавця.',
         ] },
         { t: 'h2', x: 'Виробнича медицина (työterveyshuolto)' },
@@ -691,21 +707,21 @@ export const ensimmainenTyontekija: Guide = {
         { t: 'ul', items: [
           'Робота починається до того, як набуло чинності страхування від нещасних випадків.',
           'Зарплата виплачується без податкової картки: утримання 60 %, і працівник довго чекає на повернення переплати.',
-          'У програмі залишилися відсотки 2025 року. У 2026 році внесок працівника на безробіття — 0,89 % (було 0,59 %), а пенсійний — 7,30 % для всіх.',
+          'У програмі залишилися відсотки 2026 року. У 2027 році внесок працівника на безробіття — 0,74 % (було 0,89 %), а пенсійний — 7,30 % для всіх.',
           'Звіт про зарплату або окремий звіт роботодавця подано із запізненням. Фірма з реєстру забуває позначку Ei palkanmaksua за місяць без зарплати.',
           'Не перевірено колективний договір, і зарплата, надбавки чи відпускна премія нижчі за рівень загальнообовʼязкового TES.',
           'Не укладено договір про виробничу медицину або пропущено 6-місячний строк для відшкодування від Kela.',
           'Зарплата видається готівкою або без розрахункового листка.',
         ] },
         { t: 'h2', x: 'Ми ведемо розрахунок зарплати з першого працівника' },
-        { t: 'p', x: 'Tilitoimisto Debit Credit допомагає правильно найняти першого працівника: перевіримо умови оплати в трудовому договорі за колективним договором, розрахуємо зарплату за ставками 2026 року, підготуємо розрахункові листки і звіти до Tulorekisteri вчасно, простежимо за податками, внесками й відпускними. Працюємо фінською та російською. Звʼяжіться з нами — розберемо ситуацію вашої фірми до першої зарплати.' },
+        { t: 'p', x: 'Tilitoimisto Debit Credit допомагає правильно найняти першого працівника: перевіримо умови оплати в трудовому договорі за колективним договором, розрахуємо зарплату за ставками 2027 року, підготуємо розрахункові листки і звіти до Tulorekisteri вчасно, простежимо за податками, внесками й відпускними. Працюємо фінською та російською. Звʼяжіться з нами — розберемо ситуацію вашої фірми до першої зарплати.' },
         { t: 'h2', x: 'Офіційні джерела' },
         { t: 'links', items: [
-          { label: 'Vero: соціальні страхові внески 2026 (англійською)', href: SRC.socialEn },
+          { label: 'Vero: соціальні страхові внески 2027 (англійською)', href: SRC.socialEn },
           { label: 'Vero: як повідомляти зарплати і платежі роботодавця (англійською)', href: SRC.reportEn },
           { label: 'Vero: реєстр роботодавців (англійською)', href: SRC.registerEn },
           { label: 'Vero: податкові картки — інструкція для роботодавців (фінською)', href: SRC.taxCardFi },
-          { label: 'Työllisyysrahasto: внески на безробіття 2026 (фінською)', href: SRC.unemployment },
+          { label: 'Työllisyysrahasto: внески на безробіття 2027 (фінською)', href: SRC.unemployment },
           { label: 'Vero: штраф за неподання даних до Tulorekisteri (фінською)', href: SRC.penaltyFi },
           { label: 'Kela: відшкодування витрат на виробничу медицину (фінською)', href: SRC.kela },
           { label: 'Suomi.fi: памʼятка роботодавцю з найму (англійською)', href: SRC.suomiEn },
@@ -717,7 +733,7 @@ export const ensimmainenTyontekija: Guide = {
       faq: [
         { q: 'Чи обовʼязково укладати трудовий договір письмово?', a: 'Договір можна укласти й усно, але роботодавець зобовʼязаний надати письмовий опис основних умов роботи, якщо їх немає в письмовому договорі. Частину відомостей — протягом семи днів, решту — протягом місяця від початку роботи. Тому найпростіше одразу оформити письмовий договір.' },
         { q: 'Чи потрібно фірмі з одним працівником реєструватися в реєстрі роботодавців?', a: 'Не обовʼязково. Якщо у фірми лише один постійний працівник, для податкової вона нерегулярний роботодавець, і реєстрація не потрібна. Зарплати все одно треба повідомляти до Tulorekisteri протягом 5 днів від дати виплати. Реєстрація стає обовʼязковою, наприклад, коли постійних працівників двоє.' },
-        { q: 'Скільки становлять внески роботодавця у 2026 році?', a: 'Середній внесок роботодавця TyEL — 17,10 %, внесок на безробіття — 0,31 % (з фонду оплати праці понад 2 509 500 євро — 1,23 %), медичний внесок — 1,91 %. Плюс страхування від нещасних випадків і, за потреби, групове страхування життя: їхня ціна залежить від галузі та страхової компанії.' },
+        { q: 'Скільки становлять внески роботодавця у 2027 році?', a: 'Середній внесок роботодавця TyEL — 17,10 %, внесок на безробіття — 0,26 % (з фонду оплати праці понад 2 568 000 євро — 1,04 %), медичний внесок — 1,87 %. Плюс страхування від нещасних випадків і, за потреби, групове страхування життя: їхня ціна залежить від галузі та страхової компанії.' },
         { q: 'Що, як працівник не приніс податкову картку?', a: 'Тоді роботодавець зобовʼязаний утримати із зарплати 60 %. Дані податкової картки можна також отримувати напряму з податкової через Vero API, якщо це підтримує програма розрахунку зарплати.' },
         { q: 'Чи обовʼязкова виробнича медицина вже для одного працівника?', a: 'Так. Профілактичну виробничу медицину потрібно організувати вже для першого працівника і укласти письмовий договір з постачальником послуг. Kela за заявою відшкодовує 60 % схвалених витрат на профілактику.' },
       ],

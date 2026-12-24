@@ -18,7 +18,12 @@
     { "source": "/uslugi", "destination": "/ru/palvelut", "permanent": true },
     { "source": "/kontakty", "destination": "/ru/yhteystiedot", "permanent": true },
     { "source": "/o_nas", "destination": "/ru/meista", "permanent": true },
-    { "source": "/raznoe", "destination": "/ru/opas", "permanent": true }
+    { "source": "/raznoe", "destination": "/ru/opas", "permanent": true },
+    { "source": "/opas/kilometrikorvaus-paivaraha-2026", "destination": "/opas/kilometrikorvaus-paivaraha", "permanent": true },
+    { "source": "/ru/opas/kilometrikorvaus-paivaraha-2026", "destination": "/ru/opas/kilometrikorvaus-paivaraha", "permanent": true },
+    { "source": "/en/opas/kilometrikorvaus-paivaraha-2026", "destination": "/en/opas/kilometrikorvaus-paivaraha", "permanent": true },
+    { "source": "/et/opas/kilometrikorvaus-paivaraha-2026", "destination": "/et/opas/kilometrikorvaus-paivaraha", "permanent": true },
+    { "source": "/uk/opas/kilometrikorvaus-paivaraha-2026", "destination": "/uk/opas/kilometrikorvaus-paivaraha", "permanent": true }
   ],
   "headers": [
     {

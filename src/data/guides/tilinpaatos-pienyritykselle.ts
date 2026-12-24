@@ -116,11 +116,17 @@ import type { Guide } from './types';
 //   (Form 5) for every year – even if you have not had any business activities." Avoin yhtiö ja
 //   kommandiittiyhtiö (EN 18.6.2026): "File Form 6A by 1 April 2026"; "Älä liitä tilinpäätöstietoja mukaan
 //   veroilmoitukseen"; "Verohallinto ei välitä tilinpäätöstietoja Patentti- ja rekisterihallitukseen".
-//   The 2027 dates for forms 5 and 6A were not yet published on vero.fi, so they are not stated.
+//   The 2027 dates for forms 5 and 6A were not yet published on 2026-11-02; now stated, see "Updated for 2027" below.
 // - Own arithmetic: 31.12.2026 + 4 months = 30.4.2027; + 6 months = 30.6.2027; + 8 months = 31.8.2027.
 //   Retention for FY 2026: vouchers until end of 2032, statements and books until 31.12.2036.
-// Not stated (not re-verified or out of scope): the pre-2025 size limits, tax-return deadlines for 2027
-// for forms 5/6A, the § number of the TTL one-month rule, any bureau price.
+// Not stated (not re-verified or out of scope): the pre-2025 size limits, the § number of the TTL one-month rule, any bureau price.
+// Updated for 2027 (verified 2026-12-24):
+// - Verohallinto decision 18.12.2026 (vero.fi/syventavat-vero-ohjeet/paatokset/60350/...antamisesta7/), first applied to
+//   tax year 2026: §6 (liike/ammatti) "viimeistään verovuotta seuraavan vuoden huhtikuun 1 päivänä"; §10 "Elinkeinoyhtymän
+//   on annettava veroilmoitus ... viimeistään verovuotta seuraavan vuoden huhtikuun 1 päivänä"; §11 (yhteisö) "neljän
+//   kuukauden kuluessa tilikauden päättymiskuukauden lopusta". → 1.4.2027 (Thursday) for forms 5 and 6A.
+// - Form numbers re-checked: vero.fi avoin yhtiö ja kommandiittiyhtiö "Elinkeinotoiminnan veroilmoitus (6A) täytyy palauttaa
+//   aina"; 6B is the limited-company form. The page stays about the financial year ending 31.12.2026 (closed in 2027).
 const VERO = 'https://www.vero.fi';
 const PRH = 'https://www.prh.fi';
 
@@ -146,7 +152,7 @@ const SRC = {
 export const tilinpaatosPienyritykselle: Guide = {
   slug: 'tilinpaatos-pienyritykselle',
   datePublished: '2026-11-05',
-  dateModified: '2026-11-05',
+  dateModified: '2027-01-01',
   content: {
     fi: {
       title: 'Tilinpäätös pienyritykselle 2026: sisältö, määräajat ja vuodenvaihteen tehtävät',
@@ -164,7 +170,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Vertailutiedot edelliseltä tilikaudelta jokaisesta taseen ja tuloslaskelman erästä.',
         ] },
         { t: 'p', x: 'Rahoituslaskelmaa ei tarvita: se on pakollinen vain suuryritykselle ja yleisen edun kannalta merkittävälle yhteisölle. Pien- ja mikroyrityksen ei myöskään tarvitse laatia toimintakertomusta. Pien- ja mikroyrityksen tilinpäätöksestä säädetään erikseen asetuksessa (PMA 1753/2015), jonka kaavat ovat suppeampia. Tilinpäätöksessä on kerrottava, että se on laadittu pien- tai mikroyrityssäännösten mukaan. Osakeyhtiön tilinpäätöksessä kerrotaan lisäksi oman pääoman muutokset ja hallituksen ehdotus voitonjaosta. Tilinpäätöksen tueksi laaditaan myös tase-erittelyt, mutta niitä ei julkaista.' },
-        { t: 'h3', x: 'Mikroyritys vai pienyritys? Rajat 2026' },
+        { t: 'h3', x: 'Mikroyritys vai pienyritys? Rajat 2026 ja 2027' },
         { t: 'p', x: 'Kokoluokka ratkaistaan kolmella rajalla. Yritys kuuluu luokkaan, jos sekä päättyneellä että sitä edeltäneellä tilikaudella enintään yksi raja ylittyy:' },
         { t: 'ul', items: [
           'Mikroyritys: taseen loppusumma 450 000 euroa, liikevaihto 900 000 euroa, keskimäärin 10 työntekijää.',
@@ -176,11 +182,11 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Yhdenkertainen kirjanpito riittää, jos sekä päättyneellä että edellisellä tilikaudella enintään yksi näistä ylittyy: taseen loppusumma 100 000 euroa, liikevaihto 200 000 euroa, keskimäärin kolme työntekijää.',
           'Jos toiminimi pitää yhdenkertaista kirjanpitoa, tilikausi on aina kalenterivuosi. Kahdenkertaisessa kirjanpidossa tilikausi voi poiketa kalenterivuodesta.',
-          'Elinkeinotoiminnan veroilmoitus (lomake 5) annetaan joka vuosi, myös vuodelta, jona toimintaa ei ollut. Verovuoden 2025 ilmoituksen määräpäivä oli 1.4.2026. Tarkista vuoden 2026 ilmoituksen määräpäivä OmaVerosta.',
+          'Elinkeinotoiminnan veroilmoitus (lomake 5) annetaan joka vuosi, myös vuodelta, jona toimintaa ei ollut. Verovuoden 2026 ilmoitus on annettava viimeistään 1.4.2027.',
           'Toiminimi ilmoittaa tilinpäätöksen kaupparekisteriin vain, jos se on pienyritystä suurempi.',
         ] },
         { t: 'h2', x: 'Avoin yhtiö ja kommandiittiyhtiö' },
-        { t: 'p', x: 'Avoimen yhtiön ja kommandiittiyhtiön on laadittava tilinpäätös neljän kuukauden kuluessa tilikauden päättymisestä, ja vastuunalaiset yhtiömiehet allekirjoittavat sen. Huomaa, että veroilmoitus (lomake 6A) on annettava aiemmin: verovuodelta 2025 viimeistään 1.4.2026. Tilinpäätöstä ei liitetä veroilmoitukseen. Kaupparekisteriin tilinpäätös ilmoitetaan kuuden kuukauden kuluessa vain, jos yhtiön vastuunalaisena yhtiömiehenä on osakeyhtiö tai jos yhtiö on pienyritystä suurempi.' },
+        { t: 'p', x: 'Avoimen yhtiön ja kommandiittiyhtiön on laadittava tilinpäätös neljän kuukauden kuluessa tilikauden päättymisestä, ja vastuunalaiset yhtiömiehet allekirjoittavat sen. Huomaa, että veroilmoitus (lomake 6A) on annettava aiemmin: verovuodelta 2026 viimeistään 1.4.2027. Tilinpäätöstä ei liitetä veroilmoitukseen. Kaupparekisteriin tilinpäätös ilmoitetaan kuuden kuukauden kuluessa vain, jos yhtiön vastuunalaisena yhtiömiehenä on osakeyhtiö tai jos yhtiö on pienyritystä suurempi.' },
         { t: 'h2', x: 'Osakeyhtiö: velvollisuudet ja määräajat' },
         { t: 'ul', items: [
           'Tilinpäätös laaditaan neljän kuukauden kuluessa tilikauden päättymisestä, ja hallitus ja toimitusjohtaja allekirjoittavat sen.',
@@ -211,7 +217,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'Aikataulu, kun tilikausi päättyy 31.12.2026' },
         { t: 'ul', items: [
           'Joulukuu–tammikuu: toimita kirjanpitäjälle kaikki vuoden tositteet, tiliotteet, varastolista ja tiedot tilikaudelle kuuluvista mutta laskuttamattomista eristä.',
-          'Helmi–maaliskuu: tilinpäätöksen luonnos ja poistolaskelmat. Toiminimen ja avoimen yhtiön tai kommandiittiyhtiön veroilmoitus annetaan huhtikuun alkuun mennessä (verovuodelta 2025 määräpäivä oli 1.4.2026). Tarkista tarkka päivä OmaVerosta.',
+          'Helmi–maaliskuu: tilinpäätöksen luonnos ja poistolaskelmat. Toiminimen ja avoimen yhtiön tai kommandiittiyhtiön veroilmoitus verovuodelta 2026 on annettava viimeistään 1.4.2027.',
           'Huhtikuu: tilinpäätös on laadittava ja allekirjoitettava viimeistään 30.4.2027. Osakeyhtiön veroilmoitus on annettava viimeistään 30.4.2027.',
           'Touko–kesäkuu: osakeyhtiön varsinainen yhtiökokous viimeistään 30.6.2027. Jos avoin yhtiö tai kommandiittiyhtiö on velvollinen ilmoittamaan tilinpäätöksensä, määräaika on myös 30.6.2027.',
           'Heinä–elokuu: osakeyhtiön vahvistettu tilinpäätös kaupparekisteriin viimeistään 31.8.2027.',
@@ -228,7 +234,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Kone tai kalusto kirjataan kokonaan kuluksi, vaikka se pitäisi poistaa usealle vuodelle.',
           'Varastoa ei inventoida, tai joulukuun kulut ja tuotot jäävät jaksottamatta.',
         ] },
-        { t: 'note', x: 'Kokorajat koskevat 1.1.2025 tai sen jälkeen alkaneita tilikausia: mikroyritys 450 000 / 900 000 euroa / 10 henkilöä ja pienyritys 7 500 000 / 15 000 000 euroa / 50 henkilöä. Myöhästymismaksut (150, 300 ja 600 euroa) koskevat osakeyhtiöitä ja osuuskuntia, joiden tilikausi on päättynyt 1.12.2024 tai sen jälkeen. Vuoden 2027 veroilmoitusten tarkat määräpäivät julkaistaan OmaVerossa. Lähteet: kirjanpitolaki (1336/1997), PMA (1753/2015), osakeyhtiölaki (624/2006), tilintarkastuslaki (1141/2015), elinkeinoverolaki (360/1968), PRH ja Verohallinto.' },
+        { t: 'note', x: 'Kokorajat koskevat 1.1.2025 tai sen jälkeen alkaneita tilikausia: mikroyritys 450 000 / 900 000 euroa / 10 henkilöä ja pienyritys 7 500 000 / 15 000 000 euroa / 50 henkilöä. Myöhästymismaksut (150, 300 ja 600 euroa) koskevat osakeyhtiöitä ja osuuskuntia, joiden tilikausi on päättynyt 1.12.2024 tai sen jälkeen. Veroilmoitusten määräpäivät perustuvat Verohallinnon päätökseen (18.12.2026), jota sovelletaan ensimmäisen kerran verovuoteen 2026. Lähteet: kirjanpitolaki (1336/1997), PMA (1753/2015), osakeyhtiölaki (624/2006), tilintarkastuslaki (1141/2015), elinkeinoverolaki (360/1968), PRH ja Verohallinto.' },
         { t: 'h2', x: 'Autamme tilinpäätöksessä' },
         { t: 'p', x: 'Tilitoimisto Debit Credit laatii pienyrityksen tilinpäätöksen ja veroilmoituksen, käy kanssasi läpi poistot, varaston ja jaksotukset sekä valmistelee osakeyhtiön yhtiökokouksen asiakirjat ja voitonjakoehdotuksen. Ilmoitamme vahvistetun tilinpäätöksen kaupparekisteriin puolestasi. Asiakkaamme voivat toimittaa kuitit ja tiliotteet Vaavo-sovelluksen kautta. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä hyvissä ajoin ennen vuodenvaihdetta, niin aikataulu ei pääse yllättämään.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -271,7 +277,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Сравнительные данные за предыдущий год по каждой статье баланса и отчёта о прибылях и убытках.',
         ] },
         { t: 'p', x: 'Отчёт о движении денежных средств (rahoituslaskelma) не нужен: он обязателен только для крупных компаний и организаций, значимых для общественных интересов. Малой и микрокомпании не нужно составлять и отчёт о деятельности (toimintakertomus). Для них действует отдельное постановление (PMA 1753/2015) с упрощёнными формами. В отчётности указывают, что она составлена по правилам для малых или микрокомпаний. В отчётности Oy также приводят изменения собственного капитала и предложение правления о распределении прибыли. В подтверждение отчётности составляют расшифровки баланса (tase-erittelyt), но их не публикуют.' },
-        { t: 'h3', x: 'Микро или малая компания? Пороги 2026 года' },
+        { t: 'h3', x: 'Микро или малая компания? Пороги 2026 и 2027 годов' },
         { t: 'p', x: 'Категорию определяют три порога. Компания относится к категории, если и в завершившемся, и в предыдущем финансовом году превышен не более чем один порог:' },
         { t: 'ul', items: [
           'Микрокомпания: итог баланса 450 000 €, оборот 900 000 €, в среднем 10 работников.',
@@ -283,11 +289,11 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Простой (одинарный) учёт допускается, если и в завершившемся, и в предыдущем году превышено не более одного из порогов: итог баланса 100 000 €, оборот 200 000 €, в среднем три работника.',
           'Если toiminimi ведёт простую (одинарную) бухгалтерию, финансовый год всегда календарный. При двойной бухгалтерии он может отличаться от календарного.',
-          'Налоговую декларацию о предпринимательской деятельности (форма 5) подают каждый год, даже если деятельности не было. Декларацию за 2025 год нужно было подать до 1.4.2026. Срок для декларации за 2026 год проверьте в OmaVero.',
+          'Налоговую декларацию о предпринимательской деятельности (форма 5) подают каждый год, даже если деятельности не было. Декларацию за 2026 год нужно подать не позднее 1.4.2027.',
           'В торговый реестр toiminimi подаёт отчётность, только если он крупнее малой компании.',
         ] },
         { t: 'h2', x: 'Avoin yhtiö и kommandiittiyhtiö' },
-        { t: 'p', x: 'Полное товарищество (avoin yhtiö) и коммандитное товарищество (kommandiittiyhtiö) должны составить tilinpäätös в течение четырёх месяцев после окончания года; подписывают отчётность полные (ответственные) товарищи. Обратите внимание: налоговую декларацию (форма 6A) подают раньше — за 2025 год до 1.4.2026. Отчётность к декларации не прикладывают. В торговый реестр её подают в течение шести месяцев, только если полным (ответственным) товарищем является Oy либо если товарищество крупнее малой компании.' },
+        { t: 'p', x: 'Полное товарищество (avoin yhtiö) и коммандитное товарищество (kommandiittiyhtiö) должны составить tilinpäätös в течение четырёх месяцев после окончания года; подписывают отчётность полные (ответственные) товарищи. Обратите внимание: налоговую декларацию (форма 6A) подают раньше: за 2026 год — не позднее 1.4.2027. Отчётность к декларации не прикладывают. В торговый реестр её подают в течение шести месяцев, только если полным (ответственным) товарищем является Oy либо если товарищество крупнее малой компании.' },
         { t: 'h2', x: 'Osakeyhtiö: обязанности и сроки' },
         { t: 'ul', items: [
           'Tilinpäätös составляют в течение четырёх месяцев после окончания финансового года; подписывают правление и генеральный директор.',
@@ -318,7 +324,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'План, если финансовый год заканчивается 31.12.2026' },
         { t: 'ul', items: [
           'Декабрь–январь: передайте бухгалтеру все документы за год, выписки, список складских остатков и сведения о расходах и доходах года, по которым ещё нет счетов.',
-          'Февраль–март: проект отчётности и расчёт амортизации. Декларации toiminimi, avoin yhtiö и kommandiittiyhtiö подают к началу апреля (за 2025 год срок был 1.4.2026). Точную дату проверьте в OmaVero.',
+          'Февраль–март: проект отчётности и расчёт амортизации. Декларации toiminimi, avoin yhtiö и kommandiittiyhtiö за 2026 год подают не позднее 1.4.2027.',
           'Апрель: отчётность (tilinpäätös) должна быть составлена и подписана не позднее 30.4.2027. Декларацию Oy подают не позднее 30.4.2027.',
           'Май–июнь: общее собрание Oy — не позднее 30.6.2027. Если avoin yhtiö или kommandiittiyhtiö обязано подавать отчётность в реестр, срок тоже 30.6.2027.',
           'Июль–август: утверждённая отчётность Oy — в торговый реестр не позднее 31.8.2027.',
@@ -335,7 +341,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Машину или оборудование полностью списывают в расходы, хотя их нужно амортизировать несколько лет.',
           'Склад не инвентаризируют, или декабрьские расходы и доходы остаются без начисления.',
         ] },
-        { t: 'note', x: 'Пороги действуют для финансовых годов, начавшихся 1.1.2025 или позже: микрокомпания 450 000 / 900 000 € / 10 человек, малая компания 7 500 000 / 15 000 000 € / 50 человек. Сборы за опоздание (150, 300 и 600 €) касаются Oy и кооперативов с финансовым годом, закончившимся 1.12.2024 или позже. Точные сроки деклараций 2027 года публикуются в OmaVero. Источники: kirjanpitolaki (1336/1997), PMA (1753/2015), закон об акционерных обществах (624/2006), закон об аудите (1141/2015), закон о налогообложении предпринимательской деятельности (360/1968), PRH и Verohallinto.' },
+        { t: 'note', x: 'Пороги действуют для финансовых годов, начавшихся 1.1.2025 или позже: микрокомпания 450 000 / 900 000 € / 10 человек, малая компания 7 500 000 / 15 000 000 € / 50 человек. Сборы за опоздание (150, 300 и 600 €) касаются Oy и кооперативов с финансовым годом, закончившимся 1.12.2024 или позже. Сроки деклараций установлены решением Налоговой администрации (Verohallinto) от 18.12.2026, которое впервые применяется к налоговому 2026 году. Источники: kirjanpitolaki (1336/1997), PMA (1753/2015), закон об акционерных обществах (624/2006), закон об аудите (1141/2015), закон о налогообложении предпринимательской деятельности (360/1968), PRH и Verohallinto.' },
         { t: 'h2', x: 'Поможем с годовой отчётностью' },
         { t: 'p', x: 'Tilitoimisto Debit Credit составит tilinpäätös и налоговую декларацию вашей компании, разберёт с вами амортизацию, склад и начисления, подготовит документы для общего собрания Oy и предложение о распределении прибыли. Утверждённую отчётность мы подаём в торговый реестр от вашего имени. Наши клиенты могут передавать чеки и выписки через приложение Vaavo. Работаем на русском и финском. Свяжитесь с нами заранее, до конца года, — тогда сроки не застанут вас врасплох.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -378,7 +384,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Comparative figures for the previous year for every balance sheet and income statement item.',
         ] },
         { t: 'p', x: 'No cash flow statement is needed: it is mandatory only for large companies and public-interest entities. Small and micro companies do not have to prepare a board of directors’ report (toimintakertomus) either. A separate decree (PMA 1753/2015) with simpler formats applies to them. The statements must say that they follow the small or micro-company rules. A limited company’s statements also show the changes in equity and the board’s proposal on the distribution of profit. Balance sheet itemisations (tase-erittelyt) are prepared to support the statements, but they are not published.' },
-        { t: 'h3', x: 'Micro or small company? The 2026 limits' },
+        { t: 'h3', x: 'Micro or small company? The 2026 and 2027 limits' },
         { t: 'p', x: 'The size class is decided by three limits. A company is in the class if no more than one limit is exceeded in both the financial year just ended and the year before:' },
         { t: 'ul', items: [
           'Micro company: balance sheet total €450,000, turnover €900,000, an average of 10 employees.',
@@ -390,11 +396,11 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Single-entry bookkeeping is enough if no more than one of these is exceeded in both the year just ended and the year before: balance sheet total €100,000, turnover €200,000, an average of three employees.',
           'With single-entry bookkeeping, a sole trader’s financial year is always the calendar year. With double-entry bookkeeping, it may differ from the calendar year.',
-          'The business tax return (Form 5) is filed every year, even for a year with no activity. The deadline for tax year 2025 was 1 April 2026. Check the deadline for the 2026 return in MyTax.',
+          'The business tax return (Form 5) is filed every year, even for a year with no activity. The return for tax year 2026 is due by 1 April 2027.',
           'A sole trader files financial statements with the Trade Register only if the business is larger than a small company.',
         ] },
         { t: 'h2', x: 'General and limited partnerships (avoin yhtiö, kommandiittiyhtiö)' },
-        { t: 'p', x: 'A general partnership and a limited partnership must prepare financial statements within four months of the end of the financial year, signed by the partners with unlimited liability. Note that the tax return (Form 6A) is due earlier: for tax year 2025 it was due by 1 April 2026. The financial statements are not attached to the tax return. They are filed with the Trade Register within six months only if a limited company is the partnership’s partner with unlimited liability, or if the partnership is larger than a small company.' },
+        { t: 'p', x: 'A general partnership and a limited partnership must prepare financial statements within four months of the end of the financial year, signed by the partners with unlimited liability. Note that the tax return (Form 6A) is due earlier: for tax year 2026 it is due by 1 April 2027. The financial statements are not attached to the tax return. They are filed with the Trade Register within six months only if a limited company is the partnership’s partner with unlimited liability, or if the partnership is larger than a small company.' },
         { t: 'h2', x: 'Limited company (osakeyhtiö): obligations and deadlines' },
         { t: 'ul', items: [
           'The financial statements are prepared within four months of the end of the financial year and signed by the board and the managing director.',
@@ -425,7 +431,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'Timeline for a financial year ending 31 December 2026' },
         { t: 'ul', items: [
           'December–January: give your accountant all receipts and invoices for the year, bank statements, a stock list and details of income and expenses belonging to the year that have not yet been invoiced.',
-          'February–March: draft financial statements and depreciation calculations. Tax returns for sole traders and partnerships are due at the beginning of April (for tax year 2025 the deadline was 1 April 2026). Check the exact date in MyTax.',
+          'February–March: draft financial statements and depreciation calculations. Tax returns of sole traders and partnerships for tax year 2026 are due by 1 April 2027.',
           'April: financial statements prepared and signed by 30 April 2027 at the latest. The limited company’s tax return is due by 30 April 2027.',
           'May–June: the limited company’s annual general meeting by 30 June 2027. If a partnership has to file its financial statements, its deadline is also 30 June 2027.',
           'July–August: the limited company’s adopted financial statements filed with the Trade Register by 31 August 2027.',
@@ -442,7 +448,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'A machine or equipment is expensed in full when it should be depreciated over several years.',
           'Stock is not counted, or December income and expenses are not accrued.',
         ] },
-        { t: 'note', x: 'The size limits apply to financial years starting on or after 1 January 2025: micro company €450,000 / €900,000 / 10 people and small company €7,500,000 / €15,000,000 / 50 people. The late-filing fees (€150, €300 and €600) apply to limited companies and cooperatives whose financial year ended on or after 1 December 2024. The exact 2027 tax return deadlines are published in MyTax. Sources: Accounting Act (1336/1997), PMA decree (1753/2015), Limited Liability Companies Act (624/2006), Auditing Act (1141/2015), Business Income Tax Act (360/1968), PRH and the Tax Administration.' },
+        { t: 'note', x: 'The size limits apply to financial years starting on or after 1 January 2025: micro company €450,000 / €900,000 / 10 people and small company €7,500,000 / €15,000,000 / 50 people. The late-filing fees (€150, €300 and €600) apply to limited companies and cooperatives whose financial year ended on or after 1 December 2024. The tax return deadlines are set by a Tax Administration decision of 18 December 2026, first applied to tax year 2026. Sources: Accounting Act (1336/1997), PMA decree (1753/2015), Limited Liability Companies Act (624/2006), Auditing Act (1141/2015), Business Income Tax Act (360/1968), PRH and the Tax Administration.' },
         { t: 'h2', x: 'We help with your financial statements' },
         { t: 'p', x: 'Tilitoimisto Debit Credit prepares your small company’s financial statements and tax return, goes through depreciation, stock and accruals with you, and prepares the documents for your limited company’s general meeting and the profit distribution proposal. We file the adopted financial statements with the Trade Register on your behalf. Our clients can send their receipts and bank statements through the Vaavo app. We work in Finnish and Russian. Get in touch well before the year-end so the deadlines do not take you by surprise.' },
         { t: 'h2', x: 'Official sources' },
@@ -485,7 +491,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Eelmise aasta võrdlusandmed iga bilansi- ja kasumiaruande kirje kohta.',
         ] },
         { t: 'p', x: 'Rahavoogude aruannet (rahoituslaskelma) ei ole vaja: see on kohustuslik ainult suurettevõttele ja avaliku huviga üksusele. Väike- ja mikroettevõte ei pea koostama ka tegevusaruannet (toimintakertomus). Nende kohta kehtib eraldi määrus (PMA 1753/2015) lihtsamate skeemidega. Aruandes tuleb märkida, et see on koostatud väike- või mikroettevõtte reeglite järgi. Osaühingu aruandes näidatakse lisaks omakapitali muutused ja juhatuse ettepanek kasumi jaotamiseks. Aruande toetuseks koostatakse bilansi kirjete erittelud (tase-erittelyt), kuid neid ei avaldata.' },
-        { t: 'h3', x: 'Mikro- või väikeettevõte? 2026. aasta piirid' },
+        { t: 'h3', x: 'Mikro- või väikeettevõte? 2026. ja 2027. aasta piirid' },
         { t: 'p', x: 'Suurusklassi määravad kolm piiri. Ettevõte kuulub klassi, kui nii lõppenud kui ka sellele eelnenud majandusaastal ületatakse kõige rohkem üks piir:' },
         { t: 'ul', items: [
           'Mikroettevõte: bilansimaht 450 000 €, käive 900 000 €, keskmiselt 10 töötajat.',
@@ -497,11 +503,11 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Lihtne (ühekordne) raamatupidamine on lubatud, kui nii lõppenud kui ka eelmisel aastal ületatakse kõige rohkem üks neist: bilansimaht 100 000 €, käive 200 000 €, keskmiselt kolm töötajat.',
           'Lihtsa raamatupidamise korral on toiminimi majandusaasta alati kalendriaasta. Kahekordse raamatupidamise korral võib see kalendriaastast erineda.',
-          'Ettevõtluse maksudeklaratsioon (vorm 5) esitatakse igal aastal, ka aasta eest, mil tegevust ei olnud. 2025. aasta deklaratsiooni tähtaeg oli 1.4.2026. 2026. aasta deklaratsiooni tähtaja leiad OmaVerost.',
+          'Ettevõtluse maksudeklaratsioon (vorm 5) esitatakse igal aastal, ka aasta eest, mil tegevust ei olnud. 2026. aasta deklaratsioon tuleb esitada hiljemalt 1.4.2027.',
           'Äriregistrile esitab toiminimi aruande ainult siis, kui ta on väikeettevõttest suurem.',
         ] },
         { t: 'h2', x: 'Täisühing ja usaldusühing' },
-        { t: 'p', x: 'Täisühing (avoin yhtiö) ja usaldusühing (kommandiittiyhtiö) peavad koostama aruande nelja kuu jooksul pärast majandusaasta lõppu; selle allkirjastavad täisosanikud. Pane tähele, et maksudeklaratsioon (vorm 6A) tuleb esitada varem: 2025. aasta eest hiljemalt 1.4.2026. Aruannet deklaratsioonile ei lisata. Äriregistrile esitatakse see kuue kuu jooksul ainult siis, kui ühingu täisosanikuks on osaühing või kui ühing on väikeettevõttest suurem.' },
+        { t: 'p', x: 'Täisühing (avoin yhtiö) ja usaldusühing (kommandiittiyhtiö) peavad koostama aruande nelja kuu jooksul pärast majandusaasta lõppu; selle allkirjastavad täisosanikud. Pane tähele, et maksudeklaratsioon (vorm 6A) tuleb esitada varem: 2026. aasta eest hiljemalt 1.4.2027. Aruannet deklaratsioonile ei lisata. Äriregistrile esitatakse see kuue kuu jooksul ainult siis, kui ühingu täisosanikuks on osaühing või kui ühing on väikeettevõttest suurem.' },
         { t: 'h2', x: 'Osaühing (osakeyhtiö): kohustused ja tähtajad' },
         { t: 'ul', items: [
           'Aruanne koostatakse nelja kuu jooksul pärast majandusaasta lõppu ning selle allkirjastavad juhatus ja tegevjuht.',
@@ -532,7 +538,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'Ajakava, kui majandusaasta lõpeb 31.12.2026' },
         { t: 'ul', items: [
           'Detsember–jaanuar: anna raamatupidajale kõik aasta kuludokumendid ja arved, pangaväljavõtted, laonimekiri ning andmed aasta tulude ja kulude kohta, mille kohta pole veel arvet esitatud.',
-          'Veebruar–märts: aruande kavand ja amortisatsiooniarvestus. Toiminimi, täisühingu ja usaldusühingu maksudeklaratsioon esitatakse aprilli alguseks (2025. aasta eest oli tähtaeg 1.4.2026). Täpse päeva leiad OmaVerost.',
+          'Veebruar–märts: aruande kavand ja amortisatsiooniarvestus. Toiminimi, täisühingu ja usaldusühingu 2026. aasta maksudeklaratsioon tuleb esitada hiljemalt 1.4.2027.',
           'Aprill: aruanne tuleb koostada ja allkirjastada hiljemalt 30.4.2027. Osaühingu maksudeklaratsioon tuleb esitada hiljemalt 30.4.2027.',
           'Mai–juuni: osaühingu korraline üldkoosolek hiljemalt 30.6.2027. Kui täis- või usaldusühing peab aruande registrile esitama, on tähtaeg samuti 30.6.2027.',
           'Juuli–august: osaühingu kinnitatud aruanne äriregistrile hiljemalt 31.8.2027.',
@@ -549,7 +555,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Masin või seade kantakse täielikult kuluks, kuigi seda tuleks amortiseerida mitme aasta jooksul.',
           'Varusid ei inventeerita või detsembri tulud ja kulud jäävad perioodistamata.',
         ] },
-        { t: 'note', x: 'Suuruspiirid kehtivad majandusaastatele, mis algasid 1.1.2025 või hiljem: mikroettevõte 450 000 / 900 000 € / 10 inimest ja väikeettevõte 7 500 000 / 15 000 000 € / 50 inimest. Hilinemistasud (150, 300 ja 600 €) puudutavad osaühinguid ja ühistuid, mille majandusaasta lõppes 1.12.2024 või hiljem. 2027. aasta deklaratsioonide täpsed tähtajad avaldatakse OmaVeros. Allikad: Soome raamatupidamisseadus (1336/1997), PMA (1753/2015), osaühinguseadus (624/2006), auditiseadus (1141/2015), ettevõtlustulu maksustamise seadus (360/1968), PRH ja Soome maksuamet.' },
+        { t: 'note', x: 'Suuruspiirid kehtivad majandusaastatele, mis algasid 1.1.2025 või hiljem: mikroettevõte 450 000 / 900 000 € / 10 inimest ja väikeettevõte 7 500 000 / 15 000 000 € / 50 inimest. Hilinemistasud (150, 300 ja 600 €) puudutavad osaühinguid ja ühistuid, mille majandusaasta lõppes 1.12.2024 või hiljem. Deklaratsioonide tähtajad tulenevad Soome maksuameti 18.12.2026 otsusest, mida kohaldatakse esimest korda maksuaastale 2026. Allikad: Soome raamatupidamisseadus (1336/1997), PMA (1753/2015), osaühinguseadus (624/2006), auditiseadus (1141/2015), ettevõtlustulu maksustamise seadus (360/1968), PRH ja Soome maksuamet.' },
         { t: 'h2', x: 'Aitame aastaaruandega' },
         { t: 'p', x: 'Tilitoimisto Debit Credit koostab sinu väikeettevõtte aruande ja maksudeklaratsiooni, vaatab koos sinuga läbi amortisatsiooni, laovarud ja perioodistamised ning valmistab ette osaühingu üldkoosoleku dokumendid ja kasumijaotuse ettepaneku. Kinnitatud aruande esitame äriregistrile sinu eest. Meie kliendid saavad saata kuludokumendid ja pangaväljavõtted Vaavo rakenduse kaudu. Teenindame soome ja vene keeles. Võta ühendust aegsasti enne aastavahetust, siis ei tule tähtajad üllatusena.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -592,7 +598,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Порівняльні дані за попередній рік щодо кожної статті балансу та звіту про прибутки та збитки.',
         ] },
         { t: 'p', x: 'Звіт про рух грошових коштів (rahoituslaskelma) не потрібен: він обов’язковий лише для великих компаній і суб’єктів, значущих для суспільних інтересів. Малій і мікрокомпанії не потрібно складати й звіт про діяльність (toimintakertomus). Для них діє окрема постанова (PMA 1753/2015) зі спрощеними формами. У звітності зазначають, що її складено за правилами для малих або мікрокомпаній. У звітності Oy також наводять зміни власного капіталу та пропозицію правління щодо розподілу прибутку. На підтвердження звітності складають розшифровки балансу (tase-erittelyt), але їх не оприлюднюють.' },
-        { t: 'h3', x: 'Мікро чи мала компанія? Пороги 2026 року' },
+        { t: 'h3', x: 'Мікро чи мала компанія? Пороги 2026 і 2027 років' },
         { t: 'p', x: 'Категорію визначають три пороги. Компанія належить до категорії, якщо і в завершеному, і в попередньому фінансовому році перевищено не більше ніж один поріг:' },
         { t: 'ul', items: [
           'Мікрокомпанія: підсумок балансу 450 000 €, оборот 900 000 €, у середньому 10 працівників.',
@@ -604,11 +610,11 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'ul', items: [
           'Простий (одинарний) облік дозволено, якщо і в завершеному, і в попередньому році перевищено не більше одного з порогів: підсумок балансу 100 000 €, оборот 200 000 €, у середньому три працівники.',
           'Якщо toiminimi веде просту (одинарну) бухгалтерію, фінансовий рік завжди календарний. За подвійної бухгалтерії він може відрізнятися від календарного.',
-          'Податкову декларацію про підприємницьку діяльність (форма 5) подають щороку, навіть якщо діяльності не було. Декларацію за 2025 рік потрібно було подати до 1.4.2026. Строк для декларації за 2026 рік перевірте в OmaVero.',
+          'Податкову декларацію про підприємницьку діяльність (форма 5) подають щороку, навіть якщо діяльності не було. Декларацію за 2026 рік потрібно подати не пізніше 1.4.2027.',
           'До торговельного реєстру фізична особа-підприємець подає звітність, лише якщо її підприємство більше за малу компанію.',
         ] },
         { t: 'h2', x: 'Avoin yhtiö та kommandiittiyhtiö' },
-        { t: 'p', x: 'Повне товариство (avoin yhtiö) і командитне товариство (kommandiittiyhtiö) мають скласти tilinpäätös протягом чотирьох місяців після закінчення року; підписують її повні (відповідальні) учасники. Зверніть увагу: податкову декларацію (форма 6A) подають раніше — за 2025 рік до 1.4.2026. Звітність до декларації не додають. До торговельного реєстру її подають протягом шести місяців, лише якщо повним (відповідальним) учасником є Oy або якщо товариство більше за малу компанію.' },
+        { t: 'p', x: 'Повне товариство (avoin yhtiö) і командитне товариство (kommandiittiyhtiö) мають скласти tilinpäätös протягом чотирьох місяців після закінчення року; підписують її повні (відповідальні) учасники. Зверніть увагу: податкову декларацію (форма 6A) подають раніше: за 2026 рік — не пізніше 1.4.2027. Звітність до декларації не додають. До торговельного реєстру її подають протягом шести місяців, лише якщо повним (відповідальним) учасником є Oy або якщо товариство більше за малу компанію.' },
         { t: 'h2', x: 'Osakeyhtiö: обов’язки та строки' },
         { t: 'ul', items: [
           'Tilinpäätös складають протягом чотирьох місяців після закінчення фінансового року; підписують правління та генеральний директор.',
@@ -639,7 +645,7 @@ export const tilinpaatosPienyritykselle: Guide = {
         { t: 'h2', x: 'План, якщо фінансовий рік закінчується 31.12.2026' },
         { t: 'ul', items: [
           'Грудень–січень: передайте бухгалтерові всі документи за рік, виписки, список складських залишків і відомості про доходи й витрати року, за якими ще немає рахунків.',
-          'Лютий–березень: проєкт звітності та розрахунок амортизації. Декларації toiminimi, avoin yhtiö і kommandiittiyhtiö подають до початку квітня (за 2025 рік строк був 1.4.2026). Точну дату перевірте в OmaVero.',
+          'Лютий–березень: проєкт звітності та розрахунок амортизації. Декларації toiminimi, avoin yhtiö і kommandiittiyhtiö за 2026 рік подають не пізніше 1.4.2027.',
           'Квітень: звітність (tilinpäätös) має бути складена й підписана не пізніше 30.4.2027. Декларацію Oy подають не пізніше 30.4.2027.',
           'Травень–червень: загальні збори Oy — не пізніше 30.6.2027. Якщо avoin yhtiö чи kommandiittiyhtiö зобов’язане подавати звітність до реєстру, строк теж 30.6.2027.',
           'Липень–серпень: затверджена звітність Oy — до торговельного реєстру не пізніше 31.8.2027.',
@@ -656,7 +662,7 @@ export const tilinpaatosPienyritykselle: Guide = {
           'Машину чи обладнання повністю списують у витрати, хоча їх треба амортизувати кілька років.',
           'Склад не інвентаризують, або грудневі доходи й витрати залишаються без нарахування.',
         ] },
-        { t: 'note', x: 'Пороги діють для фінансових років, що почалися 1.1.2025 або пізніше: мікрокомпанія 450 000 / 900 000 € / 10 осіб, мала компанія 7 500 000 / 15 000 000 € / 50 осіб. Збори за запізнення (150, 300 і 600 €) стосуються Oy та кооперативів, фінансовий рік яких закінчився 1.12.2024 або пізніше. Точні строки декларацій 2027 року публікують в OmaVero. Джерела: kirjanpitolaki (1336/1997), PMA (1753/2015), закон про акціонерні товариства (624/2006), закон про аудит (1141/2015), закон про оподаткування підприємницької діяльності (360/1968), PRH і Verohallinto.' },
+        { t: 'note', x: 'Пороги діють для фінансових років, що почалися 1.1.2025 або пізніше: мікрокомпанія 450 000 / 900 000 € / 10 осіб, мала компанія 7 500 000 / 15 000 000 € / 50 осіб. Збори за запізнення (150, 300 і 600 €) стосуються Oy та кооперативів, фінансовий рік яких закінчився 1.12.2024 або пізніше. Строки декларацій установлено рішенням Податкової адміністрації (Verohallinto) від 18.12.2026, яке вперше застосовується до податкового 2026 року. Джерела: kirjanpitolaki (1336/1997), PMA (1753/2015), закон про акціонерні товариства (624/2006), закон про аудит (1141/2015), закон про оподаткування підприємницької діяльності (360/1968), PRH і Verohallinto.' },
         { t: 'h2', x: 'Допоможемо з річною звітністю' },
         { t: 'p', x: 'Tilitoimisto Debit Credit складе tilinpäätös і податкову декларацію вашої компанії, розбере з вами амортизацію, склад і нарахування, підготує документи для загальних зборів Oy та пропозицію щодо розподілу прибутку. Затверджену звітність ми подаємо до торговельного реєстру від вашого імені. Наші клієнти можуть передавати чеки й виписки через застосунок Vaavo. Працюємо фінською та російською. Зв’яжіться з нами заздалегідь, до кінця року, — тоді строки не застануть вас зненацька.' },
         { t: 'h2', x: 'Офіційні джерела' },

@@ -85,6 +85,8 @@ import type { Guide } from './types';
 //   workers "yli kymmenen työpäivää", obtained "ennen sopimuksen solmimista"; in construction the duty
 //   "koskee kaikkia tilaajia" and includes "todistus työtapaturma- ja ammattitautilain mukaisen
 //   vakuutuksen ottamisesta, jos sopimuspuolen työntekijä suorittaa työtä".
+// Updated for 2027 (verified 2026-12-24): general rate unchanged — https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/
+//   "Yleinen verokanta 25,5 %"; no VAT-rate item in Vero's "Mikä muuttuu verotuksessa vuonna 2027" (7.12.2026).
 const VERO = 'https://www.vero.fi';
 const VAT_FI = `${VERO}/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus`;
 const VAT_EN = `${VERO}/en/businesses-and-corporations/taxes-and-charges/vat`;
@@ -109,10 +111,10 @@ const SRC = {
 export const rakennusalanKaannettyArvonlisavero: Guide = {
   slug: 'rakennusalan-kaannetty-arvonlisavero',
   datePublished: '2026-10-09',
-  dateModified: '2026-10-09',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Rakennusalan käännetty arvonlisävero: kuka maksaa ALV:n ja miten se ilmoitetaan (2026)',
+      title: 'Rakennusalan käännetty arvonlisävero: kuka maksaa ALV:n ja miten se ilmoitetaan (2027)',
       description:
         'Rakennusalan käännetty ALV selkeästi: milloin ostaja maksaa veron, mitä laskuun merkitään, miten se ilmoitetaan OmaVerossa ja mitkä ovat yleisimmät virheet.',
       lead: 'Rakennusalalla arvonlisäveron maksaa usein ostaja eikä myyjä. Käännetty verovelvollisuus koskee rakentamispalveluja ja työvoiman vuokrausta rakentamispalveluja varten, kun ostaja itse myy rakentamispalveluja muutoin kuin satunnaisesti. Kokosimme, milloin sääntöä sovelletaan, mitä laskuun merkitään, miten myyjä ja ostaja ilmoittavat sen ja missä virheitä syntyy useimmin.',
@@ -203,11 +205,11 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
         { q: 'Missä kohdissa ostaja ilmoittaa käännetyn arvonlisäveron?', a: 'Ostojen veroton määrä kohtaan "Rakentamispalvelun ja metalliromun ostot", vero 25,5 %:lla kohtaan "Vero rakentamispalvelun ja metalliromun ostoista" ja vähennyskelpoinen osuus kohtaan "Verokauden vähennettävä vero".' },
         { q: 'Sovelletaanko käännettyä verovelvollisuutta taloyhtiön remonttiin?', a: 'Ei yleensä. Asunto-osakeyhtiö ei tavallisesti myy rakentamispalveluja, joten urakoitsija laskuttaa arvonlisäverollisesti. Poikkeus on ulkomainen urakoitsija, joka ei ole Suomessa arvonlisäverovelvollisten rekisterissä: silloin taloyhtiö maksaa veron ostajana. Yli 15 000 euron urakoista taloyhtiö antaa joka tapauksessa urakkailmoitukset.' },
         { q: 'Koskeeko käännetty verovelvollisuus yksityishenkilöä?', a: 'Ei. Yksityishenkilölle myydystä rakentamispalvelusta laskutetaan arvonlisävero, myös kun ostaja on yrittäjä, joka ostaa palvelun yksityiseen käyttöönsä.' },
-        { q: 'Mitä verokantaa rakentamispalveluun sovelletaan vuonna 2026?', a: 'Yleinen verokanta 25,5 %, joka on ollut voimassa 1.9.2024 alkaen. Verokanta määräytyy sen mukaan, milloin rakentamispalvelu on suoritettu; maksupostien osalta ratkaisee, milloin maksu on kertynyt myyjälle.' },
+        { q: 'Mitä verokantaa rakentamispalveluun sovelletaan vuonna 2027?', a: 'Yleinen verokanta 25,5 %, joka on ollut voimassa 1.9.2024 alkaen. Verokanta määräytyy sen mukaan, milloin rakentamispalvelu on suoritettu; maksupostien osalta ratkaisee, milloin maksu on kertynyt myyjälle.' },
       ],
     },
     ru: {
-      title: 'Обратное начисление ALV в строительстве Финляндии: кто платит и как декларировать (2026)',
+      title: 'Обратное начисление ALV в строительстве Финляндии: кто платит и как декларировать (2027)',
       description:
         'Обратное начисление ALV в строительстве Финляндии: когда налог платит покупатель, что указать в счёте, как заполнить декларацию в OmaVero и частые ошибки.',
       lead: 'В строительстве Финляндии НДС (ALV) часто платит не продавец, а покупатель. Это обратное начисление (käännetty verovelvollisuus): оно касается строительных услуг и аренды персонала для строительных работ, если покупатель сам продаёт строительные услуги не от случая к случаю. Разбираем, когда действует правило, что писать в счёте, как его декларируют продавец и покупатель и где чаще всего ошибаются.',
@@ -298,11 +300,11 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
         { q: 'В каких полях покупатель декларирует обратное начисление?', a: 'Сумму покупок без НДС — в «Rakentamispalvelun ja metalliromun ostot», налог по ставке 25,5 % — в «Vero rakentamispalvelun ja metalliromun ostoista», часть, дающую право на вычет, — в «Verokauden vähennettävä vero».' },
         { q: 'Применяется ли обратное начисление к ремонту жилищного общества?', a: 'Обычно нет. Жилищное общество (taloyhtiö), как правило, строительные услуги не продаёт, поэтому подрядчик выставляет счёт с НДС. Исключение — иностранный подрядчик, не зарегистрированный в Финляндии плательщиком НДС: тогда налог как покупатель платит жилищное общество. О подрядах дороже 15 000 € оно в любом случае подаёт сведения в налоговую.' },
         { q: 'Касается ли обратное начисление частных лиц?', a: 'Нет. Строительные услуги частному лицу продают с НДС, даже если покупатель — предприниматель, который заказывает работу для личных нужд.' },
-        { q: 'Какая ставка НДС на строительные услуги в 2026 году?', a: 'Общая ставка 25,5 %, действующая с 1.9.2024. Ставка определяется по моменту оказания строительной услуги, а для промежуточных платежей — по моменту поступления денег продавцу.' },
+        { q: 'Какая ставка НДС на строительные услуги в 2027 году?', a: 'Общая ставка 25,5 %, действующая с 1.9.2024. Ставка определяется по моменту оказания строительной услуги, а для промежуточных платежей — по моменту поступления денег продавцу.' },
       ],
     },
     en: {
-      title: 'Reverse charge VAT in construction in Finland: who pays and how to report it (2026)',
+      title: 'Reverse charge VAT in construction in Finland: who pays and how to report it (2027)',
       description:
         'Construction reverse charge VAT in Finland: when the buyer pays the VAT, what the invoice must say, how to report it in MyTax and the most common mistakes.',
       lead: 'In Finnish construction, VAT is often paid by the buyer rather than the seller. This reverse charge (käännetty verovelvollisuus) covers construction services and the hiring-out of workers for construction services when the buyer itself sells construction services more than occasionally. Here is when the rule applies, what goes on the invoice, how the seller and the buyer report it, and where mistakes happen most often.',
@@ -393,11 +395,11 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
         { q: 'Where does the buyer report the reverse-charge VAT?', a: 'The purchases without VAT under “Purchases of construction services and scrap metal”, the VAT at 25.5% under “Tax on purchases of construction services and scrap metal”, and the deductible part under “Tax deductible for the tax period”.' },
         { q: 'Does the reverse charge apply to a housing company’s renovation?', a: 'Usually not. A housing company does not normally sell construction services, so the contractor invoices with VAT. The exception is a foreign contractor not in the Finnish VAT register: then the housing company pays the VAT as the buyer. Either way, it reports contracts worth more than €15,000 to the Tax Administration.' },
         { q: 'Does the reverse charge apply to private persons?', a: 'No. Construction services sold to a private person are invoiced with VAT, even when the buyer is an entrepreneur buying for private use.' },
-        { q: 'What VAT rate applies to construction services in 2026?', a: 'The general rate of 25.5%, in force since 1 September 2024. The rate is set by when the construction service is completed; for instalments, by when the payment accrued to the seller.' },
+        { q: 'What VAT rate applies to construction services in 2027?', a: 'The general rate of 25.5%, in force since 1 September 2024. The rate is set by when the construction service is completed; for instalments, by when the payment accrued to the seller.' },
       ],
     },
     et: {
-      title: 'Ehitusteenuste pöördmaksustamine Soomes: kes maksab käibemaksu ja kuidas deklareerida (2026)',
+      title: 'Ehitusteenuste pöördmaksustamine Soomes: kes maksab käibemaksu ja kuidas deklareerida (2027)',
       description:
         'Ehitusteenuste pöördmaksustamine Soomes: millal maksab käibemaksu ostja, mida kirjutada arvele, kuidas deklareerida OmaVeros ja kõige sagedasemad vead.',
       lead: 'Soome ehitussektoris maksab käibemaksu (ALV) sageli ostja, mitte müüja. See pöördmaksustamine (käännetty verovelvollisuus) kehtib ehitusteenustele ja ehitustöödeks renditud tööjõule, kui ostja ise müüb ehitusteenuseid muul kui juhuslikul viisil. Selgitame, millal reegel kehtib, mida arvele märkida, kuidas müüja ja ostja seda deklareerivad ning kus tehakse kõige rohkem vigu.',
@@ -488,11 +490,11 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
         { q: 'Millistel ridadel deklareerib ostja pöördmaksustatud käibemaksu?', a: 'Ostude käibemaksuta summa real „Rakentamispalvelun ja metalliromun ostot“, maks 25,5 % määraga real „Vero rakentamispalvelun ja metalliromun ostoista“ ja mahaarvatav osa real „Verokauden vähennettävä vero“.' },
         { q: 'Kas korteriühistu remondile kohaldatakse pöördmaksustamist?', a: 'Tavaliselt mitte. Korteriühistu ei müü üldjuhul ehitusteenuseid, seega esitab töövõtja arve käibemaksuga. Erand on välismaa töövõtja, kes ei ole Soome käibemaksukohustuslaste registris: siis maksab maksu ostjana korteriühistu. Üle 15 000 euro lepingutest teatab korteriühistu igal juhul Soome maksuametile.' },
         { q: 'Kas pöördmaksustamine kehtib eraisikule?', a: 'Ei. Eraisikule müüdud ehitusteenuse arve on käibemaksuga, ka siis, kui ostja on ettevõtja, kes ostab teenuse isiklikuks tarbeks.' },
-        { q: 'Milline käibemaksumäär kehtib ehitusteenustele 2026. aastal?', a: 'Üldine maksumäär 25,5 %, mis kehtib alates 1.9.2024. Määr sõltub sellest, millal ehitusteenus on osutatud; osamaksete puhul sellest, millal raha laekus müüjale.' },
+        { q: 'Milline käibemaksumäär kehtib ehitusteenustele 2027. aastal?', a: 'Üldine maksumäär 25,5 %, mis kehtib alates 1.9.2024. Määr sõltub sellest, millal ehitusteenus on osutatud; osamaksete puhul sellest, millal raha laekus müüjale.' },
       ],
     },
     uk: {
-      title: 'Зворотне нарахування ПДВ (ALV) у будівництві Фінляндії: хто сплачує і як декларувати (2026)',
+      title: 'Зворотне нарахування ПДВ (ALV) у будівництві Фінляндії: хто сплачує і як декларувати (2027)',
       description:
         'Зворотне нарахування ПДВ у будівництві Фінляндії: коли податок сплачує покупець, що вказати в рахунку, як заповнити декларацію в OmaVero і типові помилки.',
       lead: 'У будівництві Фінляндії ПДВ (ALV) часто сплачує не продавець, а покупець. Це зворотне нарахування (käännetty verovelvollisuus): воно стосується будівельних послуг і оренди персоналу для будівельних робіт, якщо покупець сам продає будівельні послуги не епізодично. Розбираємо, коли діє правило, що писати в рахунку, як його декларують продавець і покупець і де найчастіше помиляються.',
@@ -583,7 +585,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
         { q: 'У яких полях покупець декларує зворотне нарахування?', a: 'Суму покупок без ПДВ — у «Rakentamispalvelun ja metalliromun ostot», податок за ставкою 25,5 % — у «Vero rakentamispalvelun ja metalliromun ostoista», частину з правом на відрахування — у «Verokauden vähennettävä vero».' },
         { q: 'Чи застосовується зворотне нарахування до ремонту житлового товариства?', a: 'Зазвичай ні. Житлове товариство (taloyhtiö), як правило, будівельних послуг не продає, тож підрядник виставляє рахунок з ПДВ. Виняток — іноземний підрядник, не зареєстрований у Фінляндії платником ПДВ: тоді податок як покупець сплачує житлове товариство. Про підряди дорожчі за 15 000 € воно в будь-якому разі подає відомості до податкової.' },
         { q: 'Чи стосується зворотне нарахування приватних осіб?', a: 'Ні. Будівельні послуги приватній особі продають з ПДВ, навіть якщо покупець — підприємець, який замовляє роботу для особистих потреб.' },
-        { q: 'Яка ставка ПДВ на будівельні послуги у 2026 році?', a: 'Загальна ставка 25,5 %, що діє з 1.9.2024. Ставка визначається за моментом надання будівельної послуги, а для проміжних платежів — за моментом надходження грошей продавцеві.' },
+        { q: 'Яка ставка ПДВ на будівельні послуги у 2027 році?', a: 'Загальна ставка 25,5 %, що діє з 1.9.2024. Ставка визначається за моментом надання будівельної послуги, а для проміжних платежів — за моментом надходження грошей продавцеві.' },
       ],
     },
   },

@@ -113,6 +113,15 @@ import type { Guide } from './types';
 //   data only "tunnistautuneet käyttäjät"; "Luottoyhtiöt voivat ... tarkistaa".
 // - Own calendar arithmetic: 12.12.2026 Saturday → 14.12.2026 Monday; 5.12.2026 Saturday → 7.12.2026;
 //   28.2.2027 Sunday → 1.3.2027. Own interest arithmetic: 5 000 × 9,5 % × 30 / 365 = 39,04 €.
+// Updated for 2027 (verified 2026-12-24):
+// - Vero, Viivästyskorko (interestFi): "Vuosina 2026 ja 2027 viivästyskorko on 4,5 % (perintövero) tai 9,5 %
+//   (muut verolajit)."
+// - Vero, ALV:n ja muiden oma-aloitteisten verojen palautus (refundFi, 1.12.2026): "Vuonna 2026 korko on 0,5 %."
+//   No 2027 rate published → shown as the 2026 rate.
+// - Vero, Näin ilmoitat arvonlisäveron (vatFilingFi, 27.11.2026): "Ilmoita ja maksa vuoden 2026 arvonlisävero
+//   viimeistään 1.3.2027".
+// - Own calendar arithmetic: 12.12.2027 Sunday → 13.12.2027; 5.12.2027 Sunday, 6.12.2027 Independence Day →
+//   7.12.2027; 29.2.2028 Tuesday (leap year).
 // Not stated (no official 2026 source found or out of scope): the euro amount of veronkorotus, the
 // interest rate for future years, any service price.
 const VERO = 'https://www.vero.fi';
@@ -152,13 +161,13 @@ const SRC = {
 export const verotili: Guide = {
   slug: 'verotili',
   datePublished: '2026-10-26',
-  dateModified: '2026-10-26',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Verotili ja oma-aloitteiset verot: ALV, palkkaverot ja eräpäivät 2026',
+      title: 'Verotili ja oma-aloitteiset verot: ALV, palkkaverot ja eräpäivät 2027',
       description:
-        'Mitä verotilin tilalle tuli? Oma-aloitteiset verot 2026: ALV ja työnantajasuoritukset, eräpäivät, verokausi, viitenumero, viivästyskorko 9,5 % ja palautus.',
-      lead: 'Moni yrittäjä etsii vielä verotiliä, mutta sitä ei ole ollut vuoden 2016 jälkeen. Arvonlisävero ja palkkojen työnantajasuoritukset ovat oma-aloitteisia veroja: yritys laskee, ilmoittaa ja maksaa ne itse ilman laskua. Kokosimme, mitä niihin kuuluu, milloin ne ilmoitetaan ja maksetaan, miten luet saldoa OmaVerossa ja mitä myöhästyminen maksaa vuonna 2026.',
+        'Mitä verotilin tilalle tuli? Oma-aloitteiset verot 2027: ALV ja työnantajasuoritukset, eräpäivät, verokausi, viitenumero, viivästyskorko 9,5 % ja palautus.',
+      lead: 'Moni yrittäjä etsii vielä verotiliä, mutta sitä ei ole ollut vuoden 2016 jälkeen. Arvonlisävero ja palkkojen työnantajasuoritukset ovat oma-aloitteisia veroja: yritys laskee, ilmoittaa ja maksaa ne itse ilman laskua. Kokosimme, mitä niihin kuuluu, milloin ne ilmoitetaan ja maksetaan, miten luet saldoa OmaVerossa ja mitä myöhästyminen maksaa vuonna 2027.',
       body: [
         { t: 'h2', x: 'Verotili poistui – nyt kaikki hoidetaan OmaVerossa' },
         { t: 'p', x: 'Verotililaki (604/2009) kumottiin 1.1.2017 alkaen. Tilalle tulivat laki oma-aloitteisten verojen verotusmenettelystä (768/2016) ja veronkantolaki (769/2016). Vanhassa järjestelmässä verot ilmoitettiin kausiveroilmoituksella, ja yritys saattoi itse asettaa palautuksille maksurajan. Nykyään Verohallinto maksaa palautukset heti, kun ilmoitus tai palautuspyyntö on käsitelty, eikä palautuksen ajankohtaa tai rajaa voi enää valita.' },
@@ -187,7 +196,7 @@ export const verotili: Guide = {
           'Työnantajasuoritukset, kuukausikausi: palkanmaksukuukautta seuraavan kuukauden 12. päivä.',
           'Työnantajasuoritukset, neljännesvuosikausi: neljännesvuotta seuraavan toisen kuukauden 12. päivä. Esimerkiksi huhti–kesäkuu viimeistään 12.8.',
         ] },
-        { t: 'p', x: 'Esimerkki joulukuulta 2026: 12.12.2026 on lauantai, joten lokakuun ALV (kuukausikausi) ja marraskuussa maksettujen palkkojen työnantajasuoritukset erääntyvät maanantaina 14.12.2026. Marraskuun erillisilmoituksen määräpäivä 5.12. on lauantai, joten sen voi antaa maanantaina 7.12.2026. Vuosikauden ALV vuodelta 2026 erääntyy 1.3.2027, koska 28.2.2027 on sunnuntai.' },
+        { t: 'p', x: 'Esimerkki joulukuulta 2027: 12.12.2027 on sunnuntai, joten lokakuun ALV (kuukausikausi) ja marraskuussa maksettujen palkkojen työnantajasuoritukset erääntyvät maanantaina 13.12.2027. Marraskuun erillisilmoituksen määräpäivä 5.12. on sunnuntai ja maanantai 6.12. on itsenäisyyspäivä, joten sen voi antaa tiistaina 7.12.2027. Vuosikauden ALV vuodelta 2026 erääntyy 1.3.2027, koska 28.2.2027 on sunnuntai, ja vuodelta 2027 tiistaina 29.2.2028.' },
         { t: 'h2', x: 'Verokausi: kuukausi, neljännesvuosi vai vuosi' },
         { t: 'p', x: 'Verokausi on lähtökohtaisesti kalenterikuukausi. Pidempää verokautta voi hakea, kun kalenterivuoden liikevaihto on pieni:' },
         { t: 'ul', items: [
@@ -217,7 +226,7 @@ export const verotili: Guide = {
           'Negatiivinen ALV, eli vähennettävää veroa on enemmän kuin maksettavaa, palautetaan ilman erillistä hakemusta, kun ilmoitus on käsitelty. Palautus maksetaan kuitenkin aikaisintaan, kun verokautta seuraavan kuukauden yleinen eräpäivä on mennyt. Raha tulee tilille noin viikon kuluttua käsittelystä.',
           'Käyttämätön maksu, esimerkiksi liikaa maksettu summa, ei palaudu itsestään. Tee palautuspyyntö OmaVeron saldoerittelyssä kohdasta Veroihin käytettävissä olevat maksut.',
           'Alle 10 euron palautuksia ei makseta. Ne jäävät odottamaan seuraavia palautuksia tai käytetään veroihin.',
-          'Palautukselle maksetaan hyvityskorkoa, vuonna 2026 0,5 %. Hyvityskorko ei ole verotettavaa tuloa.',
+          'Palautukselle maksetaan hyvityskorkoa. Vuonna 2026 se oli 0,5 %; vuoden 2027 korkoa ei ole vielä vahvistettu. Hyvityskorko ei ole verotettavaa tuloa.',
           'Verohallinto käyttää palautuksen ensin erääntyneisiin veroihin. Jos jokin veroilmoitus puuttuu, verolajista riippumatta, palautusta ei makseta.',
           'Ilmoita palautuksia varten tilinumero OmaVerossa. Voimassa voi olla yksi tilinumero kerrallaan.',
         ] },
@@ -233,7 +242,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Jos ilmoitusta ei tule lainkaan, Verohallinto lähettää kehotuksen, jossa on arvio verosta. Jos ilmoitusta ei kehotuksenkaan jälkeen anneta, vero määrätään arvioimalla ja lisäksi määrätään veronkorotus. Erityisestä syystä, esimerkiksi OmaVeron häiriön vuoksi, myöhästymismaksun perimättä jättämistä voi hakea OmaVerossa.' },
         { t: 'p', x: 'Tulorekisterin ilmoituksille on oma myöhästymismaksunsa tulotietojärjestelmälain mukaan. Se määrätään, jos kuukauden aikana maksettujen palkkojen tiedot ilmoitetaan myöhemmin kuin maksupäivää seuraavan kuukauden 8. päivänä: 3 euroa päivältä enintään 45 päivältä (135 euroa), ja yli 45 päivän viiveessä lisäksi 1 % myöhässä ilmoitetusta palkasta (tarkemmin: veronalaisesta suorituksesta tai eläkkeen perusteena olevasta työansiosta sen mukaan, kumpi on suurempi), yhteensä enintään 15 135 euroa kalenterikuukaudelta. Palkkatietoilmoitukset ja erillisilmoitus katsotaan yhdeksi kokonaisuudeksi.' },
         { t: 'h2', x: 'Jos maksu myöhästyy: viivästyskorko 9,5 %' },
-        { t: 'p', x: 'Eräpäivän jälkeen maksetulle verolle lasketaan viivästyskorkoa. Vuonna 2026 viivästyskorko on 9,5 % (perintöverossa 4,5 %). Lain mukaan korko on viitekorko lisättynä seitsemällä prosenttiyksiköllä, ja se vahvistetaan vuosittain. Korkoa lasketaan eräpäivää seuraavasta päivästä maksupäivään saakka todellisten päivien mukaan, eikä sillä ole vähimmäismäärää. Viivästyskorkoa maksetaan myös myöhästymismaksulle ja veronkorotukselle.' },
+        { t: 'p', x: 'Eräpäivän jälkeen maksetulle verolle lasketaan viivästyskorkoa. Vuonna 2027 viivästyskorko on 9,5 % (perintöverossa 4,5 %). Lain mukaan korko on viitekorko lisättynä seitsemällä prosenttiyksiköllä, ja se vahvistetaan vuosittain. Korkoa lasketaan eräpäivää seuraavasta päivästä maksupäivään saakka todellisten päivien mukaan, eikä sillä ole vähimmäismäärää. Viivästyskorkoa maksetaan myös myöhästymismaksulle ja veronkorotukselle.' },
         { t: 'p', x: 'Esimerkki: 5 000 euron ALV maksetaan 30 päivää myöhässä. Viivästyskorko on 5 000 × 9,5 % × 30 / 365 = 39,04 euroa. Maksa vero ja korko yhdellä kertaa samoilla maksutiedoilla, sillä maksu käytetään ensin korolle ja vasta sitten verolle. OmaVerossa korko on laskettu summaan valmiiksi.' },
         { t: 'p', x: 'Koron perimättä jättämistä voi hakea vain poikkeustilanteissa, kuten äkillisen vakavan sairastumisen tai laajan tietoliikennehäiriön vuoksi. Unohdus, maksuvaikeudet tai kirjanpitäjän virhe eivät ole peruste.' },
         { t: 'p', x: 'Maksamattomasta verosta tulee yhteenvedossa maksukehotus 1–3 kertaa, ennen kuin vero lähetetään ulosottoon. Verovelkarekisteristä näkyy, onko yrityksellä vähintään 10 000 euroa verovelkaa tai oma-aloitteisten verojen ilmoituslaiminlyöntejä viimeisten 6 kuukauden ajalta. Yritysten tiedot ovat julkisia, toiminimen tiedot näkyvät vain tunnistautuneille käyttäjille. Myös luottotietoyhtiöt voivat tarkistaa tiedot.' },
@@ -257,7 +266,7 @@ export const verotili: Guide = {
           'Neljännes- tai vuosikausi jää voimaan, vaikka liikevaihto ylittää rajan. Muutoksesta on ilmoitettava viipymättä.',
           'Tapahtumaotteen miinusmerkkistä loppusaldoa luullaan velaksi.',
         ] },
-        { t: 'note', x: 'Luvut ovat vuoden 2026 tietoja: viivästyskorko 9,5 %, hyvityskorko 0,5 % ja myöhästymismaksu 3 euroa päivältä (enintään 135 euroa). Lähteet: Verohallinto, oma-aloitteisten verojen maksuohjeet (päivitetty 29.4.2026), viivästyskorko, myöhästymismaksu, palautukset (29.4.2026) ja maksujärjestely (23.4.2026) sekä laki oma-aloitteisten verojen verotusmenettelystä (768/2016). Korot vahvistetaan vuosittain.' },
+        { t: 'note', x: 'Luvut ovat vuoden 2027 tietoja: viivästyskorko 9,5 % ja myöhästymismaksu 3 euroa päivältä (enintään 135 euroa). Hyvityskorko 0,5 % on vuoden 2026 korko. Lähteet: Verohallinto, oma-aloitteisten verojen maksuohjeet (päivitetty 29.4.2026), viivästyskorko, myöhästymismaksu, palautukset (1.12.2026) ja maksujärjestely (23.4.2026) sekä laki oma-aloitteisten verojen verotusmenettelystä (768/2016). Korot vahvistetaan vuosittain.' },
         { t: 'h2', x: 'Hoidamme oma-aloitteiset verot puolestasi' },
         { t: 'p', x: 'Tilitoimisto Debit Credit huolehtii, että ALV-ilmoitukset sekä tulorekisterin palkka- ja erillisilmoitukset lähtevät määräajassa, laskee maksettavat verot eräpäiville, valitsee kanssasi sopivan verokauden ja selvittää OmaVeron saldon, jos maksut ovat kohdistuneet väärin tai palautus ei tule. Jos verot ovat jo myöhässä, käymme yhdessä läpi korjaukset ja tarvittaessa maksujärjestelyn. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä, niin katsotaan yrityksesi verotilanne läpi.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -282,17 +291,17 @@ export const verotili: Guide = {
       faq: [
         { q: 'Onko verotili vielä käytössä?', a: 'Ei. Verotililaki kumottiin 1.1.2017 alkaen. Oma-aloitteiset verot ilmoitetaan ja maksetaan nykyään OmaVerossa, ja maksutilanteen näet saldoerittelystä, kuukausittaisesta tapahtumaotteesta ja yhteenvedosta.' },
         { q: 'Milloin ALV ja työnantajasuoritukset pitää maksaa?', a: 'Yleensä kuukauden 12. päivänä. Kuukausikauden ALV erääntyy verokautta seuraavan toisen kuukauden 12. päivänä ja työnantajasuoritukset palkanmaksukuukautta seuraavan kuukauden 12. päivänä. Jos 12. päivä on lauantai tai pyhäpäivä, eräpäivä siirtyy seuraavaan arkipäivään.' },
-        { q: 'Paljonko myöhästyminen maksaa vuonna 2026?', a: 'Myöhässä maksetulle verolle lasketaan viivästyskorkoa 9,5 % vuodessa. Myöhässä annetusta ilmoituksesta tulee myöhästymismaksu: 3 euroa päivältä, enintään 135 euroa, ja yli 45 päivän viiveessä lisäksi 2 % ilmoitetusta verosta.' },
+        { q: 'Paljonko myöhästyminen maksaa vuonna 2027?', a: 'Myöhässä maksetulle verolle lasketaan viivästyskorkoa 9,5 % vuodessa. Myöhässä annetusta ilmoituksesta tulee myöhästymismaksu: 3 euroa päivältä, enintään 135 euroa, ja yli 45 päivän viiveessä lisäksi 2 % ilmoitetusta verosta.' },
         { q: 'Voiko ALV-ilmoitukselle saada lisäaikaa?', a: 'Ei. Oma-aloitteisten verojen ilmoitukselle ei voi saada lisäaikaa. Maksulle voi hakea maksujärjestelyä, mutta ilmoitus on annettava ensin, ja lisäajalta maksetaan viivästyskorkoa.' },
         { q: 'Mistä löydän viitenumeron?', a: 'OmaVerosta kohdasta Maksutilanne → Verojen maksaminen ja maksutiedot. Osakeyhtiö käyttää yleistä verojen viitenumeroa, toiminimi verolajikohtaisia viitenumeroita. Maksun saaja on Verohallinto.' },
         { q: 'Miksi ALV-palautus ei tule?', a: 'Negatiivinen ALV palautetaan aikaisintaan verokautta seuraavan kuukauden yleisen eräpäivän jälkeen ja noin viikon kuluttua käsittelystä. Palautusta ei makseta, jos jokin veroilmoitus puuttuu, ja se käytetään ensin erääntyneisiin veroihin. Alle 10 euron palautuksia ei makseta.' },
       ],
     },
     ru: {
-      title: 'Verotili и налоги на самодекларации: ALV, взносы работодателя и сроки 2026',
+      title: 'Verotili и налоги на самодекларации: ALV, взносы работодателя и сроки 2027',
       description:
-        'Что пришло на смену verotili? Налоги на самодекларации 2026: ALV и взносы работодателя, сроки, налоговый период, viitenumero, пени 9,5 % и возврат.',
-      lead: 'Многие предприниматели до сих пор ищут verotili — налоговый счёт, которого нет с 2017 года. НДС (ALV) и взносы работодателя с зарплаты — это налоги на самодекларации (oma-aloitteiset verot): компания сама считает, декларирует и платит их без всякого счёта от налоговой. Разбираем, что к ним относится, когда отчитываться и платить, как читать сальдо в OmaVero и сколько стоит опоздание в 2026 году.',
+        'Что пришло на смену verotili? Налоги на самодекларации 2027: ALV и взносы работодателя, сроки, налоговый период, viitenumero, пени 9,5 % и возврат.',
+      lead: 'Многие предприниматели до сих пор ищут verotili — налоговый счёт, которого нет с 2017 года. НДС (ALV) и взносы работодателя с зарплаты — это налоги на самодекларации (oma-aloitteiset verot): компания сама считает, декларирует и платит их без всякого счёта от налоговой. Разбираем, что к ним относится, когда отчитываться и платить, как читать сальдо в OmaVero и сколько стоит опоздание в 2027 году.',
       body: [
         { t: 'h2', x: 'Verotili отменён — теперь всё в OmaVero' },
         { t: 'p', x: 'Закон о налоговом счёте (verotililaki 604/2009) отменён с 1.1.2017. Вместо него действуют закон о порядке налогообложения налогов на самодекларации (laki oma-aloitteisten verojen verotusmenettelystä 768/2016) и закон о взимании налогов (veronkantolaki 769/2016). В старой системе налоги подавали периодической декларацией (kausiveroilmoitus), а компания могла сама задать порог для возвратов. Сейчас налоговая (Verohallinto) возвращает деньги сразу после обработки декларации или заявления, и выбрать срок или порог возврата уже нельзя.' },
@@ -321,7 +330,7 @@ export const verotili: Guide = {
           'Взносы работодателя, месячный период: 12-е число месяца после месяца выплаты зарплаты.',
           'Взносы работодателя, квартальный период: 12-е число второго месяца после квартала. Например, за апрель–июнь — до 12.8.',
         ] },
-        { t: 'p', x: 'Пример на декабрь 2026 года: 12.12.2026 — суббота, поэтому ALV за октябрь (месячный период) и взносы с зарплат, выплаченных в ноябре, нужно заплатить до понедельника 14.12.2026. Срок отдельного отчёта за ноябрь, 5.12, тоже выпадает на субботу, его можно подать в понедельник 7.12.2026. Годовой ALV за 2026 год — до 1.3.2027, потому что 28.2.2027 — воскресенье.' },
+        { t: 'p', x: 'Пример на декабрь 2027 года: 12.12.2027 — воскресенье, поэтому ALV за октябрь (месячный период) и взносы с зарплат, выплаченных в ноябре, нужно заплатить до понедельника 13.12.2027. Срок отдельного отчёта за ноябрь, 5.12, тоже выпадает на воскресенье, а понедельник 6.12 — День независимости, поэтому его можно подать во вторник 7.12.2027. Годовой ALV за 2026 год — до 1.3.2027, потому что 28.2.2027 — воскресенье, а за 2027 год — до вторника 29.2.2028.' },
         { t: 'h2', x: 'Налоговый период: месяц, квартал или год' },
         { t: 'p', x: 'По умолчанию налоговый период (verokausi) — календарный месяц. Более длинный период можно запросить при небольшом обороте за календарный год:' },
         { t: 'ul', items: [
@@ -351,7 +360,7 @@ export const verotili: Guide = {
           'Отрицательный ALV (налога к вычету больше, чем к уплате) возвращается без отдельного заявления после обработки декларации, но не раньше общего срока уплаты месяца, следующего за периодом. Деньги приходят примерно через неделю после обработки.',
           'Неиспользованный платёж, например переплата, сам не возвращается: подайте заявление в OmaVero в разделе saldoerittely → «Veroihin käytettävissä olevat maksut».',
           'Возвраты меньше 10 € не выплачиваются: они ждут следующих возвратов или идут на налоги.',
-          'На возврат начисляется hyvityskorko — в 2026 году 0,5 %. Он не облагается налогом.',
+          'На возврат начисляется hyvityskorko — в 2026 году 0,5 %, ставка на 2027 год ещё не подтверждена. Он не облагается налогом.',
           'Налоговая сначала направляет возврат на просроченные налоги. Если не подана какая-либо декларация по любому налогу, возврат не выплачивается.',
           'Для возвратов укажите номер счёта в OmaVero; указать можно только один счёт.',
         ] },
@@ -367,7 +376,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Если декларации нет вовсе, налоговая присылает требование с оценкой налога. Если и после этого декларацию не подать, налог начисляют по оценке и добавляют налоговую надбавку (veronkorotus). При особой причине, например сбое OmaVero, можно попросить не взимать плату за просрочку — заявление подаётся в OmaVero.' },
         { t: 'p', x: 'Для отчётов в Tulorekisteri своя плата за просрочку по закону о системе данных о доходах (tulotietojärjestelmälaki). Она назначается, если данные о зарплате, выплаченной в течение месяца, поданы позже 8-го числа следующего месяца: 3 € в день максимум за 45 дней (135 €), а при опоздании больше 45 дней ещё 1 % от суммы зарплаты, поданной с опозданием (точнее: от облагаемой выплаты или от заработка, учитываемого для пенсии, — смотря что больше), — всего не более 15 135 € за календарный месяц. Отчёты о зарплате и отдельный отчёт работодателя считаются одним комплектом.' },
         { t: 'h2', x: 'Опоздание с оплатой: пени (viivästyskorko) 9,5 %' },
-        { t: 'p', x: 'На налог, уплаченный после срока, начисляются пени (viivästyskorko). В 2026 году это 9,5 % годовых (по налогу на наследство — 4,5 %). По закону ставка равна референтной ставке плюс семь процентных пунктов и устанавливается каждый год. Пени считаются со дня после срока по день оплаты включительно по фактическому числу дней, минимальной суммы нет. Пени начисляются и на myöhästymismaksu, и на налоговую надбавку.' },
+        { t: 'p', x: 'На налог, уплаченный после срока, начисляются пени (viivästyskorko). В 2027 году это 9,5 % годовых (по налогу на наследство — 4,5 %). По закону ставка равна референтной ставке плюс семь процентных пунктов и устанавливается каждый год. Пени считаются со дня после срока по день оплаты включительно по фактическому числу дней, минимальной суммы нет. Пени начисляются и на myöhästymismaksu, и на налоговую надбавку.' },
         { t: 'p', x: 'Пример: ALV 5 000 € уплачен на 30 дней позже. Пени: 5 000 × 9,5 % × 30 / 365 = 39,04 €. Платите налог и пени одним платежом с теми же реквизитами: деньги сначала идут на пени, потом на налог. В OmaVero пени уже включены в сумму.' },
         { t: 'p', x: 'Освободить от пеней могут лишь в исключительных случаях, например при внезапной тяжёлой болезни или масштабном сбое связи. Забывчивость, нехватка денег или ошибка бухгалтера основанием не считаются.' },
         { t: 'p', x: 'О неоплаченном налоге в сводке приходит требование 1–3 раза, после чего налог передают приставам (ulosotto). В реестре налоговых долгов (verovelkarekisteri) видно, есть ли у компании долг от 10 000 € или пропущенные декларации по налогам на самодекларации за последние 6 месяцев. Данные компаний открыты всем, данные toiminimi видны только авторизованным пользователям. Проверять их могут и кредитные компании.' },
@@ -391,7 +400,7 @@ export const verotili: Guide = {
           'Оставаться на квартальном или годовом периоде после превышения лимита оборота. Об изменении нужно сообщить без промедления.',
           'Принимать отрицательный итог tapahtumaote за долг.',
         ] },
-        { t: 'note', x: 'Цифры 2026 года: пени 9,5 %, hyvityskorko 0,5 %, плата за просрочку декларации 3 € в день (максимум 135 €). Источники: налоговая Verohallinto — инструкция по оплате налогов на самодекларации (обновлено 29.4.2026), пени, плата за просрочку, возвраты (29.4.2026) и рассрочка (23.4.2026); закон 768/2016. Ставки устанавливаются ежегодно.' },
+        { t: 'note', x: 'Цифры 2027 года: пени 9,5 %, плата за просрочку декларации 3 € в день (максимум 135 €). Hyvityskorko 0,5 % — ставка 2026 года. Источники: налоговая Verohallinto — инструкция по оплате налогов на самодекларации (обновлено 29.4.2026), пени, плата за просрочку, возвраты (1.12.2026) и рассрочка (23.4.2026); закон 768/2016. Ставки устанавливаются ежегодно.' },
         { t: 'h2', x: 'Возьмём налоги на самодекларации на себя' },
         { t: 'p', x: 'Tilitoimisto Debit Credit следит, чтобы декларации по ALV и отчёты в Tulorekisteri уходили в срок, рассчитывает налоги к каждому сроку оплаты, помогает выбрать подходящий налоговый период и разбирается с сальдо в OmaVero, если платёж ушёл не туда или возврат не приходит. Если налоги уже просрочены, вместе разберём исправления и при необходимости рассрочку. Работаем на русском и финском. Свяжитесь с нами — посмотрим налоговую ситуацию вашей компании.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -416,17 +425,17 @@ export const verotili: Guide = {
       faq: [
         { q: 'Verotili ещё существует?', a: 'Нет. Закон о налоговом счёте отменён с 1.1.2017. Налоги на самодекларации подаются и оплачиваются в OmaVero, а состояние платежей видно в saldoerittely, ежемесячной выписке tapahtumaote и сводке yhteenveto.' },
         { q: 'Когда платить ALV и взносы работодателя?', a: 'Как правило, 12-го числа. ALV за месяц — 12-го числа второго месяца после периода, взносы работодателя — 12-го числа месяца после выплаты зарплаты. Если 12-е выпадает на субботу, воскресенье или праздник, срок переносится на следующий рабочий день.' },
-        { q: 'Сколько стоит опоздание в 2026 году?', a: 'На налог, уплаченный с опозданием, начисляются пени 9,5 % годовых. За опоздание с декларацией — 3 € в день, максимум 135 €, а при опоздании больше 45 дней ещё 2 % от задекларированного налога.' },
+        { q: 'Сколько стоит опоздание в 2027 году?', a: 'На налог, уплаченный с опозданием, начисляются пени 9,5 % годовых. За опоздание с декларацией — 3 € в день, максимум 135 €, а при опоздании больше 45 дней ещё 2 % от задекларированного налога.' },
         { q: 'Можно ли продлить срок декларации по ALV?', a: 'Нет, продлить срок подачи декларации по налогам на самодекларации нельзя. Для оплаты можно запросить рассрочку, но сначала нужно подать декларацию, а за отсрочку начисляются пени.' },
         { q: 'Где найти номер ссылки (viitenumero)?', a: 'В OmaVero: Maksutilanne → Verojen maksaminen ja maksutiedot. Osakeyhtiö пользуется общим номером ссылки, toiminimi — номерами по видам налогов. Получатель — Verohallinto.' },
         { q: 'Почему не приходит возврат ALV?', a: 'Отрицательный ALV возвращают не раньше общего срока уплаты месяца, следующего за периодом, и примерно через неделю после обработки. Если какая-то декларация не подана, возврат не выплачивают, а сначала его направляют на просроченные налоги. Возвраты меньше 10 € не выплачиваются.' },
       ],
     },
     en: {
-      title: 'Verotili and self-assessed taxes: VAT, payroll and due dates 2026',
+      title: 'Verotili and self-assessed taxes: VAT, payroll and due dates 2027',
       description:
-        'What replaced the verotili tax account? Self-assessed taxes in 2026: VAT and employer contributions, due dates, tax periods, references, 9.5% interest, refunds.',
-      lead: 'Many entrepreneurs still look for the verotili, the tax account that was abolished at the start of 2017. VAT and employer contributions on wages are self-assessed taxes: the company calculates, reports and pays them itself, without a bill. This guide covers what they include, when to report and pay, how to read your balance in MyTax (OmaVero) and what being late costs in 2026.',
+        'What replaced the verotili tax account? Self-assessed taxes in 2027: VAT and employer contributions, due dates, tax periods, references, 9.5% interest, refunds.',
+      lead: 'Many entrepreneurs still look for the verotili, the tax account that was abolished at the start of 2017. VAT and employer contributions on wages are self-assessed taxes: the company calculates, reports and pays them itself, without a bill. This guide covers what they include, when to report and pay, how to read your balance in MyTax (OmaVero) and what being late costs in 2027.',
       body: [
         { t: 'h2', x: 'The verotili is gone – everything now runs in MyTax' },
         { t: 'p', x: 'The Tax Account Act (verotililaki 604/2009) was repealed with effect from 1 January 2017. It was replaced by the Act on the Assessment Procedure for Self-Assessed Taxes (768/2016) and the Tax Collection Act (veronkantolaki 769/2016). In the old system, taxes were reported on a periodic tax return (kausiveroilmoitus), and a company could set its own threshold for refunds. Today the Tax Administration (Verohallinto) pays refunds as soon as the return or refund request has been processed, and you can no longer choose the timing or threshold of a refund.' },
@@ -455,7 +464,7 @@ export const verotili: Guide = {
           'Employer contributions, monthly period: the 12th of the month after the month of payment.',
           'Employer contributions, quarterly period: the 12th of the second month after the quarter. For example, April–June by 12 August.',
         ] },
-        { t: 'p', x: 'Example for December 2026: 12 December 2026 is a Saturday, so October VAT (monthly period) and employer contributions on wages paid in November are due on Monday 14 December 2026. The November separate report is due on 5 December, also a Saturday, so it can be filed on Monday 7 December 2026. Annual VAT for 2026 is due on 1 March 2027, because 28 February 2027 is a Sunday.' },
+        { t: 'p', x: 'Example for December 2027: 12 December 2027 is a Sunday, so October VAT (monthly period) and employer contributions on wages paid in November are due on Monday 13 December 2027. The November separate report is due on 5 December, also a Sunday, and Monday 6 December is Independence Day, so it can be filed on Tuesday 7 December 2027. Annual VAT for 2026 is due on 1 March 2027, because 28 February 2027 is a Sunday; annual VAT for 2027 is due on Tuesday 29 February 2028.' },
         { t: 'h2', x: 'Tax period: month, quarter or year' },
         { t: 'p', x: 'The tax period is a calendar month by default. You can apply for a longer period if your turnover for the calendar year is small:' },
         { t: 'ul', items: [
@@ -485,7 +494,7 @@ export const verotili: Guide = {
           'Negative VAT (more deductible VAT than VAT payable) is refunded without a separate application once the return has been processed, but no earlier than after the general due date of the month following the period. The money arrives about a week after processing.',
           'An unused payment, such as an overpayment, is not returned automatically. Make a refund request in MyTax under saldoerittely → “Veroihin käytettävissä olevat maksut”.',
           'Refunds under €10 are not paid out; they wait for later refunds or are used for taxes.',
-          'Refunds earn interest (hyvityskorko), 0.5% in 2026. It is not taxable income.',
+          'Refunds earn interest (hyvityskorko): 0.5% in 2026; the 2027 rate has not been confirmed yet. It is not taxable income.',
           'The Tax Administration first uses a refund for overdue taxes. If any tax return is missing, whatever the tax type, the refund is not paid.',
           'Give your bank account number for refunds in MyTax. Only one account can be valid at a time.',
         ] },
@@ -501,7 +510,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'If no return arrives at all, the Tax Administration sends a request that includes an estimate of the tax. If you still do not file, the tax is assessed by estimate and a tax increase (veronkorotus) is added. For a special reason, such as a MyTax outage, you can apply in MyTax for the penalty to be waived.' },
         { t: 'p', x: 'Incomes Register reports have their own late-filing penalty under the Act on the Incomes Information System. It is imposed if data on wages paid during a month is reported after the 8th day of the following month: €3 per day for at most 45 days (€135), and after more than 45 days also 1% of the wages reported late (more precisely: of the taxable payment or the earnings that count towards pension, whichever is larger), up to €15,135 per calendar month. Earnings payment reports and the separate report count as one whole.' },
         { t: 'h2', x: 'Paying late: 9.5% late-payment interest' },
-        { t: 'p', x: 'Tax paid after its due date accrues late-payment interest (viivästyskorko). In 2026 the rate is 9.5% (4.5% for inheritance tax). By law it is the reference rate plus seven percentage points, set annually. Interest runs from the day after the due date until the payment date, by actual days, and has no minimum amount. Late-filing penalties and tax increases also accrue late-payment interest.' },
+        { t: 'p', x: 'Tax paid after its due date accrues late-payment interest (viivästyskorko). In 2027 the rate is 9.5% (4.5% for inheritance tax). By law it is the reference rate plus seven percentage points, set annually. Interest runs from the day after the due date until the payment date, by actual days, and has no minimum amount. Late-filing penalties and tax increases also accrue late-payment interest.' },
         { t: 'p', x: 'Example: €5,000 of VAT is paid 30 days late. The interest is 5,000 × 9.5% × 30 / 365 = €39.04. Pay the tax and the interest in one go with the same payment details, as a payment is applied to interest first and only then to tax. In MyTax the interest is already included in the amount.' },
         { t: 'p', x: 'You can apply for the interest to be waived only in exceptional cases, such as sudden serious illness or a wide telecommunications outage. Forgetting, payment difficulties or an accountant’s mistake are not grounds.' },
         { t: 'p', x: 'An unpaid tax gets a payment demand in the summary 1–3 times before it is sent for enforcement (ulosotto). The tax debt register (verovelkarekisteri) shows whether a company has at least €10,000 of tax debt or has neglected self-assessed tax returns in the last 6 months. Company data is public; sole traders’ data is visible only to identified users. Credit reference agencies can check it too.' },
@@ -525,7 +534,7 @@ export const verotili: Guide = {
           'Staying on a quarterly or annual period after turnover exceeds the limit. The change must be reported without delay.',
           'Mistaking a negative closing balance on the transaction summary for debt.',
         ] },
-        { t: 'note', x: 'Figures for 2026: late-payment interest 9.5%, interest on refunds 0.5%, late-filing penalty €3 per day (at most €135). Sources: Tax Administration – paying self-assessed taxes (updated 29 April 2026), late-payment interest, late-filing penalties, refunds (29 April 2026) and payment arrangements (23 April 2026); Act 768/2016. Rates are set annually.' },
+        { t: 'note', x: 'Figures for 2027: late-payment interest 9.5%, late-filing penalty €3 per day (at most €135). The 0.5% interest on refunds is the 2026 rate. Sources: Tax Administration – paying self-assessed taxes (updated 29 April 2026), late-payment interest, late-filing penalties, refunds (1 December 2026) and payment arrangements (23 April 2026); Act 768/2016. Rates are set annually.' },
         { t: 'h2', x: 'Let us handle your self-assessed taxes' },
         { t: 'p', x: 'Tilitoimisto Debit Credit makes sure your VAT returns and Incomes Register reports go out on time, calculates the taxes for each due date, helps you choose the right tax period and sorts out your MyTax balance if payments were misapplied or a refund does not arrive. If taxes are already late, we go through the corrections and, if needed, a payment arrangement with you. We work in Finnish and Russian. Get in touch and we will go through your company’s tax position.' },
         { t: 'h2', x: 'Official sources' },
@@ -550,17 +559,17 @@ export const verotili: Guide = {
       faq: [
         { q: 'Does the verotili still exist?', a: 'No. The Tax Account Act was repealed with effect from 1 January 2017. Self-assessed taxes are now reported and paid in MyTax, and you see your payment situation in the balance breakdown, the monthly transaction summary and the summary letter.' },
         { q: 'When are VAT and employer contributions due?', a: 'Usually on the 12th of the month. Monthly VAT is due on the 12th of the second month after the period, and employer contributions on the 12th of the month after the month of payment. If the 12th is a Saturday, Sunday or public holiday, the due date moves to the next working day.' },
-        { q: 'What does being late cost in 2026?', a: 'Tax paid late accrues 9.5% late-payment interest a year. A late return triggers a late-filing penalty of €3 per day, at most €135, plus 2% of the reported tax if the delay exceeds 45 days.' },
+        { q: 'What does being late cost in 2027?', a: 'Tax paid late accrues 9.5% late-payment interest a year. A late return triggers a late-filing penalty of €3 per day, at most €135, plus 2% of the reported tax if the delay exceeds 45 days.' },
         { q: 'Can I get an extension for a VAT return?', a: 'No. There is no extension for self-assessed tax returns. You can apply for a payment arrangement for the payment, but you must file first, and the extra time accrues late-payment interest.' },
         { q: 'Where do I find my reference number?', a: 'In MyTax under Maksutilanne → Verojen maksaminen ja maksutiedot. A limited company uses the general tax reference number, a sole trader tax-specific reference numbers. The payee is Verohallinto.' },
         { q: 'Why hasn’t my VAT refund arrived?', a: 'Negative VAT is refunded no earlier than after the general due date of the month following the period, and about a week after processing. It is not paid if any tax return is missing, and it is first used for overdue taxes. Refunds under €10 are not paid out.' },
       ],
     },
     et: {
-      title: 'Verotili ja omaalgatuslikud maksud: ALV, tööandja maksed, tähtajad 2026',
+      title: 'Verotili ja omaalgatuslikud maksud: ALV, tööandja maksed, tähtajad 2027',
       description:
-        'Mis tuli verotili asemele? Omaalgatuslikud maksud 2026: ALV ja tööandja maksed, tähtajad, maksustamisperiood, viitenumber, viivis 9,5 % ja tagastus.',
-      lead: 'Paljud ettevõtjad otsivad veel verotili’d – maksukontot, mis kaotati 2017. aasta algusest. Käibemaks (ALV) ja palgalt makstavad tööandja maksed on omaalgatuslikud maksud (oma-aloitteiset verot): ettevõte arvutab, deklareerib ja maksab need ise, ilma arveta. Selgitame, mis nende hulka kuulub, millal deklareerida ja maksta, kuidas lugeda saldot OmaVeros ja mida hilinemine 2026. aastal maksab.',
+        'Mis tuli verotili asemele? Omaalgatuslikud maksud 2027: ALV ja tööandja maksed, tähtajad, maksustamisperiood, viitenumber, viivis 9,5 % ja tagastus.',
+      lead: 'Paljud ettevõtjad otsivad veel verotili’d – maksukontot, mis kaotati 2017. aasta algusest. Käibemaks (ALV) ja palgalt makstavad tööandja maksed on omaalgatuslikud maksud (oma-aloitteiset verot): ettevõte arvutab, deklareerib ja maksab need ise, ilma arveta. Selgitame, mis nende hulka kuulub, millal deklareerida ja maksta, kuidas lugeda saldot OmaVeros ja mida hilinemine 2027. aastal maksab.',
       body: [
         { t: 'h2', x: 'Verotili kadus – nüüd käib kõik OmaVeros' },
         { t: 'p', x: 'Maksukonto seadus (verotililaki 604/2009) tunnistati kehtetuks alates 1.1.2017. Selle asemel kehtivad omaalgatuslike maksude maksustamismenetluse seadus (laki oma-aloitteisten verojen verotusmenettelystä 768/2016) ja maksude kogumise seadus (veronkantolaki 769/2016). Vanas süsteemis deklareeriti maksud perioodideklaratsiooniga (kausiveroilmoitus) ning ettevõte sai ise määrata tagastuste piirmäära. Praegu maksab Soome maksuamet (Verohallinto) tagastuse kohe, kui deklaratsioon või tagastustaotlus on menetletud, ning tagastuse aega või piiri enam valida ei saa.' },
@@ -589,7 +598,7 @@ export const verotili: Guide = {
           'Tööandja maksed, kuuperiood: palga maksmise kuule järgneva kuu 12. kuupäev.',
           'Tööandja maksed, kvartaliperiood: kvartalile järgneva teise kuu 12. kuupäev. Näiteks aprill–juuni hiljemalt 12.8.',
         ] },
-        { t: 'p', x: 'Näide 2026. aasta detsembrist: 12.12.2026 on laupäev, seega oktoobri ALV (kuuperiood) ja novembris makstud palkade tööandja maksed tuleb tasuda hiljemalt esmaspäeval 14.12.2026. Novembri eraldi teate tähtaeg 5.12 on samuti laupäev, nii et selle saab esitada esmaspäeval 7.12.2026. Aastaperioodi ALV 2026. aasta eest tuleb tasuda 1.3.2027, sest 28.2.2027 on pühapäev.' },
+        { t: 'p', x: 'Näide 2027. aasta detsembrist: 12.12.2027 on pühapäev, seega oktoobri ALV (kuuperiood) ja novembris makstud palkade tööandja maksed tuleb tasuda hiljemalt esmaspäeval 13.12.2027. Novembri eraldi teate tähtaeg 5.12 on samuti pühapäev ja esmaspäev 6.12 on Soome iseseisvuspäev, nii et selle saab esitada teisipäeval 7.12.2027. Aastaperioodi ALV 2026. aasta eest tuleb tasuda 1.3.2027, sest 28.2.2027 on pühapäev, ja 2027. aasta eest teisipäeval 29.2.2028.' },
         { t: 'h2', x: 'Maksustamisperiood: kuu, kvartal või aasta' },
         { t: 'p', x: 'Maksustamisperiood (verokausi) on vaikimisi kalendrikuu. Pikemat perioodi saab taotleda, kui kalendriaasta käive on väike:' },
         { t: 'ul', items: [
@@ -619,7 +628,7 @@ export const verotili: Guide = {
           'Negatiivne ALV (mahaarvatavat käibemaksu on rohkem kui tasumisele kuuluvat) tagastatakse ilma eraldi taotluseta pärast deklaratsiooni menetlemist, kuid mitte enne perioodile järgneva kuu üldist tähtpäeva. Raha laekub umbes nädal pärast menetlemist.',
           'Kasutamata makse, näiteks ülemakse, ise tagasi ei tule: esita tagastustaotlus OmaVeros saldo jaotuse kaudu („Veroihin käytettävissä olevat maksut“).',
           'Alla 10 € tagastusi välja ei maksta: need ootavad järgmisi tagastusi või kasutatakse maksude katteks.',
-          'Tagastusele makstakse intressi (hyvityskorko), 2026. aastal 0,5 %. See ei ole maksustatav tulu.',
+          'Tagastusele makstakse intressi (hyvityskorko): 2026. aastal 0,5 %, 2027. aasta määr ei ole veel kinnitatud. See ei ole maksustatav tulu.',
           'Maksuamet kasutab tagastuse esmalt tähtaja ületanud maksude katteks. Kui mõni deklaratsioon on esitamata, ükskõik millise maksu kohta, tagastust ei maksta.',
           'Teata tagastuste jaoks pangakonto OmaVeros; korraga saab kehtida üks konto.',
         ] },
@@ -635,7 +644,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Kui deklaratsiooni ei tule üldse, saadab maksuamet nõude, milles on maksu hinnang. Kui ka pärast seda deklaratsiooni ei esitata, määratakse maks hinnangu alusel ja lisaks maksutõstmine (veronkorotus). Erilisel põhjusel, näiteks OmaVero tõrke tõttu, võib OmaVeros taotleda hilinemistasu sissenõudmata jätmist.' },
         { t: 'p', x: 'Tulorekisteri teadetele kehtib tuluandmesüsteemi seaduse (tulotietojärjestelmälaki) järgi oma hilinemistasu. See määratakse, kui kuu jooksul makstud palkade andmed esitatakse hiljem kui maksepäevale järgneva kuu 8. kuupäeval: 3 € päevas kuni 45 päeva eest (135 €) ja üle 45 päeva hilinemisel lisaks 1 % hilinenult teatatud palgast (täpsemalt: maksustatavast väljamaksest või pensioni aluseks olevast töötasust, olenevalt sellest, kumb on suurem), kokku kuni 15 135 € kalendrikuu kohta. Palgateateid ja eraldi teadet käsitletakse ühe tervikuna.' },
         { t: 'h2', x: 'Hilinenud makse: viivis 9,5 %' },
-        { t: 'p', x: 'Pärast tähtpäeva tasutud maksult arvestatakse viivist (viivästyskorko). 2026. aastal on see 9,5 % (pärandimaksul 4,5 %). Seaduse järgi on viivis viiteintress pluss seitse protsendipunkti ja see kinnitatakse igal aastal. Viivist arvestatakse tähtpäevale järgnevast päevast kuni maksepäevani tegelike päevade järgi ja sellel pole miinimumsummat. Viivist arvestatakse ka hilinemistasult ja maksutõstmiselt.' },
+        { t: 'p', x: 'Pärast tähtpäeva tasutud maksult arvestatakse viivist (viivästyskorko). 2027. aastal on see 9,5 % (pärandimaksul 4,5 %). Seaduse järgi on viivis viiteintress pluss seitse protsendipunkti ja see kinnitatakse igal aastal. Viivist arvestatakse tähtpäevale järgnevast päevast kuni maksepäevani tegelike päevade järgi ja sellel pole miinimumsummat. Viivist arvestatakse ka hilinemistasult ja maksutõstmiselt.' },
         { t: 'p', x: 'Näide: 5 000 € ALV makstakse 30 päeva hiljem. Viivis on 5 000 × 9,5 % × 30 / 365 = 39,04 €. Maksa maks ja viivis korraga samade andmetega, sest makse kasutatakse esmalt viivise ja alles siis maksu katteks. OmaVeros on viivis summale juba lisatud.' },
         { t: 'p', x: 'Viivise sissenõudmata jätmist saab taotleda ainult erandjuhtudel, näiteks äkilise raske haigestumise või ulatusliku sidetõrke korral. Unustamine, makseraskused või raamatupidaja viga ei ole alus.' },
         { t: 'p', x: 'Tasumata maksu kohta tuleb kokkuvõttes maksenõue 1–3 korda, enne kui maks saadetakse täitemenetlusse (ulosotto). Maksuvõlgade registrist (verovelkarekisteri) on näha, kas ettevõttel on vähemalt 10 000 € maksuvõlga või omaalgatuslike maksude deklaratsioone viimase 6 kuu jooksul esitamata. Ettevõtete andmed on avalikud, FIE andmed näevad ainult tuvastatud kasutajad. Andmeid võivad vaadata ka krediidiettevõtted.' },
@@ -659,7 +668,7 @@ export const verotili: Guide = {
           'Jäädakse kvartali- või aastaperioodile, kuigi käive ületab piiri. Muudatusest tuleb teatada viivitamata.',
           'Tehingute väljavõtte negatiivset lõppsaldot peetakse võlaks.',
         ] },
-        { t: 'note', x: '2026. aasta arvud: viivis 9,5 %, tagastuse intress 0,5 %, hilinemistasu 3 € päevas (kuni 135 €). Allikad: Soome maksuamet – omaalgatuslike maksude maksmine (uuendatud 29.4.2026), viivis, hilinemistasu, tagastused (29.4.2026) ja maksegraafik (23.4.2026); seadus 768/2016. Määrad kinnitatakse igal aastal.' },
+        { t: 'note', x: '2027. aasta arvud: viivis 9,5 %, hilinemistasu 3 € päevas (kuni 135 €). Tagastuse intress 0,5 % on 2026. aasta määr. Allikad: Soome maksuamet – omaalgatuslike maksude maksmine (uuendatud 29.4.2026), viivis, hilinemistasu, tagastused (1.12.2026) ja maksegraafik (23.4.2026); seadus 768/2016. Määrad kinnitatakse igal aastal.' },
         { t: 'h2', x: 'Hoolitseme sinu omaalgatuslike maksude eest' },
         { t: 'p', x: 'Tilitoimisto Debit Credit hoolitseb selle eest, et ALV deklaratsioonid ning Tulorekisteri palga- ja eraldi teated läheksid tähtajaks, arvutab maksud iga tähtpäeva jaoks, aitab valida sobiva maksustamisperioodi ja selgitab OmaVero saldo, kui maksed on läinud valesti või tagastus ei tule. Kui maksud on juba hilinenud, vaatame koos üle parandused ja vajaduse korral maksegraafiku. Teenindame soome ja vene keeles. Võta ühendust ja vaatame sinu ettevõtte maksuolukorra üle.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -684,17 +693,17 @@ export const verotili: Guide = {
       faq: [
         { q: 'Kas verotili on veel kasutusel?', a: 'Ei. Maksukonto seadus tunnistati kehtetuks alates 1.1.2017. Omaalgatuslikud maksud deklareeritakse ja makstakse nüüd OmaVeros ning maksete olukorda näed saldo jaotusest, igakuisest tehingute väljavõttest ja kokkuvõttest.' },
         { q: 'Millal tuleb ALV ja tööandja maksed tasuda?', a: 'Tavaliselt kuu 12. kuupäeval. Kuuperioodi ALV tuleb tasuda perioodile järgneva teise kuu 12. kuupäevaks ja tööandja maksed palga maksmise kuule järgneva kuu 12. kuupäevaks. Kui 12. on laupäev, pühapäev või püha, nihkub tähtaeg järgmisele tööpäevale.' },
-        { q: 'Mis maksab hilinemine 2026. aastal?', a: 'Hilinenult tasutud maksult arvestatakse viivist 9,5 % aastas. Hilinenud deklaratsiooni eest on hilinemistasu 3 € päevas, kokku kuni 135 €, ja üle 45 päeva hilinemisel lisaks 2 % deklareeritud maksust.' },
+        { q: 'Mis maksab hilinemine 2027. aastal?', a: 'Hilinenult tasutud maksult arvestatakse viivist 9,5 % aastas. Hilinenud deklaratsiooni eest on hilinemistasu 3 € päevas, kokku kuni 135 €, ja üle 45 päeva hilinemisel lisaks 2 % deklareeritud maksust.' },
         { q: 'Kas ALV deklaratsiooni tähtaega saab pikendada?', a: 'Ei. Omaalgatuslike maksude deklaratsiooni tähtaega pikendada ei saa. Maksmiseks võib taotleda maksegraafikut, kuid kõigepealt tuleb deklaratsioon esitada ja lisaaja eest arvestatakse viivist.' },
         { q: 'Kust leian viitenumbri?', a: 'OmaVerost: Maksutilanne → Verojen maksaminen ja maksutiedot. Osaühing kasutab üldist maksude viitenumbrit, FIE maksuliigipõhiseid viitenumbreid. Makse saaja on Verohallinto.' },
         { q: 'Miks ALV tagastus ei tule?', a: 'Negatiivne ALV tagastatakse kõige varem pärast perioodile järgneva kuu üldist tähtpäeva ja umbes nädal pärast menetlemist. Tagastust ei maksta, kui mõni deklaratsioon on esitamata, ja see kasutatakse esmalt tähtaja ületanud maksude katteks. Alla 10 € tagastusi välja ei maksta.' },
       ],
     },
     uk: {
-      title: 'Verotili і податки на самодекларації: ALV, внески роботодавця, строки 2026',
+      title: 'Verotili і податки на самодекларації: ALV, внески роботодавця, строки 2027',
       description:
-        'Що прийшло на зміну verotili? Податки на самодекларації 2026: ALV і внески роботодавця, строки, податковий період, viitenumero, пеня 9,5 % і повернення.',
-      lead: 'Багато підприємців досі шукають verotili — податковий рахунок, якого немає з 2017 року. ПДВ (ALV) і внески роботодавця із зарплати — це податки на самодекларації (oma-aloitteiset verot): компанія сама рахує, декларує і сплачує їх без жодного рахунку від податкової. Пояснюємо, що до них належить, коли звітувати й платити, як читати сальдо в OmaVero і скільки коштує запізнення у 2026 році.',
+        'Що прийшло на зміну verotili? Податки на самодекларації 2027: ALV і внески роботодавця, строки, податковий період, viitenumero, пеня 9,5 % і повернення.',
+      lead: 'Багато підприємців досі шукають verotili — податковий рахунок, якого немає з 2017 року. ПДВ (ALV) і внески роботодавця із зарплати — це податки на самодекларації (oma-aloitteiset verot): компанія сама рахує, декларує і сплачує їх без жодного рахунку від податкової. Пояснюємо, що до них належить, коли звітувати й платити, як читати сальдо в OmaVero і скільки коштує запізнення у 2027 році.',
       body: [
         { t: 'h2', x: 'Verotili скасовано — тепер усе в OmaVero' },
         { t: 'p', x: 'Закон про податковий рахунок (verotililaki 604/2009) скасовано з 1.1.2017. Натомість діють закон про порядок оподаткування податків на самодекларації (laki oma-aloitteisten verojen verotusmenettelystä 768/2016) і закон про стягнення податків (veronkantolaki 769/2016). У старій системі податки подавали періодичною декларацією (kausiveroilmoitus), а компанія могла сама встановити поріг для повернень. Тепер податкова (Verohallinto) повертає гроші одразу після обробки декларації чи заяви, і обрати строк або поріг повернення вже не можна.' },
@@ -723,7 +732,7 @@ export const verotili: Guide = {
           'Внески роботодавця, місячний період: 12-те число місяця після місяця виплати зарплати.',
           'Внески роботодавця, квартальний період: 12-те число другого місяця після кварталу. Наприклад, за квітень–червень — до 12.8.',
         ] },
-        { t: 'p', x: 'Приклад на грудень 2026 року: 12.12.2026 — субота, тому ALV за жовтень (місячний період) і внески із зарплат, виплачених у листопаді, треба сплатити до понеділка 14.12.2026. Строк окремого звіту за листопад, 5.12, теж припадає на суботу, його можна подати в понеділок 7.12.2026. Річний ALV за 2026 рік — до 1.3.2027, бо 28.2.2027 — неділя.' },
+        { t: 'p', x: 'Приклад на грудень 2027 року: 12.12.2027 — неділя, тому ALV за жовтень (місячний період) і внески із зарплат, виплачених у листопаді, треба сплатити до понеділка 13.12.2027. Строк окремого звіту за листопад, 5.12, теж припадає на неділю, а понеділок 6.12 — День незалежності, тому його можна подати у вівторок 7.12.2027. Річний ALV за 2026 рік — до 1.3.2027, бо 28.2.2027 — неділя, а за 2027 рік — до вівторка 29.2.2028.' },
         { t: 'h2', x: 'Податковий період: місяць, квартал чи рік' },
         { t: 'p', x: 'За замовчуванням податковий період (verokausi) — календарний місяць. Довший період можна отримати за невеликого обороту за календарний рік:' },
         { t: 'ul', items: [
@@ -753,7 +762,7 @@ export const verotili: Guide = {
           'Від’ємний ALV (податку до вирахування більше, ніж до сплати) повертається без окремої заяви після обробки декларації, але не раніше загального строку сплати місяця, що настає після періоду. Гроші надходять приблизно через тиждень після обробки.',
           'Невикористаний платіж, наприклад переплата, сам не повертається: подайте заяву в OmaVero в розділі saldoerittely → «Veroihin käytettävissä olevat maksut».',
           'Повернення менше 10 € не виплачуються: вони чекають наступних повернень або йдуть на податки.',
-          'На повернення нараховується hyvityskorko — у 2026 році 0,5 %. Він не оподатковується.',
+          'На повернення нараховується hyvityskorko — у 2026 році 0,5 %, ставку на 2027 рік ще не підтверджено. Він не оподатковується.',
           'Податкова спершу спрямовує повернення на прострочені податки. Якщо не подано хоч одну декларацію з будь-якого податку, повернення не виплачується.',
           'Для повернень вкажіть номер рахунку в OmaVero; діяти може лише один рахунок.',
         ] },
@@ -769,7 +778,7 @@ export const verotili: Guide = {
         { t: 'p', x: 'Якщо декларації немає взагалі, податкова надсилає вимогу з оцінкою податку. Якщо й після цього декларацію не подати, податок нараховують за оцінкою і додають податкову надбавку (veronkorotus). За особливої причини, наприклад збою OmaVero, можна попросити не стягувати плату за прострочення — заява подається в OmaVero.' },
         { t: 'p', x: 'Для звітів до Tulorekisteri своя плата за прострочення за законом про систему даних про доходи (tulotietojärjestelmälaki). Її призначають, якщо дані про зарплату, виплачену протягом місяця, подано пізніше 8-го числа наступного місяця: 3 € на день максимум за 45 днів (135 €), а за запізнення понад 45 днів ще 1 % від суми зарплати, поданої із запізненням (точніше: від оподатковуваної виплати або від заробітку, що враховується для пенсії, — залежно від того, що більше), — загалом не більше 15 135 € за календарний місяць. Звіти про зарплату й окремий звіт роботодавця вважаються одним комплектом.' },
         { t: 'h2', x: 'Запізнення з оплатою: пеня (viivästyskorko) 9,5 %' },
-        { t: 'p', x: 'На податок, сплачений після строку, нараховується пеня (viivästyskorko). У 2026 році це 9,5 % річних (для податку на спадщину — 4,5 %). За законом ставка дорівнює референтній ставці плюс сім процентних пунктів і встановлюється щороку. Пеню рахують від дня після строку до дня оплати включно за фактичною кількістю днів, мінімальної суми немає. Пеня нараховується й на myöhästymismaksu, і на податкову надбавку.' },
+        { t: 'p', x: 'На податок, сплачений після строку, нараховується пеня (viivästyskorko). У 2027 році це 9,5 % річних (для податку на спадщину — 4,5 %). За законом ставка дорівнює референтній ставці плюс сім процентних пунктів і встановлюється щороку. Пеню рахують від дня після строку до дня оплати включно за фактичною кількістю днів, мінімальної суми немає. Пеня нараховується й на myöhästymismaksu, і на податкову надбавку.' },
         { t: 'p', x: 'Приклад: ALV 5 000 € сплачено на 30 днів пізніше. Пеня: 5 000 × 9,5 % × 30 / 365 = 39,04 €. Сплачуйте податок і пеню одним платежем з тими самими реквізитами: гроші спершу йдуть на пеню, потім на податок. В OmaVero пеню вже включено в суму.' },
         { t: 'p', x: 'Звільнити від пені можуть лише у виняткових випадках, наприклад за раптової тяжкої хвороби чи масштабного збою зв’язку. Забудькуватість, брак грошей чи помилка бухгалтера підставою не вважаються.' },
         { t: 'p', x: 'Про несплачений податок у зведенні надходить вимога 1–3 рази, після чого податок передають на примусове стягнення (ulosotto). У реєстрі податкових боргів (verovelkarekisteri) видно, чи є в компанії борг від 10 000 € або пропущені декларації з податків на самодекларації за останні 6 місяців. Дані компаній відкриті всім, дані toiminimi бачать лише авторизовані користувачі. Перевіряти їх можуть і кредитні компанії.' },
@@ -793,7 +802,7 @@ export const verotili: Guide = {
           'Залишатися на квартальному чи річному періоді після перевищення ліміту обороту. Про зміну треба повідомити без зволікань.',
           'Сприймати від’ємний підсумок tapahtumaote як борг.',
         ] },
-        { t: 'note', x: 'Цифри 2026 року: пеня 9,5 %, hyvityskorko 0,5 %, плата за прострочення декларації 3 € на день (максимум 135 €). Джерела: податкова Verohallinto — інструкція зі сплати податків на самодекларації (оновлено 29.4.2026), пеня, плата за прострочення, повернення (29.4.2026) і розстрочка (23.4.2026); закон 768/2016. Ставки встановлюються щороку.' },
+        { t: 'note', x: 'Цифри 2027 року: пеня 9,5 %, плата за прострочення декларації 3 € на день (максимум 135 €). Hyvityskorko 0,5 % — ставка 2026 року. Джерела: податкова Verohallinto — інструкція зі сплати податків на самодекларації (оновлено 29.4.2026), пеня, плата за прострочення, повернення (1.12.2026) і розстрочка (23.4.2026); закон 768/2016. Ставки встановлюються щороку.' },
         { t: 'h2', x: 'Візьмемо податки на самодекларації на себе' },
         { t: 'p', x: 'Tilitoimisto Debit Credit стежить, щоб декларації з ALV і звіти до Tulorekisteri надходили вчасно, розраховує податки до кожного строку сплати, допомагає обрати відповідний податковий період і розбирається із сальдо в OmaVero, якщо платіж пішов не туди чи повернення не надходить. Якщо податки вже прострочено, разом розберемо виправлення і за потреби розстрочку. Працюємо фінською та російською. Зв’яжіться з нами — подивимося податкову ситуацію вашої компанії.' },
         { t: 'h2', x: 'Офіційні джерела' },
@@ -818,7 +827,7 @@ export const verotili: Guide = {
       faq: [
         { q: 'Verotili ще існує?', a: 'Ні. Закон про податковий рахунок скасовано з 1.1.2017. Податки на самодекларації подаються і сплачуються в OmaVero, а стан платежів видно в saldoerittely, щомісячній виписці tapahtumaote і зведенні yhteenveto.' },
         { q: 'Коли сплачувати ALV і внески роботодавця?', a: 'Як правило, 12-го числа. ALV за місяць — 12-го числа другого місяця після періоду, внески роботодавця — 12-го числа місяця після виплати зарплати. Якщо 12-те припадає на суботу, неділю чи свято, строк переноситься на наступний робочий день.' },
-        { q: 'Скільки коштує запізнення у 2026 році?', a: 'На податок, сплачений із запізненням, нараховується пеня 9,5 % річних. За запізнення з декларацією — 3 € на день, максимум 135 €, а за запізнення понад 45 днів ще 2 % від задекларованого податку.' },
+        { q: 'Скільки коштує запізнення у 2027 році?', a: 'На податок, сплачений із запізненням, нараховується пеня 9,5 % річних. За запізнення з декларацією — 3 € на день, максимум 135 €, а за запізнення понад 45 днів ще 2 % від задекларованого податку.' },
         { q: 'Чи можна продовжити строк декларації з ALV?', a: 'Ні, продовжити строк подання декларації з податків на самодекларації не можна. Для оплати можна попросити розстрочку, але спершу треба подати декларацію, а за відстрочку нараховується пеня.' },
         { q: 'Де знайти номер посилання (viitenumero)?', a: 'В OmaVero: Maksutilanne → Verojen maksaminen ja maksutiedot. Osakeyhtiö користується загальним номером посилання, toiminimi — номерами за видами податків. Отримувач — Verohallinto.' },
         { q: 'Чому не надходить повернення ALV?', a: 'Від’ємний ALV повертають не раніше загального строку сплати місяця, що настає після періоду, і приблизно через тиждень після обробки. Якщо якусь декларацію не подано, повернення не виплачують, а спершу спрямовують на прострочені податки. Повернення менше 10 € не виплачуються.' },

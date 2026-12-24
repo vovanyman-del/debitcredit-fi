@@ -6,28 +6,37 @@ import type { Guide } from './types';
 // the part over 8 % is earned-income dividend (75 % taxable). Capital-income tax
 // 30 % (≤30 000 €) / 34 %. Salary is deductible for the company and taxed as
 // earned income. A combination is usually optimal — case-specific.
+// Updated for 2027 (verified 2026-12-24):
+// - Corporate rate: Laki 1099/2026 (finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1099), TVL 124 § 2 mom.: "Yhteisön
+//   tuloveroprosentti on 18."; "Lain 124 §:n 2 momenttia sovelletaan ensimmäisen kerran verovuodelta 2027
+//   toimitettavassa verotuksessa." Same 18 repeated in Laki 1299/2026. Tax year (VML 3 §): "kalenterivuosi tai, jos ...
+//   tilikautena ei ole kalenterivuosi, se tai ne tilikaudet, jotka ovat kalenterivuoden aikana päättyneet" → a
+//   financial year ending in 2027 is taxed at 18 % as a whole, one ending in 2026 at 20 %.
+// - Dividends: Laki 1207/2026 (TVL 33 b § 1 mom., in force 1.1.–31.12.2027) keeps the figures: "25 prosenttia on
+//   veronalaista pääomatuloa ja 75 prosenttia verovapaata tuloa ... kahdeksan prosentin vuotuista tuottoa. Siltä osin
+//   kuin ... ylittää 150 000 euroa, osingoista 85 prosenttia on pääomatuloa". Capital income 30/34 %: Laki 1099/2026.
 export const osinkoVaiPalkka: Guide = {
   slug: 'osinko-vai-palkka',
   datePublished: '2026-06-21',
-  dateModified: '2026-09-23',
+  dateModified: '2027-01-01',
   content: {
     fi: {
       title: 'Osinko vai palkka? Näin nostat rahaa osakeyhtiöstä verotehokkaasti',
       description:
-        'Osinko vai palkka osakeyhtiöstä? Vertailemme verotusta 2026: osingon 8 %:n sääntö, 150 000 €:n raja ja palkan edut — sekä miten yhdistät ne fiksusti.',
-      lead: 'Osakeyhtiön omistaja voi nostaa rahaa palkkana, osinkona tai molempina. Kumpi kannattaa? Käymme läpi verotuksen vuonna 2026 ja sen, miksi yhdistelmä on usein paras ratkaisu.',
+        'Osinko vai palkka osakeyhtiöstä? Vertailemme verotusta 2027: osingon 8 %:n sääntö, 150 000 €:n raja ja palkan edut — sekä miten yhdistät ne fiksusti.',
+      lead: 'Osakeyhtiön omistaja voi nostaa rahaa palkkana, osinkona tai molempina. Kumpi kannattaa? Käymme läpi verotuksen vuonna 2027 ja sen, miksi yhdistelmä on usein paras ratkaisu.',
       body: [
         { t: 'h2', x: 'Palkka — yhtiölle vähennyskelpoinen' },
-        { t: 'p', x: 'Itsellesi maksamasi palkka on yhtiölle vähennyskelpoinen kulu, joten se pienentää yhtiön verotettavaa tulosta (yhteisövero 20 %). Palkka verotetaan ansiotulona progressiivisesti, ja siitä maksetaan työnantajan sivukulut. Huom: useimmat omistajayrittäjät ovat YEL-vakuutettuja, jolloin lakisääteinen eläke ja suuri osa sosiaaliturvasta karttuu YEL-työtulon eikä itselle maksetun palkan perusteella.' },
+        { t: 'p', x: 'Itsellesi maksamasi palkka on yhtiölle vähennyskelpoinen kulu, joten se pienentää yhtiön verotettavaa tulosta (yhteisövero 18 % verovuodesta 2027 alkaen, 20 % verovuonna 2026). Palkka verotetaan ansiotulona progressiivisesti, ja siitä maksetaan työnantajan sivukulut. Huom: useimmat omistajayrittäjät ovat YEL-vakuutettuja, jolloin lakisääteinen eläke ja suuri osa sosiaaliturvasta karttuu YEL-työtulon eikä itselle maksetun palkan perusteella.' },
         { t: 'h2', x: 'Osinko — verotehokas tiettyyn rajaan asti' },
-        { t: 'p', x: 'Osinko maksetaan yhtiön verojen jälkeisestä voitosta (yhtiö on jo maksanut 20 % yhteisöveroa). Listaamattomasta yhtiöstä osinkoa verotetaan kevyesti tiettyyn rajaan asti:' },
+        { t: 'p', x: 'Osinko maksetaan yhtiön verojen jälkeisestä voitosta (yhtiö on jo maksanut yhteisöveron: 18 % verovuodesta 2027 alkaen, 20 % verovuoden 2026 voitosta). Listaamattomasta yhtiöstä osinkoa verotetaan kevyesti tiettyyn rajaan asti:' },
         { t: 'ul', items: [
           'Osinko enintään 8 % osakkeiden matemaattisesta arvosta: 150 000 €:een asti 25 % on veronalaista pääomatuloa ja 75 % verovapaata.',
           '150 000 € ylittävältä osalta (8 %:n sisällä): 85 % on veronalaista pääomatuloa.',
           '8 %:n ylittävä osinko: 75 % on veronalaista ansiotuloa.',
           'Pääomatulon vero on 30 % 30 000 euroon asti ja 34 % ylimenevältä osalta.',
         ] },
-        { t: 'note', x: 'Luvut ovat vuodelta 2026. 150 000 €:n raja on henkilökohtainen ja koskee kaikkia listaamattomien yhtiöiden osinkojasi yhteensä. Matemaattinen arvo lasketaan yhtiön nettovarallisuudesta. Lähde: vero.fi, kesäkuu 2026.' },
+        { t: 'note', x: 'Luvut ovat vuodelta 2027. Verovuosi 2027 tarkoittaa vuonna 2027 päättyvää tilikautta. 150 000 €:n raja on henkilökohtainen ja koskee kaikkia listaamattomien yhtiöiden osinkojasi yhteensä. Matemaattinen arvo lasketaan yhtiön nettovarallisuudesta. Lähteet: vero.fi ja finlex.fi, joulukuu 2026.' },
         { t: 'h2', x: 'Mikä on matemaattinen arvo?' },
         { t: 'p', x: 'Osakkeen matemaattinen arvo lasketaan yhtiön nettovarallisuudesta (varat miinus velat) jaettuna osakkeiden määrällä. Mitä suurempi nettovarallisuus, sitä enemmän voit nostaa kevyesti verotettua osinkoa 8 %:n säännön puitteissa.' },
         { t: 'h2', x: 'Kumpi kannattaa — palkka vai osinko?' },
@@ -52,20 +61,20 @@ export const osinkoVaiPalkka: Guide = {
     ru: {
       title: 'Дивиденд или зарплата? Как выводить деньги из Oy налогоэффективно',
       description:
-        'Дивиденд или зарплата из osakeyhtiö? Сравниваем налоги 2026: правило 8% по дивиденду, порог 150 000 € и плюсы зарплаты — и как их разумно сочетать.',
-      lead: 'Владелец osakeyhtiö может выводить деньги зарплатой, дивидендом или и тем, и другим. Что выгоднее? Разбираем налогообложение 2026 года и почему комбинация часто оптимальна.',
+        'Дивиденд или зарплата из osakeyhtiö? Сравниваем налоги 2027: правило 8% по дивиденду, порог 150 000 € и плюсы зарплаты — и как их разумно сочетать.',
+      lead: 'Владелец osakeyhtiö может выводить деньги зарплатой, дивидендом или и тем, и другим. Что выгоднее? Разбираем налогообложение 2027 года и почему комбинация часто оптимальна.',
       body: [
         { t: 'h2', x: 'Зарплата — вычитается у компании' },
-        { t: 'p', x: 'Зарплата, которую вы платите себе, является для компании вычитаемым расходом, поэтому уменьшает налогооблагаемую прибыль (корпоративный налог 20%). Зарплата облагается как заработанный доход прогрессивно, и с неё платятся взносы работодателя. Важно: большинство владельцев-предпринимателей застрахованы по YEL — тогда пенсия и значительная часть соцзащиты считаются по YEL-työtulo, а не по зарплате, которую вы себе платите.' },
+        { t: 'p', x: 'Зарплата, которую вы платите себе, является для компании вычитаемым расходом, поэтому уменьшает налогооблагаемую прибыль (корпоративный налог 18% с налогового 2027 года, 20% за 2026 год). Зарплата облагается как заработанный доход прогрессивно, и с неё платятся взносы работодателя. Важно: большинство владельцев-предпринимателей застрахованы по YEL — тогда пенсия и значительная часть соцзащиты считаются по YEL-työtulo, а не по зарплате, которую вы себе платите.' },
         { t: 'h2', x: 'Дивиденд — налогоэффективен до предела' },
-        { t: 'p', x: 'Дивиденд выплачивается из прибыли после налогов компании (компания уже заплатила 20% корпоративного налога). Из непубличной компании дивиденд облагается льготно до определённого предела:' },
+        { t: 'p', x: 'Дивиденд выплачивается из прибыли после налогов компании (компания уже заплатила корпоративный налог: 18% с налогового 2027 года, 20% с прибыли 2026 года). Из непубличной компании дивиденд облагается льготно до определённого предела:' },
         { t: 'ul', items: [
           'Дивиденд до 8% от математической стоимости акций: до 150 000 € — 25% является налогооблагаемым капитальным доходом, 75% — без налога.',
           'Сверх 150 000 € (в рамках 8%): 85% является налогооблагаемым капитальным доходом.',
           'Дивиденд сверх 8%: 75% является налогооблагаемым заработанным доходом.',
           'Налог на капитальный доход — 30% до 30 000 € и 34% сверх.',
         ] },
-        { t: 'note', x: 'Цифры приведены на 2026 год. Порог 150 000 € личный и касается всех ваших дивидендов из непубличных компаний суммарно. Математическая стоимость считается от чистых активов компании. Источник: vero.fi, июнь 2026.' },
+        { t: 'note', x: 'Цифры приведены на 2027 год. Налоговый 2027 год — это финансовый год, который заканчивается в 2027 году. Порог 150 000 € личный и касается всех ваших дивидендов из непубличных компаний суммарно. Математическая стоимость считается от чистых активов компании. Источники: vero.fi и finlex.fi, декабрь 2026.' },
         { t: 'h2', x: 'Что такое математическая стоимость?' },
         { t: 'p', x: 'Математическая стоимость акции считается от чистых активов компании (активы минус обязательства), делённых на число акций. Чем больше чистые активы, тем больше льготно облагаемого дивиденда вы можете вывести в рамках правила 8%.' },
         { t: 'h2', x: 'Что выгоднее — зарплата или дивиденд?' },
@@ -90,20 +99,20 @@ export const osinkoVaiPalkka: Guide = {
     en: {
       title: 'Dividend or salary? How to take money out of an Oy tax-efficiently',
       description:
-        'Dividend or salary from a limited company? We compare the 2026 taxation: the 8% dividend rule, the €150,000 limit and the benefits of salary — and how to combine them.',
-      lead: 'A limited-company owner can take money out as salary, dividends or both. Which is better? We go through the 2026 taxation and why a combination is often the best solution.',
+        'Dividend or salary from a limited company? We compare 2027 taxation: the 8% dividend rule, the €150,000 limit, the benefits of salary and how to combine them.',
+      lead: 'A limited-company owner can take money out as salary, dividends or both. Which is better? We go through the 2027 taxation and why a combination is often the best solution.',
       body: [
         { t: 'h2', x: 'Salary — deductible for the company' },
-        { t: 'p', x: 'The salary you pay yourself is a deductible expense for the company, so it lowers the company’s taxable profit (corporate tax 20%). Salary is taxed as earned income on the progressive scale, and the employer pays statutory contributions on it. Note: most owner-entrepreneurs are YEL-insured, in which case the statutory pension and a large part of social security are based on the YEL income (YEL-työtulo), not on the salary you pay yourself.' },
+        { t: 'p', x: 'The salary you pay yourself is a deductible expense for the company, so it lowers the company’s taxable profit (corporate tax 18% from tax year 2027, 20% for 2026). Salary is taxed as earned income on the progressive scale, and the employer pays statutory contributions on it. Note: most owner-entrepreneurs are YEL-insured, in which case the statutory pension and a large part of social security are based on the YEL income (YEL-työtulo), not on the salary you pay yourself.' },
         { t: 'h2', x: 'Dividend — tax-efficient up to a limit' },
-        { t: 'p', x: 'A dividend is paid from the company’s after-tax profit (the company has already paid 20% corporate tax). From an unlisted company, dividends are taxed lightly up to certain limits:' },
+        { t: 'p', x: 'A dividend is paid from the company’s after-tax profit (the company has already paid corporate tax: 18% from tax year 2027, 20% on 2026 profit). From an unlisted company, dividends are taxed lightly up to certain limits:' },
         { t: 'ul', items: [
           'Dividend up to 8% of the shares’ mathematical value: up to €150,000, 25% is taxable capital income and 75% is tax-free.',
           'For the part exceeding €150,000 (within the 8%): 85% is taxable capital income.',
           'Dividend exceeding 8%: 75% is taxable earned income.',
           'Capital-income tax is 30% up to €30,000 and 34% above that.',
         ] },
-        { t: 'note', x: 'The figures are for 2026. The €150,000 limit is personal and covers all your unlisted-company dividends combined. The mathematical value is calculated from the company’s net assets. Source: vero.fi, June 2026.' },
+        { t: 'note', x: 'The figures are for 2027. Tax year 2027 means a financial year that ends in 2027. The €150,000 limit is personal and covers all your unlisted-company dividends combined. The mathematical value is calculated from the company’s net assets. Sources: vero.fi and finlex.fi, December 2026.' },
         { t: 'h2', x: 'What is the mathematical value?' },
         { t: 'p', x: 'A share’s mathematical value is the company’s net assets (assets minus liabilities) divided by the number of shares. The higher the net assets, the more lightly taxed dividend you can take within the 8% rule.' },
         { t: 'h2', x: 'Which is better — salary or dividend?' },
@@ -128,20 +137,20 @@ export const osinkoVaiPalkka: Guide = {
     et: {
       title: 'Dividend või palk? Kuidas võtta osaühingust raha maksutõhusalt',
       description:
-        'Dividend või palk osaühingust? Võrdleme 2026. aasta maksustamist: dividendi 8% reegel, 150 000 € piir ja palga eelised — ning kuidas neid mõistlikult ühendada.',
-      lead: 'Osaühingu osanik saab raha võtta palga, dividendi või mõlemana. Kumb tasub? Vaatame läbi 2026. aasta maksustamise ja selle, miks kombinatsioon on sageli parim lahendus.',
+        'Dividend või palk osaühingust? Võrdleme 2027. aasta maksustamist: dividendi 8% reegel, 150 000 € piir ja palga eelised — ning kuidas neid mõistlikult ühendada.',
+      lead: 'Osaühingu osanik saab raha võtta palga, dividendi või mõlemana. Kumb tasub? Vaatame läbi 2027. aasta maksustamise ja selle, miks kombinatsioon on sageli parim lahendus.',
       body: [
         { t: 'h2', x: 'Palk — ettevõttele mahaarvatav' },
-        { t: 'p', x: 'Endale makstav palk on ettevõttele mahaarvatav kulu, seega vähendab maksustatavat kasumit (ettevõtte tulumaks 20%). Palk maksustatakse teenitud tuluna progresseeruvalt ja sellelt makstakse tööandja kõrvalkulud. NB: enamik omanikettevõtjaid on YEL-kindlustatud — siis arvestatakse pension ja suur osa sotsiaalkaitsest YEL-töötulu (YEL-työtulo), mitte endale makstud palga järgi.' },
+        { t: 'p', x: 'Endale makstav palk on ettevõttele mahaarvatav kulu, seega vähendab maksustatavat kasumit (ettevõtte tulumaks 18% alates maksuaastast 2027, 2026. aasta eest 20%). Palk maksustatakse teenitud tuluna progresseeruvalt ja sellelt makstakse tööandja kõrvalkulud. NB: enamik omanikettevõtjaid on YEL-kindlustatud — siis arvestatakse pension ja suur osa sotsiaalkaitsest YEL-töötulu (YEL-työtulo), mitte endale makstud palga järgi.' },
         { t: 'h2', x: 'Dividend — maksutõhus teatud piirini' },
-        { t: 'p', x: 'Dividend makstakse ettevõtte maksujärgsest kasumist (ettevõte on juba maksnud 20% tulumaksu). Noteerimata ühingust maksustatakse dividendi kergelt teatud piirini:' },
+        { t: 'p', x: 'Dividend makstakse ettevõtte maksujärgsest kasumist (ettevõte on tulumaksu juba maksnud: 18% alates maksuaastast 2027, 2026. aasta kasumilt 20%). Noteerimata ühingust maksustatakse dividendi kergelt teatud piirini:' },
         { t: 'ul', items: [
           'Dividend kuni 8% aktsiate matemaatilisest väärtusest: kuni 150 000 € on 25% maksustatav kapitalitulu ja 75% maksuvaba.',
           '150 000 € ületav osa (8% piires): 85% on maksustatav kapitalitulu.',
           '8% ületav dividend: 75% on maksustatav teenitud tulu.',
           'Kapitalitulu maks on 30% kuni 30 000 €-ni ja 34% ületavalt osalt.',
         ] },
-        { t: 'note', x: 'Numbrid on 2026. aasta kohta. 150 000 € piir on isiklik ja hõlmab kõiki sinu noteerimata ühingute dividende kokku. Matemaatiline väärtus arvutatakse ettevõtte netovarast. Allikas: vero.fi, juuni 2026.' },
+        { t: 'note', x: 'Numbrid on 2027. aasta kohta. Maksuaasta 2027 on majandusaasta, mis lõpeb 2027. aastal. 150 000 € piir on isiklik ja hõlmab kõiki sinu noteerimata ühingute dividende kokku. Matemaatiline väärtus arvutatakse ettevõtte netovarast. Allikad: vero.fi ja finlex.fi, detsember 2026.' },
         { t: 'h2', x: 'Mis on matemaatiline väärtus?' },
         { t: 'p', x: 'Aktsia matemaatiline väärtus arvutatakse ettevõtte netovarast (varad miinus kohustused) jagatuna aktsiate arvuga. Mida suurem netovara, seda rohkem kergelt maksustatud dividendi saad 8% reegli piires võtta.' },
         { t: 'h2', x: 'Kumb tasub — palk või dividend?' },
@@ -166,20 +175,20 @@ export const osinkoVaiPalkka: Guide = {
     uk: {
       title: 'Дивіденд чи зарплата? Як виводити гроші з Oy податково ефективно',
       description:
-        'Дивіденд чи зарплата з osakeyhtiö? Порівнюємо податки 2026: правило 8% для дивідендів, поріг 150 000 € і плюси зарплати — та як їх розумно поєднати.',
-      lead: 'Власник osakeyhtiö може виводити гроші зарплатою, дивідендом або обома способами. Що вигідніше? Розбираємо оподаткування 2026 року і чому комбінація часто оптимальна.',
+        'Дивіденд чи зарплата з osakeyhtiö? Порівнюємо податки 2027: правило 8% для дивідендів, поріг 150 000 € і плюси зарплати — та як їх розумно поєднати.',
+      lead: 'Власник osakeyhtiö може виводити гроші зарплатою, дивідендом або обома способами. Що вигідніше? Розбираємо оподаткування 2027 року і чому комбінація часто оптимальна.',
       body: [
         { t: 'h2', x: 'Зарплата — вираховується у компанії' },
-        { t: 'p', x: 'Зарплата, яку ви платите собі, є для компанії витратою, що вираховується, тож зменшує оподатковуваний прибуток (корпоративний податок 20%). Зарплата оподатковується як зароблений дохід прогресивно, і з неї сплачуються внески роботодавця. Важливо: більшість власників-підприємців застраховані за YEL — тоді пенсія та значна частина соцзахисту розраховуються за YEL-työtulo, а не за зарплатою, яку ви собі платите.' },
+        { t: 'p', x: 'Зарплата, яку ви платите собі, є для компанії витратою, що вираховується, тож зменшує оподатковуваний прибуток (корпоративний податок 18% з податкового 2027 року, 20% за 2026 рік). Зарплата оподатковується як зароблений дохід прогресивно, і з неї сплачуються внески роботодавця. Важливо: більшість власників-підприємців застраховані за YEL — тоді пенсія та значна частина соцзахисту розраховуються за YEL-työtulo, а не за зарплатою, яку ви собі платите.' },
         { t: 'h2', x: 'Дивіденд — податково ефективний до межі' },
-        { t: 'p', x: 'Дивіденд виплачується з прибутку компанії після податків (компанія вже сплатила 20% корпоративного податку). З непублічної компанії дивіденд оподатковується пільгово до певної межі:' },
+        { t: 'p', x: 'Дивіденд виплачується з прибутку компанії після податків (компанія вже сплатила корпоративний податок: 18% з податкового 2027 року, 20% із прибутку 2026 року). З непублічної компанії дивіденд оподатковується пільгово до певної межі:' },
         { t: 'ul', items: [
           'Дивіденд до 8% від математичної вартості акцій: до 150 000 € — 25% є оподатковуваним капітальним доходом, 75% — без податку.',
           'Понад 150 000 € (у межах 8%): 85% є оподатковуваним капітальним доходом.',
           'Дивіденд понад 8%: 75% є оподатковуваним заробленим доходом.',
           'Податок на капітальний дохід — 30% до 30 000 € і 34% понад.',
         ] },
-        { t: 'note', x: 'Цифри наведено на 2026 рік. Поріг 150 000 € особистий і стосується всіх ваших дивідендів з непублічних компаній сумарно. Математичну вартість розраховують на основі чистих активів компанії. Джерело: vero.fi, червень 2026.' },
+        { t: 'note', x: 'Цифри наведено на 2027 рік. Податковий 2027 рік — це фінансовий рік, який закінчується у 2027 році. Поріг 150 000 € особистий і стосується всіх ваших дивідендів з непублічних компаній сумарно. Математичну вартість розраховують на основі чистих активів компанії. Джерела: vero.fi і finlex.fi, грудень 2026.' },
         { t: 'h2', x: 'Що таке математична вартість?' },
         { t: 'p', x: 'Математична вартість акції — це чисті активи компанії (активи мінус зобовʼязання), поділені на кількість акцій. Що більші чисті активи, то більше пільгово оподатковуваного дивіденду ви можете вивести в межах правила 8%.' },
         { t: 'h2', x: 'Що вигідніше — зарплата чи дивіденд?' },

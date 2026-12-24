@@ -1,5 +1,15 @@
 import type { Guide } from './types';
 
+// Updated for 2027 (verified 2026-12-24):
+// - Vero, decision on filing tax returns, 18.12.2026 (https://www.vero.fi/syventavat-vero-ohjeet/paatokset/60350/verohallinnon-paatos-veroilmoituksen-ja-kiinteistotietojen-ilmoituksen-antamisesta7/):
+//   "viimeistään verovuotta seuraavan vuoden huhtikuun 1 päivänä"; form 5 instructions: "Elinkeinotoiminnan veroilmoitus
+//   vuodelta 2026 pitää antaa viimeistään 1.4.2027" (a Thursday). 12.2.2027 is a Friday.
+// - Vero, 30.11.2026 (https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/yhteisoveroprosentti-alenee-ja-elinkeinotoiminnan-tappioiden-vahentamisaika-pitenee/):
+//   the 25-year loss period does not concern a toiminimi: "Luonnollisen henkilön elinkeinotoiminnan tappion vähennysaika
+//   säilyy 10 vuodessa." The 10 years in the text stay.
+// - Re-read: PRH "Ilmoitus on maksuton"; VAT 25,5 % (vero.fi, no 2027 change). The example stays at 31.12.2026: readers in
+//   early 2027 have the December return ahead of them.
+//
 // Facts verified 2026-11-23, verbatim, against prh.fi, vero.fi (ordinary pages with their update
 // date; detailed guidance with its issue date and validity) and Finlex (consolidated texts from the
 // Finlex open-data API, version given per act; the same acts are linked below on finlex.fi). Every
@@ -226,10 +236,10 @@ const SRC = {
 export const toiminimenLopettaminen: Guide = {
   slug: 'toiminimen-lopettaminen',
   datePublished: '2026-11-26',
-  dateModified: '2026-11-26',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Toiminimen lopettaminen 2026: ilmoitukset, ALV, verot ja YEL vaihe vaiheelta',
+      title: 'Toiminimen lopettaminen 2027: ilmoitukset, ALV, verot ja YEL vaihe vaiheelta',
       description:
         'Toiminimen lopettaminen: maksuton lopettamisilmoitus, viimeinen alv-ilmoitus, omaan käyttöön jäävän omaisuuden verotus, veroilmoitus 5, YEL ja tarkistuslista.',
       lead: 'Moni toiminimiyrittäjä lopettaa vuodenvaihteessa: edessä on muutto ulkomaille, siirtyminen palkkatöihin tai toiminnan jatkaminen osakeyhtiönä. Itse lopettamisilmoitus on maksuton ja nopea, mutta sen jälkeen hoidetaan vielä viimeinen alv-ilmoitus, yritykseen jääneen omaisuuden verotus, viimeinen veroilmoitus, YEL-vakuutus ja kirjanpidon arkistointi. Kokosimme vaiheet, määräajat, esimerkin euroina ja yleisimmät virheet.',
@@ -271,7 +281,7 @@ export const toiminimenLopettaminen: Guide = {
         { t: 'p', x: 'Ennakkoveron maksaminen ei lopu lopettamispäivään. Tarkista ennakkovero OmaVerossa ja hae muutosta, jos viimeisen vuoden tulos poikkeaa arviosta, jotta et maksa liikaa tai liian vähän.' },
         { t: 'p', x: 'Elinkeinotoiminnalle vahvistetut tappiot eivät häviä: ne tappiot, jotka toiminnan loppumisen vuoksi jäisivät muuten vähentämättä, voi vähentää pääomatuloista (TVL 121 §) muiden vähennysten jälkeen sekä lopettamisvuonna että myöhempinä vuosina tappiovuotta seuraavien 10 verovuoden aikana. Palkkatuloista niitä ei vähennetä, eikä lopettaminen pidennä 10 vuoden aikaa. Jos aloitat myöhemmin uuden yritystoiminnan, jäljellä olevat tappiot voi vähentää sen tuloista.' },
         { t: 'h2', x: 'Esimerkki euroina' },
-        { t: 'p', x: 'Alv-rekisterissä oleva remonttiyrittäjä lopettaa 31.12.2026, verokausi on kuukausi, ja hän ottaa työkalut ja jäljelle jääneen tarvikevaraston omaan käyttöönsä. Molempien arvonlisävero on aikanaan vähennetty.' },
+        { t: 'p', x: 'Alv-rekisterissä oleva remonttiyrittäjä lopetti 31.12.2026, verokausi on kuukausi, ja hän otti työkalut ja jäljelle jääneen tarvikevaraston omaan käyttöönsä. Molempien arvonlisävero on aikanaan vähennetty.' },
         { t: 'ul', items: [
           'Tarvikkeet: ostohinta 3 000,00 € (alv 0 %), todennäköinen luovutushinta nyt 1 200,00 €. Veron peruste on alempi 1 200,00 €, ja oman käytön vero 306,00 € (25,5 %).',
           'Työkalut: ostohinta 4 000,00 € (alv 0 %), todennäköinen luovutushinta 1 000,00 €. Oman käytön vero 255,00 €.',
@@ -327,7 +337,7 @@ export const toiminimenLopettaminen: Guide = {
           'Viimeistä veroilmoitusta ei anneta, koska yritys on jo poistettu rekisteristä.',
           'Kirjanpitoaineisto hävitetään lopettamisen yhteydessä.',
         ] },
-        { t: 'note', x: 'Tiedot on tarkistettu marraskuussa 2026: lopettamisilmoitus on maksuton (Y6 paperilla), toiminimen Y-tunnus säilyy uudelleenaloitusta varten, yleinen arvonlisäverokanta on 25,5 %, vuoden 2026 elinkeinotoiminnan veroilmoituksen määräpäivä on 1.4.2027 ja tositteet säilytetään 6 vuotta sekä kirjanpidot ja tilinpäätös, jos se on laadittu, 10 vuotta. Lähteet: Patentti- ja rekisterihallitus, Verohallinto, arvonlisäverolaki (1501/1993), elinkeinoverolaki (360/1968), tuloverolaki (1535/1992), kirjanpitolaki (1336/1997) ja yrittäjän eläkelaki (1272/2006).' },
+        { t: 'note', x: 'Tiedot on tarkistettu joulukuussa 2026: lopettamisilmoitus on maksuton (Y6 paperilla), toiminimen Y-tunnus säilyy uudelleenaloitusta varten, yleinen arvonlisäverokanta on 25,5 %, vuoden 2026 elinkeinotoiminnan veroilmoituksen määräpäivä on 1.4.2027 ja tositteet säilytetään 6 vuotta sekä kirjanpidot ja tilinpäätös, jos se on laadittu, 10 vuotta. Lähteet: Patentti- ja rekisterihallitus, Verohallinto, arvonlisäverolaki (1501/1993), elinkeinoverolaki (360/1968), tuloverolaki (1535/1992), kirjanpitolaki (1336/1997) ja yrittäjän eläkelaki (1272/2006).' },
         { t: 'h2', x: 'Autamme toiminimen lopettamisessa' },
         { t: 'p', x: 'Tilitoimisto Debit Credit hoitaa toiminimen viimeisen vuoden kirjanpidon ja tarvittaessa tilinpäätöksen, laskee loppuvaraston ja omaan käyttöön jäävän omaisuuden arvonlisäveron, antaa viimeisen alv-ilmoituksen ja veroilmoituksen 5 sekä tarkistaa ennakkoveron ja vanhojen tappioiden käytön. Palvelemme suomeksi ja venäjäksi. Ota yhteyttä jo ennen lopettamispäivää, niin ehdimme suunnitella omaisuuden siirrot ja ilmoitukset oikeassa järjestyksessä.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -359,7 +369,7 @@ export const toiminimenLopettaminen: Guide = {
       ],
     },
     ru: {
-      title: 'Закрытие toiminimi в Финляндии 2026: уведомления, НДС, налоги и YEL по шагам',
+      title: 'Закрытие toiminimi в Финляндии 2027: уведомления, НДС, налоги и YEL по шагам',
       description:
         'Как закрыть toiminimi (ИП) в Финляндии: бесплатное уведомление, последняя декларация по НДС, налоги на имущество, которое вы оставляете себе, форма 5, YEL.',
       lead: 'Многие предприниматели с toiminimi закрывают бизнес на рубеже года: кто-то уезжает из Финляндии, кто-то переходит на работу по найму, кто-то продолжает дело как osakeyhtiö. Само уведомление о прекращении бесплатное и делается быстро, но после него остаются последняя декларация по НДС, налогообложение имущества, оставшегося в бизнесе, последняя налоговая декларация, страховка YEL и архив бухгалтерии. Мы собрали шаги, сроки, пример в евро и типичные ошибки.',
@@ -401,7 +411,7 @@ export const toiminimenLopettaminen: Guide = {
         { t: 'p', x: 'Обязанность платить авансовый налог (ennakkovero) не заканчивается в день прекращения. Проверьте его в OmaVero и подайте изменение, если результат последнего года отличается от прогноза, чтобы не переплатить и не недоплатить.' },
         { t: 'p', x: 'Подтверждённые убытки предпринимательской деятельности не пропадают: те из них, которые из-за прекращения деятельности иначе остались бы невычтенными, можно вычесть из доходов от капитала (TVL 121 §) после прочих вычетов — в год прекращения и в последующие годы, в пределах 10 налоговых лет после года убытка. Из зарплаты их не вычитают, и закрытие этот срок не продлевает. Если позже вы начнёте новый бизнес, оставшиеся убытки можно вычесть из его доходов.' },
         { t: 'h2', x: 'Пример в евро' },
-        { t: 'p', x: 'Ремонтник, зарегистрированный плательщиком НДС, закрывает toiminimi 31.12.2026, налоговый период — месяц. Инструменты и оставшиеся материалы он забирает себе. НДС по ним в своё время был вычтен.' },
+        { t: 'p', x: 'Ремонтник, зарегистрированный плательщиком НДС, закрыл toiminimi 31.12.2026, налоговый период — месяц. Инструменты и оставшиеся материалы он забрал себе. НДС по ним в своё время был вычтен.' },
         { t: 'ul', items: [
           'Материалы: цена покупки 3 000,00 € (без НДС), вероятная цена продажи сейчас 1 200,00 €. База налога — меньшая сумма 1 200,00 €, НДС на собственное пользование 306,00 € (25,5 %).',
           'Инструменты: цена покупки 4 000,00 € (без НДС), вероятная цена продажи 1 000,00 €. НДС на собственное пользование 255,00 €.',
@@ -457,7 +467,7 @@ export const toiminimenLopettaminen: Guide = {
           'Последнюю налоговую декларацию не подают, раз бизнес уже исключён из реестра.',
           'Бухгалтерские документы уничтожают при закрытии.',
         ] },
-        { t: 'note', x: 'Данные проверены в ноябре 2026 года: уведомление о прекращении бесплатное (на бумаге — форма Y6), Y-tunnus toiminimi сохраняется на случай возобновления, общая ставка НДС 25,5 %, срок декларации по предпринимательской деятельности за 2026 год — 1.4.2027, первичные документы хранятся 6 лет, учётные регистры и tilinpäätös (если он составлялся) — 10 лет. Источники: Патентно-регистрационное ведомство (PRH), Налоговая служба Финляндии, закон об НДС (1501/1993), закон о налогообложении предпринимательского дохода (360/1968), закон о подоходном налоге (1535/1992), закон о бухгалтерском учёте (1336/1997) и закон о пенсиях предпринимателей (1272/2006).' },
+        { t: 'note', x: 'Данные проверены в декабре 2026 года: уведомление о прекращении бесплатное (на бумаге — форма Y6), Y-tunnus toiminimi сохраняется на случай возобновления, общая ставка НДС 25,5 %, срок декларации по предпринимательской деятельности за 2026 год — 1.4.2027, первичные документы хранятся 6 лет, учётные регистры и tilinpäätös (если он составлялся) — 10 лет. Источники: Патентно-регистрационное ведомство (PRH), Налоговая служба Финляндии, закон об НДС (1501/1993), закон о налогообложении предпринимательского дохода (360/1968), закон о подоходном налоге (1535/1992), закон о бухгалтерском учёте (1336/1997) и закон о пенсиях предпринимателей (1272/2006).' },
         { t: 'h2', x: 'Поможем закрыть toiminimi' },
         { t: 'p', x: 'Tilitoimisto Debit Credit ведёт бухгалтерию последнего года toiminimi и при необходимости составляет tilinpäätös, рассчитывает НДС на остатки и имущество, которое вы оставляете себе, подаёт последнюю декларацию по НДС и форму 5, а также проверяет авансовый налог и использование прошлых убытков. Мы работаем на финском и русском языках. Свяжитесь с нами ещё до даты прекращения, и мы успеем спланировать передачу имущества и уведомления в правильном порядке.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -489,7 +499,7 @@ export const toiminimenLopettaminen: Guide = {
       ],
     },
     en: {
-      title: 'Closing a toiminimi in Finland 2026: notifications, VAT, tax and YEL step by step',
+      title: 'Closing a toiminimi in Finland 2027: notifications, VAT, tax and YEL step by step',
       description:
         'Closing a toiminimi in Finland: the free termination notice, final VAT return, tax on assets you keep, tax return form 5, ending YEL insurance, and a checklist.',
       lead: 'Many sole traders close their toiminimi at the turn of the year: some are leaving Finland, some are moving to employment, some carry on as an osakeyhtiö. The termination notice itself is free and quick, but after it come the final VAT return, tax on assets left in the business, the final tax return, the YEL insurance and archiving the books. Here are the steps, deadlines, a worked example in euros and the most common mistakes.',
@@ -531,7 +541,7 @@ export const toiminimenLopettaminen: Guide = {
         { t: 'p', x: 'Your duty to pay prepaid tax (ennakkovero) does not end on the closing date. Check it in MyTax and request a change if the final year’s result differs from the estimate, so that you pay neither too much nor too little.' },
         { t: 'p', x: 'Confirmed business losses do not disappear: losses that would otherwise remain undeducted because the business ended can be deducted from capital income (TVL 121 §), after other deductions, in the year of termination and in later years, within the 10 tax years following the loss year. They cannot be deducted from wages, and closing does not extend the 10-year period. If you later start a new business, the remaining losses can be deducted from its income.' },
         { t: 'h2', x: 'Worked example in euros' },
-        { t: 'p', x: 'A VAT-registered renovation contractor closes the toiminimi on 31 December 2026, with a monthly VAT period, and keeps the tools and the remaining materials. VAT on both was deducted when they were bought.' },
+        { t: 'p', x: 'A VAT-registered renovation contractor closed the toiminimi on 31 December 2026, with a monthly VAT period, and kept the tools and the remaining materials. VAT on both had been deducted when they were bought.' },
         { t: 'ul', items: [
           'Materials: purchase price €3,000.00 (excl. VAT), probable selling price now €1,200.00. The tax base is the lower €1,200.00, and own-use VAT is €306.00 (25.5%).',
           'Tools: purchase price €4,000.00 (excl. VAT), probable selling price €1,000.00. Own-use VAT €255.00.',
@@ -587,7 +597,7 @@ export const toiminimenLopettaminen: Guide = {
           'The final tax return is not filed because the business has already left the register.',
           'The bookkeeping records are destroyed on closing.',
         ] },
-        { t: 'note', x: 'Information checked in November 2026: the termination notice is free (form Y6 on paper), a toiminimi’s Y-tunnus is kept in case you restart, the general VAT rate is 25.5%, the 2026 business income tax return is due on 1 April 2027, and vouchers are kept for 6 years and the books and any financial statements for 10 years. Sources: Finnish Patent and Registration Office, Finnish Tax Administration, Value Added Tax Act (1501/1993), Business Income Tax Act (360/1968), Income Tax Act (1535/1992), Accounting Act (1336/1997) and Self-Employed Persons’ Pensions Act (1272/2006).' },
+        { t: 'note', x: 'Information checked in December 2026: the termination notice is free (form Y6 on paper), a toiminimi’s Y-tunnus is kept in case you restart, the general VAT rate is 25.5%, the 2026 business income tax return is due on 1 April 2027, and vouchers are kept for 6 years and the books and any financial statements for 10 years. Sources: Finnish Patent and Registration Office, Finnish Tax Administration, Value Added Tax Act (1501/1993), Business Income Tax Act (360/1968), Income Tax Act (1535/1992), Accounting Act (1336/1997) and Self-Employed Persons’ Pensions Act (1272/2006).' },
         { t: 'h2', x: 'We help you close your toiminimi' },
         { t: 'p', x: 'Tilitoimisto Debit Credit keeps the books for your toiminimi’s final year and, where needed, prepares the financial statements, calculates VAT on remaining stock and assets you keep, files the final VAT return and form 5, and checks your prepaid tax and the use of earlier losses. We work in Finnish and Russian. Get in touch before your closing date, and we will have time to plan the asset transfers and notifications in the right order.' },
         { t: 'h2', x: 'Official sources' },
@@ -619,7 +629,7 @@ export const toiminimenLopettaminen: Guide = {
       ],
     },
     et: {
-      title: 'Toiminimi (FIE) sulgemine Soomes 2026: teated, käibemaks, maksud ja YEL',
+      title: 'Toiminimi (FIE) sulgemine Soomes 2027: teated, käibemaks, maksud ja YEL',
       description:
         'Toiminimi (FIE) sulgemine Soomes: tasuta lõpetamisteade, viimane käibedeklaratsioon, endale jäetava vara maks, tuludeklaratsioon 5, YEL ja kontrollnimekiri.',
       lead: 'Paljud toiminimi-ettevõtjad lõpetavad tegevuse aastavahetusel: üks kolib Soomest ära, teine läheb palgatööle, kolmas jätkab osaühinguna (osakeyhtiö). Lõpetamisteade ise on tasuta ja kiire, kuid pärast seda tuleb veel esitada viimane käibedeklaratsioon, maksustada ettevõttesse jäänud vara, esitada viimane tuludeklaratsioon, lõpetada YEL-kindlustus ja arhiveerida raamatupidamine. Kogusime kokku sammud, tähtajad, näite eurodes ja levinumad vead.',
@@ -661,7 +671,7 @@ export const toiminimenLopettaminen: Guide = {
         { t: 'p', x: 'Ettemaksu (ennakkovero) tasumise kohustus ei lõpe lõpetamise päeval. Kontrolli ettemaksu OmaVeros ja taotle muudatust, kui viimase aasta tulemus erineb prognoosist, et mitte maksta liiga palju ega liiga vähe.' },
         { t: 'p', x: 'Kinnitatud ettevõtluskahjumid ei kao: need kahjumid, mis tegevuse lõppemise tõttu jääksid muidu maha arvamata, saab maha arvata kapitalitulust (TVL 121 §) pärast muid mahaarvamisi nii lõpetamisaastal kui ka hilisematel aastatel, kahjumiaastale järgneva 10 maksustamisaasta jooksul. Palgatulust neid maha ei arvata ja lõpetamine 10-aastast perioodi ei pikenda. Kui alustad hiljem uut ettevõtlust, saab allesjäänud kahjumid maha arvata selle tulust.' },
         { t: 'h2', x: 'Näide eurodes' },
-        { t: 'p', x: 'Käibemaksukohustuslasena registreeritud remondiettevõtja sulgeb toiminimi 31.12.2026, maksustamisperiood on kuu, ja jätab tööriistad ning järelejäänud materjalid endale. Mõlema käibemaks arvati ostmisel maha.' },
+        { t: 'p', x: 'Käibemaksukohustuslasena registreeritud remondiettevõtja sulges toiminimi 31.12.2026, maksustamisperiood on kuu, ja jättis tööriistad ning järelejäänud materjalid endale. Mõlema käibemaks arvati ostmisel maha.' },
         { t: 'ul', items: [
           'Materjalid: ostuhind 3 000,00 eurot (km-ta), tõenäoline müügihind praegu 1 200,00 eurot. Maksustatav väärtus on väiksem summa 1 200,00 eurot ja omatarbe käibemaks 306,00 eurot (25,5%).',
           'Tööriistad: ostuhind 4 000,00 eurot (km-ta), tõenäoline müügihind 1 000,00 eurot. Omatarbe käibemaks 255,00 eurot.',
@@ -717,7 +727,7 @@ export const toiminimenLopettaminen: Guide = {
           'Viimast tuludeklaratsiooni ei esitata, sest ettevõte on registrist juba kustutatud.',
           'Raamatupidamisdokumendid hävitatakse sulgemisel.',
         ] },
-        { t: 'note', x: 'Andmed on kontrollitud 2026. aasta novembris: lõpetamisteade on tasuta (paberil vorm Y6), toiminimi Y-tunnus jääb alles uuesti alustamiseks, üldine käibemaksumäär on 25,5%, 2026. aasta ettevõtlustulu deklaratsiooni tähtaeg on 1.4.2027 ning algdokumente säilitatakse 6 aastat ning raamatupidamisregistreid ja koostatud aastaaruannet 10 aastat. Allikad: Soome Patendi- ja Registriamet, Soome Maksuamet, käibemaksuseadus (1501/1993), ettevõtlustulu maksustamise seadus (360/1968), tulumaksuseadus (1535/1992), raamatupidamisseadus (1336/1997) ja ettevõtja pensioniseadus (1272/2006).' },
+        { t: 'note', x: 'Andmed on kontrollitud 2026. aasta detsembris: lõpetamisteade on tasuta (paberil vorm Y6), toiminimi Y-tunnus jääb alles uuesti alustamiseks, üldine käibemaksumäär on 25,5%, 2026. aasta ettevõtlustulu deklaratsiooni tähtaeg on 1.4.2027 ning algdokumente säilitatakse 6 aastat ning raamatupidamisregistreid ja koostatud aastaaruannet 10 aastat. Allikad: Soome Patendi- ja Registriamet, Soome Maksuamet, käibemaksuseadus (1501/1993), ettevõtlustulu maksustamise seadus (360/1968), tulumaksuseadus (1535/1992), raamatupidamisseadus (1336/1997) ja ettevõtja pensioniseadus (1272/2006).' },
         { t: 'h2', x: 'Aitame toiminimi sulgeda' },
         { t: 'p', x: 'Tilitoimisto Debit Credit peab toiminimi viimase aasta raamatupidamist ja koostab vajaduse korral aastaaruande, arvutab laojäägi ja endale jäetava vara käibemaksu, esitab viimase käibedeklaratsiooni ja vormi 5 ning kontrollib ettemaksu ja varasemate kahjumite kasutamist. Teenindame soome ja vene keeles. Võta ühendust juba enne lõpetamise kuupäeva, siis jõuame vara üleandmise ja teated õiges järjekorras läbi mõelda.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -749,7 +759,7 @@ export const toiminimenLopettaminen: Guide = {
       ],
     },
     uk: {
-      title: 'Закриття toiminimi у Фінляндії 2026: повідомлення, ПДВ, податки та YEL',
+      title: 'Закриття toiminimi у Фінляндії 2027: повідомлення, ПДВ, податки та YEL',
       description:
         'Як закрити toiminimi (ФОП) у Фінляндії: безкоштовне повідомлення, остання декларація з ПДВ, податки на майно, яке лишаєте собі, форма 5, YEL і чек-лист.',
       lead: 'Багато підприємців із toiminimi закривають справу на зламі року: хтось виїжджає з Фінляндії, хтось переходить на роботу за наймом, хтось продовжує як osakeyhtiö. Саме повідомлення про припинення безкоштовне й подається швидко, але після нього лишаються остання декларація з ПДВ, оподаткування майна, що залишилося в бізнесі, остання податкова декларація, страхування YEL та архів бухгалтерії. Ми зібрали кроки, строки, приклад у євро й типові помилки.',
@@ -791,7 +801,7 @@ export const toiminimenLopettaminen: Guide = {
         { t: 'p', x: 'Обов’язок сплачувати авансовий податок (ennakkovero) не закінчується в день припинення. Перевірте його в OmaVero і подайте зміну, якщо результат останнього року відрізняється від прогнозу, щоб не переплатити й не недоплатити.' },
         { t: 'p', x: 'Підтверджені збитки підприємницької діяльності не зникають: ті з них, які через припинення діяльності інакше залишилися б невідрахованими, можна відняти від доходів від капіталу (TVL 121 §) після інших відрахувань — у рік припинення та в наступні роки, протягом 10 податкових років після року збитку. Від зарплати їх не віднімають, і закриття цей строк не подовжує. Якщо пізніше ви почнете новий бізнес, решту збитків можна відняти від його доходів.' },
         { t: 'h2', x: 'Приклад у євро' },
-        { t: 'p', x: 'Майстер з ремонту, зареєстрований платником ПДВ, закриває toiminimi 31.12.2026, податковий період — місяць. Інструменти й залишки матеріалів він забирає собі. ПДВ за ними свого часу було віднято.' },
+        { t: 'p', x: 'Майстер з ремонту, зареєстрований платником ПДВ, закрив toiminimi 31.12.2026, податковий період — місяць. Інструменти й залишки матеріалів він забрав собі. ПДВ за ними свого часу було віднято.' },
         { t: 'ul', items: [
           'Матеріали: ціна купівлі 3 000,00 € (без ПДВ), ймовірна ціна продажу зараз 1 200,00 €. База оподаткування — менша сума 1 200,00 €, ПДВ на власне користування 306,00 € (25,5 %).',
           'Інструменти: ціна купівлі 4 000,00 € (без ПДВ), ймовірна ціна продажу 1 000,00 €. ПДВ на власне користування 255,00 €.',
@@ -847,7 +857,7 @@ export const toiminimenLopettaminen: Guide = {
           'Останню податкову декларацію не подають, бо бізнес уже виключено з реєстру.',
           'Бухгалтерські документи знищують під час закриття.',
         ] },
-        { t: 'note', x: 'Дані перевірено в листопаді 2026 року: повідомлення про припинення безкоштовне (на папері — форма Y6), Y-tunnus toiminimi зберігається на випадок відновлення, загальна ставка ПДВ 25,5 %, строк декларації з підприємницької діяльності за 2026 рік — 1.4.2027, первинні документи зберігають 6 років, облікові регістри й tilinpäätös (якщо його складали) — 10 років. Джерела: Патентно-реєстраційне відомство (PRH), Податкова служба Фінляндії, закон про ПДВ (1501/1993), закон про оподаткування підприємницького доходу (360/1968), закон про податок на доходи (1535/1992), закон про бухгалтерський облік (1336/1997) і закон про пенсії підприємців (1272/2006).' },
+        { t: 'note', x: 'Дані перевірено в грудні 2026 року: повідомлення про припинення безкоштовне (на папері — форма Y6), Y-tunnus toiminimi зберігається на випадок відновлення, загальна ставка ПДВ 25,5 %, строк декларації з підприємницької діяльності за 2026 рік — 1.4.2027, первинні документи зберігають 6 років, облікові регістри й tilinpäätös (якщо його складали) — 10 років. Джерела: Патентно-реєстраційне відомство (PRH), Податкова служба Фінляндії, закон про ПДВ (1501/1993), закон про оподаткування підприємницького доходу (360/1968), закон про податок на доходи (1535/1992), закон про бухгалтерський облік (1336/1997) і закон про пенсії підприємців (1272/2006).' },
         { t: 'h2', x: 'Допоможемо закрити toiminimi' },
         { t: 'p', x: 'Tilitoimisto Debit Credit веде бухгалтерію останнього року toiminimi та за потреби складає tilinpäätös, розраховує ПДВ на залишки й майно, яке ви лишаєте собі, подає останню декларацію з ПДВ і форму 5, а також перевіряє авансовий податок і використання минулих збитків. Ми працюємо фінською та російською мовами. Зв’яжіться з нами ще до дати припинення, і ми встигнемо спланувати передачу майна та повідомлення в правильному порядку.' },
         { t: 'h2', x: 'Офіційні джерела' },

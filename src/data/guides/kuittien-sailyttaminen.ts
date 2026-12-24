@@ -52,6 +52,8 @@ import type { Guide } from './types';
 //   kirjanpitorikos / törkeä kirjanpitorikos) — given as "can be", paraphrased, not quoted; (2) ru/uk KPL 2:9 §
 //   "viranomaiselle" rendered as "authorities (incl. tax)" instead of "tax authorities"; (3) et lead
 //   "Alusdokumendid (tšekid, ostuarved)" — vouchers, not only expense documents.
+// Updated for 2027 (2026-12-24): worked example moved one year (own arithmetic, KPL 2:10 §): financial year
+//   1.1.–31.12.2027 → vouchers until 31.12.2033, financial statements until 31.12.2037.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
@@ -66,7 +68,7 @@ const SRC = {
 export const kuittienSailyttaminen: Guide = {
   slug: 'kuittien-sailyttaminen',
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2027-01-01',
   content: {
     ru: {
       title: 'Сколько хранить чеки и счета и хватит ли фотографии — можно ли выбросить бумажный чек?',
@@ -75,7 +77,7 @@ export const kuittienSailyttaminen: Guide = {
       body: [
         { t: 'h2', x: 'Сколько лет хранить' },
         { t: 'p', x: 'По закону о бухгалтерском учёте (KPL 2:10 §) tilinpäätös, отчёт о деятельности, бухгалтерские книги, план счетов и перечень книг и материалов хранят не меньше 10 лет с конца финансового года. Документы финансового года, переписку о хозяйственных операциях и прочие материалы учёта — не меньше шести лет с конца того года, в котором закончился финансовый год. Закон об ALV (AVL 209 n §) требует того же для счетов поставщиков и копий своих счетов: не меньше шести лет с начала года, следующего за календарным годом, к которому относится продажа или покупка.' },
-        { t: 'p', x: 'Пример: финансовый год совпадает с календарным. Чек 2026 года хранится до 31.12.2032, а tilinpäätös за 2026 год — до 31.12.2036.' },
+        { t: 'p', x: 'Пример: финансовый год совпадает с календарным. Чек 2027 года хранится до 31.12.2033, а tilinpäätös за 2027 год — до 31.12.2037.' },
         { t: 'h2', x: 'Хватит ли фотографии или скана' },
         { t: 'p', x: 'Бумага законом не требуется. Документы и прочие материалы учёта нужно обрабатывать и хранить так, чтобы их содержание можно было без труда просмотреть и при необходимости распечатать в понятном виде (KPL 2:7 §). Форму материала можно менять, если это нужно для обработки, передачи или хранения, — при условии, что содержание и связь документа с проводкой сохраняются. Поэтому бумажный чек можно заменить фотографией или сканом и выбросить оригинал после проверки копии: виден весь чек, читается каждая строка, изображение привязано к нужной проводке и больше не меняется. После составления tilinpäätös содержание документа менять или удалять нельзя. Для счетов с ALV закон отдельно требует обеспечить подлинность происхождения, неизменность и читаемость данных до конца срока хранения (AVL 209 g §).' },
         { t: 'note', x: 'Бумажный оригинал сохраните, если копия не может передать всего, — например, подписанный или проштампованный оригинал, который сам служит доказательством. Уничтожение материалов, из-за которого нельзя получить верное представление о деятельности фирмы, может быть преступлением в учёте (rikoslaki 30 luku 9–10 §, kirjanpitorikos), поэтому проверяйте копию до того, как выбросить бумагу.' },
@@ -100,7 +102,7 @@ export const kuittienSailyttaminen: Guide = {
         { t: 'p', x: 'Для клиентов Debit Credit обычные вопросы по бухгалтерии и налогам — например, сколько хранить документ и подойдёт ли фотография вместо чека — входят в обслуживание без доплаты, на русском или финском. Поручения, требующие отдельного изучения, оплачиваются как дополнительная работа.' },
       ],
       faq: [
-        { q: 'До какого числа хранить чеки 2026 года?', a: 'Если финансовый год совпадает с календарным — как минимум до 31.12.2032. Tilinpäätös и книги за 2026 год — до 31.12.2036.' },
+        { q: 'До какого числа хранить чеки 2027 года?', a: 'Если финансовый год совпадает с календарным — как минимум до 31.12.2033. Tilinpäätös и книги за 2027 год — до 31.12.2037.' },
         { q: 'Можно ли выбросить бумажный чек после того, как я его сфотографировал?', a: 'Да, если на снимке чётко виден весь чек, он привязан к проводке и остаётся неизменным и читаемым весь срок хранения. Если снимок неразборчив, сохраните бумагу.' },
         { q: 'Чек потерялся. Можно ли всё равно провести расход?', a: 'Сначала попросите копию у продавца. Если её не получить, составьте датированное пояснение о покупке и приложите данные об оплате. Вычесть ALV без счёта нельзя.' },
       ],
@@ -112,7 +114,7 @@ export const kuittienSailyttaminen: Guide = {
       body: [
         { t: 'h2', x: 'Kuinka monta vuotta' },
         { t: 'p', x: 'Kirjanpitolain (KPL 2:10 §) mukaan tilinpäätös, toimintakertomus, kirjanpidot, tililuettelo sekä luettelo kirjanpidoista ja aineistoista säilytetään vähintään 10 vuotta tilikauden päättymisestä. Tilikauden tositteet, liiketapahtumia koskeva kirjeenvaihto ja muu kirjanpitoaineisto säilytetään vähintään kuusi vuotta sen vuoden lopusta, jonka aikana tilikausi on päättynyt. Arvonlisäverolaki (AVL 209 n §) vaatii samaa ostolaskuilta ja myyntilaskujen jäljennöksiltä: vähintään kuusi vuotta sitä kalenterivuotta seuraavan vuoden alusta, jolle myynti tai osto kohdistuu.' },
-        { t: 'p', x: 'Esimerkki: tilikausi on kalenterivuosi. Vuoden 2026 kuitti säilytetään 31.12.2032 asti ja vuoden 2026 tilinpäätös 31.12.2036 asti.' },
+        { t: 'p', x: 'Esimerkki: tilikausi on kalenterivuosi. Vuoden 2027 kuitti säilytetään 31.12.2033 asti ja vuoden 2027 tilinpäätös 31.12.2037 asti.' },
         { t: 'h2', x: 'Riittääkö valokuva tai skannaus' },
         { t: 'p', x: 'Laki ei vaadi paperia. Tositteet ja muu kirjanpitoaineisto on käsiteltävä ja säilytettävä niin, että niiden sisältöä voi vaikeuksitta tarkastella ja tarvittaessa tulostaa selväkielisessä muodossa (KPL 2:7 §). Aineiston muotoa saa muuttaa, jos se on tarpeen käsittelyn, siirron tai säilytyksen vuoksi, kunhan sisällön ja kirjausketjun säilyminen varmistetaan. Paperikuitin voi siis korvata kuvalla tai skannauksella ja hävittää alkuperäisen, kun kopio on tarkistettu: koko kuitti näkyy, jokainen rivi on luettavissa, kuva on liitetty oikeaan kirjaukseen eikä sitä enää muuteta. Tilinpäätöksen laatimisen jälkeen tositteen sisältöä ei saa muuttaa eikä poistaa. Alv-laskuilta laki vaatii lisäksi, että alkuperän aitous sekä tietojen muuttumattomuus ja luettavuus varmistetaan säilytysajan loppuun asti (AVL 209 g §).' },
         { t: 'note', x: 'Säilytä paperinen alkuperäinen, jos kopio ei voi näyttää kaikkea – esimerkiksi allekirjoitettu tai leimattu alkuperäinen, joka itse toimii todisteena. Aineiston hävittäminen niin, ettei liiketoiminnasta saa oikeaa kuvaa, voi olla kirjanpitorikos (rikoslaki 30 luku 9–10 §), joten tarkista kopio ennen paperin hävittämistä.' },
@@ -137,7 +139,7 @@ export const kuittienSailyttaminen: Guide = {
         { t: 'p', x: 'Debit Creditin asiakkaiden tavanomaiset kirjanpito- ja verokysymykset, kuten kuinka kauan tosite säilytetään ja kelpaako valokuva tositteeksi, sisältyvät palveluun ilman lisämaksua suomeksi tai venäjäksi. Erillistä perehtymistä vaativat toimeksiannot veloitetaan lisätöinä.' },
       ],
       faq: [
-        { q: 'Mihin asti vuoden 2026 kuitit pitää säilyttää?', a: 'Kun tilikausi on kalenterivuosi, vähintään 31.12.2032 asti. Vuoden 2026 tilinpäätös ja kirjanpidot säilytetään 31.12.2036 asti.' },
+        { q: 'Mihin asti vuoden 2027 kuitit pitää säilyttää?', a: 'Kun tilikausi on kalenterivuosi, vähintään 31.12.2033 asti. Vuoden 2027 tilinpäätös ja kirjanpidot säilytetään 31.12.2037 asti.' },
         { q: 'Voinko heittää paperikuitin pois, kun olen kuvannut sen?', a: 'Voit, kun kuvasta näkyy koko kuitti selvästi, kuva on liitetty kirjaukseen ja se säilyy muuttumattomana ja luettavana koko säilytysajan. Jos kuvasta ei saa selvää, säilytä paperi.' },
         { q: 'Kuitti katosi. Voinko silti kirjata kulun?', a: 'Pyydä ensin kopio myyjältä. Jos sitä ei saa, laadi päivätty selvitys ostosta ja liitä mukaan maksutieto. Alv-vähennystä ei voi tehdä ilman laskua.' },
       ],
@@ -149,7 +151,7 @@ export const kuittienSailyttaminen: Guide = {
       body: [
         { t: 'h2', x: 'How many years' },
         { t: 'p', x: 'Under the Accounting Act (KPL 2:10 §), the financial statements, the annual report, the books, the chart of accounts and the list of books and materials must be kept for at least 10 years from the end of the financial year. The vouchers of the financial year, correspondence on business transactions and other bookkeeping material must be kept for at least six years from the end of the year in which the financial year ended. The VAT Act (section 209 n) requires the same for purchase invoices and copies of sales invoices: at least six years from the start of the year following the calendar year to which the sale or purchase is allocated.' },
-        { t: 'p', x: 'Example: the financial year is the calendar year. A 2026 receipt must be kept until 31.12.2032, and the 2026 financial statements until 31.12.2036.' },
+        { t: 'p', x: 'Example: the financial year is the calendar year. A 2027 receipt must be kept until 31.12.2033, and the 2027 financial statements until 31.12.2037.' },
         { t: 'h2', x: 'Is a photo or a scan enough?' },
         { t: 'p', x: 'The law does not require paper. Vouchers and other bookkeeping material must be handled and kept so that their content can be viewed without difficulty and, if needed, printed in a clear form (KPL 2:7 §). The form of the material may be changed when this is needed for processing, transfer or storage, provided that the content and the audit trail are preserved. So you can replace a paper receipt with a photo or scan and throw away the original once you have checked the copy: the whole receipt is visible, every line is legible, the image is attached to the right entry and is no longer changed. After the financial statements have been prepared, the content of a voucher may not be changed or deleted. For VAT invoices the law also requires that the authenticity of origin and the integrity and legibility of the data are ensured until the end of the retention period (VAT Act section 209 g).' },
         { t: 'note', x: 'Keep the paper original if the copy cannot show everything — for example a signed or stamped original that itself serves as proof. Destroying material so that a correct picture of the business cannot be obtained can be a bookkeeping offence (Criminal Code, chapter 30, sections 9–10, kirjanpitorikos), so check the copy before you discard the paper.' },
@@ -174,7 +176,7 @@ export const kuittienSailyttaminen: Guide = {
         { t: 'p', x: 'For Debit Credit clients, usual accounting and tax questions — such as how long to keep a voucher and whether a photo will do as one — are included in the service at no extra cost, in Finnish or Russian. Assignments that require separate research are charged as extra work.' },
       ],
       faq: [
-        { q: 'Until when must I keep my 2026 receipts?', a: 'If the financial year is the calendar year, at least until 31.12.2032. The 2026 financial statements and books are kept until 31.12.2036.' },
+        { q: 'Until when must I keep my 2027 receipts?', a: 'If the financial year is the calendar year, at least until 31.12.2033. The 2027 financial statements and books are kept until 31.12.2037.' },
         { q: 'Can I throw away the paper receipt once I have photographed it?', a: 'Yes, if the photo clearly shows the whole receipt, is attached to the entry and stays unchanged and legible for the entire retention period. If the photo is hard to read, keep the paper.' },
         { q: 'I lost a receipt. Can I still book the expense?', a: 'First ask the seller for a copy. If you cannot get one, write a dated explanation of the purchase and attach the payment details. VAT cannot be deducted without an invoice.' },
       ],
@@ -186,7 +188,7 @@ export const kuittienSailyttaminen: Guide = {
       body: [
         { t: 'h2', x: 'Mitu aastat' },
         { t: 'p', x: 'Soome raamatupidamisseaduse (KPL 2:10 §) järgi säilitatakse majandusaasta aruanne, tegevusaruanne, raamatupidamisregistrid, kontoplaan ning registrite ja materjalide loetelu vähemalt 10 aastat majandusaasta lõpust. Majandusaasta alusdokumente, äritehinguid puudutavat kirjavahetust ja muud raamatupidamismaterjali säilitatakse vähemalt kuus aastat selle aasta lõpust, mil majandusaasta lõppes. Käibemaksuseadus (AVL 209 n §) nõuab sama ostuarvetelt ja müügiarvete koopiatelt: vähemalt kuus aastat selle kalendriaasta järgmise aasta algusest, millesse müük või ost kuulub.' },
-        { t: 'p', x: 'Näide: majandusaasta on kalendriaasta. 2026. aasta tšekki säilitatakse kuni 31.12.2032 ja 2026. aasta aruannet kuni 31.12.2036.' },
+        { t: 'p', x: 'Näide: majandusaasta on kalendriaasta. 2027. aasta tšekki säilitatakse kuni 31.12.2033 ja 2027. aasta aruannet kuni 31.12.2037.' },
         { t: 'h2', x: 'Kas fotost või skaneeringust piisab' },
         { t: 'p', x: 'Seadus paberit ei nõua. Alusdokumente ja muud raamatupidamismaterjali tuleb töödelda ja säilitada nii, et nende sisu saab vaevata vaadata ja vajaduse korral selgel kujul välja printida (KPL 2:7 §). Materjali vormi võib muuta, kui see on vajalik töötlemiseks, edastamiseks või säilitamiseks, tingimusel et sisu ja seos kandega säilivad. Seega võib paberist tšeki asendada foto või skaneeringuga ja originaali ära visata, kui koopia on üle kontrollitud: kogu tšekk on näha, iga rida on loetav, pilt on lisatud õige kande juurde ja seda enam ei muudeta. Pärast majandusaasta aruande koostamist ei tohi dokumendi sisu muuta ega kustutada. Käibemaksuga arvete puhul nõuab seadus lisaks, et päritolu ehtsus ning andmete muutumatus ja loetavus oleks tagatud säilitusaja lõpuni (AVL 209 g §).' },
         { t: 'note', x: 'Hoidke paberist originaal alles, kui koopia ei suuda kõike edasi anda – näiteks allkirjastatud või templiga originaal, mis ise on tõendiks. Materjali hävitamine nii, et ettevõtte tegevusest ei ole võimalik saada õiget pilti, võib olla raamatupidamiskuritegu (Soome karistusseadustik, rikoslaki 30. peatükk 9–10 §, kirjanpitorikos), seega kontrollige koopia enne paberi äraviskamist üle.' },
@@ -211,7 +213,7 @@ export const kuittienSailyttaminen: Guide = {
         { t: 'p', x: 'Debit Crediti klientide tavapärased raamatupidamis- ja maksuküsimused, näiteks kui kaua dokumenti säilitada ja kas foto sobib alusdokumendiks, kuuluvad teenuse sisse lisatasuta; eraldi uurimist vajavad ülesanded on tasulised lisatööd. Raamatupidaja suhtleb soome ja vene keeles.' },
       ],
       faq: [
-        { q: 'Kui kaua tuleb 2026. aasta tšekke säilitada?', a: 'Kui majandusaasta on kalendriaasta, vähemalt kuni 31.12.2032. 2026. aasta aruanne ja registrid säilitatakse kuni 31.12.2036.' },
+        { q: 'Kui kaua tuleb 2027. aasta tšekke säilitada?', a: 'Kui majandusaasta on kalendriaasta, vähemalt kuni 31.12.2033. 2027. aasta aruanne ja registrid säilitatakse kuni 31.12.2037.' },
         { q: 'Kas võin paberist tšeki ära visata, kui olen selle pildistanud?', a: 'Võite, kui fotol on kogu tšekk selgelt näha, foto on lisatud kande juurde ning jääb kogu säilitusaja muutmata ja loetavaks. Kui fotost ei saa aru, hoidke paber alles.' },
         { q: 'Tšekk kadus. Kas kulu saab ikkagi kirjendada?', a: 'Küsige esmalt müüjalt koopiat. Kui seda ei saa, koostage ostu kohta dateeritud selgitus ja lisage makseandmed. Ilma arveta käibemaksu maha arvata ei saa.' },
       ],
@@ -223,7 +225,7 @@ export const kuittienSailyttaminen: Guide = {
       body: [
         { t: 'h2', x: 'Скільки років зберігати' },
         { t: 'p', x: 'За законом про бухгалтерський облік (KPL 2:10 §) tilinpäätös, звіт про діяльність, бухгалтерські книги, план рахунків і перелік книг та матеріалів зберігають щонайменше 10 років від кінця фінансового року. Документи фінансового року, листування щодо господарських операцій та інші матеріали обліку — щонайменше шість років від кінця того року, в якому закінчився фінансовий рік. Закон про ALV (AVL 209 n §) вимагає того самого для рахунків постачальників і копій власних рахунків: щонайменше шість років від початку року, що настає за календарним роком, до якого належить продаж чи купівля.' },
-        { t: 'p', x: 'Приклад: фінансовий рік збігається з календарним. Чек 2026 року зберігається до 31.12.2032, а tilinpäätös за 2026 рік — до 31.12.2036.' },
+        { t: 'p', x: 'Приклад: фінансовий рік збігається з календарним. Чек 2027 року зберігається до 31.12.2033, а tilinpäätös за 2027 рік — до 31.12.2037.' },
         { t: 'h2', x: 'Чи вистачить фото або скану' },
         { t: 'p', x: 'Папір закон не вимагає. Документи та інші матеріали обліку треба обробляти й зберігати так, щоб їхній зміст можна було без труднощів переглянути і за потреби роздрукувати у зрозумілому вигляді (KPL 2:7 §). Форму матеріалу можна змінювати, якщо це потрібно для обробки, передачі чи зберігання, — за умови, що зміст і зв’язок документа з проводкою зберігаються. Тож паперовий чек можна замінити фото або сканом і викинути оригінал після перевірки копії: видно весь чек, читається кожен рядок, зображення прив’язане до потрібної проводки і більше не змінюється. Після складання tilinpäätös зміст документа змінювати чи видаляти не можна. Для рахунків з ALV закон окремо вимагає забезпечити справжність походження, незмінність і читабельність даних до кінця строку зберігання (AVL 209 g §).' },
         { t: 'note', x: 'Паперовий оригінал збережіть, якщо копія не може передати всього, — наприклад, підписаний або проштампований оригінал, який сам є доказом. Знищення матеріалів, через яке неможливо отримати правильне уявлення про діяльність фірми, може бути злочином у сфері обліку (rikoslaki 30 luku 9–10 §, kirjanpitorikos), тому перевіряйте копію, перш ніж викинути папір.' },
@@ -248,7 +250,7 @@ export const kuittienSailyttaminen: Guide = {
         { t: 'p', x: 'Для клієнтів Debit Credit поточні питання з бухгалтерії та податків — наприклад, скільки зберігати документ і чи підійде фото замість чека — входять в обслуговування без доплати, фінською або російською. Завдання, що потребують окремого вивчення, оплачуються як додаткова робота.' },
       ],
       faq: [
-        { q: 'До якого числа зберігати чеки 2026 року?', a: 'Якщо фінансовий рік збігається з календарним — щонайменше до 31.12.2032. Tilinpäätös і книги за 2026 рік — до 31.12.2036.' },
+        { q: 'До якого числа зберігати чеки 2027 року?', a: 'Якщо фінансовий рік збігається з календарним — щонайменше до 31.12.2033. Tilinpäätös і книги за 2027 рік — до 31.12.2037.' },
         { q: 'Чи можна викинути паперовий чек, якщо я його сфотографував?', a: 'Так, якщо на знімку чітко видно весь чек, він прив’язаний до проводки й лишається незмінним і читабельним весь строк зберігання. Якщо знімок нерозбірливий, збережіть папір.' },
         { q: 'Чек загубився. Чи можна все одно провести витрату?', a: 'Спершу попросіть копію в продавця. Якщо її не отримати, складіть датоване пояснення щодо покупки й додайте дані про оплату. Відрахувати ALV без рахунку не можна.' },
       ],

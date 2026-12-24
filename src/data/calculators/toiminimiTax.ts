@@ -1,65 +1,67 @@
-// Estimate of a sole trader's (toiminimi) 2026 income taxes and YEL contributions.
+// Estimate of a sole trader's (toiminimi) 2027 income taxes and YEL contributions.
 //
-// Parameters verified 23 Sep 2026, verbatim, against primary sources:
-// - vero.fi "Ansiotulot" (state income tax schedule 2026): 0–22 000 → 0,00 + 12,64 %;
-//   22 000–32 600 → 2 780,80 + 19,00 %; 32 600–40 100 → 4 794,80 + 30,25 %;
-//   40 100–52 100 → 7 063,55 + 33,25 %; 52 100– → 11 053,55 + 37,50 %.
-// - Verohallinnon päätös VH/5046/00.01.00/2025 (20.11.2025), laskentaperusteet 2026:
-//   yrittäjävähennys "viiden prosentin suuruisena"; perusvähennys "4 265 euroa pienennettynä
-//   18 prosentilla tämän ylimenevästä tulosta", in BOTH state and municipal taxation (vero.fi
-//   syventävä ohje 49038: "Valtionverotuksen ja kunnallisverotuksen veropohjat on yhtenäistetty
-//   1.1.2023 alkaen ja vähennykset lasketaan sekä valtion- että kunnallisverotuksessa samalla
-//   tavalla"; "Ennen perusvähennystä tehdään kaikki muut vähennykset"; the 2026 changes page still
-//   calls it "kunnallisverotuksen perusvähennys" — legacy wording, corrected after review 23.9.2026);
-//   työtulovähennys "18,0 prosenttia", "enimmäismäärä ... 3 430 euroa", "puhtaan ansiotulon
-//   ylittäessä 35 000 euroa vähennyksen määrä pienenee 2,00 prosentilla ... 50 550 euroon saakka",
-//   deducted from state tax first, the excess "kunnallisverosta, sairausvakuutuksen
-//   sairaanhoitomaksusta ja kirkollisverosta näiden verojen suhteessa" (also TVL 125 §);
-//   sairaanhoitomaksu "(1,10 %)", for YEL-insured the YEL income replaces business income in its
-//   base; päivärahamaksu "(0,88 %)", not levied "jos vuotuisen palkka- ja yrittäjätulon
-//   yhteismäärä alittaa 17 255 euroa"; "YEL-vakuutetulle 18–68-vuotiaalle ... korotettu
-//   päivärahamaksu ... (0,23 %) ... YEL-työtulosta"; päivärahamaksu "vähennetään puhtaasta
-//   ansiotulosta" (so puhdas ansiotulo is taken BEFORE it — TVL 30 § and 96 §); yleisradiovero
-//   "2,5 prosenttia ... puhtaiden ansio- ja pääomatulojen yhteismäärän tai sitä suuremman YEL- ... työtulon ... 15 150 euroa ylittävästä osasta",
-//   "enintään 160 euroa". Ansiotulovähennys was repealed from 1.1.2025.
-// - Kuntien ja seurakuntien tuloveroprosentit 2026 (VH/6585/00.01.00/2025): "kuntien
+// Updated for 2027 (verified 2026-12-24), verbatim, against primary sources:
+// - Laki vuoden 2027 tuloveroasteikosta (1298/2026, 21.12.2026), same table on vero.fi "Ansiotulot":
+//   0–22 700 → 0,00 + 12,64 %; 22 700–33 600 → 2 869,28 + 19,00 %; 33 600–41 400 → 4 940,28 +
+//   30,25 %; 41 400–53 800 → 7 299,78 + 33,25 %; 53 800– → 11 422,78 + 37,50 %.
+// - Laki tuloverolain muuttamisesta (1299/2026, 21.12.2026; first applied to tax year 2027):
+//   30 a § "yrittäjävähennyksenä 5,5 prosenttia"; 106 § perusvähennys "4 400 euroa", reduced by
+//   "18 prosentilla yli menevän tulon määrästä"; 125 § työtulovähennys "18 prosenttia",
+//   "enimmäismäärä on kuitenkin 3 660 euroa. Verovelvollisen puhtaan ansiotulon ylittäessä
+//   38 000 euroa vähennyksen määrä pienenee 2 prosentilla ... 58 250 euroon saakka".
+// - Verohallinnon päätös VH/4933/00.01.00/2026 (19.11.2026), laskentaperusteet 2027 — same figures
+//   and the calculation order: the work income deduction is made from state tax first, the excess
+//   "kunnallisverosta, sairausvakuutuksen sairaanhoitomaksusta ja kirkollisverosta näiden verojen
+//   suhteessa"; for YEL-insured the YEL income replaces business income in the sairaanhoitomaksu
+//   base; päivärahamaksu "vähennetään puhtaasta ansiotulosta" (so puhdas ansiotulo is taken BEFORE
+//   it — TVL 30 § and 96 §); "Perusvähennys lasketaan viimeisenä"; yleisradiovero "2,5 prosenttia
+//   verovelvollisen puhtaiden ansio- ja pääomatulojen yhteismäärän tai sitä suuremman YEL- ...
+//   -työtulon yhteismäärän 15 150 euroa ylittävästä osasta", "enintään 160 euroa".
+//   Taxable income is the same in state and municipal taxation (tax bases unified 1.1.2023).
+// - Valtioneuvoston asetus 1044/2026: sairaanhoitomaksu "1,11 prosenttia"; päivärahamaksu "0,82
+//   prosenttia", not levied if palkka- ja yrittäjätulo "alittaa 17 870 euroa"; yrittäjän
+//   lisärahoitusosuus "0,19 prosenttia" of YEL income — levied below the threshold too (vero.fi
+//   syventävä ohje 338472: "peritään YEL-vakuutetulta yrittäjältä, vaikka tämän yrittäjätulosta ei
+//   tulojen määrän takia muutoin määrättäisi päivärahamaksua").
+// - Kuntien ja seurakuntien tuloveroprosentit 2027 (VH/5774/00.01.00/2026, 18.11.2026): "kuntien
 //   keskimääräinen tuloveroprosentti on 7,60".
-// - Eläketurvakeskus "Työeläkemaksut vuonna 2026": YEL 24,4 % for all age groups;
-//   "Aloittavan yrittäjän alennus on 22 prosenttia maksusta neljä vuotta". Varma "YEL in 2026":
-//   minimum YEL income "EUR 9,423.09", upper limit "EUR 214,000.00".
+// - STM:n asetus 1055/2026: YEL "työeläkevakuutusmaksuprosentti on 24,40 vuonna 2027". Starter
+//   discount: YEL 115 § "78 prosenttia ... 48 ensimmäiseltä kuukaudelta" (= 22 %).
+// - Varma "Sosiaalivakuutusmaksut ja rajamäärät 2027": "YEL-työtulon alaraja 9 758,84 €/v",
+//   "YEL-työtulon yläraja 221 625 €/v" (= YEL base amounts 5 504,14 € and 125 000 € × 1,773).
 //
 // Simplifications (stated on the page): no other income, no capital-income share (net assets 0),
 // YEL contributions deducted in the business result, age 18–64, no children, full tax year in
 // mainland Finland (Åland has its own scale, basic deduction and media fee), no other deductions.
 
-export const TAX_2026 = {
+export const TAX_PARAMS = {
   stateScale: [
     // [lower limit €, tax at the lower limit €, marginal rate]
     [0, 0, 0.1264],
-    [22000, 2780.8, 0.19],
-    [32600, 4794.8, 0.3025],
-    [40100, 7063.55, 0.3325],
-    [52100, 11053.55, 0.375],
+    [22700, 2869.28, 0.19],
+    [33600, 4940.28, 0.3025],
+    [41400, 7299.78, 0.3325],
+    [53800, 11422.78, 0.375],
   ] as const,
-  entrepreneurDeductionRate: 0.05,
-  basicDeductionMax: 4265,
+  entrepreneurDeductionRate: 0.055,
+  basicDeductionMax: 4400,
   basicDeductionTaper: 0.18,
   workDeductionRate: 0.18,
-  workDeductionMax: 3430,
-  workDeductionTaperFrom: 35000,
-  workDeductionTaperTo: 50550,
+  workDeductionMax: 3660,
+  workDeductionTaperFrom: 38000,
+  workDeductionTaperTo: 58250,
   workDeductionTaperRate: 0.02,
-  healthCareRate: 0.011,
-  dailyAllowanceRate: 0.0088,
-  dailyAllowanceYelExtraRate: 0.0023,
-  dailyAllowanceThreshold: 17255,
+  healthCareRate: 0.0111,
+  dailyAllowanceRate: 0.0082,
+  dailyAllowanceYelExtraRate: 0.0019,
+  dailyAllowanceThreshold: 17870,
   yleRate: 0.025,
   yleThreshold: 15150,
   yleMax: 160,
   yelRate: 0.244,
   yelStarterDiscount: 0.22,
-  yelMinIncome: 9423.09,
-  yelMaxIncome: 214000,
+  yelMinIncome: 9758.84,
+  yelMaxIncome: 221625,
   averageMunicipalRate: 7.6,
 } as const;
 
@@ -103,22 +105,22 @@ export interface ToiminimiTaxResult {
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 const num = (x: number) => (Number.isFinite(x) ? x : 0);
 
-export function stateTax2026(taxable: number): number {
+export function stateIncomeTax(taxable: number): number {
   const x = Math.max(0, taxable);
-  let row: readonly number[] = TAX_2026.stateScale[0];
-  for (const r of TAX_2026.stateScale) if (x >= r[0]) row = r;
+  let row: readonly number[] = TAX_PARAMS.stateScale[0];
+  for (const r of TAX_PARAMS.stateScale) if (x >= r[0]) row = r;
   return row[1] + (x - row[0]) * row[2];
 }
 
-export function basicDeduction2026(netEarned: number): number {
+export function basicDeduction(netEarned: number): number {
   const x = Math.max(0, netEarned);
-  const max = TAX_2026.basicDeductionMax;
+  const max = TAX_PARAMS.basicDeductionMax;
   if (x <= max) return x;
-  return Math.max(0, max - TAX_2026.basicDeductionTaper * (x - max));
+  return Math.max(0, max - TAX_PARAMS.basicDeductionTaper * (x - max));
 }
 
-export function calculateToiminimiTax2026(raw: ToiminimiTaxInput): ToiminimiTaxResult {
-  const T = TAX_2026;
+export function calculateToiminimiTax(raw: ToiminimiTaxInput): ToiminimiTaxResult {
+  const T = TAX_PARAMS;
   const profit = Math.max(0, num(raw.profit));
   const yelIncome = clamp(num(raw.yelIncome), 0, T.yelMaxIncome);
   const municipalRate = clamp(num(raw.municipalRate), 0, 15) / 100;
@@ -128,7 +130,7 @@ export function calculateToiminimiTax2026(raw: ToiminimiTaxInput): ToiminimiTaxR
   const yelInsured = yelIncome >= T.yelMinIncome;
   const yel = yelInsured ? yelIncome * T.yelRate * (raw.starter ? 1 - T.yelStarterDiscount : 1) : 0;
 
-  // YEL deducted in the business result; 5 % entrepreneur deduction; all earned income (net assets 0).
+  // YEL deducted in the business result; 5,5 % entrepreneur deduction; all earned income (net assets 0).
   const businessIncome = Math.max(0, profit - yel);
   const entrepreneurDeduction = businessIncome * T.entrepreneurDeductionRate;
   const earnedIncome = businessIncome - entrepreneurDeduction;
@@ -141,15 +143,15 @@ export function calculateToiminimiTax2026(raw: ToiminimiTaxInput): ToiminimiTaxR
   // State and municipal taxation use the same taxable income (tax bases unified 1.1.2023).
   const netEarnedIncome = earnedIncome;
   const afterDeductions = Math.max(0, netEarnedIncome - dailyAllowance);
-  const taxableIncome = Math.max(0, afterDeductions - basicDeduction2026(afterDeductions));
+  const taxableIncome = Math.max(0, afterDeductions - basicDeduction(afterDeductions));
 
-  const stateBefore = stateTax2026(taxableIncome);
+  const stateBefore = stateIncomeTax(taxableIncome);
   let municipalTax = taxableIncome * municipalRate;
   let churchTax = taxableIncome * churchRate;
 
   // Health care contribution: YEL income replaces the business income in its base.
   const healthBase = yelInsured ? Math.max(0, yelIncome - dailyAllowance) : afterDeductions;
-  let healthCare = Math.max(0, healthBase - basicDeduction2026(healthBase)) * T.healthCareRate;
+  let healthCare = Math.max(0, healthBase - basicDeduction(healthBase)) * T.healthCareRate;
 
   // Work income deduction: state tax first, the excess from municipal tax, health care and church tax.
   const taper = clamp(netEarnedIncome - T.workDeductionTaperFrom, 0, T.workDeductionTaperTo - T.workDeductionTaperFrom);

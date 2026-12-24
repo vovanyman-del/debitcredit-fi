@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand';
 import '../signature/servicesCalculator.css';
 import { keepAmountsTogether as keep } from '../data/guides/types';
 import { getGuide } from '../data/guideCards';
-import { calculateToiminimiTax2026, TAX_2026 } from '../data/calculators/toiminimiTax2026';
+import { calculateToiminimiTax, TAX_PARAMS } from '../data/calculators/toiminimiTax';
 
 // Formatting is done by hand, not with Intl: the prerendered HTML and the browser must produce
 // byte-identical strings, otherwise hydration mismatches (ICU versions differ in spaces).
@@ -39,10 +39,10 @@ function parseNumber(s: string, locale: Locale): number {
 }
 
 const SOURCES = {
-  taxBases: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/',
+  taxBases: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/',
   scale: 'https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/tulot/ansiotulot/',
-  municipal: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2026/',
-  yel: 'https://www.etk.fi/ajankohtaista/tyoelakemaksut-vuonna-2026/',
+  municipal: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/',
+  yel: 'https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1055',
 };
 
 export default function ToiminimiCalculatorPage() {
@@ -53,11 +53,11 @@ export default function ToiminimiCalculatorPage() {
   const [profit, setProfit] = useState('40000');
   const [yelIncome, setYelIncome] = useState('20000');
   const [starter, setStarter] = useState(true);
-  const [municipal, setMunicipal] = useState(decimal(TAX_2026.averageMunicipalRate));
+  const [municipal, setMunicipal] = useState(decimal(TAX_PARAMS.averageMunicipalRate));
   const [church, setChurch] = useState('0');
 
   const r = useMemo(
-    () => calculateToiminimiTax2026({
+    () => calculateToiminimiTax({
       profit: parseNumber(profit, locale),
       yelIncome: parseNumber(yelIncome, locale),
       starter,

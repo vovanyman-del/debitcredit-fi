@@ -23,21 +23,27 @@ import type { Guide } from './types';
 //   antamat ilmoitukset katsotaan yhdeksi ilmoituskokonaisuudeksi"; Esimerkki 1 "30 päivää myöhässä ...
 //   30 × 3 euroa eli 90 euroa"; over 45 days "lisätään 1 prosentti myöhässä ilmoitetun veronalaisen
 //   suorituksen määrästä"; max "15 135 euroa".
-// - Example dates checked against the 2026 calendar: Fri 30.1., Wed 4.2., Thu 5.2., Thu 12.2.
+// Updated for 2027 (verified 2026-12-24): Tulotietojen ilmoittaminen: seuraamusmaksut, new version
+//   VH/6474/05.00.00/2026, antopäivä 14.12.2026, voimassa 1.1.2027 – (SRC.penaltyFi): "maksupäivää seuraavan
+//   kalenterikuukauden kahdeksannen päivän jälkeen"; "enintään 45 päivän ajan eli enintään 135 euroa";
+//   "Päiväkohtaiseen osaan lisätään 1 prosentti myöhässä ilmoitetun veronalaisen suorituksen määrästä";
+//   "enintään 15 135 euroa" — unchanged. The EN page of the new version says "The instructions are being
+//   updated" and links to the previous English version.
+// - Example dates checked against the 2027 calendar: Fri 29.1., Wed 3.2., Fri 5.2., Fri 12.2.
 const VERO = 'https://www.vero.fi';
 
 const SRC = {
   reportFi: `${VERO}/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/nain-ilmoitat-palkat-ja-tyonantajasuoritukset/`,
   reportEn: `${VERO}/en/businesses-and-corporations/taxes-and-charges/being-an-employer/how-to-report-wages-and-employers-contributions/`,
-  penaltyFi: `${VERO}/tulorekisteri/yritykset-ja-organisaatiot/yksityiskohtaiset-tulorekisterin-ohjeet/71401/tulotietojen-ilmoittaminen-seuraamusmaksut9/`,
-  penaltyEn: `${VERO}/en/incomes-register/companies-and-organisations/detailed-guidance/71401/reporting-income-data-penalty-fees8/`,
+  penaltyFi: `${VERO}/tulorekisteri/yritykset-ja-organisaatiot/yksityiskohtaiset-tulorekisterin-ohjeet/71401/tulotietojen-ilmoittaminen-seuraamusmaksut10/`,
+  penaltyEn: `${VERO}/en/incomes-register/companies-and-organisations/detailed-guidance/71401/reporting-income-data-penalty-fees9/`,
   ovml: 'https://www.finlex.fi/fi/lainsaadanto/2016/768',
 };
 
 export const palkkailmoitusTulorekisteriin: Guide = {
   slug: 'palkkailmoitus-tulorekisteriin',
   datePublished: '2026-11-18',
-  dateModified: '2026-11-18',
+  dateModified: '2027-01-01',
   content: {
     ru: {
       title: 'Когда подавать сведения о зарплате в налоговую: сроки Tulorekisteri',
@@ -51,14 +57,14 @@ export const palkkailmoitusTulorekisteriin: Guide = {
           'Оплата — удержанный налог (ennakonpidätys) и взнос работодателя платят в OmaVero до 12-го числа месяца, следующего за месяцем выплаты. Если 12-е не банковский день, срок переносится на следующий банковский день.',
         ] },
         { t: 'h2', x: 'Пример' },
-        { t: 'p', x: 'Зарплату выплатили в пятницу 30.1.2026. Отчёт о зарплате нужно подать до среды 4.2, отчёт работодателя за январь — до четверга 5.2, а налог и взнос за январь оплатить до четверга 12.2.' },
+        { t: 'p', x: 'Зарплату выплатили в пятницу 29.1.2027. Отчёт о зарплате нужно подать до среды 3.2, отчёт работодателя за январь — до пятницы 5.2, а налог и взнос за январь оплатить до пятницы 12.2.' },
         { t: 'h2', x: 'Что будет, если опоздать' },
         { t: 'p', x: 'Штраф за опоздание (myöhästymismaksu) назначают, если сведения о выплатах пришли позже 8-го числа месяца, следующего за месяцем выплаты. Штраф — 3 € за каждый день после этого срока, но не больше чем за 45 дней, то есть до 135 €. При опоздании больше чем на 45 дней к 135 € добавляется 1 % от суммы зарплаты, поданной с опозданием. Все отчёты одного месяца считаются одним целым. Пример из инструкции налоговой: опоздание на 30 дней — 30 × 3 € = 90 €.' },
         { t: 'p', x: 'Если отчётов нет совсем, налоговая присылает письмо, а затем сама оценивает зарплаты и назначает налоги с надбавкой (veronkorotus). Когда недостающие отчёты поданы, оценку и надбавку снимают.' },
         { t: 'note', x: 'Если фирма записана в реестр работодателей, отчёт работодателя подают каждый месяц, даже когда зарплату не платили: с отметкой «Ei palkanmaksua». Как считать саму зарплату и взносы, мы разбираем в гидах о расчёте зарплаты и о первом работнике.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
-          { label: 'Tulorekisteri: Tulotietojen ilmoittaminen – seuraamusmaksut (2026)', href: SRC.penaltyFi },
+          { label: 'Tulorekisteri: Tulotietojen ilmoittaminen – seuraamusmaksut (2027)', href: SRC.penaltyFi },
           { label: 'Finlex: Laki oma-aloitteisten verojen verotusmenettelystä 768/2016', href: SRC.ovml },
         ] },
         { t: 'h2', x: 'Вопросы о зарплате — без доплаты' },
@@ -71,8 +77,8 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       ],
     },
     fi: {
-      title: 'Milloin palkat ilmoitetaan tulorekisteriin? Määräajat 2026',
-      description: 'Palkkatietoilmoitus 5 päivän kuluessa maksupäivästä, työnantajan erillisilmoitus seuraavan kuun 5. päivään mennessä ja maksut 12. päivään mennessä. Myöhästymismaksu.',
+      title: 'Milloin palkat ilmoitetaan tulorekisteriin? Määräajat 2027',
+      description: 'Palkkatietoilmoitus 5 päivän kuluessa maksupäivästä, erillisilmoitus seuraavan kuun 5. päivään mennessä ja maksut 12. päivään mennessä. Myöhästymismaksu.',
       lead: 'Jokainen maksettu palkka ilmoitetaan tulorekisteriin 5 kalenteripäivän kuluessa maksupäivästä. Työnantajan erillisilmoitus annetaan palkanmaksukuukautta seuraavan kuukauden 5. päivään mennessä, ja ennakonpidätykset ja työnantajan sairausvakuutusmaksu maksetaan OmaVerossa seuraavan kuukauden 12. päivään mennessä.',
       body: [
         { t: 'h2', x: 'Kolme määräaikaa joka kuukausi' },
@@ -82,14 +88,14 @@ export const palkkailmoitusTulorekisteriin: Guide = {
           'Ennakonpidätykset ja työnantajan sairausvakuutusmaksu maksetaan OmaVerossa palkanmaksukuukautta seuraavan kuukauden 12. päivään mennessä. Jos 12. päivä ei ole pankkipäivä, eräpäivä siirtyy seuraavaan pankkipäivään.',
         ] },
         { t: 'h2', x: 'Esimerkki' },
-        { t: 'p', x: 'Palkka maksetaan perjantaina 30.1.2026. Palkkatietoilmoitus on annettava viimeistään keskiviikkona 4.2., tammikuun erillisilmoitus torstaina 5.2. ja tammikuun ennakonpidätykset ja sairausvakuutusmaksu maksettava torstaina 12.2.' },
+        { t: 'p', x: 'Palkka maksetaan perjantaina 29.1.2027. Palkkatietoilmoitus on annettava viimeistään keskiviikkona 3.2., tammikuun erillisilmoitus perjantaina 5.2. ja tammikuun ennakonpidätykset ja sairausvakuutusmaksu maksettava perjantaina 12.2.' },
         { t: 'h2', x: 'Jos ilmoitus myöhästyy' },
         { t: 'p', x: 'Verohallinto määrää myöhästymismaksun, jos pakolliset tiedot maksetuista suorituksista ilmoitetaan maksupäivää seuraavan kalenterikuukauden 8. päivän jälkeen. Maksu on 3 € päivältä enintään 45 päivän ajalta eli enintään 135 €. Jos kuukauden ensimmäinen ilmoitus myöhästyy yli 45 päivää, lisäksi määrätään 1 % myöhässä ilmoitetusta veronalaisesta suorituksesta. Saman kuukauden ilmoitukset ovat yksi kokonaisuus. Verohallinnon ohjeen esimerkissä 30 päivää myöhässä annetusta ilmoituksesta maksu on 30 × 3 € = 90 €.' },
         { t: 'p', x: 'Jos ilmoituksia ei tule lainkaan, Verohallinto lähettää kirjeen ja sen jälkeen arvioi palkkatiedot ja määrää verot ja veronkorotuksen. Kun puuttuvat ilmoitukset on annettu, arvio ja veronkorotus poistetaan.' },
         { t: 'note', x: 'Työnantajarekisteriin kuuluva työnantaja antaa erillisilmoituksen joka kuukausi, myös silloin kun palkkaa ei ole maksettu (Ei palkanmaksua -tieto). Palkan ja sivukulujen laskemisesta kerromme oppaissa palkanlaskennasta ja ensimmäisestä työntekijästä.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
-          { label: 'Tulorekisteri: Tulotietojen ilmoittaminen – seuraamusmaksut (2026)', href: SRC.penaltyFi },
+          { label: 'Tulorekisteri: Tulotietojen ilmoittaminen – seuraamusmaksut (2027)', href: SRC.penaltyFi },
           { label: 'Finlex: Laki oma-aloitteisten verojen verotusmenettelystä 768/2016', href: SRC.ovml },
         ] },
         { t: 'h2', x: 'Kysymykset ilman lisämaksua' },
@@ -102,7 +108,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       ],
     },
     en: {
-      title: 'When to report wages to the Incomes Register: deadlines 2026',
+      title: 'When to report wages to the Incomes Register: deadlines 2027',
       description: 'Earnings payment report within 5 days of payday, employer’s separate report by the 5th of the next month, payment by the 12th. Late-filing penalty explained.',
       lead: 'Every wage payment is reported to the Incomes Register within 5 calendar days of the payment date. The employer’s separate report is due by the 5th of the month after the payment month, and withholding tax and the employer’s health insurance contribution are paid in MyTax (OmaVero) by the 12th of that month.',
       body: [
@@ -112,7 +118,7 @@ export const palkkailmoitusTulorekisteriin: Guide = {
           'Employer’s separate report: by the 5th of the month after the payment month.',
           'Payment: by the 12th of the month after the payment month; if the 12th is not a banking day, the next banking day.',
         ] },
-        { t: 'p', x: 'Example: wages paid on Friday 30 January 2026. Report by Wednesday 4 February, separate report by Thursday 5 February, payment by Thursday 12 February.' },
+        { t: 'p', x: 'Example: wages paid on Friday 29 January 2027. Report by Wednesday 3 February, separate report by Friday 5 February, payment by Friday 12 February.' },
         { t: 'h2', x: 'Late reports' },
         { t: 'p', x: 'A late-filing penalty is imposed if the data is reported after the 8th day of the month following the payment date: €3 per day for up to 45 days (max €135), plus 1 % of the late-reported payments if the first report of the month is more than 45 days late.' },
         { t: 'links', items: [
@@ -130,11 +136,11 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       description: 'Palgateade 5 päeva jooksul pärast väljamakset, tööandja eraldi teade järgmise kuu 5. kuupäevaks ja maksed 12. kuupäevaks. Hilinemistasu.',
       lead: 'Iga makstud palk teatatakse Tulorekisterisse 5 kalendripäeva jooksul maksepäevast. Tööandja eraldi teade (työnantajan erillisilmoitus) esitatakse väljamaksekuule järgneva kuu 5. kuupäevaks ning kinnipeetud maks ja tööandja ravikindlustusmakse tasutakse OmaVeros sama kuu 12. kuupäevaks.',
       body: [
-        { t: 'p', x: 'Näide: palk makstakse reedel 30.1.2026. Palgateade kolmapäevaks 4.2., eraldi teade neljapäevaks 5.2. ja maksed neljapäevaks 12.2.' },
+        { t: 'p', x: 'Näide: palk makstakse reedel 29.1.2027. Palgateade kolmapäevaks 3.2., eraldi teade reedeks 5.2. ja maksed reedeks 12.2.' },
         { t: 'p', x: 'Hilinemistasu määratakse, kui andmed esitatakse pärast maksepäevale järgneva kuu 8. kuupäeva: 3 € päevas kuni 45 päeva (kuni 135 €). Üle 45 päeva hilinemisel lisandub 1 % hilinenult teatatud summast.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
-          { label: 'Tulorekisteri: seuraamusmaksut (2026)', href: SRC.penaltyFi },
+          { label: 'Tulorekisteri: seuraamusmaksut (2027)', href: SRC.penaltyFi },
         ] },
         { t: 'p', x: 'Debit Crediti kliendid saavad sellistele küsimustele vastuse ilma lisatasuta; raamatupidaja suhtleb soome ja vene keeles.' },
       ],
@@ -143,15 +149,15 @@ export const palkkailmoitusTulorekisteriin: Guide = {
       ],
     },
     uk: {
-      title: 'Коли подавати відомості про зарплату до Tulorekisteri: строки 2026',
+      title: 'Коли подавати відомості про зарплату до Tulorekisteri: строки 2027',
       description: 'Звіт про зарплату — протягом 5 днів після виплати, звіт роботодавця — до 5-го числа, податки — до 12-го. Що буде в разі запізнення.',
       lead: 'Відомості про кожну виплачену зарплату подають до реєстру доходів Tulorekisteri протягом 5 календарних днів після дня виплати. Звіт роботодавця (työnantajan erillisilmoitus) подають до 5-го числа наступного місяця, а утриманий податок і внесок роботодавця сплачують в OmaVero до 12-го числа наступного місяця.',
       body: [
-        { t: 'p', x: 'Приклад: зарплату виплатили в пʼятницю 30.1.2026. Звіт про зарплату — до середи 4.2, звіт роботодавця — до четверга 5.2, оплата — до четверга 12.2.' },
+        { t: 'p', x: 'Приклад: зарплату виплатили в пʼятницю 29.1.2027. Звіт про зарплату — до середи 3.2, звіт роботодавця — до пʼятниці 5.2, оплата — до пʼятниці 12.2.' },
         { t: 'p', x: 'Штраф за запізнення призначають, якщо відомості надійшли після 8-го числа місяця, наступного за місяцем виплати: 3 € за день, не більше 45 днів (до 135 €). Якщо запізнення понад 45 днів, додається 1 % від суми, поданої із запізненням.' },
         { t: 'links', items: [
           { label: 'Vero: Näin ilmoitat palkat ja työnantajasuoritukset', href: SRC.reportFi },
-          { label: 'Tulorekisteri: seuraamusmaksut (2026)', href: SRC.penaltyFi },
+          { label: 'Tulorekisteri: seuraamusmaksut (2027)', href: SRC.penaltyFi },
         ] },
         { t: 'p', x: 'Клієнтам Debit Credit бухгалтер відповідає на такі питання без доплати, фінською або російською.' },
       ],
