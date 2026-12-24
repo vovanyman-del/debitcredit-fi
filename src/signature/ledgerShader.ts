@@ -9,6 +9,7 @@ uniform vec4 view; // aspect ratio, clock, x and y orbit
 uniform vec4 flow; // leaf count, page, scroll, portrait
 uniform vec4 roll; // turn, light, selected document, inspection stage
 uniform float reveal;
+uniform float drawn; // the leaf that was picked from the stack
 uniform vec2 fx;
 ${riffleGLSL}
 out vec3 pos;
@@ -19,6 +20,8 @@ out vec2 sheetUV;
 flat out float separation;
 flat out float side;
 flat out vec2 printInfo;
+out vec2 frame;
+flat out vec4 opened;
 mat2 rot(float a){float c=cos(a), s=sin(a);return mat2(c,s,-s,c);}
 
 ${stockGLSL}
@@ -51,7 +54,7 @@ vec3 leaf(vec2 uv, float k) {
 }
 void main(){
   float k=float(gl_InstanceID)/(flow.x-1.);
-  float activeLeaf=float(gl_InstanceID==0);
+  float activeLeaf=float(gl_InstanceID==int(drawn+.5));
   float kind=mod(float(gl_InstanceID)+floor(roll.x+.5),3.);
   if(gl_InstanceID==28)kind=1.;
   if(gl_InstanceID==43)kind=2.;
@@ -95,4 +98,8 @@ void main(){
   pos=mix(p,openPage,lift);
   normal=mix(normal,normalize(vec3(-.14*st.x,.092*st.y,1.)),lift);
   gl_Position=mix(base,openPos,lift);
+  // Clear the neighbouring sheets first, then travel to the reader.
+  gl_Position.z=mix(base.z/base.w,openPos.z/openPos.w,min(1.,lift*6.))*gl_Position.w;
+  frame=gl_Position.xy/gl_Position.w;
+  opened=vec4(target,vec2(width*1.12/view.x,.556)*h/depth);
 }`;

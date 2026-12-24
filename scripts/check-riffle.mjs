@@ -7,13 +7,14 @@ const host=process.env.HOST||'http://127.0.0.1:'+(process.env.PORT||4173);
 function capture(selector) {
   const impl=WebGL2RenderingContext.prototype;
   const {getUniformLocation,uniform4f,drawElementsInstanced}=impl;
-  const tagged=new WeakSet(), stamp=new WeakMap(), rolls=new WeakSet();
+  const tagged=new WeakSet(), stamp=new WeakMap(), rolls=new WeakSet(), scenes=new WeakSet();
   window.maxRoll=0;
   window.trace=[];
   impl.getUniformLocation=function(program,key) {
     const loc=getUniformLocation.call(this,program,key);
     if(key==='riffle' && loc)tagged.add(loc);
     if(key==='roll' && loc)rolls.add(loc);
+    if(key==='focal' && loc)scenes.add(program);
     return loc;
   };
   impl.uniform4f=function(loc,x,y,z,w) {
@@ -23,7 +24,8 @@ function capture(selector) {
   };
   impl.drawElementsInstanced=function(...args) {
     const result=drawElementsInstanced.apply(this,args);
-    if(this.canvas.matches(selector)&&this.getParameter(this.DRAW_FRAMEBUFFER_BINDING)===null) {
+    // The visible pass is the one with a focal distance. It is resolved through lens.ts.
+    if(this.canvas.matches(selector)&&scenes.has(this.getParameter(this.CURRENT_PROGRAM))) {
       window.trace.push({p:stamp.get(this)||null,t:performance.now()});
     }
     return result;
@@ -93,7 +95,7 @@ async function run(browser,engine,home) {
   if(home) {
     await reset();await move(center,4);await requireRiffle('before click');
     await page.mouse.click(...center);
-    await page.locator('.folio-hero[data-face="0"][data-step="0"] .paper-story').waitFor();
+    await page.locator('.folio-hero[data-step="0"] .paper-story').waitFor();
     await settle('click');
     await page.locator('.inspect-print').click();
     await page.locator('dialog.print-view[open] .proof').waitFor();

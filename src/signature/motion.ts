@@ -3,6 +3,9 @@ import { createDocuments } from './documents';
 
 type Update = (available: boolean, playing: boolean) => void;
 const faceOf=(n:number)=>((Math.round(n)%3)+3)%3;
+// Two sheets show their printed heads in the natural gaps of the stack.
+const heads=[0,28,43];
+const kindOf=(leaf:number,turn:number)=>leaf===28?1:leaf===43?2:faceOf(leaf+Math.floor(turn+.5));
 
 export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, state: Update,
   choose:(index:number)=>void, open:()=>void) {
@@ -15,7 +18,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   let turn=0, goal=0, orbit=0, tilt=0, targetOrbit=0, targetTilt=0;
   let phase=-1,kind=0,pull=0,scan=0,flip=0;
   const riffle=new Riffle();
-  let pendingTap=false, attempted=false;
+  let pendingTap=false, picked=false, attempted=false;
   let width=0, height=0;
   let drag:{id:number;left:number;top:number;base:number;travel:number}|null=null;
   function showStill(){
@@ -102,8 +105,12 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   }
   function updateSheet(step:number,type:number){
     const changing=kind!==type;
+    // The sheet that was clicked leaves the stack where it is.
+    const taken=picked;
+    picked=false;
+    if(!taken&&phase<0&&step>=0)renderer?.lift(heads[type]);
     if(phase>=0&&step>=0&&(changing||phase===2||step===2))flip=.85;
-    if(changing || step>=0){
+    if(!taken && (changing || step>=0)){
       goTo(type);
       if(step>=0)turn=goal;
     }
@@ -166,7 +173,6 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   function down(e:PointerEvent){
     if(phase>=0||drag||!e.isPrimary||e.button!==0)return;
     pendingTap=false;
-    riffle.release();
     goal=turn;
     drag={id:e.pointerId,left:e.clientX,top:e.clientY,base:turn,travel:0};
     canvas.setPointerCapture(e.pointerId);
@@ -181,20 +187,30 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(e.type==='pointerup'&&Math.abs(dx)>32&&Math.abs(goal-active.base)<.51)goal=Math.round(active.base)-Math.sign(dx);
     // A quick tap can land before the previous swipe finishes turning.
     // Open the selected face, even when the visible angle is still catching up.
-    goal=tap||pullUp ? kind : Math.round(goal);
+    goal=pullUp&&!tap ? kind : Math.round(goal);
     targetTilt=0;
     if(!renderer||!running||tap||pullUp)turn=goal;
-    announce(faceOf(goal));
+    if(!tap)announce(faceOf(goal));
     schedule();
-    riffle.release();
+    // Keep the leaves parted until the click has read the sheet under it.
+    if(!tap)riffle.release();
     // WebKit can dispatch a compatibility click onto a newly mounted zoom
     // button if the story opens on pointerup. Finish a tap on click instead.
     pendingTap=tap;
     if(pullUp&&!tap)open();
   }
-  function click(){
+  function click(e:MouseEvent){
     if(!pendingTap||phase>=0)return;
     pendingTap=false;
+    const box=canvas.getBoundingClientRect();
+    const leaf=renderer?.at((e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height)??-1;
+    riffle.release();
+    if(leaf>=0){
+      renderer!.lift(leaf);
+      pull=0;
+      picked=true;
+      announce(kindOf(leaf,turn));
+    }else if(!matchMedia('(pointer:coarse)').matches)return;
     open();
   }
   function leave(){

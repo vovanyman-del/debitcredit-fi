@@ -134,6 +134,8 @@ uniform vec4 flow;
 ${close?"#define LOOP_SPINE":""}
 ${riffleGLSL}
 flat out vec2 printInfo;
+out vec2 frame;
+flat out vec4 opened;
 out vec3 pos;
 out vec3 normal;
 out vec3 edge;
@@ -174,5 +176,7 @@ void main() {
   float scale=${({crown:'.524',rhythm:'.536',pulse:'.473',iris:'.467',binding:'.53',dial:'.478',bridge:'.535',spring:'.555'})[name]}*clamp(view.x,1.,1.83);
   vec2 perspective=(p.xy+vec2(.142,-.045)*w)*scale/vec2(view.x,1.);
   gl_Position=vec4(perspective,-p.z*.24,w);
+  frame=vec2(0.);
+  opened=vec4(0.);
 }`;
 }
