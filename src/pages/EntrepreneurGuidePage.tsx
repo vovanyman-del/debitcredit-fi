@@ -43,8 +43,7 @@ export default function EntrepreneurGuidePage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.nav.guide} title={t.guide.title} subtitle={t.guide.subtitle}
-        signal={(count + preview / (forms.length - 1)) / (steps.length + 1)}>
+      <PageHeader eyebrow={t.nav.guide} title={t.guide.title} subtitle={t.guide.subtitle}>
         <Link className="inside-link" to={localePath('/yrittajaksi#registration')}>{c.plan} <Arrow /></Link>
       </PageHeader>
 

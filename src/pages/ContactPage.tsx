@@ -64,12 +64,6 @@ function ContactContent({ search, rememberContact }: PrivacyOrigin & { search: s
   function validationHint(name: string) {
     return <span aria-live="polite" id={'contact-' + name + '-hint'} className="office-field-hint">{invalid[name]}</span>;
   }
-  const [completion, setCompletion] = useState(draft && !selection ? 1 / 3 : 0);
-  function trackCompletion(event: FormEvent<HTMLFormElement>) {
-    validate(event.target, false);
-    const fields = [...event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
-    setCompletion(fields.filter(field => field.validity.valid).length / fields.length);
-  }
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -107,7 +101,7 @@ function ContactContent({ search, rememberContact }: PrivacyOrigin & { search: s
   const copy = officeCopy[locale];
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.nav.contact} title={t.contact.title} subtitle={t.contact.subtitle} signal={completion}>
+      <PageHeader eyebrow={t.nav.contact} title={t.contact.title} subtitle={t.contact.subtitle}>
         <Link className="inside-link" to={{ pathname: localePath('/yhteystiedot'), search, hash: '#message' }} state={state}>{copy.compose} <Arrow /></Link>
       </PageHeader>
 
@@ -143,7 +137,7 @@ function ContactContent({ search, rememberContact }: PrivacyOrigin & { search: s
                 <p className="text-lg font-semibold text-ink-900">{t.contact.form.success}</p>
               </div>
             ) : (
-              <form id="contact-form" data-start-form={selection?.plan} onSubmit={handleSubmit} onInput={trackCompletion}
+              <form id="contact-form" data-start-form={selection?.plan} onSubmit={handleSubmit} onInput={event => validate(event.target, false)}
                 onBlur={event => validate(event.target, true)} onInvalid={event => validate(event.target, true)} className="contact-form">
                 {selection && <input type="hidden" name="selection" value={selectionQuery(selection).toString()} />}
                 {(enquiry || starting) && <input type="hidden" name="source" value={enquiry?.source ?? 'hinnasto'} />}

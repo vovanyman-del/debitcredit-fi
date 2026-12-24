@@ -31,9 +31,9 @@ function capture(selector) {
     return result;
   };
 }
-async function run(browser,engine,home) {
-  const selector=home?'.folio-art canvas.scene':'.page-sky .sculpture canvas';
-  const base=home?'/ru':'/ru/palvelut';
+async function run(browser,engine) {
+  const selector='.folio-art canvas.scene';
+  const base='/ru';
   const page=await browser.newPage({viewport:{width:1152,height:720},reducedMotion:'no-preference',deviceScaleFactor:1});
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
@@ -45,7 +45,7 @@ async function run(browser,engine,home) {
   await page.evaluate(()=>document.fonts.ready);
   const box=await canvas.boundingBox();
   const point=(x,y)=>[box.x+x*box.width,box.y+y*box.height].map(Math.round);
-  const left=point(home?.639:.395,.51),right=point(home?.873:.79,.39),center=point(home?.76:.571,.49);
+  const left=point(.639,.51),right=point(.873,.39),center=point(.76,.49);
   for(const [x,y] of [left,right,center])assert(await canvas.evaluate((el,[x,y])=>document.elementFromPoint(x,y)===el,[x,y]),'Target blocked at '+[x,y]);
   const stat=async()=>page.evaluate(()=>{
     let all=window.trace,values=all.filter(a=>a.p).map(a=>a.p);
@@ -92,7 +92,7 @@ async function run(browser,engine,home) {
   await settle('leave');
   assert.equal(await page.evaluate(()=>window.maxRoll),0,'Hover must keep the original silhouette');
   assert.equal(await page.locator('.paper-story').count(),0,'Hover must not open the document');
-  if(home) {
+  {
     await reset();await move(center,4);await requireRiffle('before click');
     await page.mouse.click(...center);
     await page.locator('.folio-hero[data-step="0"] .paper-story').waitFor();
@@ -105,24 +105,23 @@ async function run(browser,engine,home) {
     await page.locator('.folio-hero[data-step="-1"]').waitFor();
   }
   await move([39,155]);
-  const pause=page.locator(home?'.play-state':'.page-sky .sculpture-pause').first();
+  const pause=page.locator('.play-state').first();
   const state=await pause.getAttribute('aria-label');
   await pause.click();
-  await page.waitForFunction(([selector,state])=>document.querySelector(selector)?.getAttribute('aria-label')!==state,[home?'.play-state':'.page-sky .sculpture-pause',state]);
+  await page.waitForFunction(([selector,state])=>document.querySelector(selector)?.getAttribute('aria-label')!==state,['.play-state',state]);
   await page.waitForTimeout(1150);
   await reset();await move(left,3);await move(right,8);await page.waitForTimeout(370);
   const paused=await stat();
   assert(paused.max<.01,'paused '+JSON.stringify(paused));
   assert.deepEqual(errors,[]);
-  console.log(id,'leave / '+(home?'open / zoom / return / ':'')+'pause OK');
+  console.log(id,'leave / '+('open / zoom / return / ')+'pause OK');
   await page.close();
 }
 (async()=>{
   for(const engine of browsers) {
     const browser=engine==='chrome'?await chromium.launch({channel:'chrome'}):await webkit.launch({executablePath:process.env.WEBKIT_PATH||undefined});
     try{
-      if(!process.argv.includes('--inside'))await run(browser,engine,true);
-      if(!process.argv.includes('--home'))await run(browser,engine,false);
+      await run(browser,engine);
     }finally{await browser.close()}
   }
 })().catch(err=>{console.error(err);process.exitCode=1});

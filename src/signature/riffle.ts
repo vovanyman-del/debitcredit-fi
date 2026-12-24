@@ -77,7 +77,7 @@ export class Riffle {
     this.yielding=false;
     this.velocity=0;
   }
-  sample(read:(x:number,y:number)=>Uint8Array,layers:number,closed:boolean){
+  sample(read:(x:number,y:number)=>Uint8Array,layers:number){
     this.layers=layers;
     if(!this.pending)return;
     if(this.yielding&&this.pose[1]>.03)return;
@@ -88,8 +88,7 @@ export class Riffle {
     const p=this.pose;
     const x=u/127.5-1,y=v/127.5-1;
     let index=leaf-1;
-    if(closed&&this.activeHit)index+=layers*Math.round((this.target-index)/layers);
-    if(!closed)index=Math.max(2,Math.min(layers-3,index));
+    index=Math.max(2,Math.min(layers-3,index));
     const first=!this.activeHit||Math.abs(this.target-index)>layers*.32;
     if(first){
       this.direction=index<layers*.5?1:-1;
@@ -141,9 +140,6 @@ export const riffleGLSL=`
 uniform vec4 riffle;
 float sheetDistance(){
   float d=float(gl_InstanceID)-riffle.x;
-  #ifdef LOOP_SPINE
-    d-=flow.x*floor(d/flow.x+.5);
-  #endif
   return d;
 }
 float partLeaves(float k,vec2 uv){
@@ -155,11 +151,7 @@ float partLeaves(float k,vec2 uv){
   float reach=dot(uv,riffle.zw)/max(.6,dot(abs(riffle.zw),vec2(1.)));
   float lift=.11+.89*smoothstep(-.55,.97,reach);
   float shift=turn*spread*lift*riffle.y*4.65;
-  #ifdef LOOP_SPINE
-    shift*=.68;
-  #else
-    shift*=smoothstep(0.,6.,min(float(gl_InstanceID),flow.x-1.-float(gl_InstanceID)));
-  #endif
+  shift*=smoothstep(0.,6.,min(float(gl_InstanceID),flow.x-1.-float(gl_InstanceID)));
   return k+shift/(flow.x-1.);
 }
 `;

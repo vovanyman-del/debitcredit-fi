@@ -88,7 +88,7 @@ export default function ToiminimiCalculatorPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} signal={share} />
+      <PageHeader eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
 
       <div className="wrap inside-content tax-estimate">
         <div className="tax-layout">

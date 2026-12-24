@@ -59,8 +59,7 @@ export default function SwitchAccountantPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.nav.switchAccountant} title={s.title} subtitle={s.subtitle}
-        signal={step / (steps.length - 1)}>
+      <PageHeader eyebrow={t.nav.switchAccountant} title={s.title} subtitle={s.subtitle}>
         <Link className="inside-link" to={localePath('/vaihda-tilitoimistoa#handover')}>{s.steps.title} <Arrow /></Link>
       </PageHeader>
       <div className="journey wrap">

@@ -5,29 +5,27 @@ import { sheets } from './folio';
 import { ledgerVertex } from './ledgerShader';
 import { ledgerFragment } from './paperLight';
 import { kinds, printFace, printHeads } from './stationery';
-import { closedSpine, sculptures, vertexFor, type Shape } from './sculptures';
 import { depthPass, link } from './lightBox';
 import { lens } from './lens';
 
 export const printScale=1.5;
 
-export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
-  const layers=shape?sculptures[shape].count:leafCount;
-  const loop=shape?closedSpine(shape):false;
-  const vertex=shape?vertexFor(shape):ledgerVertex;
+export function createDocuments(canvas:HTMLCanvasElement) {
+  const layers=leafCount;
+  const vertex=ledgerVertex;
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'});
   if(!gl) return;
   const program=link(gl,vertex,ledgerFragment);
   const small=canvas.clientWidth<=760;
   const shadow=depthPass(gl,vertex,small?1024:1536);
-  const glass=lens(gl,shape?.009:.0085);
+  const glass=lens(gl,.0085);
   gl.useProgram(program);
   // Distance in focus, falloff on either side, and the depth of field.
-  gl.uniform3f(gl.getUniformLocation(program,'focal'),shape?.92:.95,shape?4.5:4.2,shape?.3:.35);
+  gl.uniform3f(gl.getUniformLocation(program,'focal'),.95,4.2,.35);
   gl.uniform1i(gl.getUniformLocation(program,'depthAtlas'),1);
   gl.uniform1f(gl.getUniformLocation(program,'texel'),shadow.ready?1/shadow.resolution:0);
   gl.enable(gl.DEPTH_TEST);
-  const {vertices,indices}=sheets(small?24:shape?30:36);
+  const {vertices,indices}=sheets(small?24:36);
   const vbo=gl.createBuffer(),ibo=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
   gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
@@ -48,7 +46,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
   gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   const af=gl.getExtension('EXT_texture_filter_anisotropic');
   if(af)gl.texParameterf(target,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  const scale=small ? 1 : shape ? 1.25 : printScale;
+  const scale=small ? 1 : printScale;
   const w=Math.round(768*scale),h=Math.round(1088*scale);
   const art=document.createElement('canvas'),thumb=document.createElement('canvas');
   thumb.width=w;thumb.height=h;
@@ -57,7 +55,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
     if(resize)thumb.getContext('2d')!.drawImage(sheet,0,0,w,h);
     gl.texSubImage3D(target,0,0,0,index,w,h,1,gl.RGBA,gl.UNSIGNED_BYTE,resize?thumb:sheet);
   };
-  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,kinds+(shape?2:3));
+  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,kinds+3);
   for(let i=0;i<kinds;i++){
     printFace(art,i,0,scale);
     upload(art,i);
@@ -65,7 +63,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
   // The sheet being read, on the cover only, then two layers of printed heads.
   for(const row of [0,1]){
     printHeads(art,scale,row*3);
-    upload(art,kinds+row+(shape?0:1));
+    upload(art,kinds+row+1);
   }
   gl.generateMipmap(target);
   let drawn=0;
@@ -89,9 +87,9 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
         gl.uniform2f(hit.sway,swing[0],swing[1]);
         gl.uniform4f(hit.view,canvas.width/canvas.height,time,x,y);
         gl.uniform4f(hit.flow,layers,page,scroll,portrait?1:0);
-        gl.uniform4f(hit.roll,turn,light,shape?-1:kind,phase);
+        gl.uniform4f(hit.roll,turn,light,kind,phase);
         gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,layers);
-      }),layers,loop);
+      }),layers);
       const riffle=brush?.pose;
       const parted=riffle?[...riffle]:[0,0,0,0];
       aim=()=>{
@@ -99,7 +97,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
         gl.uniform2f(hit.sway,swing[0],swing[1]);
         gl.uniform4f(hit.view,canvas.width/canvas.height,time,x,y);
         gl.uniform4f(hit.flow,layers,page,scroll,portrait?1:0);
-        gl.uniform4f(hit.roll,turn,light,shape?-1:kind,phase);
+        gl.uniform4f(hit.roll,turn,light,kind,phase);
         gl.uniform4f(hit.riffle,parted[0],parted[1],parted[2],parted[3]);
         gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,layers);
         // Riffling itself is always sampled against the unbent stack.
@@ -117,7 +115,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
         gl.uniform1f(pass.drawn,drawn);
         if(riffle)gl.uniform4f(pass.riffle,riffle[0],riffle[1],riffle[2],riffle[3]);
         gl.uniform4f(pass.flow,layers,page,scroll,portrait?1:0);
-        gl.uniform4f(pass.roll,turn,light,shape?-1:kind,phase);
+        gl.uniform4f(pass.roll,turn,light,kind,phase);
         gl.uniform2f(pass.fx,scan,flip);
         gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,layers);
         if(depth)shadow.end();

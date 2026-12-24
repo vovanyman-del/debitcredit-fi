@@ -53,8 +53,7 @@ export default function ServicesPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.nav.services} title={t.services.title} subtitle={t.services.subtitle}
-        signal={picked.length ? Math.min(1, picked.length / 5) : active / (sections.length - 1)}>
+      <PageHeader eyebrow={t.nav.services} title={t.services.title} subtitle={t.services.subtitle}>
         <Link className="inside-link" to={localePath('/palvelut#bookkeeping')}>
           {copy.lead} <Arrow />
         </Link>

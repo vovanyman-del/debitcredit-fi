@@ -2,7 +2,7 @@ import { company } from '../data/pricing';
 import FounderCard from '../signature/FounderCard';
 import InvoiceJourney from '../signature/InvoiceJourney';
 import HomeCheckDrop from '../components/check/HomeCheckDrop';
-import Sculpture from '../signature/Sculpture';
+import DeskScene from '../signature/DeskScene';
 import ServiceBook from '../signature/ServiceBook';
 import { useEffect, useRef } from 'react';
 import { useEntryState } from '../components/useEntryState';
@@ -89,7 +89,7 @@ function Office() {
         </dl>
       </div>
       <figure className="testimonial">
-        <Sculpture shape="bridge" imageLoading="lazy"/>
+        <DeskScene scene="about" lazy />
         <div className="wrap">
           <span aria-hidden="true">“</span>
           <blockquote>{testimonial.quote}</blockquote>

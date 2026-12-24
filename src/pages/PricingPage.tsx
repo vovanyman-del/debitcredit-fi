@@ -67,7 +67,6 @@ export default function PricingPage() {
       copy: text(fill(ex.annualText, { limit: euros(TMI_ANNUAL_TURNOVER_LIMIT_EUR),
         flat: money(TMI_ANNUAL_FLAT_CENTS), rate: money(ANNUAL_HOURLY_CENTS) })) },
   ];
-  const signal = .72 * Math.min(estimate.payments / 250, 1) + .28 * Math.min(estimate.payroll / 20, 1);
 
   const sectionData: { key: keyof typeof additionalServices; label: string }[] = [
     { key: 'accounting', label: t.pricing.sections.accounting },
@@ -78,7 +77,7 @@ export default function PricingPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={v3.hero.eyebrow} title={t.pricing.title} subtitle={t.pricing.subtitle} signal={signal}>
+      <PageHeader eyebrow={v3.hero.eyebrow} title={t.pricing.title} subtitle={t.pricing.subtitle}>
         <Link className="inside-link" to={localePath('/hinnasto#compare')}>{labels.compare} <Arrow /></Link>
       </PageHeader>
       <PlanComparison />

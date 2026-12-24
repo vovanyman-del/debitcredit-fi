@@ -4,7 +4,7 @@ import { useI18n } from '../i18n/context';
 import { relatedGuides } from '../data/guideCards';
 import { blocksToText, keepAmountsTogether, type Guide } from '../data/guides/types';
 import GuideBlocks from '../components/GuideBlocks';
-import Sculpture from '../signature/Sculpture';
+import DeskScene from '../signature/DeskScene';
 import { journal, topicFor } from '../signature/journalCopy';
 import { editorial } from '../signature/officeEditorial';
 import '../signature/journal.css';
@@ -57,7 +57,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
   return (
     <div className="inside reader" data-large={large}>
       <section className="guide-intro">
-        <Sculpture shape="binding" />
+        <DeskScene scene="book" />
         <div className="wrap">
           <div>
             <nav aria-label={g.eyebrow}>

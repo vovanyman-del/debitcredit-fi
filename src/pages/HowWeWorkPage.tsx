@@ -91,8 +91,7 @@ export default function HowWeWorkPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.services.bookkeeping.title} title={page.title} subtitle={page.subtitle}
-        signal={(active + example) / 4}>
+      <PageHeader eyebrow={t.services.bookkeeping.title} title={page.title} subtitle={page.subtitle}>
         <Link to={localePath('/vaavo#video')} className="inside-link">
           {page.cta} <Arrow />
         </Link>

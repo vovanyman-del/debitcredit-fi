@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { byPage } from '../signature/sculptures';
-import Sculpture from '../signature/Sculpture';
+import { byPage } from '../signature/deskScenes';
+import DeskScene from '../signature/DeskScene';
 
-export default function PageHeader({ eyebrow, title, subtitle, children, signal }: {
-  signal?: number;
+export default function PageHeader({ eyebrow, title, subtitle, children }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -12,10 +11,10 @@ export default function PageHeader({ eyebrow, title, subtitle, children, signal 
 }) {
   const { pathname } = useLocation();
   const slug = pathname.split('/').filter(Boolean).at(-1) || '';
-  const shape = byPage[slug] ?? 'crown';
+  const scene = byPage[slug] ?? 'pile';
   return (
     <section className="page-sky" data-cover={slug}>
-      <Sculpture shape={shape} signal={signal}/>
+      <DeskScene key={scene} scene={scene} />
       <div className="wrap">
         <div>
           {eyebrow && eyebrow.toLowerCase() !== title.toLowerCase() && <p className="kicker">{eyebrow}</p>}

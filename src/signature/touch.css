@@ -22,14 +22,14 @@
 :is(.pill,.inside-pill):disabled { scale:none; }
 
 /* Round controls. A pressed one sinks; a hovered one gets a gilt rim. */
-.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close {
+.play-state,.more-circle,.close-story,.rewind,.print-close {
   transition:background .24s,color .24s,border-color .24s,box-shadow .3s,scale .2s cubic-bezier(.2,.75,.25,1);
 }
 .inspect-print span { transition:background .24s,color .24s,scale .2s cubic-bezier(.2,.75,.25,1); }
 @media (hover:hover) {
-  :is(.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close):hover { border-color:#eac08d; box-shadow:0 0 0 4px #eac08d24; }
+  :is(.play-state,.more-circle,.close-story,.rewind,.print-close):hover { border-color:#eac08d; box-shadow:0 0 0 4px #eac08d24; }
 }
-:is(.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close):active { scale:.91; transition-duration:.08s; }
+:is(.play-state,.more-circle,.close-story,.rewind,.print-close):active { scale:.91; transition-duration:.08s; }
 .inspect-print:active span { scale:.91; }
 .chapters button,.paper-choice button { scale:1; transition:color .24s,border-color .24s,scale .2s; }
 :is(.chapters,.paper-choice) button:active { scale:.975; transform-origin:left; }

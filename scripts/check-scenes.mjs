@@ -16,10 +16,10 @@ const out = resolve(process.env.OUT ?? '/tmp/dcl-scenes-' + locale);
 const base = process.env.BASE && resolve(process.env.BASE);
 assert.notEqual(out, base);
 const routes = {
-  palvelut: 'crown', hinnasto: 'rhythm', vaavo: 'pulse', meista: 'iris',
-  opas: 'binding', yhteystiedot: 'dial', 'vaihda-tilitoimistoa': 'bridge', yrittajaksi: 'spring',
-  'kirjanpidon-tarkistus': 'portfolio', 'nain-toimimme': 'bridge', 'toiminimen-verolaskuri': 'rhythm',
-  'opas/kirjanpidon-hinta': 'binding', kayttoehdot: 'pulse', tietosuoja: 'iris', '404': 'crown',
+  palvelut: 'binder', hinnasto: 'pricing', vaavo: 'portal', meista: 'about',
+  opas: 'books', yhteystiedot: 'contact', 'vaihda-tilitoimistoa': 'handover', yrittajaksi: 'start',
+  'kirjanpidon-tarkistus': 'portfolio', 'nain-toimimme': 'process', 'toiminimen-verolaskuri': 'tax',
+  'opas/kirjanpidon-hinta': 'book', kayttoehdot: 'signing', tietosuoja: 'file', '404': 'pile',
 };
 const sizes = {
   desktop: { width: 1440, height: 900 },
@@ -29,12 +29,13 @@ const modes = ['reduced', 'live'];
 const sceneSelector = 'main :is(.page-sky,.guide-intro)';
 const slug = path => path.replaceAll('/', '_');
 const stem = (size, route, mode) => [size, slug(route), mode].join('-');
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL ?? 'chrome' });
+const browser = await chromium.launch(process.env.CHROME_PATH
+  ? { executablePath: process.env.CHROME_PATH } : { channel: process.env.CHROME_CHANNEL ?? 'chrome' });
 await mkdir(join(out, 'shots'), { recursive: true });
 
 function inspect(selector) {
   const section = document.querySelector(selector);
-  const scene = section.querySelector('.sculpture, .rv-stage');
+  const scene = section.querySelector('.desk, .rv-stage');
   const box = el => {
     const { x, y, width, height } = el.getBoundingClientRect();
     return { x, y, width, height };
@@ -42,8 +43,6 @@ function inspect(selector) {
   const nav = document.querySelector('.masthead');
   const content = section.querySelector('.check-upload-controls') ?? section.querySelector('.wrap');
   const img = scene.querySelector('img');
-  const canvas = scene.querySelector('canvas');
-  const control = scene.querySelector('.sculpture-pause');
   const header = box(nav);
   const offscreen = [];
   const text = [];
@@ -60,11 +59,11 @@ function inspect(selector) {
       if (rect.width < 2 || rect.height < 2) continue;
       const name = node.textContent.trim().slice(0, 40);
       if (rect.left < -2 || rect.right > innerWidth + 2) offscreen.push(name);
-      if (overlap(rect, header) || (control && overlap(rect, box(control)))) covered.push(name);
+      if (overlap(rect, header) ) covered.push(name);
       text.push([rect.x, rect.y, rect.width, rect.height]);
     }
   }
-  for (const el of section.querySelectorAll('a,button,input:not([type=hidden]),select')) {
+  for (const el of section.querySelectorAll('a,button:not(.desk-sheet),input:not([type=hidden]),select')) {
     if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
     const rect = box(el);
     const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
@@ -72,17 +71,14 @@ function inspect(selector) {
       covered.push(el.getAttribute('aria-label') || el.innerText.slice(0, 40) || el.tagName);
     }
   }
-  const gl = canvas.dataset.rendered === 'true' && canvas.getContext('webgl2');
   return {
     coarse: matchMedia('(pointer:coarse)').matches,
     nav: Array.from(nav.querySelectorAll('a,button')).filter(el => el.getClientRects().length).map(box),
-    title: section.querySelector('h1')?.innerText, shape: scene.dataset.shape ?? 'portfolio', scene: box(scene), header,
+    title: section.querySelector('h1')?.innerText, shape: scene.dataset.scene ?? 'portfolio', scene: box(scene), header,
     section: box(section), h1: box(section.querySelector('h1')), text,
     poster: img && new URL(img.currentSrc || img.src).pathname,
     staticVisible: img ? img.naturalWidth > 0 && getComputedStyle(img).visibility !== 'hidden'
       : scene.querySelectorAll('canvas').length === 3 && Array.from(scene.querySelectorAll('canvas')).every(c => c.height > 150),
-    webgl: !!gl && !gl.isContextLost() && canvas.width > 0 && canvas.height > 0,
-    pause: !!control && !!control.getAttribute('aria-label') && control.getBoundingClientRect().width > 0,
     overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
     offscreen: [...new Set(offscreen)], covered: [...new Set(covered)],
   };
@@ -114,20 +110,16 @@ async function capture(size) {
       if (expected === 'portfolio') {
         await page.waitForFunction(() => document.querySelector('.rv-stage canvas')?.height > 150);
       } else {
-        await host.locator('.sculpture img').evaluate(img => img.decode());
+        await host.locator('.desk img').evaluate(img => img.decode());
       }
       const data = { path, expected, status, size, errors };
       for (const mode of modes) {
         if (mode === 'live') {
           await page.emulateMedia({ reducedMotion: 'no-preference' });
-          if (expected !== 'portfolio') {
-            try { await host.locator('canvas[data-rendered=true]').waitFor({ timeout: 8000 }); }
-            catch { errors.push('No WebGL frame'); }
-          }
           // The top-level arrival transition is unrelated to the paper animation.
           await page.evaluate(async selector => {
             for (const a of document.querySelector(selector).getAnimations({ subtree: true })) {
-              if (a.animationName === 'turn-in' || a.animationName === 'enter-heading') a.finish();
+              if (a.animationName === 'enter-heading') a.finish();
             }
             await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           }, sceneSelector);
@@ -145,12 +137,12 @@ async function capture(size) {
         // Keep the masks, gradients and geometry, remove only the copy to
         // measure how much illuminated paper actually lies beneath each line.
         const hide = await page.addStyleTag({ content:
-          '.masthead, :is(.page-sky:not(.check-sky),.guide-intro)>.wrap, .check-upload-controls, .sculpture-pause {visibility:hidden!important}' });
+          '.masthead, :is(.page-sky:not(.check-sky),.guide-intro)>.wrap, .check-upload-controls {visibility:hidden!important}' });
         await page.screenshot({ ...shot, path: file + '-paper.png' });
         await hide.evaluate(el => el.remove());
       }
       await writeFile(join(out, 'shots', stem(size, route, 'info') + '.json'), JSON.stringify(data));
-      console.log(size, route, data.live.shape, data.live.webgl ? 'WebGL' : 'static', errors.join(', '));
+      console.log(size, route, data.live.shape, errors.join(', '));
     }
   } finally { await page.close(); }
 }
@@ -323,8 +315,8 @@ async function audit(page) {
         if (value.covered.length) fail(mode + ' blocked text or control ' + value.covered.join(' / '));
         if (value.scene.width < 50 || value.scene.height < 50) fail(mode + ' scene collapsed');
       }
-      if (!reduced.staticVisible || reduced.pause || reduced.webgl) fail('reduced motion');
-      if (folder ? !live.staticVisible : !live.webgl || !live.pause || live.staticVisible) fail('live rendering');
+      if (!reduced.staticVisible) fail('reduced motion');
+      if (!live.staticVisible) fail('live picture');
       for (const key of ['x', 'y', 'width', 'height']) {
         if (Math.abs(live.h1[key] - reduced.h1[key]) > 2) fail('heading moved in ' + key);
         if (Math.abs(live.scene[key] - reduced.scene[key]) > 2) fail('scene moved in ' + key);
@@ -348,7 +340,7 @@ async function audit(page) {
     }
   }
   await writeFile(join(out, 'results.json'), JSON.stringify({ locale, checks, flags, failures }, null, 2));
-  console.log(templates.length + ' templates, ' + representatives.length + ' WebGL forms, ' +
+  console.log(templates.length + ' templates, ' + representatives.length + ' desks, ' +
     checks.length + ' pairs. Sheets in ' + out);
   if (flags.length) console.log('Visual review\n' + flags.join('\n'));
   if (failures.length) {

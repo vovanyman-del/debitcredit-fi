@@ -80,7 +80,6 @@ function GuideIndex({ visit }: { visit: string }) {
         eyebrow={g.eyebrow}
         title={g.hubTitle}
         subtitle={g.hubSubtitle}
-        signal={(topics.indexOf(topic) + 1 - matches.length / guides.length) / topics.length}
       >
         <div className="journal-search">
           <svg

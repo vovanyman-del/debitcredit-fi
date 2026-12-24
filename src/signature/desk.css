@@ -1,0 +1,47 @@
+/* The desk runs the full width of a header; the words stand in its shade. */
+.desk { position:absolute; inset:0; z-index:0; overflow:hidden; container-type:size; background:#1b130d; --look-x:0; --look-y:0; }
+.desk-plate {
+  position:absolute; right:0; top:calc(50% + var(--bar)*.08); width:max(100cqw,240cqh); aspect-ratio:2.4;
+  transform:translate(calc(var(--look-x)*-10px),calc(-47% + var(--look-y)*-7px)) scale(1.012);
+  transition:transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.desk-plate>img { position:absolute; inset:0; width:100%; height:100%; }
+.desk-plate>canvas {
+  position:absolute; pointer-events:none; mask-composite:intersect;
+}
+.desk::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom,#120d09db,#120d0980 var(--bar),transparent calc(var(--bar) + 20%)),linear-gradient(to right,#120d09f0,#120d09e0 30%,#120d09bd 46%,#120d096b 57%,#120d0900 71%);
+}
+.desk-sheet { position:absolute; z-index:1; padding:0; border:0; background:none; pointer-events:auto; cursor:zoom-in; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+span.desk-sheet { cursor:default; }
+.desk-sheet[data-lifts] { z-index:2; }
+/* The outline would be clipped to the sheet, so a focused sheet is tinted. */
+.desk-sheet:focus-visible { background:#eebf8357; outline:none; }
+.testimonial .desk-plate { top:50%; }
+.testimonial .desk::after { background:linear-gradient(to right,#151613f5,#151613d9 38%,#15161359 62%,#15161300 84%); }
+@media (min-width:681px) and (max-width:1240px) {
+  .page-sky .desk-plate,.guide-intro .desk-plate { right:-14cqw; }
+  :is(.page-sky,.guide-intro) .desk-plate>img { mask-image:linear-gradient(to right,transparent,#000 16%); }
+  .page-sky .desk::after,.guide-intro .desk::after {
+    background:linear-gradient(to bottom,#120d09db,#120d0980 var(--bar),transparent calc(var(--bar) + 20%)),linear-gradient(to right,#120d09f0,#120d09e6 42%,#120d09c9 58%,#120d0966 70%,#120d0900 84%);
+  }
+}
+@media (max-width:760px) {
+  .testimonial .desk { top:auto; height:clamp(13rem,62vw,24rem); }
+  .testimonial .desk::after { background:linear-gradient(to bottom,#151613,transparent 26%); }
+  .desk-plate { width:max(168cqw,240cqh); }
+}
+@media (max-width:680px) {
+  :is(.page-sky:has(.desk),.guide-intro) { --paper-height:clamp(12.5rem,61vw,21rem); }
+  :is(.page-sky,.guide-intro) .desk { bottom:auto; height:calc(var(--bar) + var(--paper-height)); }
+  :is(.page-sky,.guide-intro) .desk-plate { top:calc(50% + var(--bar)*.42); }
+  :is(.page-sky,.guide-intro) .desk::after {
+    background:linear-gradient(to bottom,#161310e0,#16131073 var(--bar),transparent calc(var(--bar) + 16%),transparent 80%,#161715);
+  }
+  :is(.page-sky:has(.desk),.guide-intro) .wrap { padding-block:calc(var(--paper-height) + 1.2rem) clamp(1.7rem,5.25svh,2.45rem); }
+  .page-sky:has(.desk) .kicker { margin-bottom:.92rem; }
+  .page-sky:has(.desk) .page-intro { margin-top:.86rem; text-wrap:pretty; }
+}
+@media (prefers-reduced-motion:reduce) { .desk-plate { transition:none; transform:translateY(-47%); } }
+@media (min-width:681px) { :is(.page-sky:has(.desk),.guide-intro) .wrap>div:first-child { text-shadow:0 0 1.1rem #120d09a6,0 0 .3rem #120d0966; } .page-sky:has(.desk) :is(.pill,.inside-pill,input,label) { text-shadow:none; } }

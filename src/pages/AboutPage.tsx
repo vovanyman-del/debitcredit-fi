@@ -36,7 +36,7 @@ export default function AboutPage() {
 
   return (
     <div className="inside">
-      <PageHeader eyebrow={t.nav.about} title={a.title} subtitle={a.subtitle} signal={active}>
+      <PageHeader eyebrow={t.nav.about} title={a.title} subtitle={a.subtitle}>
         <Link className="inside-link" to={localePath('/meista#story')}>{a.story.title} <Arrow /></Link>
       </PageHeader>
       <div className="inside-content wrap company-story">

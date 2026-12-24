@@ -64,16 +64,16 @@
   .binding .chapters button span { margin-bottom:0; }
   .binding .chapters button:lang(et) { letter-spacing:-.025em; font-size:clamp(.7rem,3.14vw,.94rem); }
   .binding .chapters:lang(et) { grid-template-columns:1.21fr 1fr 1fr; gap:.68rem; }
-  .play-state, :is(.page-sky,.guide-intro) .sculpture-pause {
+  .play-state {
     width:44px;height:44px;
     background:#171816bb; backdrop-filter:blur(8px);
     border:1px solid #fdf2d866; color:#fff9ed;
     box-shadow:0 2px 8px #0f100f24;
   }
-  .play-state svg, :is(.page-sky,.guide-intro) .sculpture-pause svg {
+  .play-state svg {
     width:18px;height:18px;
   }
-  .play-state:active, :is(.page-sky,.guide-intro) .sculpture-pause:active {
+  .play-state:active {
     background:#fff9ed;color:#171816;
   }
 }
@@ -101,25 +101,5 @@
 }
 
 @media (max-width:680px) {
-  :is(.page-sky:has(.sculpture),.guide-intro) {
-    --paper-height:clamp(11.75rem,55vw,18.75rem);
-  }
-  :is(.page-sky,.guide-intro) .sculpture {
-    top:calc(var(--bar) - .09 * var(--paper-height));
-    height:var(--paper-height);
-    mask-image:none;
-    animation:none;
-  }
-  :is(.page-sky,.guide-intro) .sculpture::before {
-    background:linear-gradient(to bottom,#161715 8%,transparent 23%,transparent 76%,#16171556 86%,#161715 99%);
-  }
-  :is(.page-sky,.guide-intro) .sculpture:not(.compact) .sculpture-pause {
-    top:calc(.09 * var(--paper-height) + .375rem);right:20px;bottom:auto;
-  }
-  :is(.page-sky:has(.sculpture),.guide-intro) .wrap {
-    padding-block:calc(var(--paper-height) * .96) clamp(1.7rem,5.25svh,2.45rem);
-  }
-  .page-sky:has(.sculpture) .kicker { margin-bottom:.92rem; }
-  .page-sky:has(.sculpture) .page-intro { margin-top:.86rem; text-wrap:pretty; }
 }
 
