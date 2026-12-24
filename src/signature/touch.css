@@ -1,0 +1,47 @@
+/* How the controls feel under a hand: a lit upper edge, a highlight that
+   follows the cursor and a short travel when pressed. The individual scale
+   property leaves each control's own transform alone. */
+.pill,.inside-pill {
+  position:relative; isolation:isolate;
+  box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #0000002e,0 1px 2px #15110d1f;
+  transition:background .24s,color .24s,border-color .24s,transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,scale .2s cubic-bezier(.2,.75,.25,1);
+}
+.pill.light,.final-call .pill.light { box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #6b4d2e2b,0 1px 2px #15110d26; }
+.pill::before,.inside-pill::before {
+  content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0;
+  background:radial-gradient(circle 5.5rem at var(--lit-x,50%) var(--lit-y,0%),#ffe2b84d,#ffd9a500);
+  transition:opacity .35s;
+}
+.pill.light::before { background:radial-gradient(circle 6rem at var(--lit-x,50%) var(--lit-y,0%),#fffdf8,#fff0); }
+@media (hover:hover) {
+  .pill:hover::before,.inside-pill:hover::before { opacity:1; }
+  .pill:hover { box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #0000002e,0 9px 20px -8px #15110d66; }
+  .pill.light:hover { box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #6b4d2e2b,0 9px 22px -8px #15110d73; }
+}
+:is(.pill,.inside-pill):active { scale:.972; transition-duration:.08s; box-shadow:inset 0 1px 3px #0000003d,0 0 0 #0000; }
+:is(.pill,.inside-pill):disabled { scale:none; }
+
+/* Round controls. A pressed one sinks; a hovered one gets a gilt rim. */
+.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close {
+  transition:background .24s,color .24s,border-color .24s,box-shadow .3s,scale .2s cubic-bezier(.2,.75,.25,1);
+}
+.inspect-print span { transition:background .24s,color .24s,scale .2s cubic-bezier(.2,.75,.25,1); }
+@media (hover:hover) {
+  :is(.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close):hover { border-color:#eac08d; box-shadow:0 0 0 4px #eac08d24; }
+}
+:is(.play-state,.more-circle,.close-story,.rewind,.sculpture-pause,.print-close):active { scale:.91; transition-duration:.08s; }
+.inspect-print:active span { scale:.91; }
+.chapters button,.paper-choice button { scale:1; transition:color .24s,border-color .24s,scale .2s; }
+:is(.chapters,.paper-choice) button:active { scale:.975; transform-origin:left; }
+
+/* Native folds open like a sheet instead of jumping. */
+@supports (interpolate-size:allow-keywords) {
+  @media (prefers-reduced-motion:no-preference) {
+    :is(.portal-faq details,.company-partners details,.onboarding,.rs-fold,.rs-materials) { interpolate-size:allow-keywords; }
+    :is(.portal-faq details,.company-partners details,.onboarding,.rs-fold,.rs-materials)::details-content {
+      height:0; overflow:clip; transition:height .44s cubic-bezier(.2,.75,.2,1),content-visibility .44s allow-discrete;
+    }
+    :is(.portal-faq details,.company-partners details,.onboarding,.rs-fold,.rs-materials)[open]::details-content { height:auto; }
+  }
+}
+@media print { .pill,.inside-pill { box-shadow:none; } }

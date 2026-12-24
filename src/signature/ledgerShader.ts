@@ -55,7 +55,7 @@ vec3 leaf(vec2 uv, float k) {
 void main(){
   float k=float(gl_InstanceID)/(flow.x-1.);
   float activeLeaf=float(gl_InstanceID==int(drawn+.5));
-  float kind=mod(float(gl_InstanceID)+floor(roll.x+.5),3.);
+  float kind=mod(float(gl_InstanceID)+floor(roll.x+.5),6.);
   if(gl_InstanceID==28)kind=1.;
   if(gl_InstanceID==43)kind=2.;
   float lift=activeLeaf*reveal;
@@ -88,7 +88,10 @@ void main(){
   openPage.z+=(1.-screen)*(.028*st.x*st.x+.014*st.x*st.y+
     .027*pow(abs(st.y),5.)*(st.x+.38)+.009*(1.-step(.5,roll.z))*sin(st.y*9.+st.x*2.));
   openPage.y+=.006*st.x*st.x*(1.-screen);
-  openPage.xz=rot(-.035+view.z*.13+fx.y)*openPage.xz;
+  // In flight the sheet bows against the air, then swings to rest.
+  float flight=4.*lift*(1.-lift);
+  openPage.z+=flight*(.15*st.y*st.y+.07*st.x*st.y);
+  openPage.xz=rot(-.035+view.z*.13+fx.y+sway.x*1.3)*openPage.xz;
   openPage.xy=rot(-.033*(1.-screen))*openPage.xy;
   openPage.z+=.81;
   float depth=1.-openPage.z*.17;

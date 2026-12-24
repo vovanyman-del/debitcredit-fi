@@ -23,7 +23,8 @@
   background:#161715; color:#f8f6ef;
   padding:var(--bar) 0 0; margin-top:calc(0px - var(--bar));
 }
-.page-sky .sculpture,.guide-intro .sculpture { mask-image:linear-gradient(to right,transparent 12%,#0001 21%,#000 37%); }
+/* The wall behind the piece, lit from the upper left. The canvas draws the shadow. */
+.page-sky .sculpture,.guide-intro .sculpture { background:radial-gradient(ellipse 62% 78% at 52% 44%,#453d33,#26231e 52%,#161715); mask-image:linear-gradient(to right,transparent 12%,#0001 21%,#000 37%); }
 .page-sky .sculpture::before,.guide-intro .sculpture::before {
   content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
   background:linear-gradient(to bottom,#161715e6,#161715a3 var(--bar),transparent calc(var(--bar) + 22%),transparent 82%,#16171570);

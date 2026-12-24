@@ -7,6 +7,7 @@ import { copy } from './copy';
 import { heldSheet, heldWidth, type Shape } from './sculptures';
 import { leafCopy } from './leafCopy';
 import PrintDialog from './PrintDialog';
+import { kinds } from './stationery';
 
 // IntersectionObserver owns the render loop. A long document can include
 // several pieces without keeping them all drawing while the reader scrolls.
@@ -65,7 +66,7 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
     function size(){
       const w=host.clientWidth,h=host.clientHeight;
       if(!w||!h) return;
-      const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(1340000/(w*h)))*pace.scale;
+      const scale=Math.min(devicePixelRatio||1,2.5,Math.sqrt(2100000/(w*h)))*pace.scale;
       width=Math.round(w*scale);
       height=Math.round(h*scale);
       request();
@@ -104,6 +105,7 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
         scroll+=f*(travel-scroll);
         pull+=(1-Math.exp(-dt*6))*(Number(up)-pull);
         if(Math.abs(Number(up)-pull)<.001)pull=Number(up);
+        if(continuous)riffle.sway.follow(.62*(x+.85*scroll),initial?0:dt);
         renderer.render(clock, x+.85*scroll, y+.21*scroll, input,0,pull,0,false,0,-1,0,0,0,riffle);
       }catch{unavailable();return;}
       if(continuous||moving)request();
@@ -171,7 +173,8 @@ export default function Sculpture({ shape, signal=0, compact, still, imageLoadin
       renderer.lift(leaf);
       pull=0;
       up=true;
-      hold(leaf%3);
+      riffle.sway.kick(.95);
+      hold(leaf%kinds);
       // On a phone the piece is small. Go on to the readable print.
       if(matchMedia('(pointer:coarse)').matches)zoomTimer=window.setTimeout(()=>read(true),620);
       request();

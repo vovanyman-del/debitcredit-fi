@@ -6,8 +6,8 @@
 .close-story {position:absolute;top:calc(var(--bar) + 2.4rem);right:0;}
 .close-story:hover,.rewind:hover {background:#e8c49844;}
 .rewind {transform:rotate(180deg);flex:none;}
-.paper-choice {display:flex;gap:1.45rem;margin-top:clamp(1.05rem,3vh,2.7rem);}
-.paper-choice button {border-bottom:1px solid #fff4;padding:.6em .8em .65em;color:#d0cbc3;}
+.paper-choice {display:flex;gap:clamp(.35rem,.75vw,1.1rem);width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:clamp(1.05rem,3vh,2.7rem);}
+.paper-choice button {flex:none;border-bottom:1px solid #fff4;padding:.6em .7em .65em;color:#d0cbc3;transition:color .24s,border-color .24s;}
 .paper-choice button[aria-pressed=true],.paper-choice button:hover {border-color:#f8cb99;color:#f8cb99;}
 .paper-body .paper-title {font:360 clamp(3rem,5.25vw,6.1rem)/1.02 var(--display);letter-spacing:-.043em;margin-top:clamp(1.3rem,3.8vh,3rem);}
 .paper-total {display:flex;align-items:center;gap:1.6rem;color:#f2d5b5;font:350 italic clamp(2.4rem,4vw,4.7rem)/1.15 var(--display);letter-spacing:-.03em;margin-top:.38rem;}
@@ -27,7 +27,7 @@
   [data-story] .scene-nav {position:absolute;top:calc(var(--bar) + .75rem);left:0;right:auto;}
   [data-story] .more-circle {display:none;}
   .story-caption {font-size:.69rem;}
-  .paper-choice {margin-top:.55rem;gap:.45rem;}
+  .paper-choice {margin-top:.55rem;gap:.3rem;margin-right:-5.5vw;max-width:calc(100% + 5.5vw);padding-right:3rem;mask-image:linear-gradient(to right,#000 calc(100% - 3.2rem),transparent);}
   .paper-choice button {font-size:clamp(.75rem,3.8vw,.9rem);padding-inline:.56em;}
   .paper-body .paper-title {font-size:clamp(2rem,8vw,4rem);margin-top:.84rem;}
   .paper-total {font-size:clamp(2rem,7.15vw,3rem);gap:1rem;}
@@ -153,3 +153,9 @@
   .paper-story .paper-title {font-size:clamp(1.82rem,7.56vw,4rem);}
   .folio-hero[data-story] {--paper-h:clamp(36rem,100svh,70rem);}
 }
+/* The longest caption has to fit under the page on the narrowest phones,
+   so that opening a document never moves the tabs below it. */
+@media (max-width:380px) {
+  [data-story] .cover-main.paper-story {padding-top:calc(.45 * var(--paper-h) - var(--bar) + .1rem);}
+}
+.folio-art .printed {clip-path:none;}

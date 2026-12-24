@@ -1,6 +1,9 @@
+import { Sway } from './sway';
+
 // The cursor is sampled against the unbent stack. A moving crease must never
 // pick itself and chase its own shadow. Distances below are measured in leaves.
 export class Riffle {
+  readonly sway=new Sway();
   private x=-1;
   private y=-1;
   private target=0;
@@ -22,7 +25,7 @@ export class Riffle {
   private gust=-1;
   private yielding=false;
 
-  get active(){return this.pending||this.time>0||this.pose[1]>0||this.gust>=0;}
+  get active(){return this.pending||this.time>0||this.pose[1]>0||this.gust>=0||this.sway.active;}
 
   private draught(dt:number){
     if(this.calm||this.pending||this.activeHit||(this.gust<0&&this.pose[1]>0)||!this.layers){this.idle=0;return false;}
@@ -59,12 +62,15 @@ export class Riffle {
     this.x=x;this.y=y;this.pending=true;
   }
   release(){
+    // Pages that were held open fall shut and shiver a little.
+    if(this.activeHit&&this.pose[1]>.4)this.sway.kick(.62*this.direction*this.pose[1]);
     this.pending=this.activeHit=false;
     this.x=this.y=-1;
     this.time=0;
   }
   reset(){
     this.release();
+    this.sway.reset();
     this.pose.fill(0);
     this.gust=-1;
     this.idle=0;

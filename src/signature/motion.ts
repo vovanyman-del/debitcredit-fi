@@ -1,11 +1,12 @@
 import { Pace } from './pace';
 import { Riffle } from './riffle';
 import { createDocuments } from './documents';
+import { kinds } from './stationery';
 
 type Update = (available: boolean, playing: boolean) => void;
-const faceOf=(n:number)=>((Math.round(n)%3)+3)%3;
+const faceOf=(n:number)=>((Math.round(n)%kinds)+kinds)%kinds;
 // Two sheets show their printed heads in the natural gaps of the stack.
-const heads=[0,28,43];
+const heads=[0,28,43,0,0,0];
 const kindOf=(leaf:number,turn:number)=>leaf===28?1:leaf===43?2:faceOf(leaf+Math.floor(turn+.5));
 
 export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, state: Update,
@@ -44,7 +45,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(!renderer)return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2180000/(w*h)))*pace.scale;
+    const dpr=Math.min(devicePixelRatio||1,2.5,Math.sqrt(3300000/(w*h)))*pace.scale;
     width=Math.round(dpr*w);
     height=Math.round(dpr*h);
     schedule();
@@ -69,7 +70,8 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
   }
   function goTo(index:number){
     const from=Math.round(goal);
-    goal=from+((index-faceOf(from)+4)%3)-1;
+    const ahead=(index-faceOf(from)+kinds)%kinds;
+    goal=from+(ahead>kinds/2?ahead-kinds:ahead);
     if(!running||!renderer) turn=goal;
     schedule();
   }
@@ -101,6 +103,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     if(Math.abs(turn-goal)<.0005)turn=goal;
     if(phase<0&&drag&&drag.travel>=6)announce(faceOf(turn));
     pull+=((phase>=0?1:0)-pull)*f;
+    if(running)riffle.sway.follow(orbit+.93*Math.sin(turn*2.0943951)+.8*offset,delta);
     flip*=Math.exp(-delta*7);
     if(phase===1)scan=Math.min(1,scan+delta*1.6);
     draw();
@@ -119,7 +122,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
     }
     kind=type;
     phase=step;
-    if(step>=0)riffle.reset();
+    if(step>=0&&phase<0||step>=0&&changing){riffle.reset();riffle.sway.kick(.95);}
     scan=0;
     if(!running){light=pull=phase>=0?1:0;scan=1;flip=0;}
     if(step>0)renderer?.print(sheet);
@@ -213,7 +216,7 @@ export function mountFolio(canvas: HTMLCanvasElement, sheet:HTMLCanvasElement, s
       pull=0;
       picked=true;
       announce(kindOf(leaf,turn));
-    }else if(!matchMedia('(pointer:coarse)').matches)return;
+    }else if(renderer&&!matchMedia('(pointer:coarse)').matches)return;
     open();
   }
   function leave(){

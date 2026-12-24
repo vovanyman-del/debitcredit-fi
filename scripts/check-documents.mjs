@@ -44,7 +44,7 @@ async function checkDocuments(prefix, width, height, file, reduce) {
   async function checkStep(kind, phase) {
     await face(kind, phase);
     await el('.paper-story').waitFor();
-    assert.equal(await el('.paper-choice button').count(), 3);
+    assert.equal(await el('.paper-choice button').count(), 6);
     assert.equal(await el('.paper-choice button').nth(kind).getAttribute('aria-pressed'), 'true');
     const total = await el('.paper-total').innerText();
     assert.match(total, amount[kind]);
@@ -118,6 +118,9 @@ async function checkDocuments(prefix, width, height, file, reduce) {
     await face(1);
     if (mobile) await page.touchscreen.tap(x, y);
     else await page.mouse.click(x, y);
+    // The live stack opens the very sheet under the cursor, of any kind.
+    await el('.paper-story').waitFor();
+    if (webgl) await el('.paper-choice button').nth(1).click();
     await checkStep(1, 0);
     assert.equal(await el('dialog.print-view[open]').count(), 0, 'First tap should open only the story');
     const expand = el('.inspect-print');
@@ -150,6 +153,18 @@ async function checkDocuments(prefix, width, height, file, reduce) {
     await advance(1, 1);
     await advance(1, 2);
     await escape(1);
+
+    // The payslip, the agreement and the VAT calculation have a single page.
+    await press('.pull-slip');
+    await el('.paper-story').waitFor();
+    for (const [kind, total, path] of [[3, /2.?124[.,]30/, '/palvelut#payroll'], [4, /1\.10\.2026/, '/hinnasto'], [5, /1.?700[.,]00/, '/palvelut#tax']]) {
+      await el('.paper-choice button').nth(kind).click();
+      await face(kind, 0);
+      assert.match(await el('.paper-total').innerText(), total);
+      assert((await el('.story-actions a').getAttribute('href')).endsWith(prefix + path));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow');
+    }
+    await escape(5);
 
     await el('.chapters button').nth(0).click();
     await face(0);

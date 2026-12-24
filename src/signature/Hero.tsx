@@ -10,6 +10,7 @@ import { printScale } from './documents';
 import { printSheet } from './print';
 import { euros, journalCopy } from './slipCopy';
 import { servicesCopy, purchaseExamples } from './servicesCopy';
+import { dossier, dossierCopy } from './dossierCopy';
 import { copy } from './copy';
 import { mountFolio } from './motion';
 
@@ -40,11 +41,14 @@ export default function Hero() {
   const opened=phase>=0;
   const item=purchaseExamples[kind] ?? purchaseExamples[0];
   const bank=kind===2;
+  // The payslip, the agreement and the VAT calculation open to one page.
+  const extras=dossierCopy[locale], extra=kind>2 ? {...dossier[kind-3],...extras[kind-3]} : null;
   const labels=leafCopy[locale];
   const amount=bank ? -purchaseExamples.reduce((n,x)=>n+x.cents,0) : item.cents;
   const sheet=useRef<HTMLCanvasElement>(null);
   const pull=useRef<HTMLButtonElement>(null);
   const advance=useRef<HTMLDivElement>(null);
+  const choices=useRef<HTMLDivElement>(null);
 
   const [chapter, go] = useEntryState<number>('cover',0);
   const cover = useRef<HTMLDivElement>(null);
@@ -108,6 +112,13 @@ export default function Hero() {
     if(phase===0||phase===2)advance.current?.querySelector<HTMLElement>('.pill')?.focus({preventScroll:true});
   },[phase]);
 
+  useEffect(()=>{
+    // On a phone the six names run along one line. Keep the open one in view.
+    const row=choices.current, name=row?.children[kind] as HTMLElement|undefined;
+    if(!opened||!row||!name)return;
+    row.scrollTo({left:name.offsetLeft-row.offsetLeft-(row.clientWidth-name.clientWidth)/2,behavior:'smooth'});
+  },[opened,kind]);
+
   return (
     <section className="folio-hero" data-page={chapter} data-still={still} data-face={kind} data-story={opened || undefined} data-step={phase}>
       <div className="folio-art" aria-hidden="true">
@@ -140,28 +151,29 @@ export default function Hero() {
           <button className="close-story" type="button" onClick={dismiss} aria-label={j.close} title={j.close}>
             <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" strokeWidth="1.5"/></svg>
           </button>
-          <div className="story-caption">{s.example} · {j.caption} <span>0{phase+1} / 03</span></div>
-          <div className="paper-choice">
+          <div className="story-caption">{s.example}{!extra && <> · {j.caption} <span>0{phase+1} / 03</span></>}</div>
+          <div className="paper-choice" ref={choices}>
             {labels.names.map((name,i)=><button type="button" key={name}
               onClick={()=>{pick(i);step(0);}} aria-pressed={kind===i}>{name}</button>)}
           </div>
           <div aria-live="polite" aria-atomic="true" className="paper-body">
             <div key={phase+'-'+kind}>
               <div className="paper-title">
-                <h1>{phase===2?s.month:bank?(phase===0?labels.bankTitle:labels.bankDone):phase===1?j.matched:s.subjects[kind]}</h1>
-                {[s.month,labels.bankTitle,labels.bankDone,j.matched,...s.subjects].map((title,i)=>
+                <h1>{extra?extra.title:phase===2?s.month:bank?(phase===0?labels.bankTitle:labels.bankDone):phase===1?j.matched:s.subjects[kind]}</h1>
+                {[s.month,labels.bankTitle,labels.bankDone,j.matched,...s.subjects,...extras.map(x=>x.title)].map((title,i)=>
                   <span key={i} aria-hidden="true">{title}</span>)}
               </div>
-              <div className="paper-total">{euros(amount,locale)}<span>{phase===2?s.stages[3]:bank?labels.bankTotal:phase===0?item.date:item.paid}</span></div>
+              <div className="paper-total">{extra ? <>{extra.cents?euros(extra.cents,locale):extra.date}<span>{extra.note}{extra.cents>0 && <><br/>{extra.date}</>}</span></> : <>{euros(amount,locale)}<span>{phase===2?s.stages[3]:bank?labels.bankTotal:phase===0?item.date:item.paid}</span></>}</div>
               <div className="paper-description">
-                <p>{bank?[labels.bankIntro,labels.bankMatch,labels.bankReport][phase]:phase===2?j.report:(kind?j.invoice:j.receipt)[phase]}</p>
-                {[labels.bankIntro,labels.bankMatch,labels.bankReport,j.report,...j.invoice,...j.receipt].map((line,i)=>
+                <p>{extra?extra.text:bank?[labels.bankIntro,labels.bankMatch,labels.bankReport][phase]:phase===2?j.report:(kind?j.invoice:j.receipt)[phase]}</p>
+                {[labels.bankIntro,labels.bankMatch,labels.bankReport,j.report,...j.invoice,...j.receipt,...extras.map(x=>x.text)].map((line,i)=>
                   <span key={i} aria-hidden="true">{line}</span>)}
               </div>
             </div>
           </div>
           <div ref={advance} className="story-actions">
-            {phase!==2 ? <button className="pill light" type="button" onClick={()=>step(phase+1)}>{bank&&phase===0?labels.bankAction:j.next[phase]} <Arrow/></button>
+            {extra ? <Link className="pill light" to={localePath(extra.path)}>{extra.action} <Arrow outward/></Link>
+            : phase!==2 ? <button className="pill light" type="button" onClick={()=>step(phase+1)}>{bank&&phase===0?labels.bankAction:j.next[phase]} <Arrow/></button>
             : <Link className="pill light" to={localePath(bank?'/nain-toimimme#payments':'/nain-toimimme?example='+(kind?'invoice':'receipt')+'#documents')}>{j.next[2]} <Arrow outward/></Link>}
             <button type="button" className="rewind" onClick={()=>phase===0?dismiss():step(phase-1)} aria-label={phase===0?j.close:j.earlier} title={phase===0?j.close:j.earlier}><Arrow/></button>
           </div>

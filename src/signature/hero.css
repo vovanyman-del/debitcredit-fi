@@ -1,6 +1,6 @@
 .folio-hero {
   isolation:isolate; position:relative; margin-top:calc(-1 * var(--bar));
-  color:#fbf9f3; background:radial-gradient(ellipse at 68% 48%,#403a33,#191b1a 52%,#121413);
+  color:#fbf9f3; background:radial-gradient(ellipse at 68% 48%,#4a4239,#1d1e1c 52%,#121413);
   overflow:clip;
 }
 .folio-art,.folio-art canvas,.folio-art img,.folio-art::after {

@@ -2,8 +2,9 @@ import type { Locale } from '../i18n/locale';
 
 type LeafCopy = {
   zoom: string;
-  names: [string, string, string];
-  inspect: [string, string, string];
+  // Receipt, invoice, statement, payslip, agreement, VAT calculation.
+  names: [string, string, string, string, string, string];
+  inspect: [string, string, string, string, string, string];
   rotate: string;
   prev: string;
   next: string;
@@ -19,8 +20,8 @@ type LeafCopy = {
 export const leafCopy: Record<Locale, LeafCopy> = {
   fi: {
     zoom: 'Suurenna asiakirja',
-    names: ['Kuitti', 'Lasku', 'Tiliote'],
-    inspect: ['Avaa kuitti', 'Avaa lasku', 'Avaa tiliote'],
+    names: ['Kuitti', 'Lasku', 'Tiliote', 'Palkka', 'Sopimus', 'ALV'],
+    inspect: ['Avaa kuitti', 'Avaa lasku', 'Avaa tiliote', 'Avaa palkkalaskelma', 'Avaa sopimus', 'Avaa ALV-laskelma'],
     rotate: 'Käännä vetämällä',
     prev: 'Edellinen asiakirja',
     next: 'Seuraava asiakirja',
@@ -34,8 +35,8 @@ export const leafCopy: Record<Locale, LeafCopy> = {
   },
   ru: {
     zoom: 'Рассмотреть крупнее',
-    names: ['Чек', 'Счёт', 'Выписка'],
-    inspect: ['Открыть чек', 'Открыть счёт', 'Открыть выписку'],
+    names: ['Чек', 'Счёт', 'Выписка', 'Зарплата', 'Договор', 'НДС'],
+    inspect: ['Открыть чек', 'Открыть счёт', 'Открыть выписку', 'Открыть расчёт зарплаты', 'Открыть договор', 'Открыть расчёт НДС'],
     rotate: 'Потяните, чтобы повернуть',
     prev: 'Предыдущий документ',
     next: 'Следующий документ',
@@ -49,8 +50,8 @@ export const leafCopy: Record<Locale, LeafCopy> = {
   },
   en: {
     zoom: 'Enlarge document',
-    names: ['Receipt', 'Invoice', 'Statement'],
-    inspect: ['Open receipt', 'Open invoice', 'Open statement'],
+    names: ['Receipt', 'Invoice', 'Statement', 'Payslip', 'Agreement', 'VAT'],
+    inspect: ['Open receipt', 'Open invoice', 'Open statement', 'Open payslip', 'Open agreement', 'Open VAT calculation'],
     rotate: 'Drag to rotate',
     prev: 'Previous document',
     next: 'Next document',
@@ -64,8 +65,8 @@ export const leafCopy: Record<Locale, LeafCopy> = {
   },
   et: {
     zoom: 'Suurenda dokumenti',
-    names: ['Kviitung', 'Arve', 'Väljavõte'],
-    inspect: ['Ava kviitung', 'Ava arve', 'Ava väljavõte'],
+    names: ['Kviitung', 'Arve', 'Väljavõte', 'Palk', 'Leping', 'Käibemaks'],
+    inspect: ['Ava kviitung', 'Ava arve', 'Ava väljavõte', 'Ava palgaarvestus', 'Ava leping', 'Ava käibemaksu arvestus'],
     rotate: 'Pööramiseks lohista',
     prev: 'Eelmine dokument',
     next: 'Järgmine dokument',
@@ -79,8 +80,8 @@ export const leafCopy: Record<Locale, LeafCopy> = {
   },
   uk: {
     zoom: 'Збільшити документ',
-    names: ['Чек', 'Рахунок', 'Виписка'],
-    inspect: ['Відкрити чек', 'Відкрити рахунок', 'Відкрити виписку'],
+    names: ['Чек', 'Рахунок', 'Виписка', 'Зарплата', 'Договір', 'ПДВ'],
+    inspect: ['Відкрити чек', 'Відкрити рахунок', 'Відкрити виписку', 'Відкрити розрахунок зарплати', 'Відкрити договір', 'Відкрити розрахунок ПДВ'],
     rotate: 'Потягніть, щоб повернути',
     prev: 'Попередній документ',
     next: 'Наступний документ',

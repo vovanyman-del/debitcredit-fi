@@ -35,11 +35,11 @@ float contact(vec3 p, vec3 n) {
   vec3 coord=lightSpace(p+n*sign(dot(n,lamp))*texel*4.)*.5+.5;
   coord.z-=texel*.3;
   float spin=6.2831853*grain(gl_FragCoord.xy), sum=0.;
-  for(int i=0;i<12;i++){
-    float r=sqrt((float(i)+.5)/12.)*5.2*texel, a=float(i)*2.3999632+spin;
+  for(int i=0;i<16;i++){
+    float r=sqrt((float(i)+.5)/16.)*5.2*texel, a=float(i)*2.3999632+spin;
     sum+=texture(depthAtlas,coord+vec3(vec2(cos(a)*1.5,sin(a))*r,0.));
   }
-  return sum/12.;
+  return sum/16.;
 }
 vec3 film(vec3 x){
   x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);
@@ -48,7 +48,7 @@ vec3 film(vec3 x){
 void main(){
   float open=printInfo.y*reveal;
   float screen=step(1.5,roll.w)*open;
-  float slot=mix(printInfo.x,3.,step(.5,roll.w)*printInfo.y);
+  float slot=mix(printInfo.x,6.,step(.5,roll.w)*printInfo.y);
   vec2 st=uvw.xy*.5+.5;
   float row=floor(uvw.z*(flow.x-1.)+.5);
   vec3 v=normalize(vec3(0.,0.,5.88)-pos);
@@ -62,6 +62,8 @@ void main(){
   float exposure=riffle.y*(1.-smoothstep(.42,1.7,abs(separation)));
   float outside=smoothstep(.987,1.,abs(2.*k-1.));
   bool inner=roll.z<0.;
+  // Printed heads sit three to a layer, after the six faces.
+  float headLayer=(inner?6.:7.)+floor(slot/3.), headRow=mod(slot,3.);
   float title=float(!inner && (row==28.||row==43.))*(1.-step(.01,open));
   outside=max(outside,.73*title);
 
@@ -72,7 +74,10 @@ void main(){
   // with small differences between batches; colour comes from the lamps.
   float batch=fract(row*.61803+.17);
   vec3 stock=mix(vec3(.86,.835,.785),vec3(.84,.785,.675),batch*batch);
-  stock*=1.+.045*fibre;
+  // Thermal rolls are whiter, an agreement is on heavier cream stock and the
+  // working papers of the bureau have a trace of green.
+  vec3 tint=printInfo.x<.5?vec3(1.03,1.045,1.075):printInfo.x==4.?vec3(1.01,.985,.925):printInfo.x==5.?vec3(.955,.995,.93):printInfo.x==3.?vec3(.975,.99,1.015):vec3(1.);
+  stock*=tint*(1.+.045*fibre);
 
   // A gap between two sheets only sees the room through its open edge.
   float gap=mix(exp(-nearEdge*7.5),1.,.13);
@@ -105,7 +110,7 @@ void main(){
     h.x-=slant*(st.y-.10)*.58;
     h.x=row==28. ? (h.x-.125)*1.34 : (h.x-.39)*1.48;
     h.y=(h.y-(row==28.?.115:.022))*(row==28.?1.055:1.55);
-    vec3 text=texture(letterpress,vec3(clamp(h.x,.003,.997),(slot+clamp(h.y,.008,.989))/3.,4.),-.35).rgb;
+    vec3 text=texture(letterpress,vec3(clamp(h.x,.003,.997),(headRow+clamp(h.y,.008,.989))/3.,headLayer),-.35).rgb;
     ink=mix(ink,text,(1.-smoothstep(.88,.994,h.y))*(1.-smoothstep(.0,.63,flow.y)));
   }
   if(exposure>.015 && title<.5 && open<.01){
@@ -118,7 +123,7 @@ void main(){
     float slant=clamp(dot(gx,gy)/max(1.e-9,dot(gy,gy)),-.5,.5);
     page.x-=slant*(page.y-.09)*.59;
     page.y*=inner?2.54:1.66;
-    vec3 text=texture(letterpress,vec3(clamp(page.x,.003,.997),(slot+clamp(page.y,.01,.98))/3.,inner?3.:4.),-.35).rgb;
+    vec3 text=texture(letterpress,vec3(clamp(page.x,.003,.997),(headRow+clamp(page.y,.01,.98))/3.,headLayer),-.35).rgb;
     ink=mix(ink,text,smoothstep(.03,.76,exposure)*(1.-smoothstep(.85,.96,page.y)));
   }
   vec3 ghost=texture(letterpress,vec3(1.-imprint.x,imprint.y,slot),1.25).rgb;
@@ -131,10 +136,13 @@ void main(){
   // A gilded cut, as on a bound ledger. It is metal, so it stays dark until
   // it reflects one of the lamps, and the gleam travels as the stack turns.
   vec2 lip=1.-abs(sheetUV);
-  float foil=1.-smoothstep(.35,1.,nearEdge/clamp(fwidth(nearEdge)*1.6,.009,.036));
+  // One pixel of foil with a soft inner side, so that a thin line never beads.
+  float across=length(vec2(dFdx(nearEdge),dFdy(nearEdge)));
+  float foil=1.-smoothstep(0.,1.,nearEdge/clamp(across*2.3,.009,.042));
   foil=max(foil,step(.5,side))*(1.-open);
   if(foil>0.){
-    vec3 cut=normalize(edge+n*.55*sign(dot(n,v)));
+    vec3 leaf=normalize(normal);
+    vec3 cut=normalize(edge+leaf*.55*sign(dot(leaf,v)));
     vec3 mirror=reflect(-v,cut);
     float gleam=pow(max(dot(mirror,lamp),0.),5.)*2.6*(.35+.65*visibility)+pow(max(dot(mirror,amber),0.),3.)*1.5;
     float room=.22+.34*smoothstep(-.5,.9,mirror.y);
@@ -151,7 +159,7 @@ void main(){
   col=film(col*.80);
   float fold=st.y-.615+.025*st.x+.003*sin(st.x*14.);
   float crease=band(fold,.0035,.006)-band(fold,-.004,.007);
-  vec3 page=(vec3(.985,.972,.945)-.05*smoothstep(.25,1.25,st.x*.55+st.y*.75)+.012*fibre+.012*crease)*mix(vec3(1.),ink,.95);
+  vec3 page=(vec3(.985,.970,.940)-vec3(.10,.115,.14)*smoothstep(.15,1.3,st.x*.55+st.y*.75)+.012*fibre+.012*crease)*mix(vec3(1.),tint,.55)*mix(vec3(1.),ink,.95);
   col=mix(col,page,open);
   if(roll.w==1. && open>.5){
     float scan=st.y-fx.x*1.33+.14;

@@ -33,7 +33,7 @@ const html = `<!doctype html>
   <style>
     @font-face { font-family:Editorial; src:url('/node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2'); font-weight:200 900 }
     @font-face { font-family:Inter; src:url('/fonts/inter-latin.woff2'); font-weight:400 800 }
-    body { margin:0; background:radial-gradient(ellipse at 68% 48%,#403a33,#191b1a 52%,#121413); }
+    body { margin:0; background:radial-gradient(ellipse at 68% 48%,#4a4239,#1d1e1c 52%,#121413); }
     canvas { display:block; width:100vw; height:100vh; background:transparent; }
     svg { position:absolute; width:72px; top:61px; left:65px; }
     h1 { font:380 108px/1 Editorial; letter-spacing:-.05em; position:absolute; left:65px; top:38%; margin:0; color:#fffbf6; }
@@ -51,6 +51,7 @@ async function render(scene, turn, portrait, time = 1, social = false) {
     const canvas=document.querySelector('canvas');
     canvas.width=args.width;
     canvas.height=args.height;
+    model.still();
     model.render(args.time,0,0,args.turn,0,0,args.turn,args.portrait);
     if(!args.social)return canvas.toDataURL('image/webp',args.portrait ? .875 : .90).split(',')[1];
     // Keep the social image composited in the page for the type and logo.

@@ -4,7 +4,7 @@ import { paperPick } from './paperPick';
 import { sheets } from './folio';
 import { ledgerVertex } from './ledgerShader';
 import { ledgerFragment } from './paperLight';
-import { printFace, printHeads } from './stationery';
+import { kinds, printFace, printHeads } from './stationery';
 import { closedSpine, sculptures, vertexFor, type Shape } from './sculptures';
 import { depthPass, link } from './lightBox';
 import { lens } from './lens';
@@ -38,7 +38,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
   const pick=paperPick(gl,vertex);
   const [hit,...passes]=[pick.program,shadow.program,program].map(shader=>{
     const location=(name:string)=>gl.getUniformLocation(shader,name);
-    return {shader,riffle:location('riffle'),view:location('view'),flow:location('flow'),roll:location('roll'),fx:location('fx'),reveal:location('reveal'),drawn:location('drawn')};
+    return {shader,riffle:location('riffle'),sway:location('sway'),view:location('view'),flow:location('flow'),roll:location('roll'),fx:location('fx'),reveal:location('reveal'),drawn:location('drawn')};
   });
   const texture=gl.createTexture();
   const target=gl.TEXTURE_2D_ARRAY;
@@ -57,29 +57,36 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
     if(resize)thumb.getContext('2d')!.drawImage(sheet,0,0,w,h);
     gl.texSubImage3D(target,0,0,0,index,w,h,1,gl.RGBA,gl.UNSIGNED_BYTE,resize?thumb:sheet);
   };
-  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,shape?4:5);
-  for(let i=0;i<3;i++){
+  gl.texStorage3D(target,1+Math.floor(Math.log2(h)),gl.RGBA8,w,h,kinds+(shape?2:3));
+  for(let i=0;i<kinds;i++){
     printFace(art,i,0,scale);
     upload(art,i);
   }
-  printHeads(art,scale);
-  upload(art,shape?3:4);
+  // The sheet being read, on the cover only, then two layers of printed heads.
+  for(const row of [0,1]){
+    printHeads(art,scale,row*3);
+    upload(art,kinds+row+(shape?0:1));
+  }
   gl.generateMipmap(target);
   let drawn=0;
   let aim=()=>{};
   return {
     lift(leaf:number){drawn=leaf;},
+    still(){glass.clean();},
     // The leaf under a point of the last frame, as it was parted by the cursor.
     at(u:number,v:number){
       return pick.sample(u,v,aim)[0]-1;
     },
     print(sheet:HTMLCanvasElement) {
-      upload(sheet,3);
+      upload(sheet,kinds);
       gl.generateMipmap(target);
     },
     render(time=0,x=0,y=0,page=0,scroll=0,pull=0,turn=0,portrait=false,kind=0,phase=-1,scan=0,flip=0,light=0,brush?:Riffle) {
+      const sway=brush?.sway.pose;
+      const swing=[sway?.[0]??0,sway?.[1]??0];
       brush?.sample((u,v)=>pick.sample(u,v,()=>{
         gl.useProgram(hit.shader);
+        gl.uniform2f(hit.sway,swing[0],swing[1]);
         gl.uniform4f(hit.view,canvas.width/canvas.height,time,x,y);
         gl.uniform4f(hit.flow,layers,page,scroll,portrait?1:0);
         gl.uniform4f(hit.roll,turn,light,shape?-1:kind,phase);
@@ -89,6 +96,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
       const parted=riffle?[...riffle]:[0,0,0,0];
       aim=()=>{
         gl.useProgram(hit.shader);
+        gl.uniform2f(hit.sway,swing[0],swing[1]);
         gl.uniform4f(hit.view,canvas.width/canvas.height,time,x,y);
         gl.uniform4f(hit.flow,layers,page,scroll,portrait?1:0);
         gl.uniform4f(hit.roll,turn,light,shape?-1:kind,phase);
@@ -104,6 +112,7 @@ export function createDocuments(canvas:HTMLCanvasElement, shape?:Shape) {
         else glass.begin();
         gl.useProgram(pass.shader);
         gl.uniform4f(pass.view,canvas.width/canvas.height,time,x,y);
+        gl.uniform2f(pass.sway,swing[0],swing[1]);
         gl.uniform1f(pass.reveal,pull);
         gl.uniform1f(pass.drawn,drawn);
         if(riffle)gl.uniform4f(pass.riffle,riffle[0],riffle[1],riffle[2],riffle[3]);

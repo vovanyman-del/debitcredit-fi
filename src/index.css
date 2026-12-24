@@ -8,6 +8,7 @@
 @import './signature/flow.css';
 @import "./signature/slip.css";
 @import "./signature/phoneCovers.css";
+@import './signature/touch.css';
 
 @theme {
   --color-warm-50: #f7f6f1;

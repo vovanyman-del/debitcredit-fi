@@ -7,6 +7,7 @@ import { pageMeta } from './pageMeta';
 import { guides } from './data/guideCards';
 import type { Guide } from './data/guides/types';
 import ReadingPosition from './components/ReadingPosition';
+import { pointerLight } from './signature/pointerLight';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
@@ -158,6 +159,7 @@ function Layout() {
 
 export default function App() {
   const [estimate,change] = useState(initialEstimate);
+  useEffect(pointerLight, []);
   return (
     <EstimateContext.Provider value={{estimate,change}}>
     <Routes>

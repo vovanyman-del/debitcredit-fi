@@ -1,5 +1,6 @@
 import { purchaseExamples, servicesCopy } from './servicesCopy';
 import { euros, printCopy } from './slipCopy';
+import { agreementDate, employer, netPay, penMarks, printAgreement, printPayslip, printVat, vatDue } from './officePrints';
 
 // Finnish specimen documents. These are print fixtures, independent of the
 // interface language. The item amounts are in cents, like the source purchases.
@@ -45,6 +46,8 @@ const mono = '"Courier New", Courier, monospace';
 
 // A receipt occupies 0.47 of its height, A4 0.707. The texture atlas still
 // has a uniform layer size, both for the stack and for an inspected document.
+// Kinds: receipt, invoice, statement, payslip, agreement, VAT calculation.
+export const kinds = 6;
 export const printWidth = (kind: number) => kind === 0 ? 512 : 768;
 export const statementRows = [363, 498] as const;
 
@@ -337,13 +340,25 @@ export function printFace(sheet: HTMLCanvasElement, kind: number, variant = 0, s
   ctx.scale(sheet.width / printWidth(kind), sheet.height / 1088);
   if (kind === 0) printReceipt(ctx, variant % 2 !== 0);
   else if (kind === 1) printInvoice(ctx);
-  else printStatement(ctx);
+  else if (kind === 2) printStatement(ctx);
+  else {
+    [printPayslip, printAgreement, printVat][kind - 3](press(ctx));
+    penMarks(ctx, kind);
+  }
   ctx.restore();
 }
 
-// These are the printed heads of the three sheets at the natural gaps in
-// the binding. Render the fine detail from the same Finnish specimens.
-export function printHeads(canvas: HTMLCanvasElement, scale:number){
+// These are the printed heads of the sheets, three to a layer, for the lips
+// that show in the binding. The fine detail comes from the same specimens.
+const heads = [
+  { title: copy.documents[0].toUpperCase(), number: receiptNo, amount: receipt.cents, from: store, date: receipt.date as string, hue: ink },
+  { title: copy.documents[1].toUpperCase(), number: invoiceNo, amount: invoice.cents, from: printer, date: invoice.date as string, hue: ink },
+  { title: 'TILIOTE', number: '10 / 2026', amount: -receipt.cents - invoice.cents, from: buyer, date: range, hue: pine },
+  { title: 'PALKKA', number: '10 / 2026', amount: netPay, from: employer, date: '30.10.2026', hue: '#26405c' },
+  { title: 'SOPIMUS', number: '', amount: 0, from: 'Taloushallinnon palvelut', date: agreementDate, hue: '#7a3440' },
+  { title: 'ALV', number: '10 / 2026', amount: vatDue, from: employer, date: range, hue: '#3d5a3a' },
+];
+export function printHeads(canvas: HTMLCanvasElement, scale:number, first = 0){
   canvas.width=Math.round(768*scale);
   canvas.height=Math.round(1088*scale);
   const c=canvas.getContext('2d')!;
@@ -352,31 +367,31 @@ export function printHeads(canvas: HTMLCanvasElement, scale:number){
   c.fillRect(0,0,768,1088);
   const {text,rule,right,box,dots}=press(c);
   const src=document.createElement('canvas');
-  for(const kind of [0,1,2]){
+  for(let row=0;row<3;row++){
+    const kind=first+row;
+    const {title,number,amount,from,date,hue}=heads[kind];
     c.save();
-    c.translate(0,kind*1088/3);
-    const hue=kind===2?pine:ink;
-    const font=kind===0?mono:sans;
+    c.translate(0,row*1088/3);
+    const font=kind===0?mono:kind===4?'Georgia, serif':sans;
     if(kind===1){
       for(let j=0;j<3;j++)box(63+j*13,44,9,j===2?25:38,j===2?copper:ink);
     }else if(kind===2){
       for(let j=0;j<4;j++)box(57+j*11,60-j*7,7,23+j*7,hue);
-    }
-    text(kind===2?'TILIOTE':copy.documents[kind].toUpperCase(),kind===0?54:118,83,56,700,hue,font);
-    text(kind===0?receiptNo:kind===1?invoiceNo:'10 / 2026',346,82,24,500,steel,font);
-    const total=kind===0?receipt.cents:kind===1?invoice.cents:-invoice.cents-receipt.cents;
-    right(money(total),kind===1?670:696,82,44,700,hue,font);
+    }else if(kind>2)box(57,40,kind===4?7:38,43,hue);
+    text(title,kind===0?54:118,83,56,700,hue,font);
+    if(number)text(number,kind===3?362:346,82,24,500,steel,font);
+    if(amount)right(money(amount),kind===1?670:696,82,44,700,hue,font);
     if(kind===0)dots(108,55,713,10,5,ink,2.4);
     else rule(108,kind===1?1.8:3,hue);
-    text(kind===0?store:kind===1?printer:buyer,57,151,23,700,hue,font);
-    text(sample,316,151,16,600,copper,font);
-    right(kind===0?receipt.date:kind===1?invoice.date:range,712,151,18,500,steel,font);
+    text(from,57,151,23,700,hue,font);
+    text(sample,kind===4?372:316,151,16,600,copper,font);
+    right(date,712,151,18,500,steel,font);
     printFace(src,kind,0,1);
     if(kind===0){
       c.drawImage(src,44,902,420,118,49,174,456,128);
       c.drawImage(src,34,217,440,108,49,304,456,50);
     }else{
-      c.drawImage(src,0,kind===1?338:318,768,164,0,166,768,184);
+      c.drawImage(src,0,[0,338,318,296,224,286][kind],768,164,0,166,768,184);
     }
     c.restore();
   }

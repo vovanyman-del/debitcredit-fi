@@ -56,9 +56,10 @@ try {
       }, name);
       try {
         const data = await scene.evaluate(model => {
+          model.still();
           model.render(1);
           // Read the complete framebuffer before the browser clears it.
-          return document.querySelector('canvas').toDataURL('image/webp', .87).split(',')[1];
+          return document.querySelector('canvas').toDataURL('image/webp', .84).split(',')[1];
         });
         files.set('form-' + name + '.webp', Buffer.from(data, 'base64'));
       } finally {

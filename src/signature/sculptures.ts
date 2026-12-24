@@ -176,7 +176,7 @@ void main() {
   sheetUV=shape.xy;
   separation=sheetDistance();
   uvw=vec3(shape.y,-shape.x,${close?'.04+.92*k':'k'});
-  float kind=mod(float(gl_InstanceID),3.);
+  float kind=mod(float(gl_InstanceID),6.);
   float held=float(gl_InstanceID==int(drawn+.5));
   printInfo=vec2(kind,held);
   p+=normal*shape.z*halfSheet.z;
@@ -191,7 +191,9 @@ void main() {
   vec2 size=vec2(kind<.5?${heldWidth(0).toFixed(4)}:${heldWidth(1).toFixed(4)},${heldSheet.height});
   vec2 target=vec2(${heldSheet.x},${heldSheet.y});
   vec3 page=vec3(st.x*size.x,-st.y*size.y,.02*sin(st.x*3.+view.y*.5)+.03*st.x*st.x+.018*st.x*st.y);
-  page.xz=turn(-.035+view.z*.13)*page.xz;
+  float flight=4.*lift*(1.-lift);
+  page.z+=flight*(.15*st.y*st.y+.07*st.x*st.y);
+  page.xz=turn(-.035+view.z*.13+sway.x*1.3)*page.xz;
   page.xy=turn(-.03)*page.xy;
   float depth=1.-page.z*.17;
   vec4 front=vec4(target*depth+page.xy*vec2(1./view.x,1.),-.8*depth,depth);
