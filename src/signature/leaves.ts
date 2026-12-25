@@ -178,7 +178,7 @@ export async function bindLeaves(canvas: HTMLCanvasElement, small: boolean) {
       prints.forEach((image, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RED, gl.UNSIGNED_BYTE, image));
       gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
       const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
-      if (sharp) gl.texParameterf(gl.TEXTURE_2D_ARRAY, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      if (sharp) gl.texParameterf(gl.TEXTURE_2D_ARRAY, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     }),
   };
 
@@ -246,6 +246,8 @@ export async function bindLeaves(canvas: HTMLCanvasElement, small: boolean) {
   const edges = build('edge', [['along', 4], ['side', 2]], line, strip);
   gl.enable(gl.DEPTH_TEST);
 
+  const onTop = Array.from({ length: count }, (_, i) => first + i).sort((a, b) => Math.abs(a - gap) - Math.abs(b - gap));
+
   // `at` counts leaves; `loose` is how many of them are falling at the same time.
   // On a slow machine `detail` is lowered while they move.
   return function draw(at: number, loose: number, detail: number) {
@@ -255,7 +257,8 @@ export async function bindLeaves(canvas: HTMLCanvasElement, small: boolean) {
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const whole = Math.floor(at), part = at - whole, middle = gap + .5, half = loose / 2;
     for (let i = 0; i < count; i++) {
-      const j = first + i, away = j + part - middle, far = away < 0 ? middle - first : last - middle;
+      // The leaves on top are drawn first, so that the ones beneath cost nothing.
+      const j = onTop[i], away = j + part - middle, far = away < 0 ? middle - first : last - middle;
       const reach = Math.abs(away);
       const place = middle + Math.sign(away) * (reach < half ? reach / loose : reach < far ? .5 + (reach - half) * (far - .5) / (far - half) : far);
       instances.set([place, layerOf(place), (((gap + 1 - j + whole) % kinds) + kinds) % kinds, 0], i * 4);

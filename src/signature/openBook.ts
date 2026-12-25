@@ -21,7 +21,8 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   let running = !calm.matches, ready = false, loading = false, ended = false, visible = false, touched = false;
   // Where the book is open, counted in leaves; where it is going; how far the next leaf leans.
   let leaf = 0, goal = 0, speed = 0, loose = 1;
-  let detail = 1, slow = 0;
+  // A computer without a graphics card draws moving leaves coarser and is not kept busy.
+  let detail = 1, slow = 0, weary = false;
   let kind = 0, phase = -1, frame = 0, last = 0, over = false, tapped = false;
   // Where the cursor took hold of the leaves, and at which one.
   let thumb: { x: number; at: number } | null = null, still = 0;
@@ -36,17 +37,20 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   }
   function tick(now: number) {
     frame = 0;
-    const wait = last ? now - last : 0, dt = Math.min(.034, wait / 1000 || .016);
+    const wait = last ? now - last : 0, dt = Math.min(.2, wait / 1000 || .016);
     slow += ((wait > 42 ? 1 : 0) - slow) * .15;
-    if (slow > .6 && detail > .5) { detail = Math.max(.5, detail * .7); slow = 0; }
+    if (slow > .6) { weary = detail === .5; detail = Math.max(.5, detail * .7); slow = 0; }
     last = now;
     const target = goal, from = leaf;
     if (!running || !ready) { leaf = Math.round(goal); speed = 0; }
     else if (drag) { leaf += (target - leaf) * (1 - Math.exp(-dt * 26)); speed = 0; }
     else {
-      speed += ((target - leaf) * 58 - speed * 14.4) * dt;
-      speed = Math.max(-16, Math.min(16, speed));
-      leaf += speed * dt;
+      const steps = Math.ceil(dt / .02), step = dt / steps, limit = thumb ? 16 : 7.5;
+      for (let i = 0; i < steps; i++) {
+        speed += ((target - leaf) * 58 - speed * 14.4) * step;
+        speed = Math.max(-limit, Math.min(limit, speed));
+        leaf += speed * step;
+      }
       if (Math.abs(target - leaf) < .002 && Math.abs(speed) < .02) { leaf = target; speed = 0; }
     }
     // The faster the book is thumbed, the more leaves are in the air together.
@@ -188,7 +192,7 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   });
   // Left alone, the book turns a leaf now and then.
   const idle = window.setInterval(() => {
-    if (!ready || !running || !visible || over || drag || phase >= 0 || document.hidden || stage.matches(':focus-within')) return;
+    if (!ready || !running || weary || !visible || over || drag || phase >= 0 || document.hidden || stage.matches(':focus-within')) return;
     goal = Math.round(goal) + 1;
     announce();
     run();
