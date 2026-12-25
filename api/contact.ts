@@ -137,6 +137,22 @@ export function contactMessage(body: Record<string, unknown>) {
   return { subject, email, text };
 }
 
+const LINK = /https?:\/\/|\bwww\./i;
+// Bare address such as "Bonus - google.com". Limited to common endings so "Anna.Maria" stays a name.
+const DOMAIN = /[a-z0-9-]\.(?:com|net|org|info|biz|io|ru|fi|ee|xyz|top|site|online|shop|store|club|link|click|app|me|co)(?![\p{L}\p{N}])/iu;
+
+/** Advertising sent through the form. Returns the matched rule, never the visitor's own data.
+ *  A company may be called "Verkkokauppa.com" and a message may contain links; a person's name may not. */
+export function spamReason(body: Record<string, unknown>) {
+  const read = (key: string) =>
+    typeof body[key] === 'string' ? body[key].normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase() : '';
+  const name = read('name');
+  if (LINK.test(name) || DOMAIN.test(name)) return 'link-in-name';
+  if (LINK.test(read('company'))) return 'link-in-company';
+  if (name && name === read('message')) return 'message-repeats-name';
+  return null;
+}
+
 // Simple in-memory rate limiting (per serverless instance)
 const rateMap = new Map<string, number[]>();
 const RATE_LIMIT = 5; // max requests per window
@@ -170,6 +186,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const body = req.body ?? {};
   if (body._gotcha) return res.status(200).json({ ok: true });
+  // Refuse openly instead of pretending success: a real visitor then sees the
+  // form's error, which offers the office email address.
+  const spam = spamReason(body);
+  if (spam) {
+    console.warn('Contact form refused:', spam);
+    return res.status(400).json({ error: 'Message refused' });
+  }
   const mail = contactMessage(body);
   if (!mail) {
     return res.status(400).json({ error: body.source === 'check_paid'
