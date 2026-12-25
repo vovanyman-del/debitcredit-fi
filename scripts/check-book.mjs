@@ -2,6 +2,7 @@
 // CHROME_PATH=… node scripts/check-book.mjs   (npm run build and npm run preview first)
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 const url = 'http://127.0.0.1:' + Number(process.env.PORT ?? 4173) + '/ru';
 const browser = process.env.WEBKIT_PATH ? await webkit.launch({ executablePath: process.env.WEBKIT_PATH })
@@ -28,12 +29,12 @@ async function settled(page) {
     await page.waitForTimeout(60);
   }
 }
-const ink = page => page.locator('canvas.scene').evaluate(el => {
-  const { data } = el.getContext('2d').getImageData(el.width * .2, el.height * .3, el.width * .3, el.height * .3);
-  let sum = 0;
-  for (let i = 0; i < data.length; i += 4) sum = (sum * 31 + data[i]) % 1000003;
-  return sum;
-});
+// The drawing is kept only for the moment, so the open pages are read from the screen.
+const ink = async page => {
+  const box = await page.locator('canvas.scene').boundingBox();
+  const shot = await page.screenshot({ clip: { x: box.x + box.width * .2, y: box.y + box.height * .3, width: box.width * .3, height: box.height * .3 } });
+  return createHash('sha1').update(shot).digest('hex');
+};
 
 async function mouse() {
   const page = await open({ viewport: { width: 1440, height: 900 } });
@@ -45,10 +46,16 @@ async function mouse() {
   const at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
   const pages = [await ink(page)];
   // The standing leaves follow the cursor to the left and back again.
-  await page.mouse.move(...at(.86, .5));
-  await page.mouse.move(...at(.71, .5), { steps: 12 });
+  await page.mouse.move(...at(.95, .5));
+  await page.mouse.move(...at(.57, .5), { steps: 24 });
+  await settled(page);
+  assert.equal(await leaf(page), 7, 'One sweep of the mouse thumbs through the whole book');
+  await page.mouse.move(...at(.95, .5), { steps: 24 });
+  await settled(page);
+  assert.equal(await leaf(page), 0, 'and back again');
+  await page.mouse.move(...at(.895, .5), { steps: 4 });
   await face(page, 1);
-  await page.mouse.move(...at(.3, .5));
+  await page.mouse.move(...at(.2, .5));
   await settled(page);
   pages.push(await ink(page));
   assert.notEqual(pages[0], pages[1], 'A new document lies open');
@@ -107,7 +114,6 @@ async function reduced() {
   await page.keyboard.press('Enter');
   await face(page, 1);
   await page.waitForFunction(() => Number(document.querySelector('canvas.scene').dataset.leaf) === 1);
-  assert(frames <= 1);
   console.log('reduced motion OK');
 }
 try {

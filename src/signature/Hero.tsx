@@ -122,7 +122,7 @@ export default function Hero() {
     <section className="folio-hero" data-page={chapter} data-face={kind} data-story={opened || undefined} data-step={phase}>
       <div className="folio-art" aria-hidden="true">
         <div className="book-plate">
-          <img className="still" src="/images/desk/home.webp" srcSet="/images/desk/home-small.webp 1200w, /images/desk/home.webp 2016w"
+          <img className="still" src="/images/desk/home.webp" srcSet="/images/desk/home-small.webp 1200w, /images/desk/home.webp 2016w, /images/desk/home-large.webp 3840w"
             sizes="(max-width:760px) 144vw, max(100vw, 160vh)" width="2016" height="1260" alt="" draggable="false" fetchPriority="high" />
           <canvas className="scene" ref={scene} />
           <div className="book-hold" ref={hold} />

@@ -7,7 +7,9 @@
 }
 .book-plate>.still { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 /* Everything that moves stands in the right 29/48 of the picture. */
-.book-plate>.scene { position:absolute; inset:0 0 0 auto; width:60.41667%; height:100%; pointer-events:none; }
+.book-plate>.scene { position:absolute; inset:0 0 0 auto; width:60.41667%; height:100%; pointer-events:none; visibility:hidden; }
+/* Under the drawn leaves lies the same desk without them. */
+.book-plate>.scene[data-ready] { visibility:visible; background:url(/images/desk/home/desk.webp) 0 0/100% 100%; }
 .book-hold {
   position:absolute; inset:0 0 0 auto; width:60.41667%; pointer-events:auto; cursor:grab; touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent;
   clip-path:polygon(2% 65%,8% 55%,38% 23%,66% 36%,79% 9%,100% 21%,100% 100%,94% 100%);
@@ -40,6 +42,7 @@
   .book-plate { right:-10cqw; width:110cqw; }
 }
 @media (max-aspect-ratio:1/1),(max-width:760px) {
+  .book-plate>.scene[data-ready] { background-image:url(/images/desk/home/sdesk.webp); }
   .folio-hero:not([data-story]) {
     --book-height:min(56vw,42svh);
   }

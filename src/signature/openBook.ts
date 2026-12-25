@@ -1,10 +1,9 @@
 import { kinds } from './stationery';
+import { bindLeaves, type Leaves } from './leaves';
 
-// The book of documents that lies open on the first desk. scripts/desk/home.py photographs
-// it while its leaves fall from right to left: `steps` pictures for every leaf, and after
-// all six documents the first picture comes round again, so it can be thumbed for ever.
-const steps = 10, count = steps * kinds;
-const picture = (index: number, small: boolean) => '/images/desk/home/' + (small ? 's' : '') + index + '.webp';
+// The book of documents that lies open on the first desk. The desk and the light come from
+// scripts/desk/home.py, the leaves are drawn by leaves.ts; after all six documents the first
+// one comes round again, so it can be thumbed for ever.
 const wrap = (value: number, size: number) => ((value % size) + size) % size;
 const faceOf = (leaf: number) => wrap(Math.round(leaf), kinds);
 // The fan of standing leaves begins at the gutter, a slanted line across the picture.
@@ -18,68 +17,44 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width:760px), (max-aspect-ratio:1/1)').matches;
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  const stride = small ? 2 : 1;
-  const ctx = canvas.getContext('2d')!;
-  const pictures = new Map<number, HTMLImageElement>();
+  let leaves: Leaves | null = null;
   let running = !calm.matches, ready = false, loading = false, ended = false, visible = false, touched = false;
-  let painted = false;  // until then the still underneath shows the first document
   // Where the book is open, counted in leaves; where it is going; how far the next leaf leans.
-  let leaf = 0, goal = 0, speed = 0, lean = 0;
+  let leaf = 0, goal = 0, speed = 0, loose = 1;
+  let detail = 1, slow = 0;
   let kind = 0, phase = -1, frame = 0, last = 0, over = false, tapped = false;
-  let thumb: number | null = null;
+  // Where the cursor took hold of the leaves, and at which one.
+  let thumb: { x: number; at: number } | null = null, still = 0;
   let drag: { id: number; x: number; base: number; travel: number } | null = null;
 
-  async function fetchPicture(index: number) {
-    if (pictures.has(index)) return;
-    const image = new Image();
-    image.src = picture(index, small);
-    await image.decode();
-    pictures.set(index, image);
-  }
-  function paint(image: HTMLImageElement, alpha = 1) {
-    painted = true;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-    ctx.globalAlpha = 1;
-  }
-  // Turning leaves are stored smaller than the open pages; the canvas always keeps the page size.
-  function fit({ naturalWidth: width, naturalHeight: height }: HTMLImageElement) {
-    if (canvas.width !== width) { canvas.width = width; canvas.height = height; }
-  }
   function draw() {
-    const at = wrap(leaf, kinds) * steps;
     canvas.dataset.leaf = leaf.toFixed(2);
-    if (!ready || Math.abs(leaf - Math.round(leaf)) < .001) {
-      const rest = faceOf(leaf) * steps, image = pictures.get(rest);
-      if (image) { fit(image); paint(image); }
-      else if (rest || painted) fetchPicture(rest).then(() => { if (!ended) draw(); }, () => {});
-      return;
-    }
-    const low = Math.floor(at / stride) * stride, rest = (at - low) / stride;
-    fit(pictures.get(0)!); // the first frame shown may already be a leaf in mid-turn
-    paint(pictures.get(low)!);
-    // A short dissolve reads as the blur of a moving page.
-    const next = Math.min(1, Math.max(0, (rest - .2) / .6));
-    if (next) paint(pictures.get((low + stride) % count)!, next);
+    leaves?.(leaf, loose, leaf === goal && loose === 1 ? 1 : detail);
   }
   function run() {
     if (!frame && !ended && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
   function tick(now: number) {
     frame = 0;
-    const dt = Math.min(.034, (now - (last || now)) / 1000 || .016);
+    const wait = last ? now - last : 0, dt = Math.min(.034, wait / 1000 || .016);
+    slow += ((wait > 42 ? 1 : 0) - slow) * .15;
+    if (slow > .6 && detail > .5) { detail = Math.max(.5, detail * .7); slow = 0; }
     last = now;
-    const target = goal + (phase < 0 && !drag ? lean : 0);
+    const target = goal, from = leaf;
     if (!running || !ready) { leaf = Math.round(goal); speed = 0; }
     else if (drag) { leaf += (target - leaf) * (1 - Math.exp(-dt * 26)); speed = 0; }
     else {
       speed += ((target - leaf) * 58 - speed * 14.4) * dt;
-      speed = Math.max(-7.5, Math.min(7.5, speed));
+      speed = Math.max(-16, Math.min(16, speed));
       leaf += speed * dt;
       if (Math.abs(target - leaf) < .002 && Math.abs(speed) < .02) { leaf = target; speed = 0; }
     }
+    // The faster the book is thumbed, the more leaves are in the air together.
+    const pace = running && !calm.matches ? Math.abs(leaf - from) / dt : 0;
+    loose += (1 + Math.min(4, pace * .42) - loose) * (1 - Math.exp(-dt * 9));
+    if (loose < 1.004) loose = 1;
     draw();
-    if (leaf !== target && running && ready) run();
+    if ((leaf !== target || loose !== 1) && running && ready) run();
     else last = 0;
   }
   function announce() {
@@ -88,8 +63,10 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   }
   function rotate(amount: number) {
     touched = true;
+    release();
     goal = Math.round(goal) + amount;
     announce();
+    load();
     run();
   }
   function goTo(next: number) {
@@ -100,34 +77,52 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
     if (step >= 0 || next !== kind) touched = true;
     phase = step;
     kind = next;
-    lean = 0;
+    release();
     goTo(next);
+    if (goal) load();
     run();
   }
   function play(on: boolean) {
     running = on;
-    lean = 0;
+    release();
     goal = Math.round(goal);
     state(ready, on);
     run();
   }
   async function load() {
-    if (loading || ended || saving || calm.matches) return;
+    if (loading || ended) return;
     loading = true;
-    try {
-      await Promise.all(Array.from({ length: count / stride }, (_, i) => fetchPicture(i * stride)));
-    } catch { loading = false; return; }
-    if (ended || calm.matches) return;
+    try { leaves = await bindLeaves(canvas, small); } catch { leaves = null; }
+    if (ended || !leaves) return;
     ready = true;
-    state(true, running);
+    canvas.dataset.ready = '';
+    state(!calm.matches, running);
     // The reader finds the book in motion: all six documents run past once.
     if (running && !touched && visible && stage.getBoundingClientRect().top > -200) leaf = goal - kinds;
+    draw();
     run();
+  }
+  // Without the graphics card the photograph underneath stays, showing the first document.
+  function lost() {
+    ready = false;
+    leaves = null;
+    delete canvas.dataset.ready;
+    state(false, false);
   }
 
   function place(event: PointerEvent | MouseEvent) {
     const box = canvas.getBoundingClientRect();
     return [(event.clientX - box.x) / box.width, (event.clientY - box.y) / box.height] as const;
+  }
+  function settle() {
+    clearTimeout(still);
+    goal = Math.round(goal);
+    announce();
+    run();
+  }
+  function release() {
+    clearTimeout(still);
+    thumb = null;
   }
   function move(event: PointerEvent) {
     if (drag) {
@@ -140,30 +135,30 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
       return;
     }
     if (event.pointerType === 'touch' || phase >= 0 || !running || !ready) return;
-    // The cursor thumbs the standing leaves: they follow it over, one after another.
+    // The cursor runs over the standing leaves and they follow it, forwards and back again.
+    // When it stops, the leaf in the air lies down.
     const [x, y] = place(event);
     over = true;
-    if (x < gutter(y)) { thumb = null; lean = 0; run(); return; }
-    thumb ??= x;
-    const pushed = (thumb - x) / .13;
-    if (Math.abs(pushed) >= 1) {
-      thumb = x;
-      rotate(Math.sign(pushed));
-      lean = 0;
-    } else lean = Math.max(-.1, .07 + pushed * .3);
+    if (x < gutter(y) - (thumb ? .22 : 0)) { if (thumb) settle(); release(); return; }
+    thumb ??= { x, at: Math.round(goal) };
+    if (Math.abs(thumb.x - x) < .012 && goal === thumb.at) return;
+    touched = true;
+    goal = thumb.at + (thumb.x - x) / .055;
+    clearTimeout(still);
+    still = window.setTimeout(() => { settle(); thumb = thumb && { x, at: goal }; }, 260);
     run();
   }
   const leafWidth = () => Math.max(96, Math.min(280, canvas.clientWidth * .32));
   function leave() {
     over = false;
-    thumb = null;
-    lean = 0;
-    run();
+    if (thumb) settle();
+    release();
   }
   function down(event: PointerEvent) {
     if (phase >= 0 || drag || !event.isPrimary || event.button !== 0) return;
     tapped = false;
-    lean = 0;
+    if (thumb) settle();
+    release();
     touched = true;
     load();
     drag = { id: event.pointerId, x: event.clientX, base: goal, travel: 0 };
@@ -173,7 +168,6 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
     if (!drag || drag.id !== event.pointerId) return;
     const { x, base, travel } = drag, dx = event.clientX - x;
     drag = null;
-    thumb = null;
     goal = Math.round(goal);
     if (event.type === 'pointerup' && Math.abs(dx) > 32 && goal === Math.round(base)) goal -= Math.sign(dx);
     announce();
@@ -189,7 +183,7 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible) return;
-    if (!loading) window.setTimeout(load, 900);
+    if (!loading && !saving && !calm.matches) window.setTimeout(load, 900);
     run();
   });
   // Left alone, the book turns a leaf now and then.
@@ -201,12 +195,16 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
   }, 5200);
   function preference() {
     running = !calm.matches;
-    if (running) load();
+    if (running && !saving) load();
     state(ready && running, running);
     run();
   }
+  const eager = () => { if (!saving && !calm.matches) load(); };
+  const sizes = new ResizeObserver(() => { if (ready) draw(); });
+  sizes.observe(canvas);
   view.observe(stage);
-  stage.addEventListener('pointerenter', load, { once: true });
+  stage.addEventListener('pointerenter', eager, { once: true });
+  canvas.addEventListener('webglcontextlost', lost);
   hold.addEventListener('pointermove', move);
   hold.addEventListener('pointerleave', leave);
   hold.addEventListener('pointerdown', down);
@@ -220,8 +218,11 @@ export function mountBook(canvas: HTMLCanvasElement, hold: HTMLElement, state: (
       ended = true;
       cancelAnimationFrame(frame);
       clearInterval(idle);
+      clearTimeout(still);
       view.disconnect();
-      stage.removeEventListener('pointerenter', load);
+      sizes.disconnect();
+      stage.removeEventListener('pointerenter', eager);
+      canvas.removeEventListener('webglcontextlost', lost);
       hold.removeEventListener('pointermove', move);
       hold.removeEventListener('pointerleave', leave);
       hold.removeEventListener('pointerdown', down);
