@@ -8,12 +8,20 @@ out = os.path.join(root, 'public/images/desk')
 FRAMES = 6
 names = ['binder', 'pricing', 'portal', 'about', 'books', 'book', 'contact', 'handover', 'start', 'process', 'tax', 'signing', 'file', 'pile']
 os.makedirs(out, exist_ok=True)
-rows = []
-for name in names if os.path.exists(f'{src}/{names[0]}.png') else []:
-    info = json.load(open(f'{src}/{name}.json'))
+
+def picture(name):
     still = Image.open(f'{src}/{name}.png').convert('RGB')
     still.save(f'{out}/{name}.webp', quality=80, method=6)
     still.resize((1400, 583), Image.LANCZOS).save(f'{out}/{name}-small.webp', quality=80, method=6)
+
+# The books have their titles in the language of the page. They can be rendered on their own.
+for locale in ('fi', 'ru', 'en', 'et', 'uk'):
+    if os.path.exists(f'{src}/books-{locale}.png'): picture(f'books-{locale}')
+
+rows = []
+for name in names if os.path.exists(f'{src}/{names[0]}.png') else []:
+    info = json.load(open(f'{src}/{name}{"-fi" if name == "books" else ""}.json'))
+    if name != 'books': picture(name)
     region = info.get('region') if os.path.exists(f'{src}/{name}-{FRAMES}.png') else None
     for i in range(1, FRAMES + 1) if region else []:
         frame = Image.open(f'{src}/{name}-{i}.png').convert('RGB')

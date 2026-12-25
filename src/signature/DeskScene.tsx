@@ -26,7 +26,9 @@ function feather([left, top, right, bottom]: readonly [number, number, number, n
   return fade('to right', left > 0, right < 1) + ',' + fade('to bottom', top > 0, bottom < 1);
 }
 
-const still = (scene: Desk) => '/images/desk/' + scene + '.webp';
+// The spines of the books carry titles, so that desk is photographed once in every language.
+const still = (scene: Desk, locale: string, size = '') =>
+  '/images/desk/' + scene + (scene === 'books' ? '-' + locale : '') + size + '.webp';
 
 // A photographed desk. The picture is a still, so nothing is drawn until the
 // reader reaches for a document; then its corner rises through rendered frames.
@@ -133,8 +135,8 @@ export default function DeskScene({ scene, lazy }: { scene: Desk; lazy?: boolean
   return (
     <div className="desk" ref={host} data-scene={scene}>
       <div className="desk-plate">
-        <img alt="" draggable="false" width="2016" height="840" src={still(scene)}
-          srcSet={'/images/desk/' + scene + '-small.webp 1400w, ' + still(scene) + ' 2016w'}
+        <img alt="" draggable="false" width="2016" height="840" src={still(scene, locale)}
+          srcSet={still(scene, locale, '-small') + ' 1400w, ' + still(scene, locale) + ' 2016w'}
           sizes="(max-width:760px) 168vw, max(100vw, 1200px)"
           loading={lazy ? 'lazy' : 'eager'} fetchPriority={lazy ? undefined : 'high'} />
         {region && <canvas ref={canvas} aria-hidden="true" style={{

@@ -203,12 +203,37 @@ def key(x,y,z,rz):
     for a,l in ((-.046,.009),(-.0405,.0065),(-.0365,.0085)): g.append(place(box(.0032,l,.0022,G,.0004),a,-l/2,-.0011))
     g+=[place(box(.0022,.0062,.0062,G,.0009),-.0145,0,-.0031),wire([(.022+.0135*math.cos(a),.0135*math.sin(a),.0014*math.sin(a)) for a in [i*math.pi/4 for i in range(8)]],.0007,G,True)]
     return group(g,x,y,z+.0021,rz)
+def lettering(title,L,arc,cap=.0078,limit=.146):
+    # The title as a mask for the whole spine, in the serif of the site. Every language has its own script.
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    from PIL import Image,ImageDraw,ImageFont,ImageFilter
+    path=os.path.join(T,'spine-'+'-'.join(f'{ord(q):x}' for q in title)+f'-{L}.png'); script='cyrillic' if any('\u0400'<=q<='\u04ff' for q in title) else 'latin'
+    ttf=os.path.join(T,f'spine-{script}.ttf'); family=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/typography',f'source-serif-4-{script}-display-normal.woff2')
+    f=TTFont(family); f.flavor=None; instantiateVariableFont(f,{'wght':600},inplace=True); f.save(ttf)
+    W=4096; k=W/L; H=round(arc*k); font=ImageFont.truetype(ttf,1000); q=font.getbbox('H',anchor='ls'); size=cap*k*1000/(q[3]-q[1])
+    def measure(size): font=ImageFont.truetype(ttf,round(size)); gap=size*.11; return font,gap,sum(font.getlength(q)+(gap if q!=' ' else gap*2) for q in title)-gap
+    font,gap,wide=measure(size)
+    if wide>limit*k: size*=limit*k/wide; font,gap,wide=measure(size)
+    im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); q=font.getbbox('H',anchor='ls'); x=(W-wide)/2; y=H/2+(q[3]-q[1])/2
+    for c in title: d.text((x,y),c,255,font,anchor='ls'); x+=font.getlength(c)+(gap if c!=' ' else gap*2)
+    im.filter(ImageFilter.GaussianBlur(2)).save(path); return path
+def blocked(color,mask,ink):
+    # Letters blocked into the leather itself: they follow the curve of the spine and lie a hair below its surface.
+    m=leather(color); n,l=m.node_tree.nodes,m.node_tree.links; p=n['Principled BSDF']; metal,tone,rough=ink
+    t=n.new('ShaderNodeTexImage'); t.image=image(mask); t.image.colorspace_settings.name='Non-Color'; t.interpolation='Cubic'
+    c=n.new('ShaderNodeMix'); c.data_type='RGBA'; l.new(t.outputs[0],c.inputs[0]); c.inputs[6].default_value=(*color,1); c.inputs[7].default_value=(*tone,1); l.new(c.outputs[2],p.inputs['Base Color'])
+    for name,a,b in (('Metallic',0,metal),('Roughness',.46,rough)):
+        r=n.new('ShaderNodeMapRange'); l.new(t.outputs[0],r.inputs['Value']); r.inputs['To Min'].default_value=a; r.inputs['To Max'].default_value=b; l.new(r.outputs[0],p.inputs[name])
+    grain=next(q for q in n if q.type=='BUMP'); press=n.new('ShaderNodeBump'); press.invert=True; press.inputs['Strength'].default_value=.6; press.inputs['Distance'].default_value=.00022
+    l.new(t.outputs[0],press.inputs['Height']); l.new(grain.outputs[0],press.inputs['Normal']); l.new(press.outputs[0],p.inputs['Normal']); return m
 def closed(x,y,z,rz,color,title,L=.236,D=.165,T0=.030,bands=2):
     m=leather(color); G=brass(); c=.0026
     g=[place(rounded(L,D,c,.003,m,.0009),0,0,0),place(rounded(L,D,c,.003,m,.0009),0,0,T0-c),place(box(L-.008,D-.008,T0-2*c,edge(),0),0,.001,c)]
-    V=[(xx*L/2,-D/2+.002-.0075*math.sin(math.pi*i/16),T0*i/16) for i in range(17) for xx in (-1,1)]
-    g.append(obj('spine',V,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(16)],m))
+    arch=[(-D/2+.002-.0075*math.sin(math.pi*i/32),T0*i/32) for i in range(33)]; run=[0]
+    for p,q in zip(arch,arch[1:]): run.append(run[-1]+math.dist(p,q))
+    cover=blocked(color,lettering(title,L,run[-1]),(0,(.13,.040,.016),.55) if color[0]>.4 else (.75,(.88,.61,.25),.34))
+    g.append(obj('spine',[(xx*L/2,*p) for p in arch for xx in (-1,1)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(32)],cover,[(u,r/run[-1]) for r in run for u in (0,1)]))
     for xx in ([-.088,.088] if bands==2 else [-.095,-.088,.088,.095]):
         V=[(xx+q*.0010,-D/2+.0016-.0075*math.sin(math.pi*i/16),T0*i/16) for i in range(1,16) for q in (-1,1)]; g.append(obj('band',V,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(14)],G))
-    t=text(title,.0108,simple((.16,.055,.022),.5) if color[0]>.4 else simple((.86,.60,.24),.38,.35),0,-D/2-.0066,T0/2+.0008); t.data.font=bpy.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf') if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf') else t.data.font; t.data.space_character=1.12; t.rotation_euler=(math.pi/2,0,0); t.data.extrude=.0001; g.append(t)
     return group(g,x,y,z,rz)

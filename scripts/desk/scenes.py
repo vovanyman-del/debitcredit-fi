@@ -144,13 +144,18 @@ def start():
     group(g,.055,.045,.0002,-10); main(1,(-1,-1),lift((0,1),.006,.4,seed=3),-.075,-.0,.0004,13); cup(.165,-.085,.0002,-35); lay_pen(.06,.04,.0092,64)
 def tax():
     place(stack(34,paper(),turn=.3),-.04,.01,0,8); main(5,(-1,-1),lift((1,0),.004,.4,seed=4),-.04,.01,.0043,8); calculator(.125,.0,.0002,-9); receipt(-.155,.075,.0060,24,seed=4,flat=.6); lay_pen(.05,-.165,.0002,-78)
-def books():
-    closed(.0,.02,.0002,-5,(.018,.062,.047),'YRITTÄJÄN OPAS',T0=.034); closed(.006,.022,.0344,-1,(.12,.032,.018),'VEROTUS',.226,.158,.027); closed(-.004,.024,.0616,-9,(.60,.44,.24),'KIRJANPITO',.212,.148,.024,4)
+# The spines are the one thing on the desks that speaks the language of the page: accounting, taxes, company law.
+SPINES={'fi':('KIRJANPITO','VEROTUS','YHTIÖOIKEUS'),'ru':('БУХГАЛТЕРИЯ','НАЛОГИ','АКЦИОНЕРНОЕ ПРАВО'),'en':('ACCOUNTING','TAXATION','COMPANY LAW'),
+ 'et':('RAAMATUPIDAMINE','MAKSUD','ÜHINGUÕIGUS'),'uk':('БУХГАЛТЕРІЯ','ПОДАТКИ','КОРПОРАТИВНЕ ПРАВО')}
+def books(locale):
+    accounting,tax,law=SPINES[locale]
+    closed(.0,.02,.0002,-5,(.018,.062,.047),law,T0=.034); closed(.006,.022,.0344,-1,(.12,.032,.018),tax,.226,.158,.027); closed(-.004,.024,.0616,-9,(.60,.44,.24),accounting,.212,.148,.024,4)
     lay_pen(.05,-.125,.0002,-76); receipt(.165,-.01,.0006,-24,seed=2)
 D=dict
 S={'signing':(signing,D(dx=.02)),'pricing':(pricing,D(az=4,dx=.03,d=.92)),'portal':(portal,D(d=.76,h=.66,az=-6)),'contact':(contact,D(d=.86,h=.62,dx=.055)),'about':(about,D(az=5,dx=.035)),
- 'file':(file,D(d=.80,h=.60,az=-5)),'book':(book,D(d=.80,h=.54,dx=.02)),'books':(books,D(d=.84,h=.40,z=.03,dx=.03,sun=(-.80,-.42,.80))),'binder':(binder,D(d=1.22,h=.86,dx=.05)),'handover':(handover,D(d=.94,h=.60,az=6)),'process':(process,D(d=1.0,h=.72,dx=.05)),
+ 'file':(file,D(d=.80,h=.60,az=-5)),'book':(book,D(d=.80,h=.54,dx=.02)),'binder':(binder,D(d=1.22,h=.86,dx=.05)),'handover':(handover,D(d=.94,h=.60,az=6)),'process':(process,D(d=1.0,h=.72,dx=.05)),
  'pile':(pile,D(d=.62,h=.44)),'start':(start,D(d=.98,h=.68,az=-4,dx=.055)),'tax':(tax,D(d=.86,h=.70,az=-7,dx=.025))}
+for q in SPINES: S['books-'+q]=(lambda q=q:books(q),D(d=.84,h=.40,z=.03,dx=.03,sun=(-.80,-.42,.80)))
 def cam(d=.88,h=.64,az=0,z=.0,lens=58,f=6.3,dx=0,sun=None):
     # The page title stands on the left, so the desk is composed around 73 % of the width.
     a=math.radians(az); d*=1.12; h*=1.12; D_=math.hypot(d,h); x=-.50*D_*18/lens+dx; y=.022; t=(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z)
@@ -172,7 +177,7 @@ if __name__=='__main__':
         try:
             c=build(name,0); s=bpy.context.scene; info={'spots':[{'kind':k,'hero':hero,'at':corners(o,c)} for o,k,hero in SPOTS]}
             if frames=='0': json.dump(info,open(f'{out}/{name}.json','w')); render(f'{out}/{name}.png',w,h,n); continue
-            if name=='books': continue
+            if name.startswith('books'): continue
             b=[bounds([o for o,_,hero in SPOTS if hero],c)]; build(name,1); c=bpy.context.scene.camera; b.append(bounds([o for o,_,hero in SPOTS if hero],c))
             # Room for the shadow, and a rim that is feathered into the still.
             x0,y0,x1,y1=min(q[0] for q in b)-.03,min(q[1] for q in b)-.06,max(q[2] for q in b)+.07,max(q[3] for q in b)+.06
