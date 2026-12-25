@@ -49,7 +49,7 @@ function profiles() {
 }
 
 const shape = `
-precision highp float;
+precision highp float; precision highp sampler2D;
 uniform mat4 matrix; uniform vec3 eye; uniform sampler2D profiles;
 in vec4 leaf;  // its place, the layer of its light, its document
 vec2 profile(float a, float i) {
@@ -72,7 +72,7 @@ vec4 seen(vec3 p) {
   return at;
 }`;
 const light = `
-precision highp float; precision highp sampler3D; precision highp sampler2DArray;
+precision highp float; precision highp sampler2D; precision highp sampler3D; precision highp sampler2DArray;
 uniform sampler3D tone;
 out vec4 color;
 vec3 lit(vec3 stored) { return pow(stored, vec3(2.4)) * ${brightest}.; }
