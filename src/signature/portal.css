@@ -91,6 +91,9 @@
 .pr-value { margin-top:.48rem; font-size:clamp(1.03rem,1.48vw,1.68rem); font-weight:480; letter-spacing:-.03em; }
 .portal-subheading { font:395 clamp(2.08rem,3.12vw,3.9rem)/1.095 var(--display); letter-spacing:-.046em; text-wrap:balance; }
 .portal-apps>div { border-top:1px solid var(--line); padding-top:2rem; }
+.store-badge { display:block; border-radius:8px; transition:scale .14s ease; }
+.store-badge img { display:block; width:auto; height:48px; }
+.store-badge:active { scale:.972; }
 .portal-work { background:#f3f0e9; }
 .portal-work>.wrap { align-items:center; grid-template-columns:1.25fr 1fr; }
 .portal-price { position:relative; border-top:2px solid #9a5430; padding-block:1.6rem; border-bottom:1px solid var(--line); }

@@ -183,14 +183,13 @@ export default function VaavoPage() {
         <div className="portal-download">
           <h2 className="portal-subheading">{t.vaavo.apps.title}</h2>
           <p className="mt-4">{t.vaavo.apps.description}</p>
+          {/* The stores' own badges, unaltered. Apple has none in Ukrainian and does not allow one to be drawn. */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="https://apps.apple.com/fi/app/vaavo/id6761450083" className="inside-pill">
-              {t.vaavo.apps.appStore}
-              <Arrow outward />
+            <a href="https://apps.apple.com/fi/app/vaavo/id6761450083" className="store-badge">
+              <img src={'/images/badges/app-store-' + (locale === 'uk' ? 'en' : locale) + '.svg'} alt={t.vaavo.apps.appStore} height="48" loading="lazy" />
             </a>
-            <a href="https://play.google.com/store/apps/details?id=fi.vaavo.app" className="inside-pill">
-              {t.vaavo.apps.googlePlay}
-              <Arrow outward />
+            <a href="https://play.google.com/store/apps/details?id=fi.vaavo.app" className="store-badge">
+              <img src={'/images/badges/google-play-' + locale + '.webp'} alt={t.vaavo.apps.googlePlay} height="48" loading="lazy" />
             </a>
           </div>
         </div>
