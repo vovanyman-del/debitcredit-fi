@@ -18,7 +18,7 @@ export default function ContactDock() {
   const { t, localePath } = useI18n();
   const { pathname } = useLocation();
   const [shown, show] = useState(false);
-  const hidden = quiet.some(path => pathname.endsWith(path));
+  const hidden = quiet.some(path => pathname.replace(/\/+$/, '').endsWith(path));
   useEffect(() => {
     if (hidden) return;
     const phone = matchMedia('(max-width:760px)');
