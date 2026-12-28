@@ -61,7 +61,7 @@ export const fi: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Rakennustyö yritykselle',
       body: [
-        'Rakennustyötä tai tilojen remonttia rakennusalan yritykselle? Jos asiakas itse myy säännöllisesti rakennustyötä ja on arvonlisäverovelvollinen, arvonlisäveroa ei lisätä: [lain mukaan asiakas maksaa sen](building) (AVL 8 c §). [Koneiden ja laitteiden korjaus](buildingGuide) (paitsi rakennuksen omien järjestelmien, kuten hissin) ei kuulu tähän: siinä ALV lisätään tavalliseen tapaan. On muitakin tapauksia, joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'Rakennustyötä tai tilojen remonttia rakennusalan yritykselle? Jos asiakas itse myy säännöllisesti rakennustyötä ja on arvonlisäverovelvollinen, arvonlisäveroa ei lisätä: [lain mukaan asiakas maksaa sen](building) (AVL 8 c §). [Koneiden ja työkalujen korjaus](buildingGuide) (paitsi rakennuksen omien järjestelmien, kuten hissin) ei kuulu tähän: siinä ALV lisätään tavalliseen tapaan. On muitakin tapauksia, joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'Tällainen lasku (käännetty verovelvollisuus) eroaa tavallisesta:',
         [
           'siinä on vain veroton hinta, eikä siihen lisätä veroa',

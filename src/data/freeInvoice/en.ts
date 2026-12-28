@@ -61,7 +61,7 @@ export const en: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Construction work for a company',
       body: [
-        'Construction work or renovation of premises for a construction company? If your customer regularly sells construction work itself and is registered for VAT, no VAT is added: [by law your customer pays it](building) (AVL 8 c §). [Repairing machines or equipment](buildingGuide) (other than the building’s own systems, such as a lift) does not count: VAT as usual. There are other cases too, so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'Construction work or renovation of premises for a construction company? If your customer regularly sells construction work itself and is registered for VAT, no VAT is added: [by law your customer pays it](building) (AVL 8 c §). [Repairing machines or tools](buildingGuide) (other than the building’s own systems, such as a lift) does not count: VAT as usual. There are other cases too, so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'Such an invoice (reverse charge, käännetty verovelvollisuus) differs from a normal one:',
         [
           'it shows only the price before VAT, with no tax added',

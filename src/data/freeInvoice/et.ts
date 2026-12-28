@@ -61,7 +61,7 @@ export const et: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Ehitustöö firmale',
       body: [
-        'Ehitustöö või ruumide remont ehitusfirmale? Kui tellija müüb ise pidevalt ehitustöid ja on käibemaksukohustuslane, siis käibemaksu arvele ei lisata: [seaduse järgi maksab selle tellija](building) (AVL 8 c §). [Masinate ja tehnika remont](buildingGuide) (välja arvatud hoone enda süsteemid, näiteks lift) siia ei kuulu: käibemaks nagu tavaliselt. On ka muid juhtumeid — küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
+        'Ehitustöö või ruumide remont ehitusfirmale? Kui tellija müüb ise pidevalt ehitustöid ja on käibemaksukohustuslane, siis käibemaksu arvele ei lisata: [seaduse järgi maksab selle tellija](building) (AVL 8 c §). [Masinate ja tööriistade remont](buildingGuide) (välja arvatud hoone enda süsteemid, näiteks lift) siia ei kuulu: käibemaks nagu tavaliselt. On ka muid juhtumeid — küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
         'Selline arve (käännetty verovelvollisuus ehk pöördmaksustamine) erineb tavalisest:',
         [
           'arvel on ainult hind ilma käibemaksuta, maksu sellele ei lisata;',
