@@ -24,7 +24,7 @@ export const en: FreeInvoiceCopy = {
         [
           'the invoice date and number',
           'who is invoicing: name, address and Business ID (Y-tunnus)',
-          'who is paying: name and address',
+          'who is paying: the name, and sometimes the address, see below',
           'what you did or sold, and how much of it',
           'when it was done, if that was not the invoice date',
           'the price before VAT, the VAT rate and the VAT amount, if you are VAT-registered',
@@ -32,7 +32,7 @@ export const en: FreeInvoiceCopy = {
         ],
         'The form has a separate field for the date of the work. No exact day? Choose the month.',
         'Every line has a quantity (1 by default), a unit and a price without VAT per unit. One service as a whole: leave 1 and type the full amount.',
-        'When the total is no more than €400 including VAT, [a shorter version is enough](invoice): the date, the seller and their Business ID, what was sold and the VAT included in the price.',
+        'When the total is no more than €400 including VAT, [a shorter version is enough](invoice): the date, the seller and their Business ID, what was sold and the VAT included in the price. Your customer’s address is not required on it (AVL 209 f §). It is not required for a private person either, or if you are not registered for VAT. For a company and a total over €400 the address is required (AVL 209 e §), and the form asks for it.',
       ],
     },
     {
@@ -88,8 +88,8 @@ export const en: FreeInvoiceCopy = {
   faq: [
     { q: 'Is it really free?', a: 'Yes. You need no account and no payment card. The bottom of the invoice has a small line: “Made with Vaavo · vaavo.fi · debitcredit.fi”.' },
     { q: 'Does the invoice have to be in Finnish?', a: 'No, [the law accepts any language](law). A Finnish customer and their accountant will find Finnish or English easiest to handle, so the invoice comes out in one of those.' },
-    { q: 'Can I invoice a private person?', a: 'Yes. You do not need a Business ID for the buyer, only a name and address. The VAT Act [requires an invoice when the buyer is a business or an organisation](law), but you may give one to a private customer too.' },
-    { q: 'What is the payment term?', a: '14 days, and the form fills in the due date. Between businesses, a term of [more than 30 days must be expressly agreed](terms).' },
+    { q: 'Can I invoice a private person?', a: 'Yes. You do not need the buyer’s Business ID or address, only a name. The VAT Act [requires an invoice when the buyer is a business or an organisation](law), but you may give one to a private customer too.' },
+    { q: 'What is the payment term?', a: '14 days; you can also choose “right away”, 7 or 30 days. The form fills in the due date. Between businesses, a term of [more than 30 days must be expressly agreed](terms).' },
     { q: 'I made a mistake in the invoice. What now?', a: 'Make a new invoice with the next number and write in the line which invoice it replaces: [a corrected invoice must refer to the earlier one](invoice). To reduce or refund the amount you need a credit note, and we have [a separate guide](/opas/laskun-korjaaminen-hyvityslasku) for that.' },
     { q: 'Is this an e-invoice (verkkolasku)?', a: 'No, it is a PDF. A business [has the right to ask for an e-invoice](einvoice) if you both have a turnover above €10,000 in the accounting period. You then need software that sends e-invoices.' },
   ],

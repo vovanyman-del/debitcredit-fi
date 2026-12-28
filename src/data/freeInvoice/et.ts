@@ -24,7 +24,7 @@ export const et: FreeInvoiceCopy = {
         [
           'arve kuupäev ja number;',
           'kes arve esitab: nimi, aadress ja Y-tunnus;',
-          'kellele: nimi ja aadress;',
+          'kellele: nimi ja mõnikord ka aadress, sellest allpool;',
           'mida tegid või müüsid ja kui palju;',
           'millal töö tehti, kui see ei olnud arve kuupäeval;',
           'hind ilma käibemaksuta, maksumäär ja maksusumma, kui oled käibemaksukohustuslane;',
@@ -32,7 +32,7 @@ export const et: FreeInvoiceCopy = {
         ],
         'Töö kuupäeva jaoks on vormis eraldi väli. Kui täpset päeva pole, vali kuu.',
         'Real on alati kogus (vaikimisi 1), ühik ja ühiku hind ilma käibemaksuta. Kogu teenus korraga: jäta 1 ja kirjuta kogu summa.',
-        'Kui arve summa koos käibemaksuga on kuni 400 €, [piisab lühemast variandist](invoice): kuupäev, müüja ja tema Y-tunnus, mida müüdi ja kui palju on hinnas käibemaksu.',
+        'Kui arve summa koos käibemaksuga on kuni 400 €, [piisab lühemast variandist](invoice): kuupäev, müüja ja tema Y-tunnus, mida müüdi ja kui palju on hinnas käibemaksu. Tellija aadress ei ole seal kohustuslik (AVL 209 f §). Seda pole vaja ka eraisikule ega siis, kui sa ei ole käibemaksukohustuslane. Firmale üle 400 euro on aadress vajalik (AVL 209 e §), vorm küsib seda ise.',
       ],
     },
     {
@@ -88,8 +88,8 @@ export const et: FreeInvoiceCopy = {
   faq: [
     { q: 'Kas see on päriselt tasuta?', a: 'Jah. Kontot ega pangakaarti pole vaja. Arve allservas on väike rida „Tehty Vaavolla · vaavo.fi · debitcredit.fi“.' },
     { q: 'Kas arve peab olema soome keeles?', a: 'Ei, [seadus lubab mis tahes keelt](law). Soome kliendil ja tema raamatupidajal on aga kõige lihtsam vastu võtta soome- või ingliskeelset arvet, seepärast tuleb arve ühes neist keeltest.' },
-    { q: 'Kas võin esitada arve eraisikule?', a: 'Jah. Ostja Y-tunnust pole siis vaja, piisab nimest ja aadressist. Käibemaksuseadus [nõuab arvet, kui ostja on ettevõte või organisatsioon](law), kuid võid selle anda ka eraisikule.' },
-    { q: 'Milline maksetähtaeg arvele tuleb?', a: '14 päeva, kuupäeva paneb vorm ise. Ettevõtete vahel tuleb [üle 30-päevases tähtajas sõnaselgelt kokku leppida](terms).' },
+    { q: 'Kas võin esitada arve eraisikule?', a: 'Jah. Ostja Y-tunnust ega aadressi pole siis vaja, piisab nimest. Käibemaksuseadus [nõuab arvet, kui ostja on ettevõte või organisatsioon](law), kuid võid selle anda ka eraisikule.' },
+    { q: 'Milline maksetähtaeg arvele tuleb?', a: '14 päeva; võid valida ka „kohe“, 7 või 30 päeva. Kuupäeva paneb vorm ise. Ettevõtete vahel tuleb [üle 30-päevases tähtajas sõnaselgelt kokku leppida](terms).' },
     { q: 'Arvel on viga. Mida teha?', a: 'Tee uus arve järgmise numbriga ja kirjuta reale, millist arvet see asendab: [parandatud arve peab viitama varasemale](invoice). Kui summat tuleb vähendada või raha tagastada, on vaja kreeditarvet. Selle kohta on [eraldi juhend](/opas/laskun-korjaaminen-hyvityslasku).' },
     { q: 'Kas see on e-arve (verkkolasku)?', a: 'Ei, see on PDF. Ettevõttel [on õigus küsida e-arvet](einvoice), kui teie mõlema käive on majandusaastas üle 10 000 €. Siis on vaja programmi, mis saadab e-arveid.' },
   ],

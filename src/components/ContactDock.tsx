@@ -3,13 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { company } from '../data/pricing';
 import { useI18n } from '../i18n/context';
 import { bookkeepingCheckPath } from '../i18n/checkLink';
+import { freeInvoicePath } from '../i18n/freeInvoiceLink';
 import { Arrow } from '../pages/InsideDetails';
 import WhatsAppIcon from './WhatsAppIcon';
 import './contactDock.css';
 
 // Sections with buttons of their own at the bottom of a phone screen.
 const occupied = '.folio-hero,.page-sky,.guide-intro,.invoice-route,.price-finder,.calculator-result,.final-call,main form,body footer';
-const quiet = ['/yhteystiedot', '/tietosuoja', '/kayttoehdot', bookkeepingCheckPath];
+const quiet = ['/yhteystiedot', '/tietosuoja', '/kayttoehdot', bookkeepingCheckPath, freeInvoicePath];
 
 // On a phone the header has no room for a contact button. Keep one within
 // reach of the thumb wherever the page itself doesn't offer it.

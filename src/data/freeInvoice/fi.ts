@@ -24,7 +24,7 @@ export const fi: FreeInvoiceCopy = {
         [
           'laskun päiväys ja numero',
           'kuka laskuttaa: nimi, osoite ja Y-tunnus',
-          'ketä laskutetaan: nimi ja osoite',
+          'ketä laskutetaan: nimi ja joskus myös osoite, siitä alempana',
           'mitä teit tai myit ja kuinka paljon',
           'milloin työ tehtiin, jos se ei ole sama päivä kuin laskun päiväys',
           'veroton hinta, verokanta ja veron määrä, jos olet ALV-velvollinen',
@@ -32,7 +32,7 @@ export const fi: FreeInvoiceCopy = {
         ],
         'Työn päivälle on lomakkeessa oma kenttä. Jos tarkkaa päivää ei ole, valitse kuukausi.',
         'Rivillä on aina määrä (valmiina 1), yksikkö ja yksikköhinta ilman arvonlisäveroa. Koko palvelu kerralla: jätä 1 ja kirjoita koko summa.',
-        'Kun loppusumma on veroineen enintään 400 €, [suppeammat tiedot riittävät](invoice): päiväys, myyjä ja Y-tunnus, mitä myytiin ja paljonko hinnassa on veroa.',
+        'Kun loppusumma on veroineen enintään 400 €, [suppeammat tiedot riittävät](invoice): päiväys, myyjä ja Y-tunnus, mitä myytiin ja paljonko hinnassa on veroa. Asiakkaan osoite ei ole silloin pakollinen (AVL 209 f §). Sitä ei tarvita myöskään yksityishenkilölle eikä silloin, kun et ole arvonlisäverovelvollinen. Yli 400 euron laskuun yritykselle osoite tarvitaan (AVL 209 e §), ja lomake kysyy sen.',
       ],
     },
     {
@@ -88,8 +88,8 @@ export const fi: FreeInvoiceCopy = {
   faq: [
     { q: 'Onko tämä oikeasti ilmainen?', a: 'On. Et tarvitse tunnuksia etkä maksukorttia. Laskun alareunassa on pieni rivi ”Tehty Vaavolla · vaavo.fi · debitcredit.fi”.' },
     { q: 'Onko laskun oltava suomeksi?', a: 'Ei, [laki sallii minkä tahansa kielen](law). Suomalaisen asiakkaan ja hänen kirjanpitäjänsä on kuitenkin helpointa käsitellä suomen- tai englanninkielistä laskua, joten lasku tehdään jommallakummalla.' },
-    { q: 'Voinko laskuttaa yksityishenkilöä?', a: 'Voit. Ostajan Y-tunnusta ei silloin tarvita, nimi ja osoite riittävät. Arvonlisäverolaki [vaatii laskun, kun ostaja on yritys tai muu organisaatio](law), mutta voit antaa sen myös yksityisasiakkaalle.' },
-    { q: 'Mikä laskun maksuaika on?', a: '14 päivää, ja lomake laskee eräpäivän. Yritysten välillä [yli 30 päivän maksuajasta on sovittava nimenomaisesti](terms).' },
+    { q: 'Voinko laskuttaa yksityishenkilöä?', a: 'Voit. Ostajan Y-tunnusta tai osoitetta ei silloin tarvita, nimi riittää. Arvonlisäverolaki [vaatii laskun, kun ostaja on yritys tai muu organisaatio](law), mutta voit antaa sen myös yksityisasiakkaalle.' },
+    { q: 'Mikä laskun maksuaika on?', a: '14 päivää; voit valita myös ”heti”, 7 tai 30 päivää. Lomake laskee eräpäivän. Yritysten välillä [yli 30 päivän maksuajasta on sovittava nimenomaisesti](terms).' },
     { q: 'Laskussa on virhe. Mitä teen?', a: 'Tee uusi lasku seuraavalla numerolla ja kirjoita riville, minkä laskun se korvaa: [korjatun laskun on viitattava aiempaan](invoice). Jos summaa pitää pienentää tai palauttaa, tarvitset hyvityslaskun. Siitä on [oma opas](/opas/laskun-korjaaminen-hyvityslasku).' },
     { q: 'Onko tämä verkkolasku?', a: 'Ei, tämä on PDF. Yritys [voi pyytää laskun verkkolaskuna](einvoice), jos teidän molempien liikevaihto on yli 10 000 € tilikaudessa. Silloin tarvitset ohjelman, joka lähettää verkkolaskuja.' },
   ],
