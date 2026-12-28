@@ -1,4 +1,5 @@
 import { bookkeepingCheckPath, checkLink } from './i18n/checkLink';
+import { freeInvoiceLink, freeInvoicePath } from './i18n/freeInvoiceLink';
 // Shared between prerender and client navigation. Keep full article bodies in SSR.
 import type { Locale, Translations } from './i18n/context';
 import { getGuide } from './data/guideCards';
@@ -93,6 +94,8 @@ export function pageMeta(t: Translations, basePath: string, locale: Locale): { t
       return { title: withBrand(t.terms.title), description: desc(t.meta.description) };
     case bookkeepingCheckPath:
       return { title: withBrand(checkLink[locale].pageTitle), description: checkLink[locale].description };
+    case freeInvoicePath:
+      return { title: withBrand(freeInvoiceLink[locale].metaTitle), description: freeInvoiceLink[locale].description };
     case '/toiminimen-verolaskuri':
       return { title: withBrand(t.calc.title), description: t.calc.metaDescription };
     default:

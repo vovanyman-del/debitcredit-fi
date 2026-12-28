@@ -109,7 +109,7 @@ const SRC = {
 export const rakennusalanKaannettyArvonlisavero: Guide = {
   slug: 'rakennusalan-kaannetty-arvonlisavero',
   datePublished: '2026-10-09',
-  dateModified: '2026-10-09',
+  dateModified: '2026-12-28',
   content: {
     fi: {
       title: 'Rakennusalan käännetty arvonlisävero: kuka maksaa ALV:n ja miten se ilmoitetaan (2026)',
@@ -156,6 +156,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
           'merkintä ”Itselaskutus”, jos ostaja laatii laskun myyjän puolesta.',
         ] },
         { t: 'p', x: 'Jos laskuun on virheellisesti merkitty veron määrä ja verokanta, myyjä antaa uuden laskun, jossa viitataan alkuperäiseen laskuun. Laskutusjärjestelmän automaattisesti tulostama ”alv 0 %” ei vaadi uutta laskua, kun laskussa on muut vaaditut merkinnät ja viittaus käännettyyn verovelvollisuuteen. Kun pääsuoritteeseen sovelletaan käännettyä verovelvollisuutta, sama koskee ostajalta laskutettuja matka- ja majoituskuluja.' },
+        { t: 'page', x: 'Verottoman laskun oikealla merkinnällä voit tehdä rakennusliikkeelle', label: 'ilmaisella laskulomakkeellamme', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Näin käännetty ALV ilmoitetaan OmaVerossa' },
         { t: 'p', x: 'Ostaja ilmoittaa käännetyn verovelvollisuuden alaiset ostot arvonlisäveroilmoituksella kolmessa kohdassa:' },
         { t: 'ol', items: [
@@ -251,6 +252,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
           'отметка «Itselaskutus» (самовыставление), если счёт за продавца составляет покупатель.',
         ] },
         { t: 'p', x: 'Если в счёте по ошибке указаны сумма и ставка налога, продавец выставляет новый счёт со ссылкой на исходный. Автоматическая надпись «alv 0 %» из программы не требует нового счёта, если в нём есть остальные обязательные реквизиты и ссылка на обратное начисление. Если к основной услуге применяется обратное начисление, оно распространяется и на выставленные покупателю расходы на проезд и проживание.' },
+        { t: 'page', x: 'Счёт без НДС с нужной пометкой для строительной фирмы можно сделать', label: 'в нашей бесплатной форме', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Как задекларировать обратное начисление в OmaVero' },
         { t: 'p', x: 'Покупатель указывает такие покупки в декларации по НДС в трёх полях:' },
         { t: 'ol', items: [
@@ -346,6 +348,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
           'the text “Itselaskutus” (self-billing) if the buyer prepares the invoice on the seller’s behalf.',
         ] },
         { t: 'p', x: 'If the invoice wrongly shows a VAT amount and rate, the seller issues a new invoice that refers to the original one. An “alv 0 %” line printed automatically by the invoicing system does not require a new invoice if the other required details and a reference to the reverse charge are there. When the reverse charge applies to the main service, it also applies to travel and accommodation costs charged to the buyer.' },
+        { t: 'page', x: 'To make a construction invoice without VAT and with the right wording, use', label: 'our free invoice form', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'How to report the reverse charge in MyTax (OmaVero)' },
         { t: 'p', x: 'The buyer reports reverse-charge purchases on the VAT return in three fields:' },
         { t: 'ol', items: [
@@ -441,6 +444,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
           'märge „Itselaskutus“ (isearveldamine), kui arve koostab müüja eest ostja.',
         ] },
         { t: 'p', x: 'Kui arvele on ekslikult märgitud maksusumma ja maksumäär, esitab müüja uue arve, mis viitab algsele. Arveldusprogrammi automaatselt trükitud „alv 0 %“ ei nõua uut arvet, kui arvel on teised nõutud andmed ja viide pöördmaksustamisele. Kui põhiteenusele kohaldatakse pöördmaksustamist, kehtib see ka ostjale arveldatud sõidu- ja majutuskuludele.' },
+        { t: 'page', x: 'Käibemaksuta arve õige märkega saad ehitusfirmale teha', label: 'meie tasuta arvevormis', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Kuidas pöördmaksustamist OmaVeros deklareerida' },
         { t: 'p', x: 'Ostja deklareerib sellised ostud käibedeklaratsioonil kolmel real:' },
         { t: 'ol', items: [
@@ -536,6 +540,7 @@ export const rakennusalanKaannettyArvonlisavero: Guide = {
           'позначка «Itselaskutus» (самовиставлення), якщо рахунок за продавця складає покупець.',
         ] },
         { t: 'p', x: 'Якщо в рахунку помилково зазначено суму і ставку податку, продавець виставляє новий рахунок із посиланням на початковий. Автоматичний напис «alv 0 %» із програми не вимагає нового рахунку, якщо в ньому є решта обов’язкових реквізитів і посилання на зворотне нарахування. Якщо до основної послуги застосовується зворотне нарахування, воно поширюється і на виставлені покупцеві витрати на проїзд і проживання.' },
+        { t: 'page', x: 'Рахунок без ПДВ із потрібною позначкою для будівельної фірми можна зробити', label: 'у нашій безкоштовній формі', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Як задекларувати зворотне нарахування в OmaVero' },
         { t: 'p', x: 'Покупець зазначає такі покупки в декларації з ПДВ у трьох полях:' },
         { t: 'ol', items: [

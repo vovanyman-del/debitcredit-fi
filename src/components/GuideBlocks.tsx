@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n/context';
 import { keepAmountsTogether, type Block } from '../data/guides/types';
 
 /** Heading IDs also serve as entries in the localized table of contents. */
 export default function GuideBlocks({ body }: { body: Block[] }) {
+  const { localePath } = useI18n();
   return (
     <>
       {body.map((b, i) => {
@@ -60,6 +63,15 @@ export default function GuideBlocks({ body }: { body: Block[] }) {
             return (
               <p key={i} className="reader-note">
                 {keepAmountsTogether(b.x)}
+              </p>
+            );
+          case 'page':
+            return (
+              <p key={i} className="mt-4 text-ink-700 leading-relaxed">
+                {keepAmountsTogether(b.x)}{' '}
+                <Link to={localePath(b.to)} className="font-medium text-brand-700 underline underline-offset-4 hover:text-brand-600">
+                  {b.label}
+                </Link>.
               </p>
             );
           case 'links':

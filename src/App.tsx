@@ -1,4 +1,5 @@
 import { bookkeepingCheckPath } from './i18n/checkLink';
+import { freeInvoicePath } from './i18n/freeInvoiceLink';
 import { Navigate, Routes, Route, useLocation, useParams, type Location } from 'react-router-dom';
 import { EstimateContext, initialEstimate } from './signature/estimate';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -32,6 +33,7 @@ const PricingPage = lazy(() => import('./pages/PricingPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const CheckPage = lazy(() => import('./pages/CheckPage'));
+const FreeInvoicePage = lazy(() => import('./pages/FreeInvoicePage'));
 const GuideHubPage = lazy(() => import('./pages/GuideHubPage'));
 
 async function loadGuide(slug: string) {
@@ -100,6 +102,7 @@ function AppRoutes(rememberContact: (page: Location) => void) {
       <Route index element={<HomePage />} />
       <Route path="palvelut" element={<ServicesPage />} />
       <Route path={bookkeepingCheckPath.slice(1)} element={<Suspense fallback={loading}><CheckPage /></Suspense>} />
+      <Route path={freeInvoicePath.slice(1)} element={<Suspense fallback={loading}><FreeInvoicePage /></Suspense>} />
       <Route path="hinnasto" element={<Suspense fallback={loading}><PricingPage /></Suspense>} />
       <Route path="vaavo" element={<VaavoPage />} />
       <Route path="meista" element={<AboutPage />} />

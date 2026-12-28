@@ -15,6 +15,7 @@ import CtaBand from '../components/CtaBand';
 import { useI18n } from '../i18n/context';
 import { getGuide } from '../data/guideCards';
 import { copy } from '../signature/copy';
+import { freeInvoiceLink, freeInvoicePath } from '../i18n/freeInvoiceLink';
 import { countReach } from '../pageReach';
 
 function Services() {
@@ -100,6 +101,20 @@ function Office() {
   );
 }
 
+function FreeInvoice() {
+  const { locale, localePath } = useI18n();
+  const c = freeInvoiceLink[locale];
+  return (
+    <section className="wrap home-invoice" aria-labelledby="home-invoice-title">
+      <div>
+        <h2 id="home-invoice-title">{c.homeTitle}</h2>
+        <p>{c.homeText}</p>
+      </div>
+      <Link className="pill dark" to={localePath(freeInvoicePath)}>{c.action} <Arrow outward /></Link>
+    </section>
+  );
+}
+
 function Library() {
   const { locale, localePath, t } = useI18n();
   const c = copy[locale];
@@ -155,6 +170,7 @@ export default function HomePage() {
       <div data-reach="people"><Office /></div>
       <div data-reach="price"><PriceFinder /></div>
       <div data-reach="invoice"><InvoiceJourney /></div>
+      <FreeInvoice />
       <div data-reach="check"><HomeCheckDrop /></div>
       <div data-reach="vaavo"><Products /></div>
       <div data-reach="guides"><Library /></div>

@@ -146,3 +146,8 @@
 @media (min-width:761px) and (max-width:1070px) and (min-aspect-ratio:1/1){
   .cover-actions { align-items:flex-start; flex-direction:column; gap:.68rem; }
 }
+
+.home-invoice { display:flex; align-items:center; justify-content:space-between; gap:1.75rem 4rem; flex-wrap:wrap; margin-top:var(--section); padding-block:clamp(2rem,3.4vw,3.4rem); border-block:1px solid var(--line); }
+.home-invoice > div { flex:1 1 20rem; }
+.signature .home-invoice h2 { font-size:clamp(1.9rem,2.9vw,3.2rem); }
+.home-invoice p { margin-top:.8rem; max-width:36em; line-height:1.55; color:var(--color-ink-700); }

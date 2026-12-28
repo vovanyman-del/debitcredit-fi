@@ -32,7 +32,7 @@ const SRC = {
 export const alvLaskeminenVerollisestaHinnasta: Guide = {
   slug: 'alv-laskeminen-verollisesta-hinnasta',
   datePublished: '2026-11-18',
-  dateModified: '2026-11-18',
+  dateModified: '2026-12-28',
   content: {
     ru: {
       title: 'Цена с ALV 13,5 %: какую сумму без налога написать',
@@ -54,6 +54,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
           '10 %: цена ÷ 1,10; налог около 9,09 % цены.',
         ] },
         { t: 'p', x: 'Частая ошибка — отнять 13,5 % от цены: 100 € − 13,5 % = 86,50 €, а правильно 88,11 €. Налог начисляется на сумму без налога, поэтому его доля в цене меньше ставки.' },
+        { t: 'page', x: 'Нужен готовый счёт, а не только расчёт? Впишите цену без ALV, и налог посчитает', label: 'бесплатная форма счёта', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Откуда лишний цент' },
         { t: 'p', x: 'Налог указывают с точностью до цента по обычному правилу: 5 и больше округляют вверх. Вот как появляется лишний цент. Цена 24,00 € с ALV 13,5 %: 24,00 ÷ 1,135 = 21,145… → 21,15 €. Если программа затем прибавит налог к 21,15 €, получится 21,15 × 1,135 = 24,005… → 24,01 €, на цент больше договорённого.' },
         { t: 'p', x: 'Если цена договорена с налогом, считайте налог от неё: 24,00 × 13,5 ÷ 113,5 = 2,854… → 2,85 €, без налога 24,00 − 2,85 = 21,15 €, итог остаётся 24,00 €. В счетах до 400 € и в рознице можно указывать цены с налогом и сумму налога, не указывая сумму без налога.' },
@@ -92,6 +93,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
           '10 %: ÷ 1,10; vero noin 9,09 % hinnasta.',
         ] },
         { t: 'p', x: 'Yleinen virhe on vähentää 13,5 % hinnasta: 100 € − 13,5 % = 86,50 €, kun oikea veroton hinta on 88,11 €. Vero lasketaan verottomasta hinnasta, joten sen osuus verollisesta hinnasta on verokantaa pienempi.' },
+        { t: 'page', x: 'Tarvitsetko laskelman sijaan valmiin laskun? Kirjoita hinta ilman ALV:tä, niin veron laskee', label: 'ilmainen laskulomake', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Mistä ylimääräinen sentti tulee' },
         { t: 'p', x: 'Veron määrä ilmoitetaan sentin tarkkuudella matemaattisen pyöristyksen mukaan: 5 tai enemmän pyöristetään ylöspäin. Hinta 24,00 € sisältäen ALV 13,5 %: 24,00 ÷ 1,135 = 21,145… → 21,15 €. Jos ohjelma lisää veron 21,15 euroon, tulos on 21,15 × 1,135 = 24,005… → 24,01 €, sentin sovittua enemmän.' },
         { t: 'p', x: 'Kun hinta on sovittu verollisena, laske vero siitä: 24,00 × 13,5 ÷ 113,5 = 2,854… → 2,85 €, veroton 24,00 − 2,85 = 21,15 €, ja loppusumma pysyy 24,00 eurona. Enintään 400 euron laskuissa ja vähittäiskaupassa hinnat voi ilmoittaa verollisina, kun veron määrä on merkitty laskuun.' },
@@ -121,6 +123,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
           'VAT = price × 13.5 ÷ 113.5 (about 11.89% of the price). Subtracting 13.5% from the price is wrong.',
           'VAT is stated to the cent, 5 and above rounded up, and rounding is done on the invoice total, not line by line.',
         ] },
+        { t: 'page', x: 'Need a finished invoice, not just the sum? Enter the price before VAT and the tax is added by', label: 'our free invoice form', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: VAT invoice requirements', href: SRC.invoicingEn },
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026, in Finnish)', href: SRC.vatGuide },
@@ -140,6 +143,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
           '2026: 25,5% üldmäär; 13,5% toit, restoranid, sõitjatevedu, majutus, ravimid, raamatud jm (asendas 1.1.2026 määra 14%); 10% ainult ajalehed ja ajakirjad.',
           'Käibemaks märgitakse sendi täpsusega ja ümardatakse arve kogusummast, mitte rida-realt.',
         ] },
+        { t: 'page', x: 'Kas on vaja valmis arvet, mitte ainult arvutust? Kirjuta hind ilma ALV-ta ja maksu arvutab', label: 'tasuta arvevorm', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026)', href: SRC.vatGuide },
         ] },
@@ -158,6 +162,7 @@ export const alvLaskeminenVerollisestaHinnasta: Guide = {
           '2026: 25,5 % — загальна ставка; 13,5 % — продукти, ресторани, перевезення пасажирів, проживання, ліки, книги тощо (з 1.1.2026 замінила 14 %); 10 % — лише газети й журнали.',
           'Податок зазначають з точністю до цента й рахують від підсумку рахунку, а не в кожному рядку.',
         ] },
+        { t: 'page', x: 'Потрібен готовий рахунок, а не лише розрахунок? Впишіть ціну без ALV, і податок порахує', label: 'безкоштовна форма рахунку', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026)', href: SRC.vatGuide },
         ] },

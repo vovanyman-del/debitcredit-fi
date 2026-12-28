@@ -463,7 +463,7 @@ export const fi = {
   },
   privacy: {
     title: 'Tietosuojaseloste',
-    lastUpdated: "Päivitetty 24.12.2026",
+    lastUpdated: 'Päivitetty 28.12.2026',
     sections: [
       { title: 'Rekisterinpitäjä', content: 'Tilitoimisto Debit Credit (Y-tunnus 3512702-8), Haapaniemenkatu 7–9 B, 16. krs, 00530 Helsinki. Tietosuoja-asioissa yhteyshenkilö: Vladimir Nyman, vladimir@debitcredit.fi.' },
       { title: 'Mitä henkilötietoja keräämme', content: 'Keräämme henkilötietoja kahdesta lähteestä: (a) yhteydenottolomakkeelta: nimi, sähköpostiosoite, puhelinnumero, yrityksen nimi ja viesti; (b) Vaavo-asiakasportaalin ja kirjanpitopalvelun kautta: kirjanpitoaineisto, laskut, tositteet, pankkitapahtumatiedot ja yksilöintitiedot sopimuksen mukaisesti. Halutessasi voit kertoa myös, mistä kuulit meistä; käytämme vastausta yhteydenottojen lähteiden arviointiin. Jos kerrot suosittelijan nimen, käytämme sitä vain suosittelijan edun myöntämiseen.' },
@@ -474,6 +474,7 @@ export const fi = {
       { title: 'Säilytysaika', content: 'Säilytämme yhteydenottotietoja enintään 2 vuotta. Kirjanpitoaineistoa säilytämme kirjanpitolain mukaan: tilinpäätös ja kirjanpitokirjat 10 vuotta sekä tositteet 6 vuotta tilikauden päättymisvuoden lopusta. Lakisääteisesti säilytettäviä tietoja emme voi poistaa pyynnöstä ennen säilytysajan päättymistä.' },
       { title: 'Tietoturva', content: 'Suojaamme tiedot asianmukaisin teknisin ja organisatorisin toimin (pääsynhallinta, siirron salaus, luotetut käsittelijät).' },
       { title: 'Rekisteröidyn oikeudet', content: 'Sinulla on oikeus tarkastaa, oikaista ja poistaa tietosi, rajoittaa niiden käsittelyä ja vastustaa sitä, siirtää tietosi järjestelmästä toiseen sekä peruuttaa suostumuksesi. Emme voi poistaa tietoja, jotka meidän on lain mukaan säilytettävä (esim. kirjanpitoaineisto). Oikeuksien käyttö: vladimir@debitcredit.fi. Sinulla on myös oikeus tehdä valitus valvontaviranomaiselle, Tietosuojavaltuutetun toimistolle (tietosuoja.fi).' },
+      { title: 'Ilmainen laskulomake', content: 'Sivun ”Tee lasku ilmaiseksi” lomake toimii ilman tunnuksia. Emme tallenna kirjoittamiasi tietoja emmekä valmista laskua: palvelin käsittelee ne vain laskun tekemisen ajan. Rivien tekstit kääntää tekoälypalvelu (Anthropic), ja yrityksen tiedot tarkistetaan Y-tunnuksella YTJ-rekisteristä. Väärinkäytön estämiseksi laskemme pyyntöjen määrän verkko-osoitteesta lasketun tunnisteen avulla; itse osoitetta ei tallenneta laskuriin. Jos painat ”Muista tällä puhelimella”, tietosi tallentuvat vain omaan selaimeesi, ja voit poistaa ne sieltä.' },
       { title: 'Evästeet', content: 'Sivusto käyttää vain teknisesti välttämättömiä evästeitä (kieli ja perustoiminnot). Emme käytä analytiikka- tai seurantaevästeitä. Kävijämäärien laskemiseen käytämme Vercel Web Analyticsia, joka toimii ilman evästeitä, ei tunnista palaavaa kävijää ja näyttää vain koostetut luvut (sivut, maat, viittaavat sivustot ja mihin etusivun osioihin asti sivua selataan). Jos tämä muuttuu, pyydämme suostumuksesi.' },
     ],
   },

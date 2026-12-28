@@ -463,7 +463,7 @@ export const en = {
   },
   privacy: {
     title: 'Privacy Policy',
-    lastUpdated: "Updated 24 December 2026",
+    lastUpdated: 'Updated 28 December 2026',
     sections: [
       { title: 'Data Controller', content: 'The data controller is Tilitoimisto Debit Credit (Business ID / Y-tunnus 3512702-8), Haapaniemenkatu 7–9 B, 16th floor, 00530 Helsinki. Data-protection contact: Vladimir Nyman, vladimir@debitcredit.fi.' },
       { title: 'Personal data we collect', content: 'We collect and process: (a) via the contact form — your name, email address, phone number, company name and message; (b) via the Vaavo client portal (our accounting platform) and the accounting service — bookkeeping material, invoices, source documents (tositteet), bank-transaction data and identifying data, processed under the service agreement. You may also tell us how you heard about us; we use this optional answer to assess the sources of enquiries. If you tell us who recommended us, we use that name only to grant the referral benefit.' },
@@ -474,6 +474,7 @@ export const en = {
       { title: 'Retention periods', content: 'Contact-form data is retained for up to 2 years. Bookkeeping material is retained under the Accounting Act (kirjanpitolaki): financial statements and accounting books for 10 years, and source documents (tositteet) for 6 years from the end of the year. We cannot erase data that we are legally required to retain before the retention period ends.' },
       { title: 'Data security', content: 'We protect personal data with appropriate technical and organisational measures, including access control, encryption of data in transit and the use of trusted processors.' },
       { title: 'Your rights', content: 'You have the right of access, the right to rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw consent. We cannot erase data that we are legally required to keep (for example, bookkeeping material). To exercise your rights, contact vladimir@debitcredit.fi. You also have the right to lodge a complaint with the supervisory authority, the Office of the Data Protection Ombudsman (Tietosuojavaltuutetun toimisto, tietosuoja.fi).' },
+      { title: 'Free invoice form', content: 'The form on the page “Make a Finnish invoice for free” works without an account. We do not keep what you type or the finished invoice: the server handles them only while the invoice is being made. An AI service (Anthropic) translates the text of the lines, and company details are checked by Business ID in the Finnish business register (YTJ). To prevent misuse we count requests using a fingerprint of the network address; the address itself is not written to the counter. If you press “Remember on this phone”, your details are saved only in your own browser, where you can delete them.' },
       { title: 'Cookies', content: 'The site uses only technically necessary cookies (for language selection and basic functionality). We do not use analytics or tracking cookies. To count visits we use Vercel Web Analytics, which works without cookies, does not recognise returning visitors and shows only aggregate figures (pages, countries, referrers and which sections of the front page are reached). If this changes, we will ask for your consent.' },
     ],
   },

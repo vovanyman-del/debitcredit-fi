@@ -1,0 +1,46 @@
+/* The form comes first: the title stays short and the photograph gives way on a phone. */
+.page-sky[data-cover="ilmainen-lasku"] .wrap { min-height:0; padding-block:clamp(2.4rem,3.6vw,4rem); }
+.page-sky[data-cover="ilmainen-lasku"] h1 { font-size:clamp(2.6rem,4vw,4.4rem); }
+.page-sky[data-cover="ilmainen-lasku"] .page-intro { margin-top:1rem; }
+@media (max-width:680px) {
+  .page-sky[data-cover="ilmainen-lasku"] .desk { display:none; }
+  .page-sky[data-cover="ilmainen-lasku"] .wrap { padding-block:.9rem 1.4rem; }
+  .page-sky[data-cover="ilmainen-lasku"] h1 { font-size:clamp(1.8rem,8.2vw,2.8rem); }
+  .page-sky[data-cover="ilmainen-lasku"] .page-intro { margin-top:.6rem; font-size:.97rem; }
+}
+.invoice-desk {
+  display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(2rem,6vw,6.5rem);
+  align-items:start; padding-block:clamp(2rem,4vw,4.25rem) var(--block);
+}
+.invoice-form {
+  --fi-accent:#984325; --fi-on-accent:#fff; --fi-ink:var(--color-ink-900); --fi-muted:var(--color-ink-700);
+  --fi-line:#8d887f; --fi-surface:#fff; --fi-radius:.2rem; --fi-button-radius:999px; --fi-heading-font:var(--display); --fi-heading-weight:400; --fi-field:#faf9f5; --fi-font:var(--font-sans);
+  min-width:0; min-height:26rem;
+}
+.invoice-form[data-state=failed] { min-height:0; }
+.invoice-desk aside { padding-top:1.5rem; border-top:1px solid #9a492b; color:var(--color-ink-700); }
+.invoice-desk aside h2 { font:400 clamp(1.6rem,2vw,2.1rem)/1.12 var(--display); letter-spacing:-.03em; color:var(--color-ink-900); }
+.invoice-desk ol { counter-reset:step; display:grid; gap:1.1rem; margin-block:1.4rem; }
+.invoice-desk ol li { counter-increment:step; display:grid; grid-template-columns:2.1rem 1fr; line-height:1.55; }
+.invoice-desk ol li::before { content:counter(step); font:italic 400 1.6rem/1 var(--display); color:#984325; }
+.invoice-desk aside > p { line-height:1.55; }
+.invoice-rules { padding-top:0; }
+.invoice-rules > section { border-top:1px solid var(--line); padding-block:clamp(2.25rem,4.2vw,4.25rem); }
+.invoice-rules h2 { font-size:clamp(1.9rem,2.7vw,3rem); text-wrap:balance; }
+.invoice-rules section > div { margin-top:1.4rem; max-width:44rem; }
+.invoice-rules section > div > * + * { margin-top:1.05rem; }
+.invoice-rules ul { list-style:disc; padding-left:1.2rem; display:grid; gap:.5rem; }
+.invoice-rules ul li::marker { color:#984325; }
+.invoice-rules a { color:var(--color-brand-700); text-decoration:underline; text-decoration-thickness:1px; }
+.invoice-rules a:hover { text-decoration-thickness:2px; }
+.invoice-rules strong { color:var(--color-ink-900); font-weight:620; }
+.invoice-rules .inside-faq > div:first-child { border-top:0; padding-top:0; }
+.invoice-rules .inside-faq dd { color:var(--color-ink-700); }
+.invoice-rules .invoice-checked { font-size:.9rem; }
+@media (min-width:1000px) {
+  .invoice-rules > section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); column-gap:clamp(2rem,6vw,6.5rem); }
+  .invoice-rules section > div { margin-top:.35rem; }
+}
+@media (max-width:999px) {
+  .invoice-desk { grid-template-columns:minmax(0,1fr); padding-top:1.5rem; }
+}

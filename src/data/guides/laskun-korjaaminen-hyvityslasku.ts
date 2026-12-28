@@ -37,7 +37,7 @@ const SRC = {
 export const laskunKorjaaminenHyvityslasku: Guide = {
   slug: 'laskun-korjaaminen-hyvityslasku',
   datePublished: '2026-11-18',
-  dateModified: '2026-11-18',
+  dateModified: '2026-12-28',
   content: {
     ru: {
       title: 'Как исправить или аннулировать уже отправленный счёт',
@@ -58,6 +58,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
         { t: 'p', x: 'Кредит-нота меняет только учёт: у продавца уменьшаются продажи и ALV, а покупатель, если он плательщик ALV, уменьшает свой вычет на ту же сумму. Деньги сами не возвращаются: их нужно перевести покупателю или по договорённости зачесть в следующий счёт. Если счёт ещё не оплачен, сообщите покупателю, что платить его не нужно.' },
         { t: 'h2', x: 'Если ошибка только в тексте' },
         { t: 'p', x: 'Если сумма верна, а ошибка, например, в адресе или описании работ, продавец выставляет исправленный счёт со ссылкой на исходный; вторая продажа при этом не проводится. Опечатка в названии продавца или неполный адрес сами по себе не лишают покупателя вычета ALV: продавца определяет Y-tunnus. Если неверна цена за единицу, но итог правильный, новый счёт покупателю тоже не нужен.' },
+        { t: 'page', x: 'Новый счёт взамен ошибочного можно сделать', label: 'в бесплатной форме на нашем сайте', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Примеры' },
         { t: 'p', x: 'Счёт № 105 на 1 255,00 € (1 000,00 € + ALV 25,5 % 255,00 €) ушёл не той фирме. Выставляем кредит-ноту № 112 «Hyvitys laskusta 105»: −1 000,00 €, ALV −255,00 €, итого −1 255,00 €. Затем — новый счёт № 113 правильному покупателю. Если первая фирма уже заплатила, возвращаем ей 1 255,00 € переводом.' },
         { t: 'p', x: 'Пример из инструкции налоговой: работа стоила 376,50 € (300 € + ALV 76,50 €), после жалобы клиенту вернули 100 €. В этих 100 € ALV 20,32 €, база 79,68 €. Новая база — 220,32 €, ALV с продажи — 56,18 € вместо 76,50 €.' },
@@ -94,6 +95,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
         { t: 'p', x: 'Hyvityslasku muuttaa vain kirjanpitoa: myyjän myynti ja arvonlisävero pienenevät, ja arvonlisäverovelvollinen ostaja oikaisee vähennystään saman verran. Raha ei palaudu itsestään, vaan se maksetaan ostajalle tai sovitusti vähennetään seuraavasta laskusta. Jos laskua ei ole maksettu, kerro ostajalle, ettei sitä tarvitse maksaa.' },
         { t: 'h2', x: 'Jos virhe on vain tekstissä' },
         { t: 'p', x: 'Jos summa on oikein mutta virhe on esimerkiksi osoitteessa tai työn kuvauksessa, myyjä antaa korjatun laskun, joka viittaa alkuperäiseen; myyntiä ei kirjata toista kertaa. Myyjän nimen kirjoitusvirhe tai puutteellinen osoite ei yksinään poista ostajan vähennysoikeutta, koska Y-tunnus yksilöi myyjän. Jos yksikköhinnassa on virhe mutta loppusumma on oikein, ostajan ei tarvitse pyytää uutta laskua.' },
+        { t: 'page', x: 'Uuden laskun virheellisen tilalle voit tehdä', label: 'ilmaisella laskulomakkeellamme', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Esimerkit' },
         { t: 'p', x: 'Lasku 105, 1 255,00 € (1 000,00 € + ALV 25,5 % 255,00 €), meni väärälle yritykselle. Annetaan hyvityslasku 112 ”Hyvitys laskusta 105”: −1 000,00 €, ALV −255,00 €, yhteensä −1 255,00 €, ja sen jälkeen uusi lasku 113 oikealle ostajalle. Jos väärä yritys ehti maksaa, sille palautetaan 1 255,00 €.' },
         { t: 'p', x: 'Verohallinnon esimerkki: verhoilutyö maksoi 376,50 € (300 € + ALV 76,50 €), ja reklamaation vuoksi asiakkaalle hyvitettiin 100 €. Hyvitys sisältää arvonlisäveroa 20,32 €, joten veron peruste on 79,68 €. Oikaistu peruste on 220,32 € ja vero 56,18 € alkuperäisen 76,50 €:n sijaan.' },
@@ -122,6 +124,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
           'For intra-EU and cross-border reverse-charge sales the correcting invoice must contain all invoice details; a reference alone is not enough.',
           'A credit note does not move money: refund the buyer separately or offset it against the next invoice. A VAT-registered buyer reduces its VAT deduction accordingly.',
         ] },
+        { t: 'page', x: 'You can make the replacement invoice with', label: 'our free invoice form', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: VAT invoice requirements', href: SRC.invoicingEn },
           { label: 'Vero: Arvonlisäverovelvollisen opas (2026, in Finnish)', href: SRC.vatGuide },
@@ -141,6 +144,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
           'Kreeditarvele: kuupäev, oma number, viide algsele arvele, poolte nimed ja aadressid, müüja Y-tunnus, mida krediteeritakse, maksustatav summa, käibemaksumäär ja -summa.',
           'Kreeditarve ei kanna raha üle: raha tagastatakse eraldi või tasaarveldatakse kokkuleppel järgmise arvega.',
         ] },
+        { t: 'page', x: 'Uue arve vigase asemele saad teha', label: 'meie tasuta arvevormis', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: Laskutusvaatimukset arvonlisäverotuksessa', href: SRC.invoicing },
         ] },
@@ -159,6 +163,7 @@ export const laskunKorjaaminenHyvityslasku: Guide = {
           'У кредит-ноті: дата, власний номер, посилання на початковий рахунок, назви й адреси сторін, Y-tunnus продавця, що саме кредитується, сума без ALV, ставка та сума ALV.',
           'Кредит-нота не повертає гроші: їх переказують окремо або за домовленістю зараховують у наступний рахунок.',
         ] },
+        { t: 'page', x: 'Новий рахунок замість помилкового можна зробити', label: 'у безкоштовній формі на нашому сайті', to: '/ilmainen-lasku' },
         { t: 'links', items: [
           { label: 'Vero: Laskutusvaatimukset arvonlisäverotuksessa', href: SRC.invoicing },
         ] },

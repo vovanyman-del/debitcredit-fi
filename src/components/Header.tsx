@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
 import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
+import { freeInvoiceLink, freeInvoicePath } from '../i18n/freeInvoiceLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import Wordmark from './Wordmark';
 import { Arrow } from '../pages/InsideDetails';
@@ -112,6 +113,7 @@ export default function Header() {
           {[
             ['/', t.nav.home],
             ...links,
+            [freeInvoicePath, freeInvoiceLink[locale].short],
             ['/yhteystiedot', t.nav.contact],
             ['/yrittajaksi', t.nav.guide],
             ['/vaihda-tilitoimistoa', t.nav.switchAccountant],

@@ -9,6 +9,7 @@ export type Block =
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
   | { t: 'note'; x: string } // highlighted aside (e.g. "rates change, check current")
+  | { t: 'page'; x: string; label: string; to: string } // a sentence that ends with a link to a page of this site
   | { t: 'links'; items: { label: string; href: string }[] }; // external sources (official pages)
 
 export interface GuideContent {
@@ -40,6 +41,7 @@ export function blocksToText(body: Block[]): string {
     .map((b) => {
       if (b.t === 'ul' || b.t === 'ol') return b.items.join(' ');
       if (b.t === 'links') return b.items.map((it) => it.label).join(' ');
+      if (b.t === 'page') return b.x + ' ' + b.label;
       return b.x;
     })
     .join(' ');

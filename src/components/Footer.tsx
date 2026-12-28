@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { bookkeepingCheckPath, checkLink } from '../i18n/checkLink';
+import { freeInvoiceLink, freeInvoicePath } from '../i18n/freeInvoiceLink';
 import Wordmark from './Wordmark';
 import { Link, useLocation, type Location } from 'react-router-dom';
 import { useI18n } from '../i18n/context';
@@ -62,6 +63,7 @@ export default function Footer({ rememberContact }: { rememberContact: (page: Lo
           <div>
             <h3 className="text-lg tracking-tight font-semibold text-white mb-5">{t.common.learnMore}</h3>
             <ul className="space-y-2.5">
+              <li><Link to={localePath(freeInvoicePath)} className="text-sm hover:text-white transition-colors">{freeInvoiceLink[locale].short}</Link></li>
               <li><Link to={localePath(bookkeepingCheckPath)} className="text-sm hover:text-white transition-colors">{checkLink[locale].short}</Link></li>
               <li><Link to={localePath('/opas')} className="text-sm hover:text-white transition-colors">{t.nav.guides}</Link></li>
               <li><Link to={localePath('/yrittajaksi')} className="text-sm hover:text-white transition-colors">{t.nav.guide}</Link></li>

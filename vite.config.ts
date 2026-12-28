@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+import { readFileSync } from 'node:fs'
+
 import { guides, relatedGuides } from './src/data/guides'
 
 // A dash must not open a line, and an amount must keep its € or % beside it.
@@ -28,8 +30,15 @@ const guideCards = guides.map(({ slug, content }) => ({
   related: relatedGuides(slug, 3).map((article) => article.slug),
 }))
 
+// The form calls the test project from a preview and from this computer, the live one from the live site.
+const live = process.env.VERCEL_ENV === 'production'
+const invoiceEndpoint = `https://${live ? 'elycnagcxbeleosrzqgm' : 'mzmebakvxphofmklcqon'}.supabase.co/functions/v1/free-invoice`
+if (live && readFileSync('src/free-invoice/free-invoice.js', 'utf8').includes('FREE_INVOICE_STUB')) {
+  throw new Error('src/free-invoice/free-invoice.js is still the stand-in. Copy the built widget before publishing.')
+}
+
 export default defineConfig({
   worker: { format: 'es' },
-  define: { __GUIDE_CARDS__: JSON.stringify(guideCards) },
+  define: { __GUIDE_CARDS__: JSON.stringify(guideCards), __FREE_INVOICE_ENDPOINT__: JSON.stringify(invoiceEndpoint) },
   plugins: [bindTextPlugin, react(), tailwindcss()],
 })

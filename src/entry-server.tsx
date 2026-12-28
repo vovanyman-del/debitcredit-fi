@@ -10,6 +10,7 @@ import App from './App';
 // Re-exported so prerender.mjs can pull head metadata + sitemap from the SSR bundle.
 export { getHead, get404Head, buildSitemap, ALL_PATHS } from './seo';
 export { bookkeepingCheckPath } from './i18n/checkLink';
+export { freeInvoicePath } from './i18n/freeInvoiceLink';
 
 /**
  * Renders the full app subtree to an HTML string for a given URL.

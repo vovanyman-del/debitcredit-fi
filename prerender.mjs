@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const { render, getHead, get404Head, buildSitemap, ALL_PATHS, bookkeepingCheckPath } = await import(
+const { render, getHead, get404Head, buildSitemap, ALL_PATHS, bookkeepingCheckPath, freeInvoicePath } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
@@ -39,7 +39,8 @@ function initialStyles(url) {
   const path = url.replace(/^\/(en|ru|et|uk)(?=\/|$)/, '');
   const page = path === '/opas' ? 'GuideHubPage' : path.startsWith('/opas/') ? 'GuidePage'
     : path === '/hinnasto' ? 'PricingPage' : path === '/yhteystiedot' ? 'ContactPage'
-    : path === '/kayttoehdot' ? 'TermsPage' : path === bookkeepingCheckPath ? 'CheckPage' : null;
+    : path === '/kayttoehdot' ? 'TermsPage' : path === bookkeepingCheckPath ? 'CheckPage'
+    : path === freeInvoicePath ? 'FreeInvoicePage' : null;
   if (!page) return '';
   const seen = new Set(['index.html']);
   const css = new Set();

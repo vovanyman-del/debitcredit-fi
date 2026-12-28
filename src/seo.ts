@@ -1,4 +1,5 @@
 import { bookkeepingCheckPath, checkLink } from './i18n/checkLink';
+import { freeInvoiceLink, freeInvoicePath } from './i18n/freeInvoiceLink';
 // Per-route, per-locale SEO metadata — single source of truth for the
 // pre-rendered <head> and for sitemap.xml. Pure module (no React / no DOM),
 // consumed at build time by prerender.mjs via the SSR bundle (entry-server).
@@ -16,6 +17,8 @@ import { company, decimalAmount } from './data/pricing';
 import { vaavoVideo } from './data/vaavoVideos';
 
 import type { Locale } from './i18n/locale';
+import { freeInvoice } from './data/freeInvoice';
+import { plain } from './data/freeInvoice/types';
 import { BRAND, SHORT_BRAND, pageMeta } from './pageMeta';
 
 const { guideSlugs, getGuide } = await import('./data/guides');
@@ -62,6 +65,7 @@ export const BASE_PATHS = [
   '/tietosuoja',
   '/kayttoehdot',
   bookkeepingCheckPath,
+  freeInvoicePath,
   '/toiminimen-verolaskuri',
 ] as const;
 
@@ -75,6 +79,7 @@ const SITEMAP_HINTS: Record<string, { priority: string; changefreq: string }> = 
   '/opas': { priority: '0.7', changefreq: 'weekly' },
   '/': { priority: '1.0', changefreq: 'weekly' },
   [bookkeepingCheckPath]: { priority: '0.8', changefreq: 'monthly' },
+  [freeInvoicePath]: { priority: '0.9', changefreq: 'monthly' },
   '/hinnasto': { priority: '0.9', changefreq: 'monthly' },
   '/toiminimen-verolaskuri': { priority: '0.8', changefreq: 'monthly' },
   '/palvelut': { priority: '0.8', changefreq: 'monthly' },
@@ -153,6 +158,8 @@ function shortTitle(t: Translations, basePath: string, locale:Locale): string {
       return t.guides.hubTitle;
     case bookkeepingCheckPath:
       return checkLink[locale].pageTitle;
+    case freeInvoicePath:
+      return freeInvoiceLink[locale].title;
     case '/toiminimen-verolaskuri':
       return t.calc.title;
     default:
@@ -285,9 +292,36 @@ function typeNode(t: Translations, locale: Locale, basePath: string, pageUrl: st
         inLanguage: locale,
         publisher: { '@id': `${SITE}/#organization` },
       };
+    case freeInvoicePath:
+      return {
+        '@type': 'WebApplication',
+        '@id': `${pageUrl}#app`,
+        name: freeInvoiceLink[locale].title,
+        description: freeInvoiceLink[locale].description,
+        url: pageUrl,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        inLanguage: locale,
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        publisher: { '@id': `${SITE}/#organization` },
+      };
     default:
       return null;
   }
+}
+
+function faqNode(pageUrl: string, faq: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
 }
 
 /** Per-page JSON-LD. Home + contact keep the Organization + LocalBusiness graph. */
@@ -344,15 +378,7 @@ function jsonLd(locale: Locale, basePath: string): string {
       };
       const graph: unknown[] = [article, breadcrumb, websiteNode(locale), organizationNode(t)];
       if (c.faq.length) {
-        graph.push({
-          '@type': 'FAQPage',
-          '@id': `${pageUrl}#faq`,
-          mainEntity: c.faq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        });
+        graph.push(faqNode(pageUrl, c.faq));
       }
       return serializeLd(graph);
     }
@@ -386,6 +412,7 @@ function jsonLd(locale: Locale, basePath: string): string {
 
   const extra = typeNode(t, locale, basePath, pageUrl);
   if (extra) graph.push(extra);
+  if (basePath === freeInvoicePath) graph.push(faqNode(pageUrl, freeInvoice[locale].faq.map(({ q, a }) => ({ q, a: plain(a) }))));
   if (basePath === '/vaavo') graph.push(vaavoVideoNode(t, locale, pageUrl));
 
   return serializeLd(graph);

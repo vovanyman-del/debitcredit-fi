@@ -6,7 +6,7 @@ import type { Guide } from './types';
 export const kevytyrittajyysVaiToiminimi: Guide = {
   slug: 'kevytyrittajyys-vai-toiminimi',
   datePublished: '2026-06-21',
-  dateModified: '2026-09-23',
+  dateModified: '2026-12-28',
   content: {
     fi: {
       title: 'Kevytyrittäjyys vai toiminimi? Kummalla aloitat?',
@@ -29,6 +29,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'note', x: 'YEL-velvollisuus ei poistu kevytyrittäjänä: jos arvioitu YEL-työtulosi on vähintään rajan suuruinen, YEL on pakollinen myös laskutuspalvelun käyttäjälle. ALV-velvollisuus alkaa, kun liikevaihto ylittää 20 000 € kalenterivuodessa (vero.fi, 2026).' },
         { t: 'h2', x: 'Kummalla kannattaa aloittaa?' },
         { t: 'p', x: 'Kevytyrittäjyys sopii satunnaiseen tai kokeiluluontoiseen laskutukseen, kun haluat aloittaa kevyesti. Kun toiminta on säännöllistä tai kasvaa, oma toiminimi on usein edullisempi ja joustavampi, koska saat täydet vähennykset ja paremman verotuksen.' },
+        { t: 'page', x: 'Toiminimellä teet laskut itse. Ensimmäisen voit tehdä', label: 'ilmaisella laskulomakkeella', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Autamme valinnassa' },
         { t: 'p', x: 'Autamme valitsemaan sinulle sopivan tavan ja perustamaan toiminimen, jos se on järkevin – suomeksi tai venäjäksi.' },
       ],
@@ -60,6 +61,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'note', x: 'Обязанность YEL не исчезает у пользователя сервиса выставления счетов: если расчётный доход YEL (YEL-työtulo) не ниже порога, YEL обязателен и для него. Обязанность по НДС (ALV) наступает, когда оборот превышает 20 000 € за календарный год (vero.fi, 2026).' },
         { t: 'h2', x: 'С чего лучше начать?' },
         { t: 'p', x: 'Лёгкое предпринимательство подходит для разовых или пробных счетов, когда хочется начать просто. Когда деятельность регулярная или растёт, собственный toiminimi часто выгоднее и гибче — вы получаете полные вычеты и более выгодное налогообложение.' },
+        { t: 'page', x: 'Если выбрали toiminimi, счета вы выставляете сами. Первый можно сделать', label: 'в бесплатной форме', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Поможем с выбором' },
         { t: 'p', x: 'Поможем выбрать подходящий способ и открыть toiminimi, если это разумнее всего — по-русски или по-фински.' },
       ],
@@ -91,6 +93,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'note', x: 'The YEL obligation doesn’t disappear as a light entrepreneur: if your estimated YEL work income reaches the limit, YEL is mandatory for an invoicing-service user too. VAT registration is required once turnover exceeds €20,000 in a calendar year (vero.fi, 2026).' },
         { t: 'h2', x: 'Which one should you start with?' },
         { t: 'p', x: 'Light entrepreneurship suits occasional or trial invoicing when you want to start on a small scale. When the activity is regular or growing, your own toiminimi is often cheaper and more flexible, because you get full deductions and better taxation.' },
+        { t: 'page', x: 'With a toiminimi you make your own invoices. You can make the first one with', label: 'our free invoice form', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'We help you choose' },
         { t: 'p', x: 'We help you choose the right approach and set up a toiminimi if that makes the most sense — in Finnish or Russian.' },
       ],
@@ -122,6 +125,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'note', x: 'YEL-kohustus ei kao kergettevõtjana: kui hinnanguline YEL-töötulu ulatub piirini, on YEL kohustuslik ka arveldusteenuse kasutajale. Käibemaksu (ALV) kohustus tekib, kui käive ületab 20 000 € kalendriaastas (vero.fi, 2026).' },
         { t: 'h2', x: 'Kummast tasub alustada?' },
         { t: 'p', x: 'Kergettevõtlus sobib juhuslikuks või prooviarveldamiseks, kui soovid alustada kergelt. Kui tegevus on regulaarne või kasvab, on oma toiminimi sageli odavam ja paindlikum, sest saad kasutada kõiki mahaarvamisi ja maksustamine on soodsam.' },
+        { t: 'page', x: 'Toiminimi puhul teed arved ise. Esimese saad teha', label: 'tasuta arvevormis', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Aitame valida' },
         { t: 'p', x: 'Aitame valida sulle sobiva viisi ja asutada toiminimi, kui see on mõistlikem – soome või vene keeles.' },
       ],
@@ -153,6 +157,7 @@ export const kevytyrittajyysVaiToiminimi: Guide = {
         { t: 'note', x: 'Обов’язок YEL не зникає в користувача сервісу виставлення рахунків: якщо розрахунковий дохід YEL (YEL-työtulo) не нижчий за поріг, YEL обов’язковий і для нього. Обов’язок з ПДВ (ALV) виникає, коли оборот перевищує 20 000 € за календарний рік (vero.fi, 2026).' },
         { t: 'h2', x: 'З чого краще почати?' },
         { t: 'p', x: 'Легке підприємництво підходить для випадкових або пробних рахунків, коли хочеться почати просто. Коли діяльність регулярна або зростає, власний toiminimi часто вигідніший і гнучкіший — ви отримуєте повні вирахування і краще оподаткування.' },
+        { t: 'page', x: 'Якщо обрали toiminimi, рахунки ви виставляєте самі. Перший можна зробити', label: 'у безкоштовній формі', to: '/ilmainen-lasku' },
         { t: 'h2', x: 'Допоможемо з вибором' },
         { t: 'p', x: 'Допоможемо обрати відповідний спосіб і відкрити toiminimi, якщо це найрозумніше — фінською або російською.' },
       ],
