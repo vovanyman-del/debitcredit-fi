@@ -89,7 +89,7 @@ export const et: FreeInvoiceCopy = {
     { q: 'Kas see on päriselt tasuta?', a: 'Jah. Kontot ega pangakaarti pole vaja. Arve allservas on väike rida „Tehty Vaavolla · vaavo.fi · debitcredit.fi“.' },
     { q: 'Kas arve peab olema soome keeles?', a: 'Ei, [seadus lubab mis tahes keelt](law). Soome kliendil ja tema raamatupidajal on aga kõige lihtsam vastu võtta soome- või ingliskeelset arvet, seepärast tuleb arve ühes neist keeltest.' },
     { q: 'Kas võin esitada arve eraisikule?', a: 'Jah. Ostja Y-tunnust ega aadressi pole siis vaja, piisab nimest. Käibemaksuseadus [nõuab arvet, kui ostja on ettevõte või organisatsioon](law), kuid võid selle anda ka eraisikule.' },
-    { q: 'Milline maksetähtaeg arvele tuleb?', a: '14 päeva; võid valida ka „kohe“, 7 või 30 päeva. Kuupäeva paneb vorm ise. Ettevõtete vahel tuleb [üle 30-päevases tähtajas sõnaselgelt kokku leppida](terms).' },
+    { q: 'Milline maksetähtaeg arvele tuleb?', a: '14 päeva; võid valida ka 30, firmale ka 7 päeva või „kohe“. Kuupäeva paneb vorm ise. Ettevõtete vahel tuleb [üle 30-päevases tähtajas sõnaselgelt kokku leppida](terms).' },
     { q: 'Arvel on viga. Mida teha?', a: 'Tee uus arve järgmise numbriga ja kirjuta reale, millist arvet see asendab: [parandatud arve peab viitama varasemale](invoice). Kui summat tuleb vähendada või raha tagastada, on vaja kreeditarvet. Selle kohta on [eraldi juhend](/opas/laskun-korjaaminen-hyvityslasku).' },
     { q: 'Kas see on e-arve (verkkolasku)?', a: 'Ei, see on PDF. Ettevõttel [on õigus küsida e-arvet](einvoice), kui teie mõlema käive on majandusaastas üle 10 000 €. Siis on vaja programmi, mis saadab e-arveid.' },
   ],

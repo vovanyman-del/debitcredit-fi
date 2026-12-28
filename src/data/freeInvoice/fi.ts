@@ -89,7 +89,7 @@ export const fi: FreeInvoiceCopy = {
     { q: 'Onko tämä oikeasti ilmainen?', a: 'On. Et tarvitse tunnuksia etkä maksukorttia. Laskun alareunassa on pieni rivi ”Tehty Vaavolla · vaavo.fi · debitcredit.fi”.' },
     { q: 'Onko laskun oltava suomeksi?', a: 'Ei, [laki sallii minkä tahansa kielen](law). Suomalaisen asiakkaan ja hänen kirjanpitäjänsä on kuitenkin helpointa käsitellä suomen- tai englanninkielistä laskua, joten lasku tehdään jommallakummalla.' },
     { q: 'Voinko laskuttaa yksityishenkilöä?', a: 'Voit. Ostajan Y-tunnusta tai osoitetta ei silloin tarvita, nimi riittää. Arvonlisäverolaki [vaatii laskun, kun ostaja on yritys tai muu organisaatio](law), mutta voit antaa sen myös yksityisasiakkaalle.' },
-    { q: 'Mikä laskun maksuaika on?', a: '14 päivää; voit valita myös ”heti”, 7 tai 30 päivää. Lomake laskee eräpäivän. Yritysten välillä [yli 30 päivän maksuajasta on sovittava nimenomaisesti](terms).' },
+    { q: 'Mikä laskun maksuaika on?', a: '14 päivää; voit valita myös 30 päivää ja yritykselle 7 päivää tai ”heti”. Lomake laskee eräpäivän. Yritysten välillä [yli 30 päivän maksuajasta on sovittava nimenomaisesti](terms).' },
     { q: 'Laskussa on virhe. Mitä teen?', a: 'Tee uusi lasku seuraavalla numerolla ja kirjoita riville, minkä laskun se korvaa: [korjatun laskun on viitattava aiempaan](invoice). Jos summaa pitää pienentää tai palauttaa, tarvitset hyvityslaskun. Siitä on [oma opas](/opas/laskun-korjaaminen-hyvityslasku).' },
     { q: 'Onko tämä verkkolasku?', a: 'Ei, tämä on PDF. Yritys [voi pyytää laskun verkkolaskuna](einvoice), jos teidän molempien liikevaihto on yli 10 000 € tilikaudessa. Silloin tarvitset ohjelman, joka lähettää verkkolaskuja.' },
   ],

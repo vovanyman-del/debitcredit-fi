@@ -89,7 +89,7 @@ export const en: FreeInvoiceCopy = {
     { q: 'Is it really free?', a: 'Yes. You need no account and no payment card. The bottom of the invoice has a small line: “Made with Vaavo · vaavo.fi · debitcredit.fi”.' },
     { q: 'Does the invoice have to be in Finnish?', a: 'No, [the law accepts any language](law). A Finnish customer and their accountant will find Finnish or English easiest to handle, so the invoice comes out in one of those.' },
     { q: 'Can I invoice a private person?', a: 'Yes. You do not need the buyer’s Business ID or address, only a name. The VAT Act [requires an invoice when the buyer is a business or an organisation](law), but you may give one to a private customer too.' },
-    { q: 'What is the payment term?', a: '14 days; you can also choose “right away”, 7 or 30 days. The form fills in the due date. Between businesses, a term of [more than 30 days must be expressly agreed](terms).' },
+    { q: 'What is the payment term?', a: '14 days; you can also choose 30, and for a company 7 days or “right away”. The form fills in the due date. Between businesses, a term of [more than 30 days must be expressly agreed](terms).' },
     { q: 'I made a mistake in the invoice. What now?', a: 'Make a new invoice with the next number and write in the line which invoice it replaces: [a corrected invoice must refer to the earlier one](invoice). To reduce or refund the amount you need a credit note, and we have [a separate guide](/opas/laskun-korjaaminen-hyvityslasku) for that.' },
     { q: 'Is this an e-invoice (verkkolasku)?', a: 'No, it is a PDF. A business [has the right to ask for an e-invoice](einvoice) if you both have a turnover above €10,000 in the accounting period. You then need software that sends e-invoices.' },
   ],
