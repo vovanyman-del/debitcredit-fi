@@ -61,7 +61,7 @@ export const et: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Ehitustöö firmale',
       body: [
-        'Oled käibemaksukohustuslane, töö on ehitustöö ja tellija müüb ise pidevalt ehitustöid? Siis [maksab käibemaksu tellija, mitte sina](building). Soome keeles on see käännetty verovelvollisuus ehk pöördmaksustamine.',
+        'Oled käibemaksukohustuslane ja tegid ehitustööd firmale, kes tegeleb ehitusega? Siis käibemaksu arvele ei lisata: [seaduse järgi maksab selle maksuametile tellija](building). Soome keeles on see käännetty verovelvollisuus ehk pöördmaksustamine.',
         'Selline tellija ei ole alati ehitusfirma. [Haldusfirma, kes võtab klientidelt pidevalt remonditööde eest raha](buildingGuide), kuulub samuti siia, isegi kui remont on tema jaoks väike osa tööst. Pood või kohvik, mille ruume sa remondid, tavaliselt ei kuulu: talle teed arve käibemaksuga.',
         'Selline arve erineb tavalisest:',
         [
@@ -70,7 +70,7 @@ export const et: FreeInvoiceCopy = {
           'arvel on sõnad „käännetty verovelvollisuus“ ja viide käibemaksuseaduse §-le 8 c.',
         ],
         'Reegel ei kehti, kui tellija on eraisik või kui müüd ainult materjale.',
-        'Vorm küsib ühe küsimuse: kas see on ehitustöö ja kas tellija müüb ise selliseid töid. Siia kuulub ka firma, kes annab nendeks töötajaid, ehitab maju müügiks või müüb sinu töö sellisele firmale edasi. „Jah“: käibemaksu arvele ei lisata, selle maksab maksuametile tellija. Kas sa ei tea? [Selle peab välja selgitama müüja](building), seega küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
+        'Vorm küsib ühe küsimuse: kas see on ehitustöö firmale, kes tegeleb ehitusega. „Jah“, kui tellija müüb pidevalt ehitustöid, annab nendeks töötajaid, ehitab või remondib hooneid müügiks (ise või alltöövõtjate kaudu) või müüb sinu töö sellisele firmale edasi. Siis käibemaksu arvele ei lisata: seaduse järgi maksab selle maksuametile tellija (AVL 8 c §). Kas sa ei tea? [Selle peab välja selgitama müüja](building), seega küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
         'Kui sa ise ei ole käibemaksukohustuslane, [siis pöördmaksustamist ei kasutata](buildingGuide): teed tavalise arve ilma käibemaksuta.',
         'Näited ja deklareerimine OmaVeros on juhendis [Ehitusala pöördmaksustamine](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],
@@ -81,7 +81,7 @@ export const et: FreeInvoiceCopy = {
       body: [
         'Arve tegemiseks saadab vorm sisestatu meie serverisse. Me ei salvesta seal ei sinu andmeid ega valmis arvet. Y-tunnust kontrollime registrist YTJ.',
         'Tehisaru tõlgib ainult ridade sõnad. Arvud ja summad paneb arvele programm; ta ei näe ei numbreid ega muid andmeid. Kui tõlge ei vasta, palub vorm rea ise soome või inglise keeles kirjutada või jätta nii, nagu on.',
-        'Kas sa ei taha oma andmeid iga kord uuesti kirjutada? Vajuta pärast allalaadimist „Jäta selles telefonis meelde“ (või „…arvutis…“). See kirje on sinu brauseris, serveris me seda ei hoia. Loe lähemalt [privaatsuspoliitikast](/tietosuoja).',
+        'Kas sa ei taha oma andmeid iga kord uuesti kirjutada? Vajuta pärast allalaadimist „Jäta selles telefonis meelde“ (või „…arvutis…“). See kirje on sinu brauseris, serveris me seda ei hoia. Käibemaksukohustust me meelde ei jäta: vaatame selle iga kord registrist või küsime. Loe lähemalt [privaatsuspoliitikast](/tietosuoja).',
       ],
     },
   ],

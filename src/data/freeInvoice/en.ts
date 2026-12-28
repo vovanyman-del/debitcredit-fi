@@ -61,7 +61,7 @@ export const en: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Construction work for a company',
       body: [
-        'Are you VAT-registered, is it construction work, and does the customer regularly sell construction work too? Then [the customer pays the VAT, not you](building). This is the reverse charge, käännetty verovelvollisuus in Finnish.',
+        'Are you VAT-registered and did construction work for a company in the construction business? Then no VAT is added: [by law your customer pays it to the tax office](building). This is the reverse charge, käännetty verovelvollisuus in Finnish.',
         'Such a customer is not always a construction company. [A property maintenance company that regularly charges its clients for repairs](buildingGuide) counts too, even if repairs are a small part of its business. A shop or café whose premises you renovate usually does not: invoice it with VAT.',
         'Such an invoice differs from a normal one:',
         [
@@ -70,7 +70,7 @@ export const en: FreeInvoiceCopy = {
           'it says “reverse charge” (käännetty verovelvollisuus) and refers to section 8 c of the VAT Act.',
         ],
         'The rule does not apply when the customer is a private person or when you sell only materials.',
-        'The form asks one question: is this construction work, and does your customer sell such work too. That includes a company that supplies workers for it, builds homes for sale or resells your work to such a company. Yes: no VAT is added, your customer pays it to the tax office. Not sure? [It is the seller’s job to find out](building), so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'The form asks one question: is this construction work for a company in the construction business. Yes, if your customer regularly sells construction work, supplies workers for it, builds or renovates buildings for sale (itself or through contractors), or resells your work to such a company. Then no VAT is added: by law your customer pays it to the tax office (AVL 8 c §). Not sure? [It is the seller’s job to find out](building), so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'If you are not VAT-registered yourself, [the reverse charge does not apply either](buildingGuide). You make a normal invoice without VAT.',
         'For examples and how to report it in MyTax, read our guide to [the reverse charge in construction](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],
@@ -81,7 +81,7 @@ export const en: FreeInvoiceCopy = {
       body: [
         'To make the invoice, the form sends what you type to our server. We do not store it there, and we do not store the finished invoice. We check the Business ID in the Finnish business register (YTJ).',
         'AI translates only the words in the lines. The program puts the numbers and amounts on the invoice; the AI sees neither the digits nor your other details. If the translation does not answer, the form asks you to type the line yourself in Finnish or English, or to keep it as it is.',
-        'Tired of typing your own details? After the download, press “Remember on this phone” (or “…computer”). That record stays in your browser; we do not keep it on our server. Read more in the [privacy policy](/tietosuoja).',
+        'Tired of typing your own details? After the download, press “Remember on this phone” (or “…computer”). That record stays in your browser; we do not keep it on our server. We do not remember whether you are registered for VAT: we check the register or ask every time. Read more in the [privacy policy](/tietosuoja).',
       ],
     },
   ],

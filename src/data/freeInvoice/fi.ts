@@ -61,7 +61,7 @@ export const fi: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Rakennustyö yritykselle',
       body: [
-        'Oletko ALV-velvollinen, onko työ rakennustyötä ja myykö asiakas itse säännöllisesti rakentamispalveluja? Silloin [arvonlisäveron maksaa asiakas, et sinä](building). Tätä kutsutaan käännetyksi verovelvollisuudeksi.',
+        'Oletko ALV-velvollinen ja teit rakennustyötä yritykselle, joka toimii rakennusalalla? Silloin arvonlisäveroa ei lisätä laskuun: [lain mukaan asiakas maksaa sen verottajalle](building). Tätä kutsutaan käännetyksi verovelvollisuudeksi.',
         'Tällainen asiakas voi olla muukin kuin rakennusliike. [Kiinteistöhuoltoyhtiö, joka laskuttaa säännöllisesti korjaustöitä](buildingGuide), kuuluu sääntöön, vaikka korjausten osuus olisi pieni. Kauppa tai kahvila, jonka tilat remontoit, ei yleensä kuulu: sille teet laskun ALV:n kanssa.',
         'Tällainen lasku eroaa tavallisesta:',
         [
@@ -70,7 +70,7 @@ export const fi: FreeInvoiceCopy = {
           'siinä lukee ”käännetty verovelvollisuus” ja viitataan arvonlisäverolain 8 c §:ään.',
         ],
         'Sääntö ei koske yksityisasiakasta eikä pelkkien tarvikkeiden myyntiä.',
-        'Lomake kysyy yhden kysymyksen: onko tämä rakennustyötä ja myykö asiakas itse sellaista. Mukaan luetaan myös yritys, joka vuokraa siihen työntekijöitä, rakentaa asuntoja myyntiin tai myy työsi edelleen sellaiselle yritykselle. Kyllä: arvonlisäveroa ei lisätä, vaan asiakas maksaa sen verottajalle. Etkö tiedä? [Myyjän vastuulla on selvittää asia](building), joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'Lomake kysyy yhden kysymyksen: onko tämä rakennustyötä yritykselle, joka toimii rakennusalalla. Kyllä, jos asiakas myy säännöllisesti rakennustyötä, vuokraa siihen työntekijöitä, rakentaa tai korjaa rakennuksia myyntiin (itse tai urakoitsijoiden avulla) tai myy työsi edelleen sellaiselle yritykselle. Silloin arvonlisäveroa ei lisätä: lain mukaan asiakas maksaa sen verottajalle (AVL 8 c §). Etkö tiedä? [Myyjän vastuulla on selvittää asia](building), joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'Jos et itse ole ALV-velvollinen, [käännettyä verovelvollisuutta ei sovelleta](buildingGuide). Teet silloin tavallisen laskun ilman ALV:tä.',
         'Esimerkit ja ilmoittaminen OmaVerossa ovat oppaassa [Rakennusalan käännetty arvonlisävero](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],
@@ -81,7 +81,7 @@ export const fi: FreeInvoiceCopy = {
       body: [
         'Laskun tekemistä varten lomake lähettää kirjoittamasi palvelimellemme. Emme tallenna sinne tietojasi emmekä valmista laskua. Y-tunnuksen tarkistamme YTJ-rekisteristä.',
         'Tekoäly kääntää vain rivien sanat. Luvut ja summat lisää laskulle ohjelma, eikä tekoäly näe numeroita tai muita tietojasi. Jos käännös ei vastaa, lomake pyytää kirjoittamaan rivin itse suomeksi tai englanniksi tai jättämään sen sellaisenaan.',
-        'Etkö halua kirjoittaa omia tietojasi joka kerta? Paina latauksen jälkeen ”Muista tällä puhelimella” (tai ”…tietokoneella”). Tallenne on omassa selaimessasi, emme säilytä sitä palvelimella. Lue lisää [tietosuojaselosteesta](/tietosuoja).',
+        'Etkö halua kirjoittaa omia tietojasi joka kerta? Paina latauksen jälkeen ”Muista tällä puhelimella” (tai ”…tietokoneella”). Tallenne on omassa selaimessasi, emme säilytä sitä palvelimella. Arvonlisäverovelvollisuutta emme muista: katsomme sen joka kerta rekisteristä tai kysymme. Lue lisää [tietosuojaselosteesta](/tietosuoja).',
       ],
     },
   ],

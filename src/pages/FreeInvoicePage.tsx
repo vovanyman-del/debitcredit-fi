@@ -67,6 +67,8 @@ function LeaveGuard({ form }: { form: RefObject<HTMLDivElement | null> }) {
         go.current = () => setLocale(next);
       } else if (link) {
         const url = new URL(link.href);
+        // The form saves the PDF through a link of its own.
+        if (link.hasAttribute('download') || !url.protocol.startsWith('http')) return;
         if (link.target === '_blank' || url.origin !== location.origin || url.pathname === location.pathname) return;
         go.current = () => { if (link.isConnected) link.click(); else navigate(url.pathname + url.search + url.hash); };
       } else return;
