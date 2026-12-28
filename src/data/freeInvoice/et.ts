@@ -61,7 +61,7 @@ export const et: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Ehitustöö firmale',
       body: [
-        'Ehitustöö või remont ehitusfirmale? Kui tellija müüb ise pidevalt ehitustöid ja on käibemaksukohustuslane, siis käibemaksu arvele ei lisata: [seaduse järgi maksab selle tellija](building) (AVL 8 c §). On ka muid juhtumeid — küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
+        'Ehitustöö või ruumide remont ehitusfirmale? Kui tellija müüb ise pidevalt ehitustöid ja on käibemaksukohustuslane, siis käibemaksu arvele ei lisata: [seaduse järgi maksab selle tellija](building) (AVL 8 c §). [Masinate ja tehnika remont](buildingGuide) (välja arvatud hoone enda süsteemid, näiteks lift) siia ei kuulu: käibemaks nagu tavaliselt. On ka muid juhtumeid — küsi tellijalt: „Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?“',
         'Selline arve (käännetty verovelvollisuus ehk pöördmaksustamine) erineb tavalisest:',
         [
           'arvel on ainult hind ilma käibemaksuta, maksu sellele ei lisata;',
@@ -69,7 +69,7 @@ export const et: FreeInvoiceCopy = {
           'arvel on sõnad „käännetty verovelvollisuus“ ja viide käibemaksuseaduse §-le 8 c.',
         ],
         'Reegel ei kehti, kui tellija on eraisik või kui müüd ainult materjale.',
-        'Vorm küsib ise, kas see on ehitustöö või remont ehitusfirmale. Kas sa ei tea? Saada tellijale ülal olev lause: [selle peab välja selgitama müüja](building). Kui tellija [ei ole käibemaksukohustuslane](buildingGuide), arvestatakse käibemaks nagu tavaliselt.',
+        'Vorm küsib ise, kas see on ehitustöö või ruumide remont ehitusfirmale. Kas sa ei tea? Saada tellijale ülal olev lause: [selle peab välja selgitama müüja](building). Kui tellija [ei ole käibemaksukohustuslane](buildingGuide), arvestatakse käibemaks nagu tavaliselt.',
         'Kui sa ise ei ole käibemaksukohustuslane, [siis pöördmaksustamist ei kasutata](buildingGuide): teed tavalise arve ilma käibemaksuta.',
         'Näited ja deklareerimine OmaVeros on juhendis [Ehitusala pöördmaksustamine](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],

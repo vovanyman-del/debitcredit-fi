@@ -61,7 +61,7 @@ export const en: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Construction work for a company',
       body: [
-        'Construction or renovation work for a construction company? If your customer regularly sells construction work itself and is registered for VAT, no VAT is added: [by law your customer pays it](building) (AVL 8 c §). There are other cases too, so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'Construction work or renovation of premises for a construction company? If your customer regularly sells construction work itself and is registered for VAT, no VAT is added: [by law your customer pays it](building) (AVL 8 c §). [Repairing machines or equipment](buildingGuide) (other than the building’s own systems, such as a lift) does not count: VAT as usual. There are other cases too, so ask your customer: “Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'Such an invoice (reverse charge, käännetty verovelvollisuus) differs from a normal one:',
         [
           'it shows only the price before VAT, with no tax added',
@@ -69,7 +69,7 @@ export const en: FreeInvoiceCopy = {
           'it says “reverse charge” (käännetty verovelvollisuus) and refers to section 8 c of the VAT Act.',
         ],
         'The rule does not apply when the customer is a private person or when you sell only materials.',
-        'The form asks whether this is construction or renovation work for a construction company. Not sure? Send your customer the sentence above: [it is the seller’s job to find out](building). If your customer [is not registered for VAT](buildingGuide), VAT is calculated as usual.',
+        'The form asks whether this is construction work or renovation of premises for a construction company. Not sure? Send your customer the sentence above: [it is the seller’s job to find out](building). If your customer [is not registered for VAT](buildingGuide), VAT is calculated as usual.',
         'If you are not VAT-registered yourself, [the reverse charge does not apply either](buildingGuide). You make a normal invoice without VAT.',
         'For examples and how to report it in MyTax, read our guide to [the reverse charge in construction](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],

@@ -50,7 +50,7 @@ export const fi: FreeInvoiceCopy = {
       title: 'Milloin laskuun lisätään ALV?',
       body: [
         'Voit toimia ilman ALV-rekisteröintiä vain, jos liikevaihtosi on [sekä tänä että edellisenä kalenterivuonna enintään 20 000 €](small). Ylittyykö raja kesken vuoden? ALV lisätään [siitä myynnistä alkaen, jolla raja ylittyy](register), joten rekisteröidy ajoissa. Rajan alapuolella voit rekisteröityä myös vapaaehtoisesti.',
-        '**Et ole ALV-rekisterissä.** Silloin laskuun [ei saa lisätä arvonlisäveroa](invoice). Valitse lomakkeessa ”En”, niin laskuun tulee merkintä siitä, ettet ole ALV-velvollinen.',
+        '**Et ole ALV-rekisterissä.** Silloin laskuun [ei saa lisätä arvonlisäveroa](invoice). Valitse lomakkeessa ”Ei”, niin laskuun tulee merkintä siitä, ettet ole ALV-velvollinen.',
         '**Olet ALV-rekisterissä.** Vero lisätään hintaasi. [Yleinen verokanta on 25,5 %](rates), ja se koskee esimerkiksi siivousta, remontteja, kampaamoa ja useimpia muita palveluja. Ruoan, taksin ja hotellin verokanta on 13,5 % ja lehtien 10 %.',
         'Esimerkki: työ maksaa 400 €, ALV 25,5 % on 102 € ja asiakas maksaa 502 €. Asiakas maksaa koko summan sinulle, ja sinä tilität veron verottajalle. Rakennustyössä yritykselle voi olla toisin, siitä alempana.',
         'Etkö muista, oletko rekisterissä? Hae Y-tunnuksellasi osoitteessa [ytj.fi](ytj).',
@@ -61,7 +61,7 @@ export const fi: FreeInvoiceCopy = {
       id: 'rakennusala',
       title: 'Rakennustyö yritykselle',
       body: [
-        'Rakennustyötä tai remonttia rakennusalan yritykselle? Jos asiakas itse myy säännöllisesti rakennustyötä ja on arvonlisäverovelvollinen, arvonlisäveroa ei lisätä: [lain mukaan asiakas maksaa sen](building) (AVL 8 c §). On muitakin tapauksia, joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
+        'Rakennustyötä tai tilojen remonttia rakennusalan yritykselle? Jos asiakas itse myy säännöllisesti rakennustyötä ja on arvonlisäverovelvollinen, arvonlisäveroa ei lisätä: [lain mukaan asiakas maksaa sen](building) (AVL 8 c §). [Koneiden ja laitteiden korjaus](buildingGuide) (paitsi rakennuksen omien järjestelmien, kuten hissin) ei kuulu tähän: siinä ALV lisätään tavalliseen tapaan. On muitakin tapauksia, joten kysy asiakkaalta: ”Sovelletaanko tähän työhön rakennusalan käännettyä verovelvollisuutta (AVL 8 c §)?”',
         'Tällainen lasku (käännetty verovelvollisuus) eroaa tavallisesta:',
         [
           'siinä on vain veroton hinta, eikä siihen lisätä veroa',
@@ -69,7 +69,7 @@ export const fi: FreeInvoiceCopy = {
           'siinä lukee ”käännetty verovelvollisuus” ja viitataan arvonlisäverolain 8 c §:ään.',
         ],
         'Sääntö ei koske yksityisasiakasta eikä pelkkien tarvikkeiden myyntiä.',
-        'Lomake kysyy, onko tämä rakennustyötä tai remonttia rakennusalan yritykselle. Etkö tiedä? Lähetä asiakkaalle yllä oleva kysymys: [myyjän vastuulla on selvittää asia](building). Jos asiakas [ei ole arvonlisäverovelvollinen](buildingGuide), arvonlisävero lasketaan tavalliseen tapaan.',
+        'Lomake kysyy, onko tämä rakennustyötä tai tilojen remonttia rakennusalan yritykselle. Etkö tiedä? Lähetä asiakkaalle yllä oleva kysymys: [myyjän vastuulla on selvittää asia](building). Jos asiakas [ei ole arvonlisäverovelvollinen](buildingGuide), arvonlisävero lasketaan tavalliseen tapaan.',
         'Jos et itse ole ALV-velvollinen, [käännettyä verovelvollisuutta ei sovelleta](buildingGuide). Teet silloin tavallisen laskun ilman ALV:tä.',
         'Esimerkit ja ilmoittaminen OmaVerossa ovat oppaassa [Rakennusalan käännetty arvonlisävero](/opas/rakennusalan-kaannetty-arvonlisavero).',
       ],
