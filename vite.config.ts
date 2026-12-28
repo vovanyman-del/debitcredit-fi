@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
 import { guides, relatedGuides } from './src/data/guides'
+import { turnstileKey } from './src/free-invoice/turnstile.ts'
 
 // A dash must not open a line, and an amount must keep its € or % beside it.
 // Sources stay plain; both builds pass through here, so markup and hydration agree.
@@ -38,6 +39,7 @@ const live = VERCEL_ENV === 'production'
 if (VERCEL && (!['production', 'preview', 'development'].includes(VERCEL_ENV ?? '') || (VERCEL_GIT_COMMIT_REF === 'main' && !live))) {
   throw new Error(`Free invoice: Vercel builds "${VERCEL_GIT_COMMIT_REF}" as "${VERCEL_ENV}", so it is unclear whether the form must call the live project.`)
 }
+const invoiceTurnstileKey = turnstileKey(live)
 const invoiceEndpoint = `https://${live ? 'elycnagcxbeleosrzqgm' : 'mzmebakvxphofmklcqon'}.supabase.co/functions/v1/free-invoice`
 // The form is built elsewhere and copied here together with its fingerprint. One without the other must not go out.
 const widget = 'src/free-invoice/free-invoice.js'
@@ -47,6 +49,6 @@ if (createHash('sha256').update(readFileSync(widget)).digest('hex') !== readFile
 
 export default defineConfig({
   worker: { format: 'es' },
-  define: { __GUIDE_CARDS__: JSON.stringify(guideCards), __FREE_INVOICE_ENDPOINT__: JSON.stringify(invoiceEndpoint) },
+  define: { __GUIDE_CARDS__: JSON.stringify(guideCards), __FREE_INVOICE_ENDPOINT__: JSON.stringify(invoiceEndpoint), __TURNSTILE_KEY__: JSON.stringify(invoiceTurnstileKey) },
   plugins: [bindTextPlugin, react(), tailwindcss()],
 })

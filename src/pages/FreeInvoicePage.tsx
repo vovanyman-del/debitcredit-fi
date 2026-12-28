@@ -11,10 +11,11 @@ import widgetUrl from '../free-invoice/free-invoice.js?url&no-inline';
 import './free-invoice-page.css';
 
 declare const __FREE_INVOICE_ENDPOINT__: string;
+declare const __TURNSTILE_KEY__: string;
 
 type Widget = {
   mount(element: HTMLElement, options: {
-    lang: string; endpoint: string; cta: { href: string; text: string };
+    lang: string; endpoint: string; cta: { href: string; text: string }; turnstileKey?: string;
   }): { destroy(): void };
 };
 const widget = () => (window as Window & { FreeInvoice?: Widget }).FreeInvoice;
@@ -114,6 +115,7 @@ function InvoiceForm() {
       if (!active) return;
       mounted = ready.mount(host.current!, {
         lang: locale, endpoint: __FREE_INVOICE_ENDPOINT__, cta: { href, text: c.cta },
+        ...(__TURNSTILE_KEY__ ? { turnstileKey: __TURNSTILE_KEY__ } : {}),
       });
       setState('ready');
     }).catch(() => { if (active) setState('failed'); });
