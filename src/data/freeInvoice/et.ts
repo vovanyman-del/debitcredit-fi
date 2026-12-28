@@ -29,7 +29,7 @@ export const et: FreeInvoiceCopy = {
           'hind ilma käibemaksuta, maksumäär ja maksusumma, kui oled käibemaksukohustuslane;',
           'märge, et käibemaksu ei lisata, kui müüd ilma selleta.',
         ],
-        'Töö aja saab kõige lihtsamini kirjutada otse reale: „Seinte värvimine 14.–16.12.2026“.',
+        'Töö kuupäeva jaoks on vormis eraldi väli. Kui täpset päeva pole, vali kuu.',
         'Kui arve summa koos käibemaksuga on kuni 400 €, [piisab lühemast variandist](invoice): kuupäev, müüja ja tema Y-tunnus, mida müüdi ja kui palju on hinnas käibemaksu.',
       ],
     },

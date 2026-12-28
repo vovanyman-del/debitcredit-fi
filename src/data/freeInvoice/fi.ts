@@ -29,7 +29,7 @@ export const fi: FreeInvoiceCopy = {
           'veroton hinta, verokanta ja veron määrä, jos olet ALV-velvollinen',
           'merkintä verottomuudesta, jos myyt ilman ALV:tä.',
         ],
-        'Työn ajankohta on helpointa kirjoittaa suoraan riville: ”Seinien maalaus 14.–16.12.2026”.',
+        'Työn päivälle on lomakkeessa oma kenttä. Jos tarkkaa päivää ei ole, valitse kuukausi.',
         'Kun loppusumma on veroineen enintään 400 €, [suppeammat tiedot riittävät](invoice): päiväys, myyjä ja Y-tunnus, mitä myytiin ja paljonko hinnassa on veroa.',
       ],
     },

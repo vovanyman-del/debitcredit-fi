@@ -29,7 +29,7 @@ export const en: FreeInvoiceCopy = {
           'the price before VAT, the VAT rate and the VAT amount, if you are VAT-registered',
           'a note that no VAT is charged, if you sell without VAT.',
         ],
-        'The easiest place for the date of the work is the line itself: “Painting walls, 14–16 Dec 2026”.',
+        'The form has a separate field for the date of the work. No exact day? Choose the month.',
         'When the total is no more than €400 including VAT, [a shorter version is enough](invoice): the date, the seller and their Business ID, what was sold and the VAT included in the price.',
       ],
     },
