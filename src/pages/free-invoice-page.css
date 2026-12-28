@@ -44,3 +44,11 @@
 @media (max-width:999px) {
   .invoice-desk { grid-template-columns:minmax(0,1fr); padding-top:1.5rem; }
 }
+.invoice-wait a { color:var(--color-brand-700); text-decoration:underline; }
+.invoice-leave { width:min(27rem,calc(100% - 2.5rem)); margin:auto; padding:clamp(1.4rem,5vw,2.4rem); border:0; background:#fcfbf7; color:var(--color-ink-900); box-shadow:0 12px 64px #0e100f4a; }
+.invoice-leave::backdrop { background:#151613a6; }
+.invoice-leave h2 { font:400 clamp(1.5rem,5vw,2rem)/1.12 var(--display); letter-spacing:-.03em; }
+.invoice-leave p { margin:.9rem 0 1.6rem; line-height:1.55; color:var(--color-ink-700); }
+.invoice-leave div { display:flex; flex-wrap:wrap; gap:.75rem; }
+.invoice-leave .pill { flex:1 1 9rem; min-height:3rem; padding:.7rem 1.2rem; }
+.invoice-leave .light { border:1px solid #8d887f; }

@@ -11,7 +11,8 @@ export const fi: FreeInvoiceCopy = {
     note: 'Lähetät laskun asiakkaalle itse, esimerkiksi sähköpostilla tai viestillä.',
   },
   loading: 'Lomake latautuu…',
-  failed: 'Lomake ei latautunut. Päivitä sivu tai kirjoita meille, niin autamme laskun kanssa.',
+  failed: 'Lomake ei latautunut. Päivitä sivu tai kirjoita osoitteeseen [vladimir@debitcredit.fi](mailto:vladimir@debitcredit.fi), niin autamme laskun kanssa.',
+  leave: { title: 'Laskua ei ole vielä ladattu', text: 'Jos poistut sivulta tai vaihdat kieltä, kirjoittamasi tiedot katoavat.', stay: 'Jää sivulle', go: 'Poistu' },
   noscript: 'Laskun täyttäminen vaatii JavaScriptin. Muu sivu toimii ilman sitä.',
   cta: 'Katso, miten se toimii',
   sections: [
@@ -48,7 +49,7 @@ export const fi: FreeInvoiceCopy = {
       id: 'alv',
       title: 'Milloin laskuun lisätään ALV?',
       body: [
-        'ALV-rekisteriin on ilmoittauduttava, kun liikevaihto [ylittää 20 000 € kalenterivuodessa](register). Sitä pienemmällä liikevaihdolla voit laskuttaa ilman ALV:tä tai rekisteröityä vapaaehtoisesti.',
+        'Voit toimia ilman ALV-rekisteröintiä vain, jos liikevaihtosi on [sekä tänä että edellisenä kalenterivuonna enintään 20 000 €](small). Ylittyykö raja kesken vuoden? ALV lisätään [siitä myynnistä alkaen, jolla raja ylittyy](register), joten rekisteröidy ajoissa. Rajan alapuolella voit rekisteröityä myös vapaaehtoisesti.',
         '**Et ole ALV-rekisterissä.** Silloin laskuun [ei saa lisätä arvonlisäveroa](invoice). Valitse lomakkeessa ”En”, niin laskuun tulee merkintä siitä, ettet ole ALV-velvollinen.',
         '**Olet ALV-rekisterissä.** Vero lisätään hintaasi. [Yleinen verokanta on 25,5 %](rates), ja se koskee esimerkiksi siivousta, remontteja, kampaamoa ja useimpia muita palveluja. Ruoan, taksin ja hotellin verokanta on 13,5 % ja lehtien 10 %.',
         'Esimerkki: työ maksaa 400 €, ALV 25,5 % on 102 € ja asiakas maksaa 502 €. Asiakas maksaa koko summan sinulle, ja sinä tilität veron verottajalle. Rakennustyössä yritykselle voi olla toisin, siitä alempana.',

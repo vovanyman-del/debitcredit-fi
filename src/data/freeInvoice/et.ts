@@ -11,7 +11,8 @@ export const et: FreeInvoiceCopy = {
     note: 'Kliendile saadad arve ise, näiteks e-posti või sõnumiga.',
   },
   loading: 'Vorm laadib…',
-  failed: 'Vorm ei avanenud. Värskenda lehte või kirjuta meile, aitame arvega.',
+  failed: 'Vorm ei avanenud. Värskenda lehte või kirjuta aadressile [vladimir@debitcredit.fi](mailto:vladimir@debitcredit.fi), aitame arvega.',
+  leave: { title: 'Arve ei ole veel alla laaditud', text: 'Kui lahkud lehelt või vahetad keelt, läheb sisestatu kaotsi.', stay: 'Jää siia', go: 'Lahku' },
   noscript: 'Arve täitmiseks lülita brauseris sisse JavaScript. Ülejäänud leht töötab ka ilma selleta.',
   cta: 'Vaata, kuidas see töötab',
   sections: [
@@ -48,7 +49,7 @@ export const et: FreeInvoiceCopy = {
       id: 'alv',
       title: 'Millal lisada käibemaks (ALV)?',
       body: [
-        'Käibemaksukohustuslaseks tuleb registreeruda, kui käive [ületab kalendriaastas 20 000 €](register). Väiksema käibega võid esitada arveid ilma käibemaksuta või registreeruda vabatahtlikult.',
+        'Ilma käibemaksukohustuslaseks registreerumata võid tegutseda ainult siis, kui käive on [nii sel kui ka eelmisel kalendriaastal kuni 20 000 €](small). Kas piir täitub aasta jooksul? Käibemaks tuleb lisada [alates müügist, millega piir ületatakse](register), seega registreeru aegsasti. Alla piiri võid registreeruda ka vabatahtlikult.',
         '**Sa ei ole registris.** Siis [ei tohi arvele käibemaksu lisada](invoice). Vali vormis „Ei“ ja arvele tuleb märge, et sa ei ole käibemaksukohustuslane.',
         '**Sa oled registris.** Maks lisatakse sinu hinnale. [Tavaline määr on 25,5%](rates) ja selle alla käivad koristamine, remont, juuksur ja enamik teisi teenuseid. Toidu, takso ja hotelli määr on 13,5%, ajalehtedel ja ajakirjadel 10%.',
         'Näide: töö maksab 400 €, käibemaks 25,5% on 102 € ja klient maksab 502 €. Ta maksab sulle kogu summa ja sina annad maksu edasi maksuametile. Ehitustööl firmale võib olla teisiti, sellest allpool.',

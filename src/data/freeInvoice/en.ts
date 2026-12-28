@@ -11,7 +11,8 @@ export const en: FreeInvoiceCopy = {
     note: 'You send the invoice to your customer yourself, by email or message.',
   },
   loading: 'Loading the form…',
-  failed: 'The form did not load. Refresh the page or write to us and we will help with the invoice.',
+  failed: 'The form did not load. Refresh the page or write to [vladimir@debitcredit.fi](mailto:vladimir@debitcredit.fi) and we will help with the invoice.',
+  leave: { title: 'You have not downloaded the invoice yet', text: 'If you leave the page or change the language, what you typed will be lost.', stay: 'Stay', go: 'Leave' },
   noscript: 'Please turn on JavaScript to fill in the invoice. The rest of the page works without it.',
   cta: 'See how it works',
   sections: [
@@ -48,7 +49,7 @@ export const en: FreeInvoiceCopy = {
       id: 'alv',
       title: 'When to add VAT and when not to',
       body: [
-        'You must register for VAT when your turnover [goes over €20,000 in a calendar year](register). Below that you can invoice without VAT or register voluntarily.',
+        'You can work without registering for VAT only if your turnover is [no more than €20,000 in both this and the previous calendar year](small). Going over during the year? VAT is due [from the sale that takes you over the limit](register), so register in good time. Below the limit you can also register voluntarily.',
         '**You are not VAT-registered.** Then you [must not add VAT to the invoice](invoice). Choose “No” in the form and the invoice will say that you are not registered.',
         '**You are VAT-registered.** VAT is added to your price. [The general rate is 25.5%](rates) and covers cleaning, renovation, hairdressing and most other services. Food, taxis and hotels are 13.5%, newspapers and magazines 10%.',
         'Example: the work costs €400, VAT at 25.5% is €102, and the customer pays €502. They pay you the full amount and you pass the tax on to the tax office. Construction work for a company can be different, see below.',

@@ -32,7 +32,12 @@ const guideCards = guides.map(({ slug, content }) => ({
 }))
 
 // The form calls the test project from a preview and from this computer, the live one from the live site.
-const live = process.env.VERCEL_ENV === 'production'
+// Vercel says which of the two it builds. When it does not, stop instead of guessing.
+const { VERCEL, VERCEL_ENV, VERCEL_GIT_COMMIT_REF } = process.env
+const live = VERCEL_ENV === 'production'
+if (VERCEL && (!['production', 'preview', 'development'].includes(VERCEL_ENV ?? '') || (VERCEL_GIT_COMMIT_REF === 'main' && !live))) {
+  throw new Error(`Free invoice: Vercel builds "${VERCEL_GIT_COMMIT_REF}" as "${VERCEL_ENV}", so it is unclear whether the form must call the live project.`)
+}
 const invoiceEndpoint = `https://${live ? 'elycnagcxbeleosrzqgm' : 'mzmebakvxphofmklcqon'}.supabase.co/functions/v1/free-invoice`
 // The form is built elsewhere and copied here together with its fingerprint. One without the other must not go out.
 const widget = 'src/free-invoice/free-invoice.js'

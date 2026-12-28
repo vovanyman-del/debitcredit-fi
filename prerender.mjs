@@ -128,6 +128,14 @@ const lastmod = new Date().toISOString().slice(0, 10);
 writeFileSync(join('dist', 'sitemap.xml'), buildSitemap(lastmod));
 console.log(`  wrote dist/sitemap.xml  (lastmod=${lastmod})`);
 
+// The published form must call the live project and nothing else.
+if (process.env.VERCEL_ENV === 'production') {
+  const code = readFileSync(join('dist', manifest['src/pages/FreeInvoicePage.tsx'].file), 'utf8');
+  if (!code.includes('elycnagcxbeleosrzqgm') || code.includes('mzmebakvxphofmklcqon')) {
+    throw new Error('Free invoice: the production build does not call the live project.');
+  }
+}
+
 // The compilation metadata can include local paths and is not public.
 unlinkSync(manifestFile);
 
