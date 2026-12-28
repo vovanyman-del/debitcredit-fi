@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
 import { guides, relatedGuides } from './src/data/guides'
@@ -33,8 +34,10 @@ const guideCards = guides.map(({ slug, content }) => ({
 // The form calls the test project from a preview and from this computer, the live one from the live site.
 const live = process.env.VERCEL_ENV === 'production'
 const invoiceEndpoint = `https://${live ? 'elycnagcxbeleosrzqgm' : 'mzmebakvxphofmklcqon'}.supabase.co/functions/v1/free-invoice`
-if (live && readFileSync('src/free-invoice/free-invoice.js', 'utf8').includes('FREE_INVOICE_STUB')) {
-  throw new Error('src/free-invoice/free-invoice.js is still the stand-in. Copy the built widget before publishing.')
+// The form is built elsewhere and copied here together with its fingerprint. One without the other must not go out.
+const widget = 'src/free-invoice/free-invoice.js'
+if (createHash('sha256').update(readFileSync(widget)).digest('hex') !== readFileSync(widget + '.sha256', 'utf8').split(' ')[0]) {
+  throw new Error(widget + ' is not the build recorded in ' + widget + '.sha256. Copy both from debitcredit-pro (npm run build:free-invoice).')
 }
 
 export default defineConfig({
