@@ -65,6 +65,7 @@ export default function Header() {
   const links = [
     ['/palvelut', t.nav.services],
     ['/hinnasto', t.nav.pricing],
+    [freeInvoicePath, freeInvoiceLink[locale].short],
     [bookkeepingCheckPath, checkLink[locale].short],
     ['/vaavo', t.nav.vaavo],
     ['/opas', t.nav.guides],
@@ -113,7 +114,6 @@ export default function Header() {
           {[
             ['/', t.nav.home],
             ...links,
-            [freeInvoicePath, freeInvoiceLink[locale].short],
             ['/yhteystiedot', t.nav.contact],
             ['/yrittajaksi', t.nav.guide],
             ['/vaihda-tilitoimistoa', t.nav.switchAccountant],

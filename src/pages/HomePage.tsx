@@ -166,11 +166,11 @@ export default function HomePage() {
   return (
     <div className="signature" ref={host}>
       <Hero />
+      <FreeInvoice />
       <div data-reach="services"><Services /></div>
       <div data-reach="people"><Office /></div>
       <div data-reach="price"><PriceFinder /></div>
       <div data-reach="invoice"><InvoiceJourney /></div>
-      <FreeInvoice />
       <div data-reach="check"><HomeCheckDrop /></div>
       <div data-reach="vaavo"><Products /></div>
       <div data-reach="guides"><Library /></div>
