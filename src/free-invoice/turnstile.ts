@@ -1,7 +1,7 @@
 // Cloudflare Turnstile checks that the free invoice form is not used by a robot before it translates.
 // PASTE THE SITE KEY HERE. It is public and the same on debitcredit.fi and vaavo.fi; the secret never comes here.
 // Empty: the live site runs without the check and never loads anything from Cloudflare.
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAHHnE8l-eXRFG_5W';
 
 // Cloudflare's own key for trying the check out. It lets everybody through.
 const TEST_KEY = '1x00000000000000000000AA';
