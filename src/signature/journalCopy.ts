@@ -111,7 +111,7 @@ const subjects: Partial<Record<Topic, string[]>> = {
   ],
   expenses: [
     'ajopaivakirja',
-    'kilometrikorvaus-paivaraha-2026',
+    'kilometrikorvaus-paivaraha',
     'pikkujoulut-ja-joululahjat',
     'lounas-yrityksen-kortilla',
     'tyokalut-osamaksulla-omissa-nimissa',

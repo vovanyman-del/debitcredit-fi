@@ -89,13 +89,28 @@ const SRC = {
   emta: 'https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/tax-rates',
 };
 
+// Updated for 2027 (verified 2026-12-24):
+// - Corporate rate: Laki 1099/2026 (finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1099), TVL 124 § 2 mom.: "Yhteisön
+//   tuloveroprosentti on 18."; "Lain 124 §:n 2 momenttia sovelletaan ensimmäisen kerran verovuodelta 2027
+//   toimitettavassa verotuksessa." Same 18 repeated in Laki 1299/2026. Tax year (VML 3 §): "kalenterivuosi tai, jos ...
+//   tilikautena ei ole kalenterivuosi, se tai ne tilikaudet, jotka ovat kalenterivuoden aikana päättyneet" → a
+//   financial year ending in 2027 is taxed at 18 % as a whole, one ending in 2026 at 20 %.
+//   vero.fi (corporate-rate news, 30.11.2026): "Jos ulkomaisella yhteisöllä on Suomessa kiinteä toimipaikka, sen Suomessa
+//   verotettavaan tuloon sovelletaan samaa 18 prosentin verokantaa kuin kotimaisiin yhteisöihin."
+// - EMTA dividend page: "Alates 1. jaanuarist 2025 maksustatakse dividend üksnes tulumaksumääraga 22/78."; the 2027
+//   changes page (emta.ee/uudised/maksumuudatused-2027-aastal, 11.12.2026) lists no change to it.
+// - Branch notification 400 € in 2027, unchanged. Decree 1515/2026 (in force 1.1.–31.12.2027; https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/1515, read 1.1.2027
+//   from Finlex open data), annex, Kaupparekisteriasiat: "Muu elinkeinonharjoittajan perusilmoitus 400 €". PRH news 1.1.2027
+//   (https://www.prh.fi/fi/tietoa_prhsta/uutislistaus/tiedotteet/2027/muuttuneet-hinnat-1.1.2027.html) does not list it as changed.
+// - TyEL: ETK, työeläkemaksut 2027: "Yksityisten alojen palkansaajat/TyEL 24,4 7,3" (total / employee share); replaces the rounded
+//   "noin 20 %" of the vero.fi page, which contradicted the ensimmainen-tyontekija guide.
 export const virolainenOuSuomessa: Guide = {
   slug: 'virolainen-ou-suomessa',
   datePublished: '2026-10-06',
-  dateModified: '2026-10-06',
+  dateModified: '2027-01-01',
   content: {
     fi: {
-      title: 'Virolainen OÜ Suomessa: rekisteröinti, ALV, kiinteä toimipaikka ja työntekijät (2026)',
+      title: 'Virolainen OÜ Suomessa: rekisteröinti, ALV, kiinteä toimipaikka ja työntekijät (2027)',
       description:
         'Virolainen OÜ Suomessa: Y-tunnus ja sivuliike, ALV ja käännetty verovelvollisuus, kiinteä toimipaikka, A1-todistus ja lähetetyt työntekijät.',
       lead: 'Moni virolainen osakeyhtiö (OÜ) tekee töitä Suomessa, erityisesti rakennusalalla. Viron yhtiö ei vapauta suomalaisista velvoitteista: Suomessa voi syntyä rekisteröinti-, arvonlisävero-, tulovero- ja työnantajavelvoitteita. Kokosimme, mitä virolaisen OÜ:n kannattaa selvittää, ennen kuin työt Suomessa alkavat.',
@@ -108,7 +123,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'Sivuliikkeen nimessä on oltava ulkomaisen yhtiön nimi, esimerkiksi ”Esimerkki OÜ, Suomen sivuliike”.',
           'Sivuliikkeellä on oltava edustaja, jonka asuinpaikka on Euroopan talousalueella.',
-          'Perustamisilmoitus maksaa PRH:ssa 400 €, ja ulkomaisista asiakirjoista tarvitaan PRH:lle suomen- tai ruotsinkielinen käännös.',
+          'Perustamisilmoitus maksaa PRH:ssa 400 € (vuoden 2027 hinnasto), ja ulkomaisista asiakirjoista tarvitaan PRH:lle suomen- tai ruotsinkielinen käännös.',
           'Ulkomaisen yhtiön tilinpäätös on ilmoitettava kaupparekisteriin kuuden kuukauden kuluessa tilikauden päättymisestä.',
         ] },
         { t: 'h2', x: 'Arvonlisävero: käännetty verovelvollisuus vai oma ALV-rekisteröinti' },
@@ -119,13 +134,13 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'h2', x: 'Kiinteä toimipaikka ja tulovero' },
         { t: 'p', x: 'Suomen ja Viron verosopimuksen mukaan kiinteä toimipaikka on kiinteä liikepaikka, josta yrityksen toimintaa harjoitetaan, esimerkiksi toimisto tai työpaja. Rakennus-, kokoonpano- tai asennustyömaa muodostaa kiinteän toimipaikan vain, jos toiminta kestää yli kuusi kuukautta. Tilapäiset tauot lasketaan yleensä mukaan, ja kaupallisesti ja maantieteellisesti yhtenäiset urakat voidaan laskea yhteen.' },
         { t: 'ul', items: [
-          'Kiinteän toimipaikan tulosta maksetaan Suomeen yhteisöveroa 20 %.',
+          'Kiinteän toimipaikan tulosta maksetaan Suomeen yhteisöveroa 18 % verovuodesta 2027 alkaen (verovuonna 2026: 20 %). Verovuosi 2027 tarkoittaa vuonna 2027 päättyvää tilikautta.',
           'Ulkomainen yhtiö antaa veroilmoituksen 6U sähköisesti neljän kuukauden kuluessa tilikauden päättymiskuukauden lopusta.',
           'Jos kiinteää toimipaikkaa ei yhtiön oman arvion mukaan synny, se ilmoittaa tämän 6U-ilmoituksella ja liittää siihen lomakkeen 80 (selvitys toiminnasta). Rakennus-, asennus- ja kokoonpanotyötä Suomessa tekevä yhtiö antaa tämän selvityksen toiminnastaan ja urakoistaan vuosittain.',
           'Verohallinto ratkaisee kiinteän toimipaikan olemassaolon vasta ensimmäisen vuoden verotuspäätöksen yhteydessä. Ennen sitä tilanne kannattaa arvioida itse.',
         ] },
         { t: 'h2', x: 'Työntekijät Suomessa: A1, ilmoitukset ja verot' },
-        { t: 'p', x: 'Kun virolainen OÜ lähettää työntekijän tilapäisesti Suomeen, Viron sosiaalivakuutusvirasto (Sotsiaalkindlustusamet) myöntää A1-todistuksen enintään 2 vuodeksi. A1 osoittaa, että työntekijä kuuluu Viron sosiaaliturvaan, ja sosiaalivakuutusmaksut maksetaan Viroon. A1 haetaan jokaiselle lähetettävälle työntekijälle. Edellytyksenä on, että työnantaja toimii tavallisesti Virossa eikä työntekijää lähetetä korvaamaan toista työntekijää; yhtiö, joka toimii käytännössä vain Suomessa, ei voi tukeutua A1:een. Jos työntekijä ei ole vakuutettu Virossa, työnantajan on otettava hänelle suomalainen TyEL-eläkevakuutus, jonka maksu on noin 20 % palkasta, ja lisäksi voidaan tarvita tapaturma-, työttömyys- ja ryhmähenkivakuutus.' },
+        { t: 'p', x: 'Kun virolainen OÜ lähettää työntekijän tilapäisesti Suomeen, Viron sosiaalivakuutusvirasto (Sotsiaalkindlustusamet) myöntää A1-todistuksen enintään 2 vuodeksi. A1 osoittaa, että työntekijä kuuluu Viron sosiaaliturvaan, ja sosiaalivakuutusmaksut maksetaan Viroon. A1 haetaan jokaiselle lähetettävälle työntekijälle. Edellytyksenä on, että työnantaja toimii tavallisesti Virossa eikä työntekijää lähetetä korvaamaan toista työntekijää; yhtiö, joka toimii käytännössä vain Suomessa, ei voi tukeutua A1:een. Jos työntekijä ei ole vakuutettu Virossa, työnantajan on otettava hänelle suomalainen TyEL-eläkevakuutus, jonka maksu on vuonna 2027 keskimäärin 24,4 % palkasta (siitä työntekijän osuus 7,3 %), ja lisäksi voidaan tarvita tapaturma-, työttömyys- ja ryhmähenkivakuutus.' },
         { t: 'ul', items: [
           'Työntekijöiden lähettämisestä ilmoitetaan työsuojeluviranomaiselle, ennen kuin työ Suomessa alkaa. Rakennusalalla ilmoitus tehdään aina.',
           'Yhtiöllä on oltava Suomessa edustaja, käytännössä osoite Suomessa. Edustajaa ei tarvita, jos lähetys kestää enintään kymmenen päivää; aikaan lasketaan mukaan myös edeltävän neljän kuukauden lähetykset.',
@@ -135,7 +150,7 @@ export const virolainenOuSuomessa: Guide = {
         ] },
         { t: 'p', x: 'Palkan verotus riippuu ns. 183 päivän säännöstä. Suomi jättää palkan verottamatta vain, jos kaikki kolme ehtoa täyttyvät: työntekijä oleskelee Suomessa enintään 183 päivää 12 kuukauden aikana, palkan maksaa työnantaja, joka ei asu Suomessa, eikä palkka rasita työnantajan kiinteää toimipaikkaa Suomessa. Jos OÜ:lle syntyy Suomeen kiinteä toimipaikka, sen kautta tehdyn työn palkka verotetaan Suomessa alusta alkaen, ja yhtiö rinnastetaan suomalaiseen työnantajaan: se toimittaa palkoista ennakonpidätyksen. Rakennustyömaalla tämä varmistuu vasta kuuden kuukauden jälkeen, mutta koskee aikaa alusta asti. Ilman kiinteää toimipaikkaa palkat ilmoitetaan tulorekisteriin, jos työntekijä on vakuutettu Suomessa, oleskelee täällä yli 6 kuukautta tai on vuokratyöntekijä, jonka palkkaa Suomi voi verottaa. Ilmoitus annetaan 5 päivän kuluessa maksupäivästä.' },
         { t: 'h2', x: 'Entä Viron verotus?' },
-        { t: 'p', x: 'Virossa yhtiö maksaa tuloveroa vasta, kun se jakaa voittoa. Vuosina 2025–2026 jaetun voiton veroprosentti on 22/78. Suomessa verotettu kiinteän toimipaikan tulos ja Viron verotus on sovitettava yhteen verosopimuksen mukaan, joten kirjanpidossa Suomen toiminta kannattaa pitää alusta asti erillään.' },
+        { t: 'p', x: 'Virossa yhtiö maksaa tuloveroa vasta, kun se jakaa voittoa. Jaetun voiton veroprosentti on ollut 22/78 vuodesta 2025 alkaen. Suomessa verotettu kiinteän toimipaikan tulos ja Viron verotus on sovitettava yhteen verosopimuksen mukaan, joten kirjanpidossa Suomen toiminta kannattaa pitää alusta asti erillään.' },
         { t: 'h2', x: 'Apua virolaisen yhtiön asioihin Suomessa' },
         { t: 'p', x: 'Autamme arvioimaan, mitä Suomen velvoitteita yhtiöllesi syntyy, ja hoidamme rekisteröinnit, ALV-ilmoitukset, tulorekisteri-ilmoitukset ja Suomen kirjanpidon. Palvelemme suomeksi ja venäjäksi.' },
         { t: 'h2', x: 'Viranomaislähteet' },
@@ -166,7 +181,7 @@ export const virolainenOuSuomessa: Guide = {
       ],
     },
     ru: {
-      title: 'Эстонская OÜ в Финляндии: регистрация, ALV, постоянное представительство и работники (2026)',
+      title: 'Эстонская OÜ в Финляндии: регистрация, ALV, постоянное представительство и работники (2027)',
       description:
         'Эстонская OÜ в Финляндии: Y-tunnus и филиал, ALV и обратное начисление, постоянное представительство, справка A1 и командированные работники.',
       lead: 'Многие эстонские компании (OÜ) работают в Финляндии, особенно в строительстве. Эстонская регистрация не освобождает от финских обязательств: в Финляндии могут возникнуть требования по регистрации, НДС (ALV), налогу на прибыль и обязанностям работодателя. Собрали, что эстонской OÜ стоит выяснить до начала работ в Финляндии.',
@@ -179,7 +194,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'В названии филиала должно быть название иностранной компании, например «Esimerkki OÜ, Suomen sivuliike».',
           'У филиала должен быть представитель, проживающий в Европейской экономической зоне.',
-          'Регистрация филиала в PRH стоит 400 €; для PRH иностранные документы переводят на финский или шведский.',
+          'Регистрация филиала в PRH стоит 400 € (тариф 2027 года); для PRH иностранные документы переводят на финский или шведский.',
           'Годовой отчёт иностранной компании подают в торговый реестр в течение шести месяцев после окончания финансового года.',
         ] },
         { t: 'h2', x: 'НДС: обратное начисление или своя регистрация в ALV' },
@@ -190,13 +205,13 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'h2', x: 'Постоянное представительство и налог на прибыль' },
         { t: 'p', x: 'По соглашению Финляндии и Эстонии об избежании двойного налогообложения постоянное представительство (kiinteä toimipaikka) — это постоянное место деятельности, например офис или мастерская. Строительная, монтажная или сборочная площадка становится постоянным представительством, только если работы длятся больше шести месяцев. Временные перерывы обычно засчитываются, а коммерчески и географически связанные подряды могут суммироваться.' },
         { t: 'ul', items: [
-          'С прибыли постоянного представительства в Финляндии платят налог на прибыль организаций — 20 %.',
+          'С прибыли постоянного представительства в Финляндии платят налог на прибыль организаций — 18 % начиная с налогового 2027 года (за 2026 год — 20 %). Налоговый 2027 год — это финансовый год, который заканчивается в 2027 году.',
           'Иностранная компания подаёт декларацию 6U электронно в течение четырёх месяцев с конца месяца, в котором закончился финансовый год.',
           'Если, по оценке самой компании, постоянного представительства нет, она указывает это в декларации 6U и прикладывает к ней форму 80 (отчёт о деятельности). Компания, которая ведёт в Финляндии строительные, монтажные или сборочные работы, подаёт такой отчёт о деятельности и подрядах ежегодно.',
           'Есть ли постоянное представительство, налоговая решает только при налогообложении за первый год. До этого ситуацию стоит оценить самим.',
         ] },
         { t: 'h2', x: 'Работники в Финляндии: A1, уведомления и налоги' },
-        { t: 'p', x: 'Если эстонская OÜ временно командирует работника в Финляндию, Департамент социального страхования Эстонии (Sotsiaalkindlustusamet) выдаёт справку A1 максимум на 2 года. A1 подтверждает, что работник остаётся в эстонской системе социального страхования, и взносы платятся в Эстонию. Справку оформляют на каждого командируемого. Условие — работодатель обычно ведёт деятельность в Эстонии, а работника не направляют на замену другому работнику; компания, которая фактически работает только в Финляндии, на A1 опираться не может. Если работник не застрахован в Эстонии, работодатель должен оформить ему финское пенсионное страхование TyEL — это около 20 % от зарплаты, а также может понадобиться страхование от несчастных случаев, от безработицы и групповое страхование жизни.' },
+        { t: 'p', x: 'Если эстонская OÜ временно командирует работника в Финляндию, Департамент социального страхования Эстонии (Sotsiaalkindlustusamet) выдаёт справку A1 максимум на 2 года. A1 подтверждает, что работник остаётся в эстонской системе социального страхования, и взносы платятся в Эстонию. Справку оформляют на каждого командируемого. Условие — работодатель обычно ведёт деятельность в Эстонии, а работника не направляют на замену другому работнику; компания, которая фактически работает только в Финляндии, на A1 опираться не может. Если работник не застрахован в Эстонии, работодатель должен оформить ему финское пенсионное страхование TyEL — в 2027 году это в среднем 24,4 % от зарплаты (из них доля работника — 7,3 %), а также может понадобиться страхование от несчастных случаев, от безработицы и групповое страхование жизни.' },
         { t: 'ul', items: [
           'О командировании работников уведомляют финскую инспекцию охраны труда (työsuojeluviranomainen) до начала работы в Финляндии. В строительстве уведомление нужно всегда.',
           'У компании должен быть представитель в Финляндии — по сути, адрес в Финляндии. Он не нужен, если командировка длится не больше десяти дней; в этот срок засчитываются и командировки за предыдущие четыре месяца.',
@@ -206,7 +221,7 @@ export const virolainenOuSuomessa: Guide = {
         ] },
         { t: 'p', x: 'Налог с зарплаты зависит от правила 183 дней. Финляндия не облагает зарплату, только если выполнены все три условия: работник находится в Финляндии не больше 183 дней за 12 месяцев, зарплату платит работодатель, не являющийся резидентом Финляндии, и зарплата не относится на расходы постоянного представительства работодателя в Финляндии. Если у OÜ возникло постоянное представительство, зарплата за работу через него облагается в Финляндии с первого дня, а компания приравнивается к финскому работодателю и удерживает из зарплаты аванс налога (ennakonpidätys). На стройке это становится ясно лишь через шесть месяцев, но действует с самого начала. Без представительства зарплаты подают в реестр доходов (Tulorekisteri), если работник застрахован в Финляндии, находится здесь больше 6 месяцев или работает по лизингу персонала и его зарплату может облагать Финляндия. Срок — 5 дней с даты выплаты.' },
         { t: 'h2', x: 'А как же налоги в Эстонии?' },
-        { t: 'p', x: 'В Эстонии компания платит налог на прибыль, только когда распределяет прибыль. В 2025–2026 годах ставка на распределённую прибыль — 22/78. Прибыль постоянного представительства, облагаемую в Финляндии, и эстонские налоги нужно согласовать по соглашению об избежании двойного налогообложения, поэтому финскую деятельность лучше с самого начала учитывать отдельно.' },
+        { t: 'p', x: 'В Эстонии компания платит налог на прибыль, только когда распределяет прибыль. С 2025 года ставка на распределённую прибыль — 22/78. Прибыль постоянного представительства, облагаемую в Финляндии, и эстонские налоги нужно согласовать по соглашению об избежании двойного налогообложения, поэтому финскую деятельность лучше с самого начала учитывать отдельно.' },
         { t: 'h2', x: 'Поможем с делами эстонской компании в Финляндии' },
         { t: 'p', x: 'Поможем понять, какие обязательства возникают у вашей компании в Финляндии, и возьмём на себя регистрацию, декларации по НДС, отчёты в Tulorekisteri и финскую бухгалтерию. Наши бухгалтеры обслуживают на финском или русском языке.' },
         { t: 'h2', x: 'Официальные источники' },
@@ -234,7 +249,7 @@ export const virolainenOuSuomessa: Guide = {
       ],
     },
     en: {
-      title: 'Estonian OÜ in Finland: registration, VAT, permanent establishment and employees (2026)',
+      title: 'Estonian OÜ in Finland: registration, VAT, permanent establishment and employees (2027)',
       description:
         'An Estonian OÜ working in Finland: Business ID and branch, VAT and reverse charge, permanent establishment, the A1 certificate and posted workers.',
       lead: 'Many Estonian private limited companies (OÜ) work in Finland, especially in construction. Being an Estonian company does not exempt you from Finnish obligations: registration, VAT, income tax and employer duties can all arise in Finland. Here is what an Estonian OÜ should check before work in Finland begins.',
@@ -247,7 +262,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'The branch name must contain the foreign company’s name, e.g. “Esimerkki OÜ, Suomen sivuliike”.',
           'The branch must have a representative resident in the European Economic Area.',
-          'The branch notification costs €400 at the Finnish Patent and Registration Office (PRH), and PRH needs foreign documents translated into Finnish or Swedish.',
+          'The branch notification costs €400 at the Finnish Patent and Registration Office, PRH (2027 price list), and PRH needs foreign documents translated into Finnish or Swedish.',
           'The foreign company’s financial statements must be filed with the Trade Register within six months of the end of the financial year.',
         ] },
         { t: 'h2', x: 'VAT: reverse charge or your own Finnish VAT registration' },
@@ -258,13 +273,13 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'h2', x: 'Permanent establishment and income tax' },
         { t: 'p', x: 'Under the Finland–Estonia tax treaty, a permanent establishment is a fixed place of business through which the company operates, such as an office or a workshop. A building, assembly or installation site is a permanent establishment only if the work lasts more than six months. Temporary breaks usually count towards the time, and contracts that form a commercial and geographical whole can be added together.' },
         { t: 'ul', items: [
-          'Profit of the permanent establishment is taxed in Finland at the corporate rate of 20%.',
+          'Profit of the permanent establishment is taxed in Finland at the corporate rate of 18% from tax year 2027 (20% for tax year 2026). Tax year 2027 means a financial year that ends in 2027.',
           'The foreign company files the tax return 6U electronically within four months of the end of the month in which the financial year ended.',
           'If, in the company’s own view, no permanent establishment arises, it states this on the 6U return and attaches form 80 (report on activities). A company doing construction, installation or assembly work in Finland files this report on its activities and contracts every year.',
           'The Tax Administration decides whether a permanent establishment exists only when it assesses the first year. Until then, assess the situation yourself.',
         ] },
         { t: 'h2', x: 'Employees in Finland: A1, notifications and tax' },
-        { t: 'p', x: 'When an Estonian OÜ temporarily posts an employee to Finland, the Estonian Social Insurance Board (Sotsiaalkindlustusamet) issues an A1 certificate for up to 2 years. A1 shows that the employee stays covered by Estonian social security, and contributions are paid to Estonia. A1 is applied for each posted employee. The employer must normally operate in Estonia, and the employee must not be sent to replace another worker; a company that in practice works only in Finland cannot rely on A1. If the employee is not insured in Estonia, the employer must take out Finnish TyEL pension insurance for them, which costs about 20% of the salary, and accident, unemployment and group life insurance may also be required.' },
+        { t: 'p', x: 'When an Estonian OÜ temporarily posts an employee to Finland, the Estonian Social Insurance Board (Sotsiaalkindlustusamet) issues an A1 certificate for up to 2 years. A1 shows that the employee stays covered by Estonian social security, and contributions are paid to Estonia. A1 is applied for each posted employee. The employer must normally operate in Estonia, and the employee must not be sent to replace another worker; a company that in practice works only in Finland cannot rely on A1. If the employee is not insured in Estonia, the employer must take out Finnish TyEL pension insurance for them, which in 2027 costs 24.4% of the salary on average (including the employee’s 7.3% share), and accident, unemployment and group life insurance may also be required.' },
         { t: 'ul', items: [
           'The posting of workers is notified to the Finnish occupational safety authority before work in Finland begins. In construction, the notification is always required.',
           'The company must have a representative in Finland — in practice an address in Finland. None is needed if the posting lasts no more than ten days; postings during the previous four months are counted in.',
@@ -274,7 +289,7 @@ export const virolainenOuSuomessa: Guide = {
         ] },
         { t: 'p', x: 'Tax on wages depends on the 183-day rule. Finland does not tax the wages only if all three conditions are met: the employee stays in Finland no more than 183 days in any 12-month period, the wages are paid by an employer not resident in Finland, and the wages are not borne by the employer’s permanent establishment in Finland. If the OÜ has a permanent establishment, wages for work through it are taxable in Finland from day one, and the company is treated like a Finnish employer: it withholds tax from wages. On a construction site this becomes certain only after six months, but it applies from the start. Without a permanent establishment, wages are reported to the Incomes Register if the employee is insured in Finland, stays here more than 6 months, or is a hired-out worker whose wages Finland may tax. The deadline is 5 days from the payment date.' },
         { t: 'h2', x: 'What about Estonian tax?' },
-        { t: 'p', x: 'In Estonia, the company pays income tax only when it distributes profit. In 2025–2026, the rate on distributed profit is 22/78. Profit of a Finnish permanent establishment and Estonian tax must be reconciled under the tax treaty, so keep the Finnish activity separate in the books from the very start.' },
+        { t: 'p', x: 'In Estonia, the company pays income tax only when it distributes profit. The rate on distributed profit has been 22/78 since 2025. Profit of a Finnish permanent establishment and Estonian tax must be reconciled under the tax treaty, so keep the Finnish activity separate in the books from the very start.' },
         { t: 'h2', x: 'Help for your Estonian company in Finland' },
         { t: 'p', x: 'We help you work out which Finnish obligations your company has, and we handle registrations, VAT returns, Incomes Register reports and the Finnish bookkeeping. Our accountants serve you in Finnish or Russian.' },
         { t: 'h2', x: 'Official sources' },
@@ -301,7 +316,7 @@ export const virolainenOuSuomessa: Guide = {
       ],
     },
     et: {
-      title: 'Eesti OÜ Soomes: registreerimine, käibemaks, püsiv tegevuskoht ja töötajad (2026)',
+      title: 'Eesti OÜ Soomes: registreerimine, käibemaks, püsiv tegevuskoht ja töötajad (2027)',
       description:
         'Eesti OÜ Soomes: Y-tunnus ja filiaal, käibemaks ja pöördmaksustamine, püsiv tegevuskoht, A1-tõend ja lähetatud töötajad. Mida enne tööde algust teada.',
       lead: 'Paljud Eesti osaühingud töötavad Soomes, eriti ehituses. Eesti ettevõte ei vabane Soome kohustustest: Soomes võivad tekkida registreerimis-, käibemaksu-, tulumaksu- ja tööandja kohustused. Panime kokku, mida Eesti OÜ peaks selgeks tegema enne, kui tööd Soomes algavad.',
@@ -314,7 +329,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'Filiaali nimes peab olema välismaa ettevõtte nimi, näiteks „Esimerkki OÜ, Suomen sivuliike“.',
           'Filiaalil peab olema esindaja, kelle elukoht on Euroopa Majanduspiirkonnas.',
-          'Filiaali registreerimine maksab Soome patendi- ja registriametis (PRH) 400 €; PRH-le tuleb välisdokumendid tõlkida soome või rootsi keelde.',
+          'Filiaali registreerimine maksab Soome patendi- ja registriametis (PRH) 400 € (2027. aasta hinnakiri); PRH-le tuleb välisdokumendid tõlkida soome või rootsi keelde.',
           'Välismaa ettevõtte majandusaasta aruanne tuleb esitada Soome äriregistrile kuue kuu jooksul pärast majandusaasta lõppu.',
         ] },
         { t: 'h2', x: 'Käibemaks: pöördmaksustamine või oma registreerimine Soomes' },
@@ -325,13 +340,13 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'h2', x: 'Püsiv tegevuskoht ja tulumaks' },
         { t: 'p', x: 'Soome ja Eesti topeltmaksustamise vältimise lepingu järgi on püsiv tegevuskoht kindel äritegevuse koht, mille kaudu ettevõte tegutseb, näiteks kontor või töökoda. Ehitus-, montaaži- või paigaldusobjekt on püsiv tegevuskoht ainult siis, kui tegevus kestab üle kuue kuu. Ajutised pausid arvestatakse üldjuhul aja sisse ning äriliselt ja geograafiliselt ühtsed lepingud võib kokku liita.' },
         { t: 'ul', items: [
-          'Püsiva tegevuskoha kasumilt makstakse Soomes ettevõtte tulumaksu 20%.',
+          'Püsiva tegevuskoha kasumilt makstakse Soomes ettevõtte tulumaksu 18% alates maksuaastast 2027 (2026. aasta eest 20%). Maksuaasta 2027 on majandusaasta, mis lõpeb 2027. aastal.',
           'Välismaa ettevõte esitab tuludeklaratsiooni 6U elektrooniliselt nelja kuu jooksul alates selle kuu lõpust, mil majandusaasta lõppes.',
           'Kui ettevõtte enda hinnangul püsivat tegevuskohta ei teki, märgib ta selle deklaratsioonil 6U ja lisab vormi 80 (tegevuse aruanne). Soomes ehitus-, paigaldus- või montaažitöid tegev ettevõte esitab selle aruande oma tegevuse ja lepingute kohta igal aastal.',
           'Soome maksuamet otsustab püsiva tegevuskoha olemasolu alles esimese aasta maksustamisel. Seni tasub olukorda ise hinnata.',
         ] },
         { t: 'h2', x: 'Töötajad Soomes: A1, teatised ja maksud' },
-        { t: 'p', x: 'Kui Eesti OÜ lähetab töötaja ajutiselt Soome, väljastab Sotsiaalkindlustusamet A1-tõendi kuni 2 aastaks. A1 näitab, et töötaja jääb Eesti sotsiaalkindlustuse alla, ja sotsiaalmaksed makstakse Eestisse. A1 tuleb taotleda igale lähetatavale töötajale. Tingimus on, et tööandja tegutseb tavaliselt Eestis ja töötajat ei lähetata teist töötajat asendama; ettevõte, mis tegelikult töötab ainult Soomes, ei saa A1-le tugineda. Kui töötaja ei ole Eestis kindlustatud, peab tööandja tegema talle Soome TyEL-pensionikindlustuse, mille makse on umbes 20% palgast, ning vaja võib olla ka õnnetusjuhtumi-, töötus- ja grupielukindlustust.' },
+        { t: 'p', x: 'Kui Eesti OÜ lähetab töötaja ajutiselt Soome, väljastab Sotsiaalkindlustusamet A1-tõendi kuni 2 aastaks. A1 näitab, et töötaja jääb Eesti sotsiaalkindlustuse alla, ja sotsiaalmaksed makstakse Eestisse. A1 tuleb taotleda igale lähetatavale töötajale. Tingimus on, et tööandja tegutseb tavaliselt Eestis ja töötajat ei lähetata teist töötajat asendama; ettevõte, mis tegelikult töötab ainult Soomes, ei saa A1-le tugineda. Kui töötaja ei ole Eestis kindlustatud, peab tööandja tegema talle Soome TyEL-pensionikindlustuse, mille makse on 2027. aastal keskmiselt 24,4% palgast (sellest töötaja osa 7,3%), ning vaja võib olla ka õnnetusjuhtumi-, töötus- ja grupielukindlustust.' },
         { t: 'ul', items: [
           'Töötajate lähetamisest teatatakse Soome tööinspektsioonile (työsuojeluviranomainen) enne, kui töö Soomes algab. Ehituses tuleb teatis esitada alati.',
           'Ettevõttel peab olema Soomes esindaja, praktikas aadress Soomes. Esindajat ei ole vaja, kui lähetus kestab kuni kümme päeva; aja sisse arvestatakse ka eelneva nelja kuu lähetused.',
@@ -341,7 +356,7 @@ export const virolainenOuSuomessa: Guide = {
         ] },
         { t: 'p', x: 'Palga maksustamine sõltub 183 päeva reeglist. Soome ei maksusta palka ainult siis, kui kõik kolm tingimust on täidetud: töötaja viibib Soomes kuni 183 päeva 12 kuu jooksul, palka maksab tööandja, kes ei ole Soome resident, ning palk ei ole tööandja Soome püsiva tegevuskoha kulu. Kui OÜ-l tekib Soomes püsiv tegevuskoht, maksustatakse selle kaudu tehtud töö palk Soomes esimesest päevast ja ettevõtet koheldakse nagu Soome tööandjat: ta peab palgast kinni ettemaksu. Ehitusobjektil selgub see alles kuue kuu pärast, kuid kehtib algusest peale. Ilma püsiva tegevuskohata deklareeritakse palgad Soome tuluregistrisse (Tulorekisteri), kui töötaja on Soomes kindlustatud, viibib siin üle 6 kuu või on renditöötaja, kelle palka Soome võib maksustada. Tähtaeg on 5 päeva maksepäevast.' },
         { t: 'h2', x: 'Aga Eesti maksud?' },
-        { t: 'p', x: 'Eestis maksab ettevõte tulumaksu alles kasumi jaotamisel. Aastatel 2025–2026 on jaotatud kasumi maksumäär 22/78. Soomes maksustatud püsiva tegevuskoha kasum ja Eesti maksud tuleb omavahel kooskõlastada topeltmaksustamise vältimise lepingu järgi, seega tasub Soome tegevust raamatupidamises algusest peale eraldi pidada.' },
+        { t: 'p', x: 'Eestis maksab ettevõte tulumaksu alles kasumi jaotamisel. Alates 2025. aastast on jaotatud kasumi maksumäär 22/78. Soomes maksustatud püsiva tegevuskoha kasum ja Eesti maksud tuleb omavahel kooskõlastada topeltmaksustamise vältimise lepingu järgi, seega tasub Soome tegevust raamatupidamises algusest peale eraldi pidada.' },
         { t: 'h2', x: 'Abi Eesti ettevõtte asjadega Soomes' },
         { t: 'p', x: 'Aitame välja selgitada, millised Soome kohustused sinu ettevõttel tekivad, ning korraldame registreerimised, käibemaksudeklaratsioonid, tuluregistri teatised ja Soome raamatupidamise. Meie raamatupidajad teenindavad soome või vene keeles.' },
         { t: 'h2', x: 'Ametlikud allikad' },
@@ -367,7 +382,7 @@ export const virolainenOuSuomessa: Guide = {
       ],
     },
     uk: {
-      title: 'Естонська OÜ у Фінляндії: реєстрація, ПДВ, постійне представництво і працівники (2026)',
+      title: 'Естонська OÜ у Фінляндії: реєстрація, ПДВ, постійне представництво і працівники (2027)',
       description:
         'Естонська OÜ у Фінляндії: Y-tunnus і філія, ПДВ і зворотне нарахування, постійне представництво, довідка A1 та відряджені працівники.',
       lead: 'Багато естонських компаній (OÜ) працюють у Фінляндії, особливо в будівництві. Естонська реєстрація не звільняє від фінських обов’язків: у Фінляндії можуть виникнути вимоги щодо реєстрації, ПДВ (ALV), податку на прибуток і обов’язків роботодавця. Зібрали, що естонській OÜ варто з’ясувати до початку робіт у Фінляндії.',
@@ -380,7 +395,7 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'ul', items: [
           'У назві філії має бути назва іноземної компанії, наприклад «Esimerkki OÜ, Suomen sivuliike».',
           'Філія повинна мати представника, який проживає в Європейській економічній зоні.',
-          'Реєстрація філії в PRH коштує 400 €; для PRH іноземні документи перекладають фінською або шведською.',
+          'Реєстрація філії в PRH коштує 400 € (тариф 2027 року); для PRH іноземні документи перекладають фінською або шведською.',
           'Річний звіт іноземної компанії подають до торгового реєстру протягом шести місяців після закінчення фінансового року.',
         ] },
         { t: 'h2', x: 'ПДВ: зворотне нарахування чи власна реєстрація в ALV' },
@@ -391,13 +406,13 @@ export const virolainenOuSuomessa: Guide = {
         { t: 'h2', x: 'Постійне представництво і податок на прибуток' },
         { t: 'p', x: 'За угодою між Фінляндією та Естонією про уникнення подвійного оподаткування постійне представництво (kiinteä toimipaikka) — це постійне місце діяльності, наприклад офіс чи майстерня. Будівельний, монтажний чи складальний майданчик стає постійним представництвом, лише якщо роботи тривають понад шість місяців. Тимчасові перерви зазвичай зараховуються, а комерційно й географічно пов’язані підряди можуть підсумовуватися.' },
         { t: 'ul', items: [
-          'З прибутку постійного представництва у Фінляндії сплачують податок на прибуток організацій — 20 %.',
+          'З прибутку постійного представництва у Фінляндії сплачують податок на прибуток організацій — 18 % починаючи з податкового 2027 року (за 2026 рік — 20 %). Податковий 2027 рік — це фінансовий рік, який закінчується у 2027 році.',
           'Іноземна компанія подає декларацію 6U електронно протягом чотирьох місяців від кінця місяця, у якому закінчився фінансовий рік.',
           'Якщо, на думку самої компанії, постійного представництва немає, вона зазначає це в декларації 6U і додає форму 80 (звіт про діяльність). Компанія, яка виконує у Фінляндії будівельні, монтажні чи складальні роботи, подає такий звіт про діяльність і підряди щороку.',
           'Чи є постійне представництво, податкова вирішує лише під час оподаткування за перший рік. До того ситуацію варто оцінити самостійно.',
         ] },
         { t: 'h2', x: 'Працівники у Фінляндії: A1, повідомлення й податки' },
-        { t: 'p', x: 'Якщо естонська OÜ тимчасово відряджає працівника до Фінляндії, Департамент соціального страхування Естонії (Sotsiaalkindlustusamet) видає довідку A1 максимум на 2 роки. A1 підтверджує, що працівник залишається в естонській системі соціального страхування, а внески сплачуються в Естонію. Довідку оформлюють на кожного відрядженого. Умова — роботодавець зазвичай веде діяльність в Естонії, а працівника не направляють на заміну іншому працівникові; компанія, яка фактично працює лише у Фінляндії, не може спиратися на A1. Якщо працівник не застрахований в Естонії, роботодавець мусить оформити йому фінське пенсійне страхування TyEL — це близько 20 % від зарплати, а також може знадобитися страхування від нещасних випадків, від безробіття та групове страхування життя.' },
+        { t: 'p', x: 'Якщо естонська OÜ тимчасово відряджає працівника до Фінляндії, Департамент соціального страхування Естонії (Sotsiaalkindlustusamet) видає довідку A1 максимум на 2 роки. A1 підтверджує, що працівник залишається в естонській системі соціального страхування, а внески сплачуються в Естонію. Довідку оформлюють на кожного відрядженого. Умова — роботодавець зазвичай веде діяльність в Естонії, а працівника не направляють на заміну іншому працівникові; компанія, яка фактично працює лише у Фінляндії, не може спиратися на A1. Якщо працівник не застрахований в Естонії, роботодавець мусить оформити йому фінське пенсійне страхування TyEL — у 2027 році це в середньому 24,4 % від зарплати (з них частка працівника — 7,3 %), а також може знадобитися страхування від нещасних випадків, від безробіття та групове страхування життя.' },
         { t: 'ul', items: [
           'Про відрядження працівників повідомляють фінську інспекцію охорони праці (työsuojeluviranomainen) до початку роботи у Фінляндії. У будівництві повідомлення потрібне завжди.',
           'Компанія повинна мати представника у Фінляндії — по суті, адресу у Фінляндії. Він не потрібен, якщо відрядження триває не більше десяти днів; до строку зараховуються й відрядження за попередні чотири місяці.',
@@ -407,7 +422,7 @@ export const virolainenOuSuomessa: Guide = {
         ] },
         { t: 'p', x: 'Податок із зарплати залежить від правила 183 днів. Фінляндія не оподатковує зарплату, лише якщо виконано всі три умови: працівник перебуває у Фінляндії не більше 183 днів за 12 місяців, зарплату виплачує роботодавець, який не є резидентом Фінляндії, і зарплату не відносять на витрати постійного представництва роботодавця у Фінляндії. Якщо в OÜ виникло постійне представництво, зарплата за роботу через нього оподатковується у Фінляндії з першого дня, а компанію прирівнюють до фінського роботодавця: вона утримує із зарплати аванс податку (ennakonpidätys). На будові це стає зрозуміло лише через шість місяців, але діє від самого початку. Без представництва зарплати подають до реєстру доходів (Tulorekisteri), якщо працівник застрахований у Фінляндії, перебуває тут понад 6 місяців або працює за лізингом персоналу і його зарплату може оподатковувати Фінляндія. Строк — 5 днів від дати виплати.' },
         { t: 'h2', x: 'А як щодо податків в Естонії?' },
-        { t: 'p', x: 'В Естонії компанія сплачує податок на прибуток лише тоді, коли розподіляє прибуток. У 2025–2026 роках ставка на розподілений прибуток — 22/78. Прибуток постійного представництва, оподаткований у Фінляндії, і естонські податки треба узгодити за угодою про уникнення подвійного оподаткування, тож фінську діяльність краще від самого початку обліковувати окремо.' },
+        { t: 'p', x: 'В Естонії компанія сплачує податок на прибуток лише тоді, коли розподіляє прибуток. З 2025 року ставка на розподілений прибуток — 22/78. Прибуток постійного представництва, оподаткований у Фінляндії, і естонські податки треба узгодити за угодою про уникнення подвійного оподаткування, тож фінську діяльність краще від самого початку обліковувати окремо.' },
         { t: 'h2', x: 'Допоможемо зі справами естонської компанії у Фінляндії' },
         { t: 'p', x: 'Допоможемо зрозуміти, які обов’язки виникають у вашої компанії у Фінляндії, і візьмемо на себе реєстрацію, декларації з ПДВ, звіти до Tulorekisteri та фінську бухгалтерію. Наші бухгалтери обслуговують клієнтів фінською або російською мовою.' },
         { t: 'h2', x: 'Офіційні джерела' },

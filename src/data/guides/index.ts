@@ -14,7 +14,7 @@ import { tilitoimistonVaihto } from './tilitoimiston-vaihto';
 import { yhdistyksenKirjanpito } from './yhdistyksen-kirjanpito';
 import { virolainenOuSuomessa } from './virolainen-ou-suomessa';
 import { rakennusalanKaannettyArvonlisavero } from './rakennusalan-kaannetty-arvonlisavero';
-import { kilometrikorvausPaivaraha2026 } from './kilometrikorvaus-paivaraha-2026';
+import { kilometrikorvausPaivaraha } from './kilometrikorvaus-paivaraha';
 import { ajopaivakirja } from './ajopaivakirja';
 import { ensimmainenTyontekija } from './ensimmainen-tyontekija';
 import { verotili } from './verotili';
@@ -66,7 +66,7 @@ export const guides: Guide[] = [
   yhdistyksenKirjanpito,
   virolainenOuSuomessa,
   rakennusalanKaannettyArvonlisavero,
-  kilometrikorvausPaivaraha2026,
+  kilometrikorvausPaivaraha,
   ajopaivakirja,
   ensimmainenTyontekija,
   verotili,
@@ -115,14 +115,14 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
   if (slug === rakennusalanKaannettyArvonlisavero.slug) {
     return [alvOpas, virolainenOuSuomessa, kirjanpidonHinta].slice(0, limit);
   }
-  if (slug === kilometrikorvausPaivaraha2026.slug) {
+  if (slug === kilometrikorvausPaivaraha.slug) {
     return [palkanlaskenta, yrittajanVahennykset, toiminimenVerotus].slice(0, limit);
   }
   if (slug === ajopaivakirja.slug) {
-    return [kilometrikorvausPaivaraha2026, yrittajanVahennykset, toiminimenVerotus].slice(0, limit);
+    return [kilometrikorvausPaivaraha, yrittajanVahennykset, toiminimenVerotus].slice(0, limit);
   }
   if (slug === ensimmainenTyontekija.slug) {
-    return [palkanlaskenta, kilometrikorvausPaivaraha2026, osinkoVaiPalkka].slice(0, limit);
+    return [palkanlaskenta, kilometrikorvausPaivaraha, osinkoVaiPalkka].slice(0, limit);
   }
   if (slug === verotili.slug) {
     return [alvOpas, ennakkovero, ensimmainenTyontekija].slice(0, limit);
@@ -143,7 +143,7 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
     return [palkanlaskenta, ensimmainenTyontekija, verotili].slice(0, limit);
   }
   if (slug === lounasYrityksenKortilla.slug) {
-    return [pikkujoulutJaJoululahjat, kilometrikorvausPaivaraha2026, yrittajanVahennykset].slice(0, limit);
+    return [pikkujoulutJaJoululahjat, kilometrikorvausPaivaraha, yrittajanVahennykset].slice(0, limit);
   }
   if (slug === laskunKorjaaminenHyvityslasku.slug) {
     return [alvOpas, alvLaskeminenVerollisestaHinnasta, verotili].slice(0, limit);
@@ -167,7 +167,7 @@ export function relatedGuides(slug: string, limit = 3): Guide[] {
     return [yrittajanVahennykset, palkkaItselleTosite, toiminimenVerotus].slice(0, limit);
   }
   if (slug === matkalaskuJaKuitit.slug) {
-    return [kilometrikorvausPaivaraha2026, ajopaivakirja, palkkailmoitusTulorekisteriin].slice(0, limit);
+    return [kilometrikorvausPaivaraha, ajopaivakirja, palkkailmoitusTulorekisteriin].slice(0, limit);
   }
   if (slug === stripeMaksutKirjanpidossa.slug) {
     return [alvOpas, alvLaskeminenVerollisestaHinnasta, rakennusalanKaannettyArvonlisavero].slice(0, limit);
